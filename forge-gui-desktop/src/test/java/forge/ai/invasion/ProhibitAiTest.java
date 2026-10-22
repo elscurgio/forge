@@ -26,7 +26,8 @@ public class ProhibitAiTest extends AITest {
         Player ai = game.getPlayers().get(1);
         SpellAbility prohibit = setUp(game, ai, 2, "Grizzly Bears");
 
-        AssertJUnit.assertTrue(willCast(ai, prohibit));
+        // CounterAi counters a cheap spell on a profile chance (phase 4 replaces it with a threat score)
+        AssertJUnit.assertTrue(willCastSometimes(ai, prohibit));
     }
 
     @Test
@@ -44,7 +45,7 @@ public class ProhibitAiTest extends AITest {
         Player ai = game.getPlayers().get(1);
         SpellAbility prohibit = setUp(game, ai, 4, "Hill Giant");
 
-        AssertJUnit.assertTrue(willCast(ai, prohibit));
+        AssertJUnit.assertTrue(willCastSometimes(ai, prohibit));
     }
 
     @Test
@@ -73,6 +74,15 @@ public class ProhibitAiTest extends AITest {
         SpellAbility sa = prohibit.getFirstSpellAbility();
         sa.setActivatingPlayer(ai);
         return sa;
+    }
+
+    private boolean willCastSometimes(Player ai, SpellAbility sa) {
+        for (int i = 0; i < 20; i++) {
+            if (willCast(ai, sa)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** As in a game: the AI first picks the optional costs it can pay (the kicker), then judges that version. */
