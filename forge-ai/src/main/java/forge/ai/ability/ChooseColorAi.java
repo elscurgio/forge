@@ -52,6 +52,12 @@ public class ChooseColorAi extends SpellAbilityAi {
             }
         }
 
+        if (logic.equals("BounceColor")) {
+            // e.g. Dromar, the Banisher: worth it only if some color sends back more of theirs than of ours
+            return ComputerUtilCard.bestColorToBounce(ai) != null ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+
         if (logic.equals("BlockersColor")) {
             // e.g. Zombie Boa: name a blocker's color before attacking, when there is one to name
             Card host = sa.getHostCard();

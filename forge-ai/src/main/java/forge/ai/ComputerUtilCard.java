@@ -1152,6 +1152,24 @@ public class ComputerUtilCard {
         return CardLists.filter(cards, c -> c.getController().equals(ai) || c.getView().canBeShownTo(ai.getView()));
     }
 
+    /**
+     * For "return all creatures of the chosen color to their owners' hands" (AILogic$ BounceColor, Dromar): the color
+     * that sends back the most opponent creature value over the AI's own; null when no color comes out ahead.
+     */
+    public static String bestColorToBounce(final Player ai) {
+        String best = null;
+        int bestScore = 0;
+        for (byte color : MagicColor.WUBRG) {
+            int score = evaluateCreatureList(ai.getOpponents().getCreaturesInPlay().filter(CardPredicates.isColor(color)))
+                    - evaluateCreatureList(CardLists.filter(ai.getCreaturesInPlay(), CardPredicates.isColor(color)));
+            if (score > bestScore) {
+                bestScore = score;
+                best = MagicColor.toLongString(color);
+            }
+        }
+        return best;
+    }
+
     /** The opponent's untapped creatures that could block this attacker. */
     public static CardCollection getPossibleBlockers(final Card attacker, final Player opp) {
         return CardLists.filter(opp.getCreaturesInPlay(), CardPredicates.UNTAPPED, CardPredicates.possibleBlockers(attacker));
@@ -1175,6 +1193,9 @@ public class ComputerUtilCard {
                 chosen.add(prominence.get(1));
             } else if (logic.equals("MostProminentInGame")) {
                 chosen.add(getMostProminentColor(getCardsKnownTo(ai, game.getPlayers()), colorChoices));
+            } else if (logic.equals("BounceColor")) {
+                String best = bestColorToBounce(ai);
+                chosen.add(best != null ? best : Iterables.getFirst(colorChoices, MagicColor.Constant.WHITE));
             } else if (logic.equals("BlockersColor")) {
                 Card best = getBestCreatureAI(getPossibleBlockers(sa.getHostCard(), opp));
                 chosen.add(best == null ? getMostProminentColor(opp.getCreaturesInPlay(), colorChoices)
