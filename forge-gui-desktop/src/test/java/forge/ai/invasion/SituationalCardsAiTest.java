@@ -49,6 +49,27 @@ public class SituationalCardsAiTest extends AITest {
         AssertJUnit.assertEquals(1, countCardsWithName(game, "Collective Restraint", ZoneType.Graveyard));
     }
 
+    @Test
+    public void testSawtoothLoonKeepsItsBestCards() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Benalish Trapper", ai);
+        addCards("Plains", 2, ai);
+        addCards("Island", 2, ai);
+        addCardToZone("Shivan Dragon", ai, ZoneType.Hand);
+        addCardsToHand(ai, "Plains", 2);
+        playTurnWith(game, ai, "Sawtooth Loon");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Sawtooth Loon", ZoneType.Battlefield));
+        AssertJUnit.assertEquals("the Dragon is not put on the bottom", 1, countCardsWithName(game, "Shivan Dragon", ZoneType.Hand));
+    }
+
+    private void addCardsToHand(Player p, String name, int count) {
+        for (int i = 0; i < count; i++) {
+            addCardToZone(name, p, ZoneType.Hand);
+        }
+    }
+
     private void playTurnWith(Game game, Player ai, String spell) {
         addCardToZone(spell, ai, ZoneType.Hand);
         fillLibrary(ai, 10);
