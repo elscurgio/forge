@@ -28,6 +28,10 @@ _Éviter_ : field, participants
 Les decks dans lesquels un palier tire son champ : precons en FNM, decks historiques classés en Pro Tour et à Worlds.
 _Éviter_ : acte, difficulté
 
+**Carte morte** :
+Un exemplaire d'un deck adverse que l'IA ne jouera jamais.
+_Éviter_ : carte inutile, carte bloquée
+
 **Rating** :
 La monnaie de la carrière : on la paie pour s'inscrire, on la gagne selon ses victoires.
 _Éviter_ : points, ELO, cote
