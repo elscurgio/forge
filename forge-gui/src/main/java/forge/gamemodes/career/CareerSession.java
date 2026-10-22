@@ -129,6 +129,17 @@ public final class CareerSession {
     /** The bloc precons a career can start from. */
     public List<OpponentDeck> getStarterDecks() { return pools.get(OpponentPool.PRECONS).getDecks(); }
 
+    /** Every deck the AI pilots in this bloc, each pool once, a deck in two pools only once. */
+    public List<OpponentDeck> getAiDecks() {
+        Map<String, OpponentDeck> decks = new LinkedHashMap<>();
+        for (CareerEventTier tier : tiers) {
+            for (OpponentDeck deck : pools.get(tier.getPool()).getDecks()) {
+                decks.putIfAbsent(deck.getName(), deck);
+            }
+        }
+        return new ArrayList<>(decks.values());
+    }
+
     public CareerData newCareer(String name, OpponentDeck starter) {
         return CareerRun.newCareer(name, editions, starter, System.nanoTime());
     }

@@ -104,6 +104,10 @@ public final class Main {
                 SimulateMatch.simulate(args);
                 break;
 
+            case "bench":
+                CareerBench.run(args);
+                break;
+
             case "parse":
                 CardReaderExperiments.parseAllCards(args);
                 break;
@@ -113,7 +117,7 @@ public final class Main {
                 break;
 
             default:
-                System.out.println("Unknown mode.\nKnown modes are 'sim', 'parse', 'server'");
+                System.out.println("Unknown mode.\nKnown modes are 'sim', 'bench', 'parse', 'server'");
                 break;
         }
 
@@ -127,7 +131,7 @@ public final class Main {
      * not a mode and only prints usage, so it is deliberately not listed here.
      */
     public static boolean isCommandLineMode(final String mode) {
-        return "sim".equals(mode) || "parse".equals(mode) || "server".equals(mode);
+        return "sim".equals(mode) || "bench".equals(mode) || "parse".equals(mode) || "server".equals(mode);
     }
 
     @SuppressWarnings("deprecation")
