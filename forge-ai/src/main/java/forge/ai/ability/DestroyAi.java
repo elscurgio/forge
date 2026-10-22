@@ -1,5 +1,7 @@
 package forge.ai.ability;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Predicate;
 
 import forge.ai.*;
@@ -119,6 +121,10 @@ public class DestroyAi extends SpellAbilityAi {
 
             // reset targets before AI Logic part
             sa.resetTargets();
+            if (sa.hasParam("ConditionNoDifferentColors")) {
+                return targetSameColorPair(ai, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                        : new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+            }
             int maxTargets;
 
             // If there's X in payment costs and it's tied to targeting, make sure we set the XManaCostPaid first
@@ -295,6 +301,37 @@ public class DestroyAi extends SpellAbilityAi {
             }
         }
         return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+    }
+
+    /**
+     * Dead Ringers destroys its two targets only if neither has a color the other lacks: target the two best opponent
+     * creatures that share exactly the same colors. False when no opponent has such a pair.
+     */
+    private static boolean targetSameColorPair(final Player ai, final SpellAbility sa) {
+        CardCollection candidates = CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), sa);
+        Map<Byte, CardCollection> byColors = new HashMap<>();
+        for (Card c : candidates) {
+            byColors.computeIfAbsent(c.getColor().getColor(), k -> new CardCollection()).add(c);
+        }
+        CardCollection best = null;
+        int bestValue = 0;
+        for (CardCollection group : byColors.values()) {
+            if (group.size() < 2) {
+                continue;
+            }
+            ComputerUtilCard.sortByEvaluateCreature(group);
+            int value = ComputerUtilCard.evaluateCreature(group.get(0)) + ComputerUtilCard.evaluateCreature(group.get(1));
+            if (value > bestValue) {
+                bestValue = value;
+                best = group;
+            }
+        }
+        if (best == null) {
+            return false;
+        }
+        sa.getTargets().add(best.get(0));
+        sa.getTargets().add(best.get(1));
+        return true;
     }
 
     private boolean shouldApplyLandRemovalLogic(SpellAbility sa, String logic) {
