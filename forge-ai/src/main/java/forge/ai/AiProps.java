@@ -152,7 +152,8 @@ public enum AiProps {
     SAC_SELF_FOR_LETHAL_DAMAGE("true"),
     AVOID_GIFTS_TO_OPPONENT("true"),
     PUMP_KEYWORDS_ON_DECLARED_ATTACKERS("true"),
-    USE_MANA_FIXERS("true");
+    USE_MANA_FIXERS("true"),
+    KICKER_MIN_LANDS_AFTER_SACRIFICE("5");
     // Experimental features, must be promoted or removed after extensive testing and, ideally, defaulting
     // <-- There are no experimental options here -->
 

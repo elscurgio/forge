@@ -344,3 +344,6 @@ PUMP_KEYWORDS_ON_DECLARED_ATTACKERS=true
 # Color fixers ({1}: add one mana of any color, Bog Initiate, the Attendants) pay a color the AI's plain sources
 # can't, as a last resort in the payment order.
 USE_MANA_FIXERS=true
+
+# A kicker that sacrifices lands (Magma Burst, Pollen Remedy) is paid only if at least this many lands stay behind.
+KICKER_MIN_LANDS_AFTER_SACRIFICE=5

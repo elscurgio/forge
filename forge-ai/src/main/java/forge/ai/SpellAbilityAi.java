@@ -18,6 +18,8 @@ import forge.game.card.CardCopyService;
 import forge.game.card.CardState;
 import forge.game.card.CounterType;
 import forge.game.cost.Cost;
+import forge.game.cost.CostPart;
+import forge.game.cost.CostSacrifice;
 import forge.game.mana.ManaCostBeingPaid;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
@@ -422,6 +424,18 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
                 && (isMine || ComputerUtilCost.checkDiscardCost(payer, cost, source, sa));
     }
 
+    /** A kicker that sacrifices lands (Magma Burst, Pollen Remedy) is paid only if enough lands stay behind. */
+    private static boolean keepsEnoughLands(final Player payer, final Cost kicker) {
+        int sacrificed = 0;
+        for (CostPart part : kicker.getCostParts()) {
+            if (part instanceof CostSacrifice sac && sac.getType().startsWith("Land")) {
+                sacrificed += sac.convertAmount() == null ? 1 : sac.convertAmount();
+            }
+        }
+        return sacrificed == 0 || payer.getLandsInPlay().size() - sacrificed
+                >= AiProfileUtil.getIntProperty(payer, AiProps.KICKER_MIN_LANDS_AFTER_SACRIFICE);
+    }
+
     public List<OptionalCostValue> chooseOptionalCosts(Player payer, SpellAbility chosen, List<OptionalCostValue> optionalCostValues) {
         List<OptionalCostValue> chosenOptCosts = Lists.newArrayList();
         Cost costSoFar = chosen.getPayCosts().copy();
@@ -438,6 +452,9 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
                 copy.setCastSA(kickedSaCopy);
                 if (ComputerUtilCard.checkNeedsToPlayReqs(copy, kickedSaCopy) != AiPlayDecision.WillPlay) {
                     // don't choose kickers we don't want to play
+                    continue;
+                }
+                if (!keepsEnoughLands(payer, opt.getCost())) {
                     continue;
                 }
             }
