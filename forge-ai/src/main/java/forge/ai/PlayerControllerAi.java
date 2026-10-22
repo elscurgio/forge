@@ -1245,7 +1245,7 @@ public class PlayerControllerAi extends PlayerController {
         if (logic == null || logic.equals("MostProminentHumanCreatures")) {
             CardCollection list = player.getOpponents().getCreaturesInPlay();
             if (list.isEmpty()) {
-                list = CardLists.filterControlledBy(getGame().getCardsInGame(), player.getOpponents());
+                list = new CardCollection(ComputerUtilCard.getCardsKnownTo(player, player.getOpponents()));
             }
             if (!list.isEmpty()) {
                 choice = ComputerUtilCard.getMostProminentColor(list);
@@ -1525,7 +1525,10 @@ public class PlayerControllerAi extends PlayerController {
     public String chooseCardName(SpellAbility sa, Predicate<ICardFace> cpp, String valid, String message) {
         if (sa.hasParam("AILogic")) {
             CardCollectionView aiLibrary = player.getCardsIn(ZoneType.Library);
-            CardCollectionView oppLibrary = player.getStrongestOpponent().getCardsIn(ZoneType.Library);
+            // the opponent's library is hidden: its "deck" is the cards of it the AI has seen
+            CardCollectionView oppLibrary = getAi().getBoolProperty(AiProps.ONLY_KNOWN_OPPONENT_CARDS)
+                    ? ComputerUtilCard.getCardsKnownTo(player, player.getStrongestOpponent())
+                    : player.getStrongestOpponent().getCardsIn(ZoneType.Library);
             final Card source = sa.getHostCard();
             final String logic = sa.getParam("AILogic");
 
@@ -1577,7 +1580,7 @@ public class PlayerControllerAi extends PlayerController {
                 return name;
             }
         } else {
-            CardCollectionView list = CardLists.filterControlledBy(getGame().getCardsInGame(), player.getOpponents());
+            CardCollectionView list = ComputerUtilCard.getCardsKnownTo(player, player.getOpponents());
             list = CardLists.filter(list, CardPredicates.NON_LANDS);
             if (!list.isEmpty()) {
                 return list.get(0).getName();

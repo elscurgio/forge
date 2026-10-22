@@ -331,3 +331,7 @@ SIDEBOARDING_PLANESWALKER_EQ_CREATURE=true
 # -- different name if necessary --
 
 # <-- there are no experimental options here at the moment -->
+
+# Choices that read the opponent's cards (most prominent color, card name) only count the cards the AI may see:
+# public zones and revealed cards. Set to false for the old behavior, which also read the opponent's hand and library.
+ONLY_KNOWN_OPPONENT_CARDS=true

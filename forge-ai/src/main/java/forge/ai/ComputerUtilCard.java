@@ -75,6 +75,7 @@ import forge.util.Expressions;
 import forge.util.IterableUtil;
 import forge.util.MyRandom;
 import forge.util.TextUtil;
+import forge.util.collect.FCollectionView;
 
 public class ComputerUtilCard {
     public static Card getMostExpensivePermanentAI(final CardCollectionView list, final SpellAbility spell, final boolean targeted) {
@@ -1131,6 +1132,26 @@ public class ComputerUtilCard {
         return true;
     };
 
+    /**
+     * The cards of these players that the AI may know about. Its own cards are all known (it knows its deck list); an
+     * opponent's cards only when they can be shown to the AI: public zones and revealed cards, never a hidden hand
+     * or library. ONLY_KNOWN_OPPONENT_CARDS=false restores the old reading of every card in the game.
+     */
+    public static CardCollectionView getCardsKnownTo(final Player ai, final FCollectionView<Player> owners) {
+        return knownTo(ai, CardLists.filterControlledBy(ai.getGame().getCardsInGame(), owners));
+    }
+
+    public static CardCollectionView getCardsKnownTo(final Player ai, final Player owner) {
+        return knownTo(ai, CardLists.filterControlledBy(ai.getGame().getCardsInGame(), owner));
+    }
+
+    private static CardCollectionView knownTo(final Player ai, final CardCollectionView cards) {
+        if (!AiProfileUtil.getBoolProperty(ai, AiProps.ONLY_KNOWN_OPPONENT_CARDS)) {
+            return cards;
+        }
+        return CardLists.filter(cards, c -> c.getController().equals(ai) || c.getView().canBeShownTo(ai.getView()));
+    }
+
     public static List<String> chooseColor(SpellAbility sa, int min, int max, List<String> colorChoices) {
         List<String> chosen = new ArrayList<>();
         Player ai = sa.getActivatingPlayer();
@@ -1140,7 +1161,7 @@ public class ComputerUtilCard {
             final String logic = sa.getParam("AILogic");
 
             if (logic.equals("MostProminentInHumanDeck")) {
-                chosen.add(getMostProminentColor(CardLists.filterControlledBy(game.getCardsInGame(), opp), colorChoices));
+                chosen.add(getMostProminentColor(getCardsKnownTo(ai, opp), colorChoices));
             } else if (logic.equals("MostProminentInComputerDeck")) {
                 chosen.add(getMostProminentColor(CardLists.filterControlledBy(game.getCardsInGame(), ai), colorChoices));
             } else if (logic.equals("MostProminentDualInComputerDeck")) {
@@ -1148,11 +1169,11 @@ public class ComputerUtilCard {
                 chosen.add(prominence.get(0));
                 chosen.add(prominence.get(1));
             } else if (logic.equals("MostProminentInGame")) {
-                chosen.add(getMostProminentColor(game.getCardsInGame(), colorChoices));
+                chosen.add(getMostProminentColor(getCardsKnownTo(ai, game.getPlayers()), colorChoices));
             } else if (logic.equals("MostProminentHumanCreatures")) {
                 CardCollectionView list = opp.getCreaturesInPlay();
                 if (list.isEmpty()) {
-                    list = CardLists.filter(CardLists.filterControlledBy(game.getCardsInGame(), opp), CardPredicates.CREATURES);
+                    list = CardLists.filter(getCardsKnownTo(ai, opp), CardPredicates.CREATURES);
                 }
                 chosen.add(getMostProminentColor(list, colorChoices));
             } else if (logic.equals("MostProminentComputerControls")) {
