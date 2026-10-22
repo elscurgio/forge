@@ -35,7 +35,7 @@ public class InvasionSmokeTest extends AITest {
 
     @DataProvider(name = "sacrificeLands")
     public static Object[][] sacrificeLands() {
-        return names("Ancient Spring", "Geothermal Crevice", "Irrigation Ditch", "Sulfur Vent", "Tinder Farm");
+        return names("Ancient Spring", "Geothermal Crevice", "Irrigation Ditch", "Sulfur Vent", "Tinder Farm", "Keldon Necropolis");
     }
 
     private static Object[][] names(String... names) {
