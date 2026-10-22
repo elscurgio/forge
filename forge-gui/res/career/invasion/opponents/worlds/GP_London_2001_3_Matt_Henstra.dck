@@ -1,0 +1,27 @@
+[metadata]
+Name=Gruul (Matt Henstra, GP London 2001)
+Event=GP London 2001
+Players=551
+Place=3
+Pilot=Matt Henstra
+Source URL=https://mtgtop8.com/event?e=90621&d=887982&f=BL
+[Main]
+4 Ghitu Fire|INV
+4 Urza's Rage|INV
+4 Blurred Mongoose|INV
+4 Flametongue Kavu|PLS
+4 Kavu Titan|INV
+4 Raging Kavu|INV
+4 Skizzik|INV
+4 Thornscape Battlemage|PLS
+4 Thornscape Familiar|PLS
+2 Keldon Necropolis|INV
+4 Shivan Oasis|INV
+9 Mountain|INV
+9 Forest|INV
+[Sideboard]
+3 Tranquility|INV
+2 Obliterate|INV
+4 Overabundance|INV
+2 Scorching Lava|INV
+4 Shivan Wurm|PLS

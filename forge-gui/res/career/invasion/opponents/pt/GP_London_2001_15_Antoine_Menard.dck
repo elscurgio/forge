@@ -1,0 +1,31 @@
+[metadata]
+Name=Rakdos Aggro (Antoine Menard, GP London 2001)
+Event=GP London 2001
+Players=551
+Place=15
+Pilot=Antoine Menard
+Source URL=https://mtgtop8.com/event?e=90621&d=887993&f=BL
+[Main]
+10 Swamp|INV
+9 Mountain|INV
+4 Urborg Volcano|INV
+1 Keldon Necropolis|INV
+4 Shivan Zombie|INV
+4 Skizzik|INV
+4 Phyrexian Rager|APC
+4 Nightscape Familiar|PLS
+4 Blazing Specter|INV
+2 Flametongue Kavu|PLS
+2 Pyre Zombie|INV
+4 Terminate|PLS
+3 Addle|INV
+2 Void|INV
+3 Ghitu Fire|INV
+[Sideboard]
+2 Flametongue Kavu|PLS
+1 Pyre Zombie|INV
+1 Addle|INV
+3 Slay|PLS
+3 Ravenous Rats|INV
+3 Crypt Angel|INV
+2 Void|INV

@@ -1,0 +1,30 @@
+[metadata]
+Name=Temur Aggro (David Kwan, GP Singapore 2001)
+Event=GP Singapore 2001
+Players=266
+Place=5
+Pilot=David Kwan
+Source URL=https://mtgtop8.com/event?e=90593&d=887749&f=BL
+[Main]
+2 Fact or Fiction|INV
+3 Exclude|INV
+3 Repulse|INV
+4 Prophetic Bolt|APC
+4 Fire // Ice|APC
+4 Urza's Rage|INV
+4 Mystic Snake|APC
+4 Blurred Mongoose|INV
+4 Kavu Titan|INV
+4 Gaea's Skyfolk|APC
+4 Shivan Reef|APC
+4 Yavimaya Coast|APC
+4 Shivan Oasis|INV
+6 Island|INV
+6 Forest|INV
+[Sideboard]
+1 Obliterate|INV
+3 Flametongue Kavu|PLS
+3 Jungle Barrier|APC
+3 Tranquility|INV
+4 Gainsay|PLS
+1 Repulse|INV

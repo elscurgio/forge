@@ -1,0 +1,30 @@
+[metadata]
+Name=Crosis Control (Darwin Kastle, GP Denver 2001)
+Event=GP Denver 2001
+Players=402
+Place=3
+Pilot=Darwin Kastle
+Source URL=https://mtgtop8.com/event?e=90595&d=887755&f=BL
+[Main]
+2 Urza's Rage|INV
+2 Yawgmoth's Agenda|INV
+2 Tsabo's Decree|INV
+4 Fire // Ice|APC
+4 Recoil|INV
+4 Undermine|INV
+4 Exclude|INV
+4 Fact or Fiction|INV
+4 Lobotomy|INV
+4 Void|INV
+1 Mountain|INV
+4 Salt Marsh|INV
+4 Urborg Volcano|INV
+4 Shivan Reef|APC
+5 Swamp|INV
+8 Island|INV
+[Sideboard]
+1 Urborg Shambler|INV
+2 Crosis's Charm|PLS
+4 Gainsay|PLS
+4 Addle|INV
+4 Emblazoned Golem|APC

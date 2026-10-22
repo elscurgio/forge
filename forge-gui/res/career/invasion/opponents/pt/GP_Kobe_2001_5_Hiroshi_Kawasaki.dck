@@ -1,0 +1,34 @@
+[metadata]
+Name=Crosis Aggro (Hiroshi Kawasaki, GP Kobe 2001)
+Event=GP Kobe 2001
+Players=1350
+Place=5
+Pilot=Hiroshi Kawasaki
+Source URL=https://mtgtop8.com/event?e=90441&d=886475&f=BL
+[Main]
+6 Swamp|INV
+5 Mountain|INV
+4 Urborg Volcano|INV
+4 Salt Marsh|INV
+4 Shivan Reef|APC
+2 Crosis's Catacombs|PLS
+4 Shivan Zombie|INV
+4 Blazing Specter|INV
+3 Plague Spitter|INV
+2 Crypt Angel|INV
+2 Pyre Zombie|INV
+2 Flametongue Kavu|PLS
+4 Addle|INV
+4 Urza's Rage|INV
+3 Fact or Fiction|INV
+3 Terminate|PLS
+2 Spite // Malice|INV
+2 Void|INV
+[Sideboard]
+2 Crypt Angel|INV
+2 Flametongue Kavu|PLS
+1 Spite // Malice|INV
+3 Dodecapod|APC
+2 Gainsay|PLS
+2 Slay|PLS
+3 Mask of Intolerance|APC

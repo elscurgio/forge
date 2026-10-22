@@ -1,0 +1,30 @@
+[metadata]
+Name=Counter Trenches (Itaru Ishida, GP Kobe 2001)
+Event=GP Kobe 2001
+Players=1350
+Place=1
+Pilot=Itaru Ishida
+Source URL=https://mtgtop8.com/event?e=90441&d=886471&f=BL
+[Main]
+3 Goblin Trenches|APC
+3 Evasive Action|APC
+4 Prophetic Bolt|APC
+4 Exclude|INV
+4 Repulse|INV
+4 Absorb|INV
+4 Fact or Fiction|INV
+4 Urza's Rage|INV
+4 Fire // Ice|APC
+4 Coastal Tower|INV
+4 Battlefield Forge|APC
+4 Shivan Reef|APC
+4 Mountain|INV
+4 Plains|INV
+6 Island|INV
+[Sideboard]
+1 Rakavolver|APC
+2 Lightning Angel|APC
+2 Disrupt|INV
+2 Breath of Darigaaz|INV
+4 Meddling Mage|PLS
+4 Gainsay|PLS

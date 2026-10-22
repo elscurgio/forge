@@ -1,0 +1,34 @@
+[metadata]
+Name=Blue-White-Red Aggro (Ryo Ogura, GP Kobe 2001)
+Event=GP Kobe 2001
+Players=1350
+Place=5
+Pilot=Ryo Ogura
+Source URL=https://mtgtop8.com/event?e=90441&d=886478&f=BL
+[Main]
+5 Island|INV
+4 Coastal Tower|INV
+4 Shivan Reef|APC
+4 Battlefield Forge|APC
+3 Mountain|INV
+3 Plains|INV
+1 Treva's Ruins|PLS
+4 Lightning Angel|APC
+4 Goblin Legionnaire|APC
+4 Meddling Mage|PLS
+4 Galina's Knight|INV
+4 Opt|INV
+3 Prophetic Bolt|APC
+3 Absorb|INV
+3 Fact or Fiction|INV
+3 Urza's Rage|INV
+3 Fire // Ice|APC
+2 Angelic Shield|INV
+[Sideboard]
+2 Rakavolver|APC
+2 Suffocating Blast|APC
+2 Aura Blast|PLS
+2 Jilt|APC
+3 Disrupt|INV
+3 Gainsay|PLS
+1 Goblin Trenches|APC

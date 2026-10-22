@@ -1,0 +1,30 @@
+[metadata]
+Name=Rakdos Aggro (Michihisa Onoda, GP Singapore 2001)
+Event=GP Singapore 2001
+Players=266
+Place=3
+Pilot=Michihisa Onoda
+Source URL=https://mtgtop8.com/event?e=90593&d=887746&f=BL
+[Main]
+1 Yawgmoth's Agenda|INV
+3 Ghitu Fire|INV
+4 Terminate|PLS
+2 Pyre Zombie|INV
+2 Flametongue Kavu|PLS
+3 Crypt Angel|INV
+4 Nightscape Familiar|PLS
+4 Phyrexian Rager|APC
+4 Skizzik|INV
+4 Thunderscape Battlemage|PLS
+4 Shivan Zombie|INV
+1 Darigaaz's Caldera|PLS
+4 Llanowar Wastes|APC
+4 Urborg Volcano|INV
+7 Swamp|INV
+9 Mountain|INV
+[Sideboard]
+2 Slay|PLS
+4 Phyrexian Arena|APC
+3 Dodecapod|APC
+4 Addle|INV
+2 Flametongue Kavu|PLS

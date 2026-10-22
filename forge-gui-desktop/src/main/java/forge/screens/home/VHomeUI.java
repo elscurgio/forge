@@ -44,6 +44,7 @@ import forge.model.FModel;
 import forge.screens.home.gauntlet.*;
 import forge.screens.home.online.VSubmenuOnlineDecks;
 import forge.screens.home.online.VSubmenuOnlineLobby;
+import forge.screens.home.career.VSubmenuCareer;
 import forge.screens.home.puzzle.VSubmenuPuzzleCreate;
 import forge.screens.home.puzzle.VSubmenuPuzzleSolve;
 //import forge.screens.home.puzzle.VSubmenuTutorial;
@@ -137,6 +138,8 @@ public enum VHomeUI implements IVTopLevelUI {
         allSubmenus.add(VSubmenuGauntletContests.SINGLETON_INSTANCE);
         allSubmenus.add(VSubmenuGauntletCommanderQuick.SINGLETON_INSTANCE);
         allSubmenus.add(VSubmenuGauntletCommanderBuild.SINGLETON_INSTANCE);
+
+        allSubmenus.add(VSubmenuCareer.SINGLETON_INSTANCE);
 
         allSubmenus.add(VSubmenuPuzzleSolve.SINGLETON_INSTANCE);
         allSubmenus.add(VSubmenuPuzzleCreate.SINGLETON_INSTANCE);

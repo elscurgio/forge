@@ -1,0 +1,32 @@
+[metadata]
+Name=Green-Red Beats (Shuhei Nakamura, GP Kobe 2001)
+Event=GP Kobe 2001
+Players=1350
+Place=2
+Pilot=Shuhei Nakamura
+Source URL=https://mtgtop8.com/event?e=90441&d=886472&f=BL
+[Main]
+2 Urza's Rage|INV
+3 Ghitu Fire|INV
+3 Scorching Lava|INV
+2 Flametongue Kavu|PLS
+3 Shivan Wurm|PLS
+3 Thornscape Battlemage|PLS
+4 Thornscape Familiar|PLS
+4 Kavu Titan|INV
+4 Blurred Mongoose|INV
+4 Raging Kavu|INV
+4 Skizzik|INV
+2 Keldon Necropolis|INV
+4 Shivan Oasis|INV
+9 Mountain|INV
+9 Forest|INV
+[Sideboard]
+1 Kavu Chameleon|INV
+1 Obliterate|INV
+2 Tranquility|INV
+4 Thunderscape Battlemage|PLS
+3 Dodecapod|APC
+2 Flametongue Kavu|PLS
+1 Shivan Wurm|PLS
+1 Thornscape Battlemage|PLS

@@ -117,6 +117,24 @@ public class FScreen {
             "lblCloseEditor",
             ForgeConstants.EDITOR_LAYOUT_FILE,
             false);
+    public static final FScreen DECK_EDITOR_CAREER = new FScreen(
+            VDeckEditorUI.SINGLETON_INSTANCE,
+            CDeckEditorUI.SINGLETON_INSTANCE,
+            "lblCareerDeckEditor",
+            FSkin.getImage(FSkinProp.IMG_PACK),
+            true,
+            "lblCloseEditor",
+            ForgeConstants.EDITOR_LAYOUT_FILE,
+            false);
+    public static final FScreen CAREER_TRADE = new FScreen(
+            VDeckEditorUI.SINGLETON_INSTANCE,
+            CDeckEditorUI.SINGLETON_INSTANCE,
+            "lblCareerTrade",
+            FSkin.getIcon(FSkinProp.ICO_QUEST_BOOK),
+            true,
+            "lblCareerLeaveTrade",
+            ForgeConstants.EDITOR_LAYOUT_FILE,
+            false);
     public static final FScreen QUEST_CARD_SHOP = new FScreen(
             VDeckEditorUI.SINGLETON_INSTANCE,
             CDeckEditorUI.SINGLETON_INSTANCE,

@@ -1,0 +1,9 @@
+# Paliers du mode Carrière, du plus bas au plus haut.
+# Name|Players|Rounds|BestOf|Entry|Top8|Pool|Payouts
+# Payouts : boosters/rating pour 0, 1, 2, ... victoires en rondes suisses.
+# Pool : où le palier tire ses adversaires. precons = precons du bloc ; sinon res/career/<bloc>/opponents/<Pool>/.
+# Top8 : élimination directe après les rondes suisses, sans gains en plus ; la gagner remporte la carrière.
+FNM|8|3|1|0|false|precons|1/0,2/1,4/2,8/4
+PTQ|16|4|3|6|false|precons|2/1,4/2,6/4,10/8,16/16
+Pro Tour|32|5|3|24|false|pt|4/2,6/4,10/8,16/16,26/32,40/64
+Worlds|64|6|3|96|true|worlds|4/4,6/8,8/16,12/32,16/64,24/128,32/256

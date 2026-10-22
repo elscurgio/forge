@@ -1,0 +1,29 @@
+[metadata]
+Name=Temur Aggro (Matias Gabrenja, GP Santiago 2001)
+Event=GP Santiago 2001
+Players=303
+Place=1
+Pilot=Matias Gabrenja
+Source URL=https://mtgtop8.com/event?e=90528&d=887138&f=BL
+[Main]
+4 Fire // Ice|APC
+4 Urza's Rage|INV
+4 Fact or Fiction|INV
+4 Exclude|INV
+4 Repulse|INV
+4 Gaea's Skyfolk|APC
+4 Kavu Titan|INV
+4 Blurred Mongoose|INV
+4 Mystic Snake|APC
+4 Yavimaya Coast|APC
+4 Shivan Reef|APC
+4 Shivan Oasis|INV
+6 Island|INV
+6 Forest|INV
+[Sideboard]
+3 Jungle Barrier|APC
+4 Gainsay|PLS
+3 Tranquility|INV
+2 Flametongue Kavu|PLS
+2 Jilt|APC
+1 Obliterate|INV

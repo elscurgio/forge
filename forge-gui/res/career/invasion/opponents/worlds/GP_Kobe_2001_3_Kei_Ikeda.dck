@@ -1,0 +1,31 @@
+[metadata]
+Name=Temur Aggro (Kei Ikeda, GP Kobe 2001)
+Event=GP Kobe 2001
+Players=1350
+Place=3
+Pilot=Kei Ikeda
+Source URL=https://mtgtop8.com/event?e=90441&d=886474&f=BL
+[Main]
+3 Urza's Rage|INV
+3 Prophetic Bolt|APC
+4 Fire // Ice|APC
+3 Flametongue Kavu|PLS
+3 Thornscape Battlemage|PLS
+4 Skizzik|INV
+4 Thornscape Familiar|PLS
+4 Kavu Titan|INV
+4 Blurred Mongoose|INV
+4 Raging Kavu|INV
+1 Treva's Ruins|PLS
+1 Keldon Necropolis|INV
+4 Mountain|INV
+4 Yavimaya Coast|APC
+4 Shivan Reef|APC
+4 Shivan Oasis|INV
+6 Forest|INV
+[Sideboard]
+3 Shivan Wurm|PLS
+3 Thunderscape Battlemage|PLS
+3 Jilt|APC
+4 Gainsay|PLS
+2 Disrupt|INV

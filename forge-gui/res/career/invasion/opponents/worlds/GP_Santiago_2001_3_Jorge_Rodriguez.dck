@@ -1,0 +1,31 @@
+[metadata]
+Name=Go-mar (Jorge Rodriguez, GP Santiago 2001)
+Event=GP Santiago 2001
+Players=303
+Place=3
+Pilot=Jorge Rodriguez
+Source URL=https://mtgtop8.com/event?e=90528&d=887140&f=BL
+[Main]
+2 Rout|INV
+4 Opt|INV
+4 Absorb|INV
+4 Dromar's Charm|PLS
+4 Vindicate|APC
+4 Gerrard's Verdict|APC
+4 Fact or Fiction|INV
+2 Desolation Angel|APC
+4 Spectral Lynx|APC
+4 Galina's Knight|INV
+4 Island|INV
+4 Salt Marsh|INV
+4 Coastal Tower|INV
+4 Caves of Koilos|APC
+4 Plains|INV
+4 Swamp|INV
+[Sideboard]
+3 Meddling Mage|PLS
+3 Lobotomy|INV
+3 Gainsay|PLS
+3 Prison Barricade|INV
+2 Aura Blast|PLS
+1 Rout|INV

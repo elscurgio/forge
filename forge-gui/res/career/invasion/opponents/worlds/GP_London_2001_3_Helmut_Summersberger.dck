@@ -1,0 +1,36 @@
+[metadata]
+Name=Crosis Control (Helmut Summersberger, GP London 2001)
+Event=GP London 2001
+Players=551
+Place=3
+Pilot=Helmut Summersberger
+Source URL=https://mtgtop8.com/event?e=90621&d=887981&f=BL
+[Main]
+1 Yawgmoth's Agenda|INV
+2 Disrupt|INV
+2 Fact or Fiction|INV
+2 Fire // Ice|APC
+2 Prophetic Bolt|APC
+2 Spite // Malice|INV
+3 Opt|INV
+3 Void|INV
+3 Exclude|INV
+3 Urza's Rage|INV
+4 Undermine|INV
+4 Repulse|INV
+1 Ravenous Rats|INV
+4 Nightscape Familiar|PLS
+1 Mountain|INV
+4 Salt Marsh|INV
+4 Shivan Reef|APC
+4 Swamp|INV
+4 Urborg Volcano|INV
+7 Island|INV
+[Sideboard]
+2 Unnatural Selection|APC
+2 Crosis, the Purger|INV
+2 Dodecapod|APC
+4 Gainsay|PLS
+1 Lobotomy|INV
+2 Mask of Intolerance|APC
+2 Ravenous Rats|INV

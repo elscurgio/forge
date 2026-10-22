@@ -1,0 +1,30 @@
+[metadata]
+Name=The Dromar Solution (Arthuri Bjork, GP London 2001)
+Event=GP London 2001
+Players=551
+Place=10
+Pilot=Arthuri Bjork
+Source URL=https://mtgtop8.com/event?e=90621&d=887988&f=BL
+[Main]
+4 Absorb|INV
+4 Dromar's Charm|PLS
+4 Fact or Fiction|INV
+4 Gerrard's Verdict|APC
+4 Vindicate|APC
+4 Galina's Knight|INV
+4 Meddling Mage|PLS
+4 Spectral Lynx|APC
+4 Voice of All|PLS
+2 Dromar's Cavern|PLS
+4 Coastal Tower|INV
+4 Salt Marsh|INV
+4 Caves of Koilos|APC
+5 Plains|INV
+5 Island|INV
+[Sideboard]
+2 Unnatural Selection|APC
+2 Disrupt|INV
+1 Dodecapod|APC
+4 Emblazoned Golem|APC
+4 Gainsay|PLS
+2 Slay|PLS

@@ -13,6 +13,7 @@ public enum EMenuGroup {
     QUEST ("lblQuests"),
     PUZZLE ("lblPuzzles"),
     GAUNTLET ("lblGauntlets"),
+    CAREER ("lblCareer"),
     SETTINGS ("lblGameSettings");
 
     private final String strTitle;

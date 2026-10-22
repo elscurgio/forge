@@ -1,0 +1,32 @@
+[metadata]
+Name=Obliter-trench (Albertus Law, GP Singapore 2001)
+Event=GP Singapore 2001
+Players=266
+Place=1
+Pilot=Albertus Law
+Source URL=https://mtgtop8.com/event?e=90593&d=887743&f=BL
+[Main]
+1 Obliterate|INV
+3 Evasive Action|APC
+3 Exclude|INV
+3 Goblin Trenches|APC
+3 Opt|INV
+3 Prophetic Bolt|APC
+3 Repulse|INV
+3 Urza's Rage|INV
+4 Fire // Ice|APC
+4 Fact or Fiction|INV
+4 Absorb|INV
+4 Battlefield Forge|APC
+4 Shivan Reef|APC
+4 Plains|INV
+4 Mountain|INV
+4 Coastal Tower|INV
+6 Island|INV
+[Sideboard]
+1 Rakavolver|APC
+4 Meddling Mage|PLS
+2 Lightning Angel|APC
+4 Gainsay|PLS
+2 Disrupt|INV
+2 Breath of Darigaaz|INV

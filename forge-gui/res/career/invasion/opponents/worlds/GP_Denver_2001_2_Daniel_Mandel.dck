@@ -1,0 +1,32 @@
+[metadata]
+Name=Treva Phelddagrif (Daniel Mandel, GP Denver 2001)
+Event=GP Denver 2001
+Players=402
+Place=2
+Pilot=Daniel Mandel
+Source URL=https://mtgtop8.com/event?e=90595&d=887754&f=BL
+[Main]
+2 Rushing River|PLS
+3 Exclude|INV
+4 Absorb|INV
+4 Repulse|INV
+4 Fact or Fiction|INV
+2 Sabertooth Nishoba|INV
+4 Meddling Mage|PLS
+4 Questing Phelddagrif|PLS
+4 Mystic Snake|APC
+4 Sunscape Familiar|PLS
+1 Forest|INV
+1 Treva's Ruins|PLS
+4 Yavimaya Coast|APC
+4 Coastal Tower|INV
+4 Elfhame Palace|INV
+5 Plains|INV
+6 Island|INV
+[Sideboard]
+2 Dismantling Blow|INV
+4 Gainsay|PLS
+3 Crimson Acolyte|INV
+2 Sunscape Master|INV
+2 Armadillo Cloak|INV
+2 Rout|INV

@@ -1,0 +1,35 @@
+[metadata]
+Name=Crosis-go (Chang Chua, GP Singapore 2001)
+Event=GP Singapore 2001
+Players=266
+Place=5
+Pilot=Chang Chua
+Source URL=https://mtgtop8.com/event?e=90593&d=887750&f=BL
+[Main]
+7 Island|INV
+4 Salt Marsh|INV
+4 Swamp|INV
+3 Urborg Volcano|INV
+3 Shivan Reef|APC
+2 Crosis's Catacombs|PLS
+1 Mountain|INV
+4 Nightscape Familiar|PLS
+3 Ravenous Rats|INV
+2 Crosis, the Purger|INV
+4 Fire // Ice|APC
+4 Undermine|INV
+4 Fact or Fiction|INV
+3 Exclude|INV
+3 Repulse|INV
+2 Void|INV
+2 Spite // Malice|INV
+2 Urza's Rage|INV
+2 Probe|INV
+1 Yawgmoth's Agenda|INV
+[Sideboard]
+1 Void|INV
+2 Obliterate|INV
+3 Gainsay|PLS
+3 Flametongue Kavu|PLS
+3 Disrupt|INV
+3 Shivan Zombie|INV

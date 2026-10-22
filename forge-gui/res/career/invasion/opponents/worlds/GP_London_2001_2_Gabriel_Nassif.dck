@@ -1,0 +1,33 @@
+[metadata]
+Name=Jeskai Tempo (Gabriel Nassif, GP London 2001)
+Event=GP London 2001
+Players=551
+Place=2
+Pilot=Gabriel Nassif
+Source URL=https://mtgtop8.com/event?e=90621&d=887980&f=BL
+[Main]
+1 Goblin Trenches|APC
+2 Urza's Rage|INV
+3 Prophetic Bolt|APC
+3 Repulse|INV
+4 Fire // Ice|APC
+2 Flametongue Kavu|PLS
+4 Galina's Knight|INV
+4 Goblin Legionnaire|APC
+4 Lightning Angel|APC
+4 Meddling Mage|PLS
+4 Skizzik|INV
+4 Coastal Tower|INV
+4 Island|INV
+4 Plains|INV
+4 Shivan Reef|APC
+4 Battlefield Forge|APC
+5 Mountain|INV
+[Sideboard]
+2 Jilt|APC
+2 Gainsay|PLS
+4 Disrupt|INV
+2 Crimson Acolyte|INV
+2 Aura Blast|PLS
+1 Goblin Trenches|APC
+2 Flametongue Kavu|PLS

@@ -1,0 +1,31 @@
+[metadata]
+Name=Sultai Control (Aaron Brackman, GP London 2001)
+Event=GP London 2001
+Players=551
+Place=13
+Pilot=Aaron Brackman
+Source URL=https://mtgtop8.com/event?e=90621&d=887991&f=BL
+[Main]
+2 Spite // Malice|INV
+3 Fertile Ground|INV
+3 Fire // Ice|APC
+3 Undermine|INV
+4 Fact or Fiction|INV
+4 Temporal Spring|APC
+4 Recoil|INV
+3 Spiritmonger|APC
+4 Blurred Mongoose|INV
+4 Mystic Snake|APC
+2 Llanowar Wastes|APC
+2 Urborg Volcano|INV
+3 Swamp|INV
+4 Salt Marsh|INV
+4 Yavimaya Coast|APC
+5 Forest|INV
+6 Island|INV
+[Sideboard]
+2 Trench Wurm|INV
+4 Disrupt|INV
+4 Gainsay|PLS
+3 Jungle Barrier|APC
+2 Kavu Chameleon|INV

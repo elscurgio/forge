@@ -99,6 +99,9 @@ public class ViewWinLose implements IWinLoseView<FButton> {
             case Gauntlet:
                 control = new GauntletWinLose(this, game0, matchUI);
                 break;
+            case Career:
+                control = new CareerWinLose(this, game0, matchUI);
+                break;
             default: // will catch it after switch
                 break;
         }

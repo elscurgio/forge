@@ -1,0 +1,33 @@
+[metadata]
+Name=That Token (Takayuki Nagaoka, GP Kobe 2001)
+Event=GP Kobe 2001
+Players=1350
+Place=3
+Pilot=Takayuki Nagaoka
+Source URL=https://mtgtop8.com/event?e=90441&d=886473&f=BL
+[Main]
+1 Harrow|INV
+2 Exclude|INV
+4 Fact or Fiction|INV
+4 Repulse|INV
+4 Absorb|INV
+4 Kavu Titan|INV
+4 Mystic Snake|APC
+4 Stormscape Apprentice|INV
+4 Questing Phelddagrif|PLS
+4 Meddling Mage|PLS
+2 Forest|INV
+2 Shivan Reef|APC
+4 Coastal Tower|INV
+4 Elfhame Palace|INV
+4 Yavimaya Coast|APC
+4 Plains|INV
+5 Island|INV
+[Sideboard]
+1 Obliterate|INV
+2 Armadillo Cloak|INV
+2 Disrupt|INV
+2 Dodecapod|APC
+2 Aura Mutation|INV
+2 Jungle Barrier|APC
+4 Gainsay|PLS

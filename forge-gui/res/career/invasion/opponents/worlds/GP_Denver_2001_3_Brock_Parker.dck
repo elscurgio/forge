@@ -1,0 +1,30 @@
+[metadata]
+Name=Dromar Solution (Brock Parker, GP Denver 2001)
+Event=GP Denver 2001
+Players=402
+Place=3
+Pilot=Brock Parker
+Source URL=https://mtgtop8.com/event?e=90595&d=887756&f=BL
+[Main]
+3 Fact or Fiction|INV
+3 Exclude|INV
+3 Disrupt|INV
+4 Absorb|INV
+4 Repulse|INV
+3 Stormscape Apprentice|INV
+4 Meddling Mage|PLS
+4 Galina's Knight|INV
+4 Voice of All|PLS
+4 Spectral Lynx|APC
+1 Salt Marsh|INV
+4 Coastal Tower|INV
+4 Caves of Koilos|APC
+6 Plains|INV
+9 Island|INV
+[Sideboard]
+2 Unnatural Selection|APC
+3 Crimson Acolyte|INV
+4 Gainsay|PLS
+4 Aura Blast|PLS
+1 Exclude|INV
+1 Stormscape Apprentice|INV
