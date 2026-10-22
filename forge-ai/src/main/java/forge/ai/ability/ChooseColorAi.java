@@ -3,9 +3,11 @@ package forge.ai.ability;
 import forge.ai.*;
 import forge.card.MagicColor;
 import forge.game.Game;
+import forge.game.card.Card;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
+import forge.game.combat.CombatUtil;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -48,6 +50,16 @@ public class ChooseColorAi extends SpellAbilityAi {
             } else {
                 return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
             }
+        }
+
+        if (logic.equals("BlockersColor")) {
+            // e.g. Zombie Boa: name a blocker's color before attacking, when there is one to name
+            Card host = sa.getHostCard();
+            boolean beforeAttack = ph.is(PhaseType.MAIN1, ai) && CombatUtil.canAttack(host);
+            if (!beforeAttack || ComputerUtilCard.getPossibleBlockers(host, ai.getWeakestOpponent()).isEmpty()) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         }
 
         if (logic.equals("MostExcessOpponentControls")) {

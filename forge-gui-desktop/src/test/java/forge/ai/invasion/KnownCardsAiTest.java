@@ -36,12 +36,12 @@ public class KnownCardsAiTest extends AITest {
     }
 
     @Test
-    public void testZombieBoaNamesTheColorOfVisibleBlockers() {
+    public void testAddleNamesAColorTheAiHasSeen() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);
         Player opponent = game.getPlayers().get(0);
 
-        Card boa = addCard("Zombie Boa", ai);
+        Card addle = addCardToZone("Addle", ai, ZoneType.Hand);
         addCards("Swamp", 2, ai);
         addCard("Grizzly Bears", opponent);
         for (int i = 0; i < 4; i++) {
@@ -49,7 +49,7 @@ public class KnownCardsAiTest extends AITest {
             addCardToZone("Shivan Dragon", opponent, ZoneType.Library);
         }
 
-        SpellAbility sa = boa.getSpellAbilities().stream().filter(s -> s.hasParam("AILogic")).findFirst().get();
+        SpellAbility sa = addle.getSpellAbilities().stream().filter(s -> s.hasParam("AILogic")).findFirst().get();
         sa.setActivatingPlayer(ai);
         List<String> colors = MagicColor.Constant.ONLY_COLORS;
         AssertJUnit.assertEquals(List.of(MagicColor.Constant.GREEN), ComputerUtilCard.chooseColor(sa, 1, 1, colors));

@@ -1152,6 +1152,11 @@ public class ComputerUtilCard {
         return CardLists.filter(cards, c -> c.getController().equals(ai) || c.getView().canBeShownTo(ai.getView()));
     }
 
+    /** The opponent's untapped creatures that could block this attacker. */
+    public static CardCollection getPossibleBlockers(final Card attacker, final Player opp) {
+        return CardLists.filter(opp.getCreaturesInPlay(), CardPredicates.UNTAPPED, CardPredicates.possibleBlockers(attacker));
+    }
+
     public static List<String> chooseColor(SpellAbility sa, int min, int max, List<String> colorChoices) {
         List<String> chosen = new ArrayList<>();
         Player ai = sa.getActivatingPlayer();
@@ -1170,6 +1175,10 @@ public class ComputerUtilCard {
                 chosen.add(prominence.get(1));
             } else if (logic.equals("MostProminentInGame")) {
                 chosen.add(getMostProminentColor(getCardsKnownTo(ai, game.getPlayers()), colorChoices));
+            } else if (logic.equals("BlockersColor")) {
+                Card best = getBestCreatureAI(getPossibleBlockers(sa.getHostCard(), opp));
+                chosen.add(best == null ? getMostProminentColor(opp.getCreaturesInPlay(), colorChoices)
+                        : getMostProminentColor(new CardCollection(best), colorChoices));
             } else if (logic.equals("MostProminentHumanCreatures")) {
                 CardCollectionView list = opp.getCreaturesInPlay();
                 if (list.isEmpty()) {
