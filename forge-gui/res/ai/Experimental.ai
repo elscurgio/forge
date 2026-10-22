@@ -354,3 +354,9 @@ USE_MANA_FIXERS=true
 
 # A kicker that sacrifices lands (Magma Burst, Pollen Remedy) is paid only if at least this many lands stay behind.
 KICKER_MIN_LANDS_AFTER_SACRIFICE=5
+
+# A creature that sacrifices itself for mana (Morgue Toad, the Attendants) pays only for a spell of higher mana value.
+SAC_CREATURE_MANA_ONLY_FOR_BIGGER_SPELLS=true
+
+# When a charm gives one mode, prefer among the playable modes the one that hits the most targets.
+CHARM_PREFER_MORE_TARGETS=true

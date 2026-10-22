@@ -153,7 +153,9 @@ public enum AiProps {
     AVOID_GIFTS_TO_OPPONENT("true"),
     PUMP_KEYWORDS_ON_DECLARED_ATTACKERS("true"),
     USE_MANA_FIXERS("true"),
-    KICKER_MIN_LANDS_AFTER_SACRIFICE("5");
+    KICKER_MIN_LANDS_AFTER_SACRIFICE("5"),
+    SAC_CREATURE_MANA_ONLY_FOR_BIGGER_SPELLS("true"),
+    CHARM_PREFER_MORE_TARGETS("true");
     // Experimental features, must be promoted or removed after extensive testing and, ideally, defaulting
     // <-- There are no experimental options here -->
 

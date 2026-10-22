@@ -116,6 +116,33 @@ public class CharmAi extends SpellAbilityAi {
         }
         int pawprintAmount = 0;
 
+        // A single mode: among the playable ones, prefer the one that hits the most targets (Hull Breach destroys an
+        // artifact and an enchantment rather than only one of them); ties keep the script's order.
+        if (num == 1 && pawprintLimit == 0 && AiProfileUtil.getBoolProperty(ai, AiProps.CHARM_PREFER_MORE_TARGETS)) {
+            AbilitySub best = null;
+            int bestTargets = -1;
+            for (AbilitySub sub : choices) {
+                sub.setActivatingPlayer(ai);
+                if (!SpellApiToAi.Converter.get(sub).canPlayWithSubs(ai, sub).willingToPlay() || !canPayForAdditionalMode(sa, chosen, sub, ai)) {
+                    continue;
+                }
+                int targets = 0;
+                for (SpellAbility part = sub; part != null; part = part.getSubAbility()) {
+                    targets += part.getTargets().size();
+                }
+                if (targets > bestTargets) {
+                    bestTargets = targets;
+                    best = sub;
+                }
+            }
+            if (best != null) {
+                // the modes checked after it reset nothing of its own targets, but check it again to be sure
+                SpellApiToAi.Converter.get(best).canPlayWithSubs(ai, best);
+                chosen.add(best);
+                return chosen;
+            }
+        }
+
         // First pass using standard canPlayAi() for good choices
         for (AbilitySub sub : choices) {
             handleDependentModes(sa, chosen, sub);

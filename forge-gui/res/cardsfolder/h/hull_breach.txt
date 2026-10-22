@@ -6,6 +6,5 @@ SVar:DBDestroy1:DB$ Destroy | ValidTgts$ Artifact | SpellDescription$ Destroy ta
 SVar:DBDestroy2:DB$ Destroy | ValidTgts$ Enchantment | SpellDescription$ Destroy target enchantment.
 SVar:DBDestroy3:DB$ Pump | ValidTgts$ Artifact | AILogic$ Destroy | IsCurse$ True | SubAbility$ DestroyEnch | SpellDescription$ Destroy target artifact and target enchantment. | StackDescription$ None
 SVar:DestroyEnch:DB$ Pump | ValidTgts$ Enchantment | AILogic$ Destroy | IsCurse$ True | SubAbility$ DBDestroy | StackDescription$ None
-SVar:DBDestroy:DB$ Destroy | Defined$ Targeted
-AI:RemoveDeck:All
+SVar:DBDestroy:DB$ Destroy | Defined$ Targeted | AILogic$ Always
 Oracle:Choose one —\n• Destroy target artifact.\n• Destroy target enchantment.\n• Destroy target artifact and target enchantment.

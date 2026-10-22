@@ -32,12 +32,16 @@ public class InvasionSmokeTest extends AITest {
                 // cards with rule tests of their own
                 "Goblin Legionnaire", "Mana Cylix", "Chromatic Sphere",
                 // creatures whose ability is checked by the bench
-                "Alpha Kavu", "Quagmire Druid", "Nightscape Apprentice", "Guard Dogs");
+                "Alpha Kavu", "Quagmire Druid", "Nightscape Apprentice", "Guard Dogs",
+                // bloc cards outside the Career AI decks
+                "Sunscape Apprentice", "Atalya, Samite Master", "Samite Elder", "Ertai, the Corrupted",
+                "Nemata, Grove Guardian", "Morgue Toad", "Planeswalker's Fury");
     }
 
     @DataProvider(name = "sacrificeLands")
     public static Object[][] sacrificeLands() {
-        return names("Ancient Spring", "Geothermal Crevice", "Irrigation Ditch", "Sulfur Vent", "Tinder Farm", "Keldon Necropolis");
+        return names("Ancient Spring", "Geothermal Crevice", "Irrigation Ditch", "Sulfur Vent", "Tinder Farm", "Keldon Necropolis",
+                "Forsaken City", "Meteor Crater");
     }
 
     private static Object[][] names(String... names) {

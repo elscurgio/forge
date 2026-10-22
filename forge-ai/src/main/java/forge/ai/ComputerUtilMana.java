@@ -1005,6 +1005,12 @@ public class ComputerUtilMana {
 
         // select which abilities may be used for each shard
         Multimap<ManaCostShard, SpellAbility> sourcesForShards = groupAndOrderToPayShards(ai, manaAbilityMap, cost);
+        if (sa != null && sa.getHostCard() != null && AiProfileUtil.getBoolProperty(ai, AiProps.SAC_CREATURE_MANA_ONLY_FOR_BIGGER_SPELLS)) {
+            // a creature that sacrifices itself for mana (Morgue Toad, the Attendants) is worth it only for a bigger spell
+            final int spellValue = sa.getHostCard().getCMC();
+            sourcesForShards.values().removeIf(m -> m.getHostCard().isCreature() && !m.getHostCard().equals(sa.getHostCard())
+                    && ComputerUtilCost.isSacrificeSelfCost(m.getPayCosts()) && spellValue <= m.getHostCard().getCMC());
+        }
         if (hasConverge) {
             // add extra colors for paying converge
             final int unpaidColors = cost.getUnpaidColors() + cost.getColorsPaid() ^ ManaCostShard.COLORS_SUPERPOSITION;

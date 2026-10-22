@@ -71,13 +71,23 @@ public class ManaFixersAiTest extends AITest {
     }
 
     @Test
-    public void testCrosissAttendantPaysThreeColors() {
+    public void testCrosissAttendantPaysForItsDragon() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Crosis's Attendant", ai);
+        addCards("Forest", 4, ai);
+
+        AssertJUnit.assertTrue(canPay(game, ai, "Crosis, the Purger"));
+    }
+
+    @Test
+    public void testCrosissAttendantIsKeptForASmallerSpell() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);
         addCard("Crosis's Attendant", ai);
         addCard("Forest", ai);
 
-        AssertJUnit.assertTrue(canPay(game, ai, "Recoil"));
+        AssertJUnit.assertFalse("a 5-drop is not sacrificed for a 3-drop", canPay(game, ai, "Recoil"));
     }
 
     @Test
