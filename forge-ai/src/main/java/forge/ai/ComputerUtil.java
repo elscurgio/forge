@@ -1368,6 +1368,51 @@ public class ComputerUtil {
     }
 
     // returns true if the AI should stop using the ability
+    /**
+     * Some abilities make the AI pay with a gift to an opponent (Questing Phelddagrif gives a Hippo, 2 life or a card).
+     * On its own turn with nothing on the stack, such an ability is worth it only to win a fight its creature is already
+     * in, or when the creature's damage kills the opponent even after the gift. In response to something, or on the
+     * opponent's turn, the usual logic decides.
+     */
+    public static boolean isGiftToOpponentWorthIt(final Player ai, final SpellAbility sa) {
+        int lifeGift = 0;
+        boolean gift = false, blockerGift = false;
+        for (SpellAbility sub = sa.getSubAbility(); sub != null; sub = sub.getSubAbility()) {
+            String receiver = sub.getParamOrDefault("ValidTgts", "") + sub.getParamOrDefault("Defined", "")
+                    + sub.getParamOrDefault("TokenOwner", "");
+            ApiType api = sub.getApi();
+            if (receiver.contains("Opponent") && (api == ApiType.GainLife || api == ApiType.Draw || api == ApiType.Token)) {
+                gift = true;
+                if (api == ApiType.GainLife) {
+                    lifeGift += AbilityUtils.calculateAmount(sa.getHostCard(), sub.getParam("LifeAmount"), sub);
+                }
+                // a token is one more blocker for the opponent
+                blockerGift |= api == ApiType.Token;
+            }
+        }
+        final Game game = ai.getGame();
+        if (!gift || !AiProfileUtil.getBoolProperty(ai, AiProps.AVOID_GIFTS_TO_OPPONENT)
+                || !game.getPhaseHandler().isPlayerTurn(ai) || !game.getStack().isEmpty()) {
+            return true;
+        }
+        Card card = sa.usesTargeting() ? sa.getTargetCard() : sa.getHostCard();
+        if (card == null) {
+            return false;
+        }
+        Combat combat = game.getCombat();
+        if (combat != null && (combat.isBlocked(card) || combat.isBlocking(card))) {
+            return true;
+        }
+        Player opp = ai.getWeakestOpponent();
+        if (blockerGift || !opp.canLoseLife() || opp.cantLoseForZeroOrLessLife()) {
+            return false;
+        }
+        // lethal after the gift, and only thanks to this ability (an evasion keyword, or the extra power)
+        int damage = ComputerUtilCombat.damageIfUnblocked(card, opp, combat, false);
+        int bonus = sa.hasParam("NumAtt") ? AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParam("NumAtt"), sa) : 0;
+        return damage + bonus >= opp.getLife() + lifeGift && (bonus <= 0 || damage < opp.getLife());
+    }
+
     public static boolean preventRunAwayActivations(final SpellAbility sa) {
         if (!sa.isActivatedAbility()) {
             return false;

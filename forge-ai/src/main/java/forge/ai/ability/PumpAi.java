@@ -8,6 +8,7 @@ import forge.game.Game;
 import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
 import forge.game.card.*;
+import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
 import forge.game.cost.Cost;
 import forge.game.cost.CostTapType;
@@ -24,6 +25,15 @@ import org.apache.commons.lang3.StringUtils;
 import java.util.*;
 
 public class PumpAi extends PumpAiBase {
+
+    @Override
+    protected AiAbilityDecision canPlay(final Player ai, final SpellAbility sa) {
+        AiAbilityDecision decision = super.canPlay(ai, sa);
+        if (decision.willingToPlay() && !ComputerUtil.isGiftToOpponentWorthIt(ai, sa)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CostNotAcceptable);
+        }
+        return decision;
+    }
 
     @Override
     protected boolean checkAiLogic(final Player ai, final SpellAbility sa, final String aiLogic) {
@@ -328,7 +338,11 @@ public class PumpAi extends PumpAiBase {
                                 game.getPhaseHandler().is(PhaseType.COMBAT_DECLARE_ATTACKERS, ai) ||
                                 game.getPhaseHandler().is(PhaseType.COMBAT_BEGIN, ai)) {
                             Card pumped = ComputerUtilCard.getPumpedCreature(ai, sa, card, 0, 0, keywords);
-                            if (ComputerUtilCard.doesSpecifiedCreatureAttackAI(ai, pumped)) {
+                            // once attackers are declared the attacker is tapped, so a fresh attack plan would leave it out
+                            Combat combat = game.getCombat();
+                            boolean attacking = combat != null && combat.isAttacking(card)
+                                    && AiProfileUtil.getBoolProperty(ai, AiProps.PUMP_KEYWORDS_ON_DECLARED_ATTACKERS);
+                            if (attacking || ComputerUtilCard.doesSpecifiedCreatureAttackAI(ai, pumped)) {
                                 // If the AI can attack with the pumped creature, then it is worth playing
                                 return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
                             }

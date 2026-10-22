@@ -149,7 +149,9 @@ public enum AiProps {
     SIDEBOARDING_SHARED_TYPE_ONLY("false"),
     SIDEBOARDING_PLANESWALKER_EQ_CREATURE("false"),
     ONLY_KNOWN_OPPONENT_CARDS("true"),
-    SAC_SELF_FOR_LETHAL_DAMAGE("true");
+    SAC_SELF_FOR_LETHAL_DAMAGE("true"),
+    AVOID_GIFTS_TO_OPPONENT("true"),
+    PUMP_KEYWORDS_ON_DECLARED_ATTACKERS("true");
     // Experimental features, must be promoted or removed after extensive testing and, ideally, defaulting
     // <-- There are no experimental options here -->
 

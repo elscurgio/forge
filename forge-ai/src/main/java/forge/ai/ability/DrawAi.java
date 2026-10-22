@@ -204,7 +204,9 @@ public class DrawAi extends SpellAbilityAi {
 
     @Override
     public AiAbilityDecision chkDrawback(Player ai, SpellAbility sa) {
-        if (targetAI(ai, sa, sa.isTrigger() && sa.getHostCard().isInPlay())) {
+        // "target opponent draws" as the price of the parent ability (Questing Phelddagrif): the parent decided to pay it
+        boolean price = "Opponent".equals(sa.getParam("ValidTgts")) && AiProfileUtil.getBoolProperty(ai, AiProps.AVOID_GIFTS_TO_OPPONENT);
+        if (targetAI(ai, sa, price || sa.isTrigger() && sa.getHostCard().isInPlay())) {
             return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         }
         return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);

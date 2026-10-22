@@ -22,6 +22,15 @@ import forge.util.MyRandom;
 import java.util.List;
 
 public class ProtectAi extends SpellAbilityAi {
+
+    @Override
+    protected AiAbilityDecision canPlay(final Player ai, final SpellAbility sa) {
+        AiAbilityDecision decision = super.canPlay(ai, sa);
+        if (decision.willingToPlay() && !ComputerUtil.isGiftToOpponentWorthIt(ai, sa)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CostNotAcceptable);
+        }
+        return decision;
+    }
     private static boolean hasProtectionFrom(final Card card, final String color) {
         final List<String> onlyColors = MagicColor.Constant.ONLY_COLORS;
 

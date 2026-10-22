@@ -332,3 +332,11 @@ ONLY_KNOWN_OPPONENT_CARDS=true
 # A creature that sacrifices itself to deal damage (Goblin Legionnaire, Mogg Fanatic) does so at any time when the
 # damage kills an opponent, not only when it is about to die or at the end of the opponent's turn.
 SAC_SELF_FOR_LETHAL_DAMAGE=true
+
+# Abilities that pay with a gift to an opponent (Questing Phelddagrif: a token, life, a card) are used on the AI's own
+# turn only to win a fight or for lethal damage after the gift.
+AVOID_GIFTS_TO_OPPONENT=true
+
+# A pump that gives an evasion keyword (flying, landwalk) is also used on a creature that is already attacking, after
+# attackers are declared, when the keyword gets it past the blockers.
+PUMP_KEYWORDS_ON_DECLARED_ATTACKERS=true
