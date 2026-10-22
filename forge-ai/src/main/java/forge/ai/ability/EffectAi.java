@@ -37,6 +37,15 @@ import java.util.Set;
 
 public class EffectAi extends SpellAbilityAi {
     @Override
+    public AiAbilityDecision chkDrawback(final Player ai, final SpellAbility sa) {
+        // the root ability's AI logic already chose this effect's targets (Captain's Maneuver)
+        if (sa.usesTargeting() && sa.isTargetNumberValid() && sa.getRootAbility().hasParam("AILogic")) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
+        return super.chkDrawback(ai, sa);
+    }
+
+    @Override
     protected AiAbilityDecision checkApiLogic(final Player ai, final SpellAbility sa) {
         final Game game = ai.getGame();
         final PhaseHandler phase = game.getPhaseHandler();
