@@ -30,7 +30,7 @@ public class InvasionSmokeTest extends AITest {
                 // other creatures whose ability alone is the problem
                 "Putrid Warrior", "Radiant Kavu", "Mirrorwood Treefolk",
                 // cards with rule tests of their own
-                "Goblin Legionnaire");
+                "Goblin Legionnaire", "Mana Cylix", "Chromatic Sphere");
     }
 
     @DataProvider(name = "sacrificeLands")

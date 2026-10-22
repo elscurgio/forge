@@ -151,7 +151,8 @@ public enum AiProps {
     ONLY_KNOWN_OPPONENT_CARDS("true"),
     SAC_SELF_FOR_LETHAL_DAMAGE("true"),
     AVOID_GIFTS_TO_OPPONENT("true"),
-    PUMP_KEYWORDS_ON_DECLARED_ATTACKERS("true");
+    PUMP_KEYWORDS_ON_DECLARED_ATTACKERS("true"),
+    USE_MANA_FIXERS("true");
     // Experimental features, must be promoted or removed after extensive testing and, ideally, defaulting
     // <-- There are no experimental options here -->
 

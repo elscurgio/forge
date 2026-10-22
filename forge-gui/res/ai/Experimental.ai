@@ -347,3 +347,7 @@ AVOID_GIFTS_TO_OPPONENT=true
 # A pump that gives an evasion keyword (flying, landwalk) is also used on a creature that is already attacking, after
 # attackers are declared, when the keyword gets it past the blockers.
 PUMP_KEYWORDS_ON_DECLARED_ATTACKERS=true
+
+# Color fixers ({1}: add one mana of any color, Bog Initiate, the Attendants) pay a color the AI's plain sources
+# can't, as a last resort in the payment order.
+USE_MANA_FIXERS=true

@@ -1881,7 +1881,12 @@ public class ComputerUtilMana {
      * mana cost that the AI knows how to pay for.
      */
     private static boolean isFilterManaAbility(final SpellAbility ma) {
-        if (ma.getApi() != ApiType.Mana || ma.getSubAbility() != null) {
+        // with USE_MANA_FIXERS, also the color fixers: Mana Cylix and Helionaut ({1}: any color), Bog Initiate ({1}: {B}),
+        // Chromatic Sphere (sacrificed, draws a card), the Attendants ({1}, sacrifice: three colors). As filters they come
+        // last in the payment order, so the AI uses them only when its plain sources can't pay.
+        final Player controller = ma.getHostCard().getController();
+        final boolean fixers = controller != null && AiProfileUtil.getBoolProperty(controller, AiProps.USE_MANA_FIXERS);
+        if (ma.getApi() != ApiType.Mana || ma.getSubAbility() != null && !(fixers && isDrawForYou(ma.getSubAbility()))) {
             return false;
         }
         final Cost cost = ma.getPayCosts();
@@ -1890,16 +1895,23 @@ public class ComputerUtilMana {
             return false;
         }
         for (final CostPart part : cost.getCostParts()) {
-            if (!(part instanceof CostPartMana) && !(part instanceof CostTap)) {
+            boolean sacrificeSelf = part instanceof CostSacrifice && part.payCostFromSource();
+            if (!(part instanceof CostPartMana) && !(part instanceof CostTap) && !(fixers && sacrificeSelf)) {
                 return false;
             }
         }
         final AbilityManaPart mp = ma.getManaPart();
-        if (mp == null || mp.isComboMana() || mp.isAnyMana() || mp.isSpecialMana() || mp.getOrigProduced().contains("Chosen")) {
+        if (mp == null || mp.isComboMana() || mp.isAnyMana() && !fixers || mp.isSpecialMana() || mp.getOrigProduced().contains("Chosen")) {
             return false;
         }
         final int amount = AbilityUtils.calculateAmount(ma.getHostCard(), ma.getParamOrDefault("Amount", "1"), ma);
-        return mp.getOrigProduced().split(" ").length * amount > manaCost.getGenericCost();
+        final int produced = (mp.isAnyMana() ? 1 : mp.getOrigProduced().split(" ").length) * amount;
+        // a fixer may only trade mana one for one: it gives a color the AI lacks
+        return fixers ? produced >= manaCost.getGenericCost() : produced > manaCost.getGenericCost();
+    }
+
+    private static boolean isDrawForYou(final SpellAbility sub) {
+        return sub.getApi() == ApiType.Draw && sub.getSubAbility() == null && "You".equals(sub.getParamOrDefault("Defined", "You"));
     }
 
     /**
