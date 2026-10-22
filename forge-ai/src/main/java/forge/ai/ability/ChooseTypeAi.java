@@ -14,8 +14,11 @@ import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 import forge.util.Aggregates;
 
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ChooseTypeAi extends SpellAbilityAi {
@@ -48,9 +51,42 @@ public class ChooseTypeAi extends SpellAbilityAi {
             return !chooseType(sa, aiPlayer.getOpponents().getCardsIn(ZoneType.Battlefield)).isEmpty()
                     ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                     : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        } else if ("SweepOpponentType".equals(aiLogic)) {
+            // Tsabo's Decree: an instant, best on the opponent's turn
+            if (aiPlayer.getGame().getPhaseHandler().isPlayerTurn(aiPlayer)) {
+                return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
+            }
+            String type = bestOpponentCreatureType(aiPlayer, CardType.getAllCreatureTypes());
+            if (type == null) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            CardCollection opp = aiPlayer.getOpponents().getCreaturesInPlay();
+            CardCollection swept = CardLists.filter(opp, c -> c.getType().hasCreatureType(type));
+            boolean takesTheBest = swept.contains(ComputerUtilCard.getBestCreatureAI(opp));
+            // the sub-abilities read the type (Creature.ChosenType) when the AI checks them
+            sa.getHostCard().setChosenType(type);
+            return swept.size() >= 2 || takesTheBest
+                    ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
 
         return doTriggerNoCost(aiPlayer, sa, false);
+    }
+
+    /**
+     * For "destroy all creatures of the chosen type" (AILogic$ SweepOpponentType): the type worth the most among the
+     * opponents' creatures on the battlefield; null when they have none.
+     */
+    public static String bestOpponentCreatureType(Player ai, Collection<String> validTypes) {
+        Map<String, Integer> value = new HashMap<>();
+        for (Card c : ai.getOpponents().getCreaturesInPlay()) {
+            for (String type : c.getType().getCreatureTypes()) {
+                if (validTypes.contains(type)) {
+                    value.merge(type, ComputerUtilCard.evaluateCreature(c), Integer::sum);
+                }
+            }
+        }
+        return value.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
     }
 
     private boolean doMirrorEntityLogic(Player aiPlayer, SpellAbility sa) {

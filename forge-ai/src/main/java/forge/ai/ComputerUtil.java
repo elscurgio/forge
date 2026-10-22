@@ -20,6 +20,7 @@ package forge.ai;
 import com.google.common.collect.*;
 
 import forge.ai.AiCardMemory.MemorySet;
+import forge.ai.ability.ChooseTypeAi;
 import forge.ai.ability.ProtectAi;
 import forge.ai.ability.TokenAi;
 import forge.card.CardStateName;
@@ -2545,9 +2546,11 @@ public class ComputerUtil {
                     CardCollection list = ai.getOpponents().getCardsIn(ZoneType.Battlefield);
                     chosen = ComputerUtilCard.getMostProminentType(list, validTypes);
                     if (!CardType.isACreatureType(chosen)) {
-                        list = CardLists.filterControlledBy(game.getCardsInGame(), ai.getOpponents());
+                        list = new CardCollection(ComputerUtilCard.getCardsKnownTo(ai, ai.getOpponents()));
                         chosen = ComputerUtilCard.getMostProminentType(list, validTypes);
                     }
+                } else if (logic.equals("SweepOpponentType")) {
+                    chosen = ChooseTypeAi.bestOpponentCreatureType(ai, validTypes);
                 } else if (logic.startsWith("MostProminentInComputerDeck")) {
                     boolean includeTokens = !logic.endsWith("NonToken");
                     chosen = ComputerUtilCard.getMostProminentType(ai.getAllCards(), validTypes, includeTokens);
