@@ -1,0 +1,248 @@
+name,castable,cast,activatable,activated
+"Absorb",365,76,0,0
+"Addle",40,16,0,0
+"Aether Mutation",6,1,0,0
+"Agonizing Demise",3,2,0,0
+"Allied Strategies",341,0,0,0
+"Alpha Kavu",82,0,0,0
+"Amphibious Kavu",6,4,0,0
+"Ana Disciple",13,6,9,0
+"Ancient Kavu",3,3,8,0
+"Angel of Mercy",11,10,0,0
+"Angelic Shield",28,8,12,7
+"Annihilate",1,1,0,0
+"Arctic Merfolk",4,2,0,0
+"Ardent Soldier",0,1,0,0
+"Armadillo Cloak",21,6,0,0
+"Assault // Battery",3,6,0,0
+"Aurora Griffin",1,0,0,0
+"Benalish Emissary",8,4,0,0
+"Benalish Lancer",14,3,0,0
+"Benalish Trapper",13,5,8,3
+"Blazing Specter",26,27,0,0
+"Bloodfire Dwarf",1,3,19,0
+"Bloodfire Kavu",1,1,2,0
+"Blurred Mongoose",97,75,0,0
+"Breath of Darigaaz",26,4,0,0
+"Caldera Kavu",3,3,9,0
+"Capashen Unicorn",3,3,9,0
+"Captain's Maneuver",25,0,0,0
+"Cavern Harpy",34,10,9,0
+"Ceta Sanctuary",0,1,0,0
+"Charging Troll",1,0,0,0
+"Chromatic Sphere",246,0,0,0
+"Coastal Drake",4,9,14,2
+"Collective Restraint",44,24,0,0
+"Confound",39,3,0,0
+"Consume Strength",10,0,0,0
+"Crimson Acolyte",1,3,8,1
+"Crosis, the Purger",10,13,0,0
+"Crypt Angel",28,5,0,0
+"Cursed Flesh",4,1,0,0
+"Dead Ringers",2,0,0,0
+"Death Grasp",8,3,0,0
+"Desolation Angel",37,0,0,0
+"Destructive Flow",29,13,0,0
+"Disrupt",253,1,0,0
+"Dodecapod",1,2,0,0
+"Drake-Skull Cameo",3,1,0,0
+"Dream Thrush",2,3,12,0
+"Dromar's Charm",62,76,0,0
+"Dromar, the Banisher",7,0,0,0
+"Duskwalker",0,2,0,0
+"Dwarven Landslide",73,0,0,0
+"Eladamri's Call",7,3,0,0
+"Emblazoned Golem",1,1,0,0
+"Evasive Action",228,24,0,0
+"Exclude",602,61,0,0
+"Exotic Curse",3,5,0,0
+"Exotic Disease",2,3,0,0
+"Explosive Growth",19,7,0,0
+"Fact or Fiction",5,267,0,0
+"Faerie Squadron",13,6,0,0
+"Fertile Ground",28,48,0,0
+"Fire // Ice",48,212,0,0
+"Fires of Yavimaya",6,5,7,2
+"Firescreamer",3,1,1,3
+"Flametongue Kavu",131,26,0,0
+"Fleetfoot Panther",8,2,0,0
+"Foul Presence",6,1,0,0
+"Gaea's Balance",0,1,0,0
+"Gaea's Herald",1,1,0,0
+"Gaea's Might",9,1,0,0
+"Gaea's Skyfolk",52,54,0,0
+"Galina's Knight",167,113,0,0
+"Gerrard's Command",16,6,0,0
+"Gerrard's Verdict",56,26,0,0
+"Ghitu Fire",70,19,0,0
+"Glade Gnarr",5,4,0,0
+"Global Ruin",16,10,0,0
+"Goblin Legionnaire",53,25,31,13
+"Goblin Trenches",91,37,134,125
+"Grave Defiler",3,0,0,0
+"Guard Dogs",21,0,0,0
+"Halam Djinn",0,3,0,0
+"Harrow",30,68,0,0
+"Hate Weaver",2,1,2,3
+"Helionaut",2,1,0,0
+"Honorable Scout",35,0,0,0
+"Horned Kavu",35,8,0,0
+"Hunting Drake",6,4,0,0
+"Implode",27,8,0,0
+"Jaded Response",7,2,0,0
+"Jilt",19,1,0,0
+"Jungle Barrier",12,6,0,0
+"Kavu Aggressor",3,2,0,0
+"Kavu Chameleon",6,6,11,0
+"Kavu Climber",15,6,0,0
+"Kavu Recluse",4,3,17,0
+"Kavu Scout",6,2,0,0
+"Kavu Titan",141,63,0,0
+"Keldon Necropolis",0,0,13,0
+"Lashknife Barrier",10,9,0,0
+"Lay of the Land",69,39,0,0
+"Legacy Weapon",12,10,45,46
+"Life // Death",1,1,0,0
+"Lightning Angel",34,45,0,0
+"Living Airship",3,7,11,2
+"Llanowar Cavalry",6,4,18,4
+"Llanowar Dead",4,6,0,0
+"Llanowar Elite",10,7,0,0
+"Llanowar Knight",7,7,0,0
+"Lobotomy",36,18,0,0
+"Maggot Carrier",8,5,0,0
+"Magma Burst",16,0,0,0
+"Magnigoth Treefolk",3,2,0,0
+"Mana Cylix",56,0,0,0
+"Marsh Crocodile",10,8,0,0
+"Meddling Mage",606,0,0,0
+"Metathran Zombie",2,1,3,1
+"Mirrorwood Treefolk",5,4,1,0
+"Mogg Jailer",5,6,0,0
+"Mogg Sentry",2,2,0,0
+"Mournful Zombie",1,1,1,0
+"Mourning",7,0,0,0
+"Mystic Snake",167,42,0,0
+"Nightscape Apprentice",7,0,0,0
+"Nightscape Familiar",101,75,205,10
+"Noble Panther",6,4,9,0
+"Nomadic Elf",31,23,0,0
+"Obsidian Acolyte",2,4,3,0
+"Opt",39,44,0,0
+"Order // Chaos",2,2,0,0
+"Ordered Migration",18,4,0,0
+"Overgrown Estate",36,0,0,0
+"Penumbra Bobcat",21,18,0,0
+"Penumbra Kavu",5,7,0,0
+"Penumbra Wurm",3,3,0,0
+"Pernicious Deed",37,12,67,6
+"Phyrexian Arena",2,2,0,0
+"Phyrexian Bloodstock",4,5,0,0
+"Phyrexian Infiltrator",2,1,2,1
+"Phyrexian Rager",28,12,0,0
+"Phyrexian Reaper",4,3,0,0
+"Pincer Spider",11,7,0,0
+"Plague Spitter",21,10,0,0
+"Planeswalker's Scorn",4,2,17,0
+"Pollen Remedy",32,0,0,0
+"Primal Growth",0,1,0,0
+"Probe",67,15,0,0
+"Prohibit",8,0,0,0
+"Prophetic Bolt",204,58,0,0
+"Putrid Warrior",4,2,0,0
+"Pyre Zombie",63,21,31,8
+"Quagmire Druid",10,0,0,0
+"Questing Phelddagrif",31,19,48,12
+"Quicksilver Dagger",1,1,0,0
+"Quirion Dryad",8,6,0,0
+"Quirion Elves",9,8,0,0
+"Quirion Explorer",22,13,0,0
+"Quirion Trailblazer",18,13,0,0
+"Radiant Kavu",4,5,5,0
+"Raging Kavu",11,16,0,0
+"Rainbow Crow",1,2,2,0
+"Rakavolver",3,4,0,0
+"Rampant Elephant",13,7,5,2
+"Ravenous Rats",51,27,0,0
+"Razorfin Hunter",2,2,0,0
+"Razorfoot Griffin",4,4,0,0
+"Recoil",124,35,0,0
+"Repulse",548,146,0,0
+"Rith's Charm",0,2,0,0
+"Root Greevil",2,3,1,0
+"Rooting Kavu",5,5,0,0
+"Rout",91,6,0,0
+"Rushing River",26,9,0,0
+"Sabertooth Nishoba",12,11,0,0
+"Samite Pilgrim",8,8,15,0
+"Sawtooth Loon",6,0,0,0
+"Scorching Lava",11,3,0,0
+"Serpentine Kavu",4,5,17,1
+"Shackles",4,4,11,0
+"Shivan Wurm",2,1,0,0
+"Shivan Zombie",56,45,0,0
+"Silver Drake",12,6,0,0
+"Simoon",26,2,0,0
+"Singe",14,5,0,0
+"Sisay's Ingenuity",52,0,0,0
+"Skizzik",43,49,0,0
+"Slay",11,3,0,0
+"Slingshot Goblin",1,1,0,0
+"Smoldering Tar",3,2,7,0
+"Sparkcaster",5,2,0,0
+"Spectral Lynx",108,110,293,8
+"Spiritmonger",24,20,35,0
+"Spite // Malice",36,22,0,0
+"Stand // Deliver",2,4,0,0
+"Steel Leaf Paladin",4,1,0,0
+"Stone Kavu",3,4,7,5
+"Stormscape Apprentice",51,61,188,131
+"Stormscape Battlemage",9,12,0,0
+"Stormscape Familiar",19,10,0,0
+"Stratadon",6,8,0,0
+"Strength of Night",17,4,0,0
+"Strength of Unity",3,1,0,0
+"Stun",1,0,0,0
+"Sunscape Battlemage",8,4,0,0
+"Sunscape Familiar",39,40,0,0
+"Temporal Spring",41,10,0,0
+"Terminal Moraine",0,0,0,7
+"Terminate",81,25,0,0
+"Thicket Elemental",0,2,0,0
+"Thornscape Apprentice",15,15,33,9
+"Thornscape Battlemage",48,23,0,0
+"Thornscape Familiar",54,32,0,0
+"Thunderscape Apprentice",6,7,22,0
+"Thunderscape Battlemage",30,19,0,0
+"Thunderscape Familiar",2,3,0,0
+"Tidal Visionary",51,7,25,0
+"Tigereye Cameo",1,1,0,0
+"Treefolk Healer",6,3,6,1
+"Treva's Charm",13,0,0,0
+"Tribal Flames",27,11,0,0
+"Tsabo's Decree",18,0,0,0
+"Undermine",264,60,0,0
+"Urborg Drake",0,1,0,0
+"Urborg Elf",15,9,0,0
+"Urza's Rage",255,150,0,0
+"Viashino Grappler",7,6,6,0
+"Vindicate",268,41,0,0
+"Vodalian Hypnotist",4,2,4,1
+"Vodalian Merchant",19,2,0,0
+"Vodalian Zombie",27,4,0,0
+"Voice of All",48,43,0,0
+"Void",193,22,0,0
+"Voracious Cobra",10,4,0,0
+"Wandering Stream",6,4,0,0
+"Wash Out",6,4,0,0
+"Waterspout Elemental",4,0,0,0
+"Wax // Wane",53,11,0,0
+"Wayfaring Giant",8,5,0,0
+"Whirlpool Drake",2,4,0,0
+"Worldly Counsel",35,25,0,0
+"Yavimaya Barbarian",1,1,0,0
+"Yavimaya's Embrace",1,0,0,0
+"Yawgmoth's Agenda",24,20,0,0
+"Zanam Djinn",6,6,0,0
+"Zap",0,2,0,0
+"Zombie Boa",7,0,0,0
