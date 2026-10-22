@@ -22,6 +22,7 @@ import com.google.common.collect.Sets;
 
 import forge.ai.AiCardMemory.MemorySet;
 import forge.ai.ability.ChangeZoneAi;
+import forge.ai.ability.ChooseNumberAi;
 import forge.ai.ability.LearnAi;
 import forge.ai.simulation.GameStateEvaluator;
 import forge.ai.simulation.OnePlaySafetyChecker;
@@ -2000,6 +2001,8 @@ public class AiController {
             return random;
         } else if ("HighestGetCounter".equals(logic)) {
             return MyRandom.getRandom().nextInt(3);
+        } else if ("SweepManaValue".equals(logic)) {
+            return Math.max(min, Math.min(max, ChooseNumberAi.bestManaValueToSweep(player, sa)));
         } else if (sa.hasSVar("EnergyToPay")) {
             return AbilityUtils.calculateAmount(source, sa.getSVar("EnergyToPay"), sa);
         } else if ("Vermin".equals(logic)) {
