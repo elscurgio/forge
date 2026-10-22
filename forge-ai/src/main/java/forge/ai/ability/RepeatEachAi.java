@@ -26,6 +26,14 @@ public class RepeatEachAi extends SpellAbilityAi {
             return SpecialCardAi.PriceOfProgress.consider(aiPlayer, sa);
         } else if ("Never".equals(logic)) {
             return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        } else if ("WheelHands".equals(logic)) {
+            // Whirlpool Warrior: everyone redraws a hand of the same size, worth it only to replace a dead hand
+            int lands = aiPlayer.getLandsInPlay().size();
+            CardCollectionView hand = aiPlayer.getCardsIn(ZoneType.Hand);
+            int dead = CardLists.count(hand, c -> c.isLand() ? lands >= 5 : c.getCMC() > lands + 2);
+            return hand.size() >= 2 && dead * 2 >= hand.size()
+                    ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         } else if ("CloneAllTokens".equals(logic)) {
             List<Card> humTokenCreats = CardLists.filter(aiPlayer.getOpponents().getCreaturesInPlay(), CardPredicates.TOKEN);
             List<Card> compTokenCreats = aiPlayer.getTokensInPlay();
