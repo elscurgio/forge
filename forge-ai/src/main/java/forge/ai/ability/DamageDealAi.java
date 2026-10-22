@@ -94,6 +94,21 @@ public class DamageDealAi extends DamageAiBase {
         return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
     }
 
+    /** Sacrificing the source (e.g. Goblin Legionnaire) is always worth it when the damage kills an opponent. */
+    private static boolean isLethalToAnOpponent(final Player ai, final SpellAbility sa, final int dmg) {
+        if (!AiProfileUtil.getBoolProperty(ai, AiProps.SAC_SELF_FOR_LETHAL_DAMAGE)
+                || !sa.usesTargeting() || !sa.getTargetRestrictions().canTgtPlayer()) {
+            return false;
+        }
+        for (Player opp : ai.getOpponents()) {
+            if (sa.canTarget(opp) && opp.canLoseLife() && !opp.cantLoseForZeroOrLessLife()
+                    && ComputerUtilCombat.predictDamageTo(opp, dmg, sa.getHostCard(), false) >= opp.getLife()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     protected AiAbilityDecision canPlay(Player ai, SpellAbility sa) {
         final Cost abCost = sa.getPayCosts();
@@ -234,7 +249,7 @@ public class DamageDealAi extends DamageAiBase {
             return new AiAbilityDecision(0, AiPlayDecision.CantAfford);
         }
 
-        if (!ComputerUtilCost.checkSacrificeCost(ai, abCost, source, sa)) {
+        if (!ComputerUtilCost.checkSacrificeCost(ai, abCost, source, sa) && !isLethalToAnOpponent(ai, sa, dmg)) {
             return new AiAbilityDecision(0, AiPlayDecision.CantAfford);
         }
 

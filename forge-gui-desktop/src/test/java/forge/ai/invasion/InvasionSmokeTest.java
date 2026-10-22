@@ -28,7 +28,9 @@ public class InvasionSmokeTest extends AITest {
                 "Tidal Visionary", "Rainbow Crow", "Metathran Transport", "Aurora Griffin", "Blind Seer", "Vodalian Mystic",
                 "Root Greevil", "Dream Thrush", "Sea Snidd", "Reef Shaman", "Slimy Kavu", "Kavu Recluse", "Tundra Kavu",
                 // other creatures whose ability alone is the problem
-                "Putrid Warrior", "Radiant Kavu", "Mirrorwood Treefolk");
+                "Putrid Warrior", "Radiant Kavu", "Mirrorwood Treefolk",
+                // cards with rule tests of their own
+                "Goblin Legionnaire");
     }
 
     @DataProvider(name = "sacrificeLands")

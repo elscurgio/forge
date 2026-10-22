@@ -328,3 +328,7 @@ SIDEBOARDING_PLANESWALKER_EQ_CREATURE=false
 # Choices that read the opponent's cards (most prominent color, card name) only count the cards the AI may see:
 # public zones and revealed cards. Set to false for the old behavior, which also read the opponent's hand and library.
 ONLY_KNOWN_OPPONENT_CARDS=true
+
+# A creature that sacrifices itself to deal damage (Goblin Legionnaire, Mogg Fanatic) does so at any time when the
+# damage kills an opponent, not only when it is about to die or at the end of the opponent's turn.
+SAC_SELF_FOR_LETHAL_DAMAGE=true
