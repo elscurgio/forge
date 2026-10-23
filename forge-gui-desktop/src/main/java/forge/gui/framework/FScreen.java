@@ -117,6 +117,16 @@ public class FScreen {
             "lblCloseEditor",
             ForgeConstants.EDITOR_LAYOUT_FILE,
             false);
+    public static final FScreen DECK_EDITOR_SIDEBOARD = new FScreen(
+            VDeckEditorUI.SINGLETON_INSTANCE,
+            CDeckEditorUI.SINGLETON_INSTANCE,
+            "lblSideboardEditor",
+            FSkin.getImage(FSkinProp.IMG_PACK),
+            true,
+            "lblCloseSideboardEditor",
+            ForgeConstants.EDITOR_LAYOUT_FILE,
+            false);
+
     public static final FScreen DECK_EDITOR_CAREER = new FScreen(
             VDeckEditorUI.SINGLETON_INSTANCE,
             CDeckEditorUI.SINGLETON_INSTANCE,

@@ -24,7 +24,7 @@ import java.awt.image.BufferedImage;
 import java.util.*;
 import java.util.List;
 import java.util.Map.Entry;
-import java.util.concurrent.FutureTask;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenu;
@@ -74,7 +74,6 @@ import forge.gamemodes.net.client.FGameClient;
 import forge.interfaces.IGameController;
 import forge.interfaces.IMacroSystem;
 import forge.gui.FNetOverlay;
-import forge.gui.FSideboardDialog;
 import forge.gui.FThreads;
 import forge.gui.GuiBase;
 import forge.gui.GuiChoose;
@@ -85,6 +84,8 @@ import forge.gui.SOverlayUtils;
 import forge.gui.framework.DragCell;
 import forge.gui.framework.EDocID;
 import forge.gui.framework.FScreen;
+import forge.screens.deckeditor.CDeckEditorUI;
+import forge.screens.deckeditor.controllers.CEditorSideboard;
 import forge.gui.framework.ICDoc;
 import forge.gui.framework.IVDoc;
 import forge.gui.framework.SDisplayUtil;
@@ -1358,14 +1359,23 @@ public final class CMatchUI
         final String title = Localizer.getInstance().getMessage("lblSideboardForPlayer", message);
         final List<PaperCard> sideboardCards = sideboard.toFlatList();
         final List<PaperCard> mainCards = main.toFlatList();
-        final FutureTask<List<PaperCard>> task = new FutureTask<>(() -> FSideboardDialog.show(title, sideboardCards, mainCards));
-        FThreads.invokeInEdtAndWait(task);
-        try {
-            return task.get();
-        } catch (final Exception e) {
-            e.printStackTrace();
-            return null;
+        if (FThreads.isGuiThread()) {
+            // the deck editor can't be waited for from the EDT
+            return GuiChoose.order(title, Localizer.getInstance().getMessage("ttMain"), -1, -1, sideboardCards, mainCards, null, true, this);
         }
+        // sideboard in Forge's deck editor; the match waits until the editor tab is left
+        final CompletableFuture<List<PaperCard>> newMain = new CompletableFuture<>();
+        FThreads.invokeInEdtLater(() -> {
+            Singletons.getControl().setCurrentScreen(FScreen.DECK_EDITOR_SIDEBOARD);
+            CDeckEditorUI.SINGLETON_INSTANCE.setEditorController(new CEditorSideboard(title, sideboardCards, mainCards,
+                    newMain::complete, CDeckEditorUI.SINGLETON_INSTANCE.getCDetailPicture()));
+        });
+        final List<PaperCard> result = newMain.join();
+        FThreads.invokeInEdtAndWait(() -> {
+            Singletons.getView().getNavigationBar().closeTab(FScreen.DECK_EDITOR_SIDEBOARD);
+            Singletons.getControl().setCurrentScreen(screen);
+        });
+        return result;
     }
 
     @Override
