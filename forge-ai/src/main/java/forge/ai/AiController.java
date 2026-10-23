@@ -1991,7 +1991,8 @@ public class AiController {
                     + MyRandom.getRandom().nextInt(3);
             return Math.max(remaining, min) / 2;
         } else if ("LowestLoseLife".equals(logic)) {
-            return MyRandom.getRandom().nextInt(Math.min(player.getLife() / 3, player.getWeakestOpponent().getLife())) + 1;
+            // Goblin Game: hide enough items not to be the lowest, as many as the opponent's life, keeping a margin
+            return Math.max(min, Math.min(max, Math.min(player.getWeakestOpponent().getLife(), player.getLife() - 4)));
         } else if ("HighestLoseLife".equals(logic)) {
             // nobody to outbid
             if (AbilityUtils.getDefinedPlayers(source, sa.getParam("Defined"), sa).size() < 2) {
@@ -2126,7 +2127,17 @@ public class AiController {
         }
         switch (sa.getApi()) {
             case TwoPiles:
-                // TODO: improve AI
+                if (!pool.isEmpty() && CardLists.count(pool, CardPredicates.LANDS) == pool.size()) {
+                    // Bend or Break: the opponent picks the pile that hurts, so split the lands evenly and spread the
+                    // colors, the worst pile staying as good as it can be
+                    CardCollection lands = new CardCollection(pool);
+                    lands.sort(Comparator.comparing(c -> c.getManaAbilities().isEmpty() ? ""
+                            : c.getManaAbilities().get(0).getManaPart() == null ? "" : c.getManaAbilities().get(0).getManaPart().getOrigProduced()));
+                    for (int i = 0; i < lands.size(); i += 2) {
+                        result.add(lands.get(i));
+                    }
+                    break;
+                }
                 Card biggest = null;
                 Card smallest = null;
                 biggest = pool.get(0);

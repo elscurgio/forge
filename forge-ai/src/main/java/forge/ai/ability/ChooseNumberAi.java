@@ -32,6 +32,12 @@ public class ChooseNumberAi extends SpellAbilityAi {
             }
             // the sub-abilities read the number (Count$ChosenNumber) when the AI checks them
             sa.getHostCard().setChosenNumber(number);
+        } else if (aiLogic.equals("LowestLoseLife")) {
+            // Goblin Game: a finisher, when the opponent is low and the AI can outbid them with life to spare
+            int opp = aiPlayer.getWeakestOpponent().getLife();
+            if (opp > 8 || aiPlayer.getLife() - 4 < opp) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
         } else if (aiLogic.equals("SweepCreatures")) {
             int maxChoiceLimit = AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParam("Max"), sa);
             int ownCreatureCount = aiPlayer.getCreaturesInPlay().size();

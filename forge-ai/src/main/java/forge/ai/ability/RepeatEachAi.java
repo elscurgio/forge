@@ -26,6 +26,12 @@ public class RepeatEachAi extends SpellAbilityAi {
             return SpecialCardAi.PriceOfProgress.consider(aiPlayer, sa);
         } else if ("Never".equals(logic)) {
             return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        } else if ("LandAdvantage".equals(logic)) {
+            // Bend or Break: every player loses about half their lands, worth it only for the player with more
+            int ours = aiPlayer.getLandsInPlay().size();
+            int theirs = aiPlayer.getWeakestOpponent().getLandsInPlay().size();
+            return ours > theirs && ours >= 4 ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         } else if ("WheelHands".equals(logic)) {
             // Whirlpool Warrior: everyone redraws a hand of the same size, worth it only to replace a dead hand
             int lands = aiPlayer.getLandsInPlay().size();
