@@ -103,11 +103,19 @@ public class AiProfileUtil {
             }
 
             final String[] split = line.split("=");
+            final AiProps prop;
+            try {
+                prop = AiProps.valueOf(split[0].trim());
+            } catch (IllegalArgumentException e) {
+                // a profile newer than this build: its default applies
+                System.err.println("Unknown AI property " + split[0] + " in profile " + profileName);
+                continue;
+            }
 
             if (split.length == 2) {
-                profileMap.put(AiProps.valueOf(split[0]), split[1]);
+                profileMap.put(prop, split[1]);
             } else if (split.length == 1 && line.endsWith("=")) {
-                profileMap.put(AiProps.valueOf(split[0]), "");
+                profileMap.put(prop, "");
             }
         }
 
