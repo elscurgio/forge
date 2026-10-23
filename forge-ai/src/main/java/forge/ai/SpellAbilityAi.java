@@ -183,6 +183,11 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
         if (!mandatory && !(sa instanceof AbilitySub) && !ComputerUtilCost.canPayCost(sa, aiPlayer, true)) {
             return false;
         }
+        // an optional trigger can carry an AI-only condition, as played abilities do (Elfhame Sanctuary)
+        if (!mandatory && sa.hasParam("AICheckSVar") && aiPlayer.getController() instanceof PlayerControllerAi pc
+                && !pc.getAi().aiShouldRun(sa, sa, sa.getHostCard(), null)) {
+            return false;
+        }
 
         // a mandatory SA without target candidates doesn't need to go any deeper
         if (sa.usesTargeting() && mandatory && sa.getTargetRestrictions().getNumCandidates(sa) == 0) {
