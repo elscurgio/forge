@@ -94,6 +94,38 @@ public class DamageDealAi extends DamageAiBase {
         return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
     }
 
+    /**
+     * AILogic$ BonusTargets (Lightning Dart: 1 damage, 4 to a white or blue creature; AITgts names the bonus targets).
+     * Against an opponent the AI has seen play the bonus colors, it waits for a bonus target; otherwise it takes any
+     * creature its real damage kills. Damage is computed with each candidate as the target.
+     */
+    private static AiAbilityDecision doBonusTargetsLogic(final Player ai, final SpellAbility sa) {
+        final Card source = sa.getHostCard();
+        final String bonus = sa.getParam("AITgts");
+        final CardCollection seen = new CardCollection(ComputerUtilCard.getCardsKnownTo(ai, ai.getOpponents()));
+        final boolean bonusDeck = !CardLists.getValidCards(seen, bonus.replace("Creature.", "Card."), ai, source, sa).isEmpty();
+        Card best = null;
+        for (Card c : CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), sa)) {
+            boolean isBonus = c.isValid(bonus.split(","), ai, source, sa);
+            if (bonusDeck && !isBonus) {
+                continue;
+            }
+            sa.resetTargets();
+            sa.getTargets().add(c);
+            int dmg = AbilityUtils.calculateAmount(source, sa.getParam("NumDmg"), sa);
+            if (ComputerUtilCombat.predictDamageTo(c, dmg, source, false) >= ComputerUtilCombat.getDamageToKill(c, false)
+                    && (best == null || ComputerUtilCard.evaluateCreature(c) > ComputerUtilCard.evaluateCreature(best))) {
+                best = c;
+            }
+        }
+        sa.resetTargets();
+        if (best == null) {
+            return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+        }
+        sa.getTargets().add(best);
+        return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+    }
+
     /** Sacrificing the source (e.g. Goblin Legionnaire) is always worth it when the damage kills an opponent. */
     private static boolean isLethalToAnOpponent(final Player ai, final SpellAbility sa, final int dmg) {
         if (!AiProfileUtil.getBoolProperty(ai, AiProps.SAC_SELF_FOR_LETHAL_DAMAGE)
@@ -111,6 +143,9 @@ public class DamageDealAi extends DamageAiBase {
 
     @Override
     protected AiAbilityDecision canPlay(Player ai, SpellAbility sa) {
+        if ("BonusTargets".equals(sa.getParam("AILogic"))) {
+            return doBonusTargetsLogic(ai, sa);
+        }
         final Cost abCost = sa.getPayCosts();
         final Card source = sa.getHostCard();
         final String sourceName = ComputerUtilAbility.getAbilitySourceName(sa);

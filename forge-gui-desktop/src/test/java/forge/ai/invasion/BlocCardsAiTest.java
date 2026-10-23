@@ -20,15 +20,64 @@ public class BlocCardsAiTest extends AITest {
     @Test
     public void testLightningDartKillsAWhiteCreature() {
         Game game = initAndCreateGame();
-        Player ai = game.getPlayers().get(1);
         Player opponent = game.getPlayers().get(0);
+        Card angel = addCard("Serra Angel", opponent);
+        SpellAbility dart = dartOnTheOpponentsEndStep(game);
+
+        AssertJUnit.assertTrue(willCast(game.getPlayers().get(1), dart));
+        AssertJUnit.assertTrue(dart.getTargets().contains(angel));
+    }
+
+    @Test
+    public void testLightningDartAgainstWhiteKeepsItsBonusTarget() {
+        Game game = initAndCreateGame();
+        Player opponent = game.getPlayers().get(0);
+        Card trapper = addCard("Benalish Trapper", opponent);
+        addCard("Llanowar Elves", opponent);
+        SpellAbility dart = dartOnTheOpponentsEndStep(game);
+
+        AssertJUnit.assertTrue(willCast(game.getPlayers().get(1), dart));
+        AssertJUnit.assertTrue("4 damage to the white creature, not 1 to the Elves", dart.getTargets().contains(trapper));
+    }
+
+    @Test
+    public void testLightningDartAgainstWhiteWaitsForAWhiteCreature() {
+        Game game = initAndCreateGame();
+        Player opponent = game.getPlayers().get(0);
+        addCard("Divine Presence", opponent);
+        addCard("Llanowar Elves", opponent);
+        SpellAbility dart = dartOnTheOpponentsEndStep(game);
+
+        AssertJUnit.assertFalse("a white deck: save it for a white or blue creature", willCast(game.getPlayers().get(1), dart));
+    }
+
+    @Test
+    public void testLightningDartKillsAOneToughnessCreatureOfAnotherDeck() {
+        Game game = initAndCreateGame();
+        Player opponent = game.getPlayers().get(0);
+        Card elves = addCard("Llanowar Elves", opponent);
+        SpellAbility dart = dartOnTheOpponentsEndStep(game);
+
+        AssertJUnit.assertTrue(willCast(game.getPlayers().get(1), dart));
+        AssertJUnit.assertTrue(dart.getTargets().contains(elves));
+    }
+
+    @Test
+    public void testLightningDartDoesNotPingWhatItCantKill() {
+        Game game = initAndCreateGame();
+        addCard("Grizzly Bears", game.getPlayers().get(0));
+        SpellAbility dart = dartOnTheOpponentsEndStep(game);
+
+        AssertJUnit.assertFalse(willCast(game.getPlayers().get(1), dart));
+    }
+
+    private SpellAbility dartOnTheOpponentsEndStep(Game game) {
+        Player ai = game.getPlayers().get(1);
         Card dart = addCardToZone("Lightning Dart", ai, ZoneType.Hand);
         addCards("Mountain", 2, ai);
-        addCard("Serra Angel", opponent);
-        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, opponent);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, game.getPlayers().get(0));
         game.getAction().checkStateEffects(true);
-
-        AssertJUnit.assertTrue(willCast(ai, dart.getFirstSpellAbility()));
+        return dart.getFirstSpellAbility();
     }
 
     @Test

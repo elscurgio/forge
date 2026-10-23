@@ -1007,9 +1007,12 @@ public class ComputerUtilMana {
         Multimap<ManaCostShard, SpellAbility> sourcesForShards = groupAndOrderToPayShards(ai, manaAbilityMap, cost);
         if (sa != null && sa.getHostCard() != null && AiProfileUtil.getBoolProperty(ai, AiProps.SAC_CREATURE_MANA_ONLY_FOR_BIGGER_SPELLS)) {
             // a creature that sacrifices itself for mana (Morgue Toad, the Attendants) is worth it only for a bigger spell
+            // that the lands can't pay on their own
             final int spellValue = sa.getHostCard().getCMC();
+            final boolean landsPay = landsCanPay(ai, cost);
             sourcesForShards.values().removeIf(m -> m.getHostCard().isCreature() && !m.getHostCard().equals(sa.getHostCard())
-                    && ComputerUtilCost.isSacrificeSelfCost(m.getPayCosts()) && spellValue <= m.getHostCard().getCMC());
+                    && ComputerUtilCost.isSacrificeSelfCost(m.getPayCosts())
+                    && (landsPay || spellValue <= m.getHostCard().getCMC()));
         }
         if (hasConverge) {
             // add extra colors for paying converge
@@ -1032,6 +1035,25 @@ public class ComputerUtilMana {
             System.out.println("DEBUG_MANA_PAYMENT: sourcesForShards = " + sourcesForShards);
         }
         return sourcesForShards;
+    }
+
+    /** Whether the AI's untapped lands alone cover this cost: enough of them, and enough of each color it asks for. */
+    private static boolean landsCanPay(final Player ai, final ManaCostBeingPaid cost) {
+        final CardCollection lands = CardLists.filter(ai.getLandsInPlay(), CardPredicates.UNTAPPED);
+        if (lands.size() < cost.getConvertedManaCost()) {
+            return false;
+        }
+        for (final ManaCostShard shard : cost.getDistinctShards()) {
+            if (shard.isGeneric() || shard == ManaCostShard.X) {
+                continue;
+            }
+            final long producers = lands.stream().filter(land -> getAIPlayableMana(land).stream()
+                    .anyMatch(m -> m.getManaPart() != null && m.getManaPart().canProduce(MagicColor.toShortString(shard.getColorMask()), m))).count();
+            if (producers < cost.getUnpaidShards(shard)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void setComboManaChoice(final Player ai, final SpellAbility manaAb, final ManaCostBeingPaid cost) {

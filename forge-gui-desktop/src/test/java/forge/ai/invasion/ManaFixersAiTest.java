@@ -81,6 +81,18 @@ public class ManaFixersAiTest extends AITest {
     }
 
     @Test
+    public void testAttendantIsKeptWhenTheLandsPay() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Crosis's Attendant", ai);
+        addCards("Forest", 6, ai);
+        castOnItsTurn(game, ai, "Kavu Howler");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Kavu Howler", ZoneType.Battlefield));
+        AssertJUnit.assertEquals("six Forests pay a 6-drop", 1, countCardsWithName(game, "Crosis's Attendant", ZoneType.Battlefield));
+    }
+
+    @Test
     public void testCrosissAttendantIsKeptForASmallerSpell() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);
