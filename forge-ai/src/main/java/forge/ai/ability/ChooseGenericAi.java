@@ -87,6 +87,15 @@ public class ChooseGenericAi extends SpellAbilityAi {
         final String logic = sa.getParam("AILogic");
         if (logic == null) {
             return spells.get(0);
+        } else if ("LandTypeFix".equals(logic)) {
+            // Tundra Kavu: the option giving the basic type the AI planned when it activated the ability
+            String planned = LandTypeFix.takePlanned(host);
+            for (SpellAbility sp : spells) {
+                if (planned != null && planned.equals(sp.getParam("Types"))) {
+                    return sp;
+                }
+            }
+            return spells.get(0);
         } else if ("Random".equals(logic)) {
             return Aggregates.random(spells);
         } else if ("Phasing".equals(logic)) { // Teferi's Realm : keep aggressive

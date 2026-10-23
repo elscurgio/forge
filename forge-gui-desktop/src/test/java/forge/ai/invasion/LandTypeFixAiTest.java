@@ -37,6 +37,17 @@ public class LandTypeFixAiTest extends AITest {
     }
 
     @Test
+    public void testTundraKavuLetsMountainsCastAWhiteSpell() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Tundra Kavu", ai).setSickness(false);
+        addCards("Mountain", 2, ai);
+        playTurnWith(game, ai, "Benalish Trapper");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Benalish Trapper", ZoneType.Battlefield));
+    }
+
+    @Test
     public void testNoChangeWhenTheLandsPay() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);

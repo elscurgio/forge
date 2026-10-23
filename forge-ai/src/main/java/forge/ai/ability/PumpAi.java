@@ -27,6 +27,30 @@ import java.util.*;
 public class PumpAi extends PumpAiBase {
 
     /**
+     * Tundra Kavu: target land, then a choice of Animate options naming basic types (AILogic$ LandTypeFix on both). Plan
+     * the fix among the types the options offer, target the land, and remember the type for the choice.
+     */
+    private static AiAbilityDecision landTypeFix(final Player ai, final SpellAbility sa) {
+        final SpellAbility choice = sa.findSubAbilityByType(ApiType.GenericChoice);
+        final List<String> types = Lists.newArrayList();
+        if (choice != null) {
+            for (SpellAbility option : choice.getAdditionalAbilityList("Choices")) {
+                if (option.hasParam("Types")) {
+                    types.add(option.getParam("Types"));
+                }
+            }
+        }
+        final LandTypeFix.Fix fix = LandTypeFix.plan(ai, types, sa.getHostCard());
+        sa.resetTargets();
+        if (fix == null || !sa.canTarget(fix.land())) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+        sa.getTargets().add(fix.land());
+        LandTypeFix.remember(sa.getHostCard(), fix.type());
+        return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+    }
+
+    /**
      * A pump amount; an X the AI can't know yet (Planeswalker's Scorn: the mana value of a card revealed at random)
      * uses the script's AIExpectAmount instead.
      */
@@ -40,6 +64,9 @@ public class PumpAi extends PumpAiBase {
 
     @Override
     protected AiAbilityDecision canPlay(final Player ai, final SpellAbility sa) {
+        if ("LandTypeFix".equals(sa.getParam("AILogic"))) {
+            return landTypeFix(ai, sa);
+        }
         AiAbilityDecision decision = super.canPlay(ai, sa);
         if (decision.willingToPlay() && !ComputerUtil.isGiftToOpponentWorthIt(ai, sa)) {
             return new AiAbilityDecision(0, AiPlayDecision.CostNotAcceptable);
