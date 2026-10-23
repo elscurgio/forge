@@ -1703,7 +1703,7 @@ public class ComputerUtilCard {
                 // cast it during Declare Blockers, thus ruining its attacker
                 if (holdCombatTricks && sa.getApi() == ApiType.Pump
                         && sa.hasParam("NumAtt") && sa.getHostCard() != null
-                        && sa.getHostCard().isInZone(ZoneType.Hand)
+                        && game.getCardState(sa.getHostCard()).isInZone(ZoneType.Hand) // a split half is a copy
                         && c.getNetPower() > 0 // too obvious if attacking with a 0-power creature
                         && sa.getHostCard().isInstant() // only do it for instant speed spells in hand
                         && ComputerUtilMana.hasEnoughManaSourcesToCast(sa, ai)) {
@@ -1948,6 +1948,13 @@ public class ComputerUtilCard {
             wantToHoldTrick &= MyRandom.getRandom().nextFloat() < chance;
         }
 
+        final boolean waitForBlocks = combatTrick && AiProfileUtil.getBoolProperty(ai, AiProps.HOLD_PUMP_TRICKS_FOR_BLOCKS);
+        if (waitForBlocks && !Iterables.any(opp.getCardsIn(ZoneType.Battlefield),
+                card -> card.isUntapped() && !card.getManaAbilities().isEmpty())) {
+            // a tapped-out opponent can't answer the trick: attack and pump after blocks
+            wantToHoldTrick = true;
+        }
+
         boolean isHeldCombatTrick = combatTrick && wantToHoldTrick;
 
         if (isHeldCombatTrick) {
@@ -1971,6 +1978,10 @@ public class ComputerUtilCard {
                 // the AI overextending the attack
                 return false;
             }
+        }
+        if (waitForBlocks) {
+            // a +X/+X instant isn't cast before blocks just to make a creature attack
+            return false;
         }
 
         return simAI || MyRandom.getRandom().nextFloat() < chance;

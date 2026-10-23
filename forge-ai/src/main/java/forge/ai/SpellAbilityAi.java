@@ -481,6 +481,11 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
             Cost fullCost = opt.getCost().copy().add(costSoFar);
             SpellAbility fullCostSa = chosen.copyWithDefinedCost(fullCost);
 
+            // paying for flash (Ghitu Fire) only matters when a sorcery couldn't be cast now
+            if (opt.getType() == OptionalCost.Flash && payer.canCastSorcery()) {
+                continue;
+            }
+
             if (opt.getType() == OptionalCost.Kicker1 || opt.getType() == OptionalCost.Kicker2) {
                 SpellAbility kickedSaCopy = fullCostSa.copy();
                 kickedSaCopy.addOptionalCost(opt.getType());

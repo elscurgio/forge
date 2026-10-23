@@ -158,7 +158,9 @@ public enum AiProps {
     CHARM_PREFER_MORE_TARGETS("true"),
     USE_MANA_REPLACEMENT_COLORS("true"),
     SAC_SELF_FOR_GOOD_SWEEP("true"),
-    PUMP_ATTACKERS_WITH_SPARE_MANA("true");
+    PUMP_ATTACKERS_WITH_SPARE_MANA("true"),
+    PREDICT_TARGETED_PUMPS_FROM_PERMANENTS("true"),
+    HOLD_PUMP_TRICKS_FOR_BLOCKS("true");
     // Experimental features, must be promoted or removed after extensive testing and, ideally, defaulting
     // <-- There are no experimental options here -->
 

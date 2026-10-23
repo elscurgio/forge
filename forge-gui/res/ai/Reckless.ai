@@ -363,3 +363,10 @@ SAC_SELF_FOR_GOOD_SWEEP=true
 
 # After blockers, a repeatable pump that adds attacking damage spends mana the turn would leave unused.
 PUMP_ATTACKERS_WITH_SPARE_MANA=true
+
+# Combat predictions count the targeted pumps other permanents can give right now (Ana Disciple's -2/-0 on a blocker).
+PREDICT_TARGETED_PUMPS_FROM_PERMANENTS=true
+
+# A +X/+X instant in hand is kept until blockers are declared instead of being cast so a creature can attack;
+# against a tapped-out opponent the AI always attacks and holds it (see TRY_TO_HOLD_COMBAT_TRICKS_UNTIL_BLOCK).
+HOLD_PUMP_TRICKS_FOR_BLOCKS=true

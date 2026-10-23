@@ -886,6 +886,47 @@ public class ComputerUtilCombat {
      *            a {@link forge.game.card.Card} object.
      * @return a int.
      */
+    /**
+     * The strongest pump another permanent can give the target right now with an activated, targeted ability: a
+     * bonus from its controller's permanents, plus a penalty from the opponent's (Ana Disciple's -2/-0). Battlefield
+     * information only; each side is assumed to use its single best ability.
+     */
+    private static int predictTargetedPumps(final Card target, final Player opponent, final String param) {
+        if (!AiProfileUtil.getBoolProperty(target.getController(), AiProps.PREDICT_TARGETED_PUMPS_FROM_PERMANENTS)) {
+            return 0;
+        }
+        int bonus = 0;
+        int penalty = 0;
+        for (final Card card : target.getGame().getCardsIn(ZoneType.Battlefield)) {
+            final boolean friendly = card.getController().equals(target.getController());
+            if (card.equals(target) || !friendly && !card.getController().equals(opponent)) {
+                continue;
+            }
+            for (final SpellAbility ability : card.getSpellAbilities()) {
+                if (!ability.isActivatedAbility() || ability.getApi() != ApiType.Pump || !ability.usesTargeting()
+                        || !ability.hasParam(param) || ability.hasParam("ActivationPhases")
+                        || ability.getRestrictions().isSorcerySpeed()
+                        || ComputerUtilCost.isSacrificeSelfCost(ability.getPayCosts())) {
+                    continue;
+                }
+                if (ability.getPayCosts().hasTapCost() && (card.isTapped() || card.isSick())) {
+                    continue;
+                }
+                ability.setActivatingPlayer(card.getController());
+                if (!ability.canTarget(target) || !ComputerUtilCost.canPayCost(ability, card.getController(), false)) {
+                    continue;
+                }
+                final int amount = AbilityUtils.calculateAmount(card, ability.getParam(param), ability);
+                if (friendly) {
+                    bonus = Math.max(bonus, amount);
+                } else {
+                    penalty = Math.min(penalty, amount);
+                }
+            }
+        }
+        return bonus + penalty;
+    }
+
     public static int predictPowerBonusOfBlocker(final Card attacker, final Card blocker, boolean withoutAbilities) {
         int power = 0;
 
@@ -1010,7 +1051,7 @@ public class ComputerUtilCombat {
                 power += pBonus;
             }
         }
-
+        power += predictTargetedPumps(blocker, attacker.getController(), "NumAtt");
         return power;
     }
 
@@ -1138,6 +1179,7 @@ public class ComputerUtilCombat {
                 toughness += tBonus;
             }
         }
+        toughness += predictTargetedPumps(blocker, attacker.getController(), "NumDef");
         return toughness;
     }
 
@@ -1339,6 +1381,7 @@ public class ComputerUtilCombat {
                 power += pBonus;
             }
         }
+        power += predictTargetedPumps(attacker, blocker == null ? null : blocker.getController(), "NumAtt");
         return power;
     }
 
@@ -1560,6 +1603,7 @@ public class ComputerUtilCombat {
                 toughness += tBonus;
             }
         }
+        toughness += predictTargetedPumps(attacker, blocker == null ? null : blocker.getController(), "NumDef");
         return toughness;
     }
 

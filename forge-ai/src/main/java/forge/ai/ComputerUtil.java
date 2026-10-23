@@ -2102,8 +2102,12 @@ public class ComputerUtil {
 
     public static boolean playImmediately(Player ai, SpellAbility sa) {
         final Card source = sa.getHostCard();
-        final Zone zone = source.getZone();
         final Game game = source.getGame();
+        Zone zone = source.getZone();
+        if (zone == null && !sa.isTrigger() && !sa.isCopied()) {
+            // a split card half (Wax // Wane) is evaluated on a copy of the card, outside any zone
+            zone = game.getCardState(source).getZone();
+        }
 
         if (sa.isTrigger() || zone == null || sa.isCopied()) {
             return true;
