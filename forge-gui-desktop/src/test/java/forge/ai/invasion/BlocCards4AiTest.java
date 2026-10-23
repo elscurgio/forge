@@ -299,6 +299,27 @@ public class BlocCards4AiTest extends AITest {
         AssertJUnit.assertFalse(willCast(ai, sa));
     }
 
+    @Test
+    public void testPulseOfLlanowarLetsForestsPayBlue() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Pulse of Llanowar", ai);
+        addCards("Forest", 2, ai);
+        playTurnWith(game, ai, "Merfolk of the Pearl Trident");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Merfolk of the Pearl Trident", ZoneType.Battlefield));
+    }
+
+    @Test
+    public void testCastsPulseOfLlanowar() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards("Forest", 4, ai);
+        playTurnWith(game, ai, "Pulse of Llanowar");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Pulse of Llanowar", ZoneType.Battlefield));
+    }
+
     private void playTurnWith(Game game, Player ai, String spell) {
         addCardToZone(spell, ai, ZoneType.Hand);
         fillLibrary(ai, 10);

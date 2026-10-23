@@ -1080,6 +1080,13 @@ public class PlayerControllerAi extends PlayerController {
         if (colors.countColors() < 2) {
             return Iterables.getFirst(colors, MagicColor.Color.WHITE).getColorMask();
         }
+        // a produce-mana replacement (Pulse of Llanowar) during a payment: the color the payment picked for this land
+        if (sa.getApi() == ApiType.ReplaceMana) {
+            byte wanted = ComputerUtilMana.takeReplacementColorChoice(player);
+            if ((colors.getColor() & wanted) != 0) {
+                return wanted;
+            }
+        }
         // You may switch on sa.getApi() here and use sa.getParam("AILogic")
         CardCollectionView hand = player.getCardsIn(ZoneType.Hand);
         if (sa.getApi() == ApiType.Mana) {

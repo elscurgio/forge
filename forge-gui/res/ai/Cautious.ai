@@ -353,3 +353,6 @@ SAC_CREATURE_MANA_ONLY_FOR_BIGGER_SPELLS=true
 
 # When a charm gives one mode, prefer among the playable modes the one that hits the most targets.
 CHARM_PREFER_MORE_TARGETS=true
+
+# A produce-mana replacement that makes a source produce any color (Pulse of Llanowar) counts in payments.
+USE_MANA_REPLACEMENT_COLORS=true

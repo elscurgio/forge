@@ -562,7 +562,7 @@ public class ComputerUtilMana {
 
         // then apply this one
         if (!replaceType.isEmpty()) {
-            for (SpellAbility saMana : replaceAmount) {
+            for (SpellAbility saMana : replaceType) {
                 Card card = saMana.getHostCard();
                 if (saMana.hasParam("ReplaceType")) {
                     // replace color and colorless
@@ -1194,6 +1194,18 @@ public class ComputerUtilMana {
             return false;
         }
 
+        if (producesAnyColorByReplacement(ai, ma, sourceCard)) {
+            // e.g. a basic land under Pulse of Llanowar: its own color doesn't matter, the replacement picks one
+            for (byte c : MagicColor.WUBRG) {
+                if (sa.allowsPayingWithShard(sourceCard, c) && ai.getManaPool().canPayForShardWithColor(toPay, c)) {
+                    // the replacement asks the AI for a color when the land is tapped: this one
+                    REPLACEMENT_COLOR_CHOICE.put(ai, c);
+                    return true;
+                }
+            }
+            return false;
+        }
+
         if (!sa.allowsPayingWithShard(sourceCard, MagicColor.fromName(m.getOrigProduced()))) {
             return false;
         }
@@ -1223,6 +1235,34 @@ public class ComputerUtilMana {
         }
 
         return true;
+    }
+
+    /** The color a produce-mana replacement should give for the payment in progress, per player. */
+    private static final Map<Player, Byte> REPLACEMENT_COLOR_CHOICE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The color the payment in progress wants from a produce-mana replacement, or 0; reading it clears it. */
+    public static byte takeReplacementColorChoice(final Player ai) {
+        Byte c = REPLACEMENT_COLOR_CHOICE.remove(ai);
+        return c == null ? 0 : c;
+    }
+
+    /** Whether a produce-mana replacement (ReplaceMana with "Any") turns this mana ability's output into any color. */
+    private static boolean producesAnyColorByReplacement(final Player ai, final SpellAbility ma, final Card sourceCard) {
+        if (!AiProfileUtil.getBoolProperty(ai, AiProps.USE_MANA_REPLACEMENT_COLORS) || ma.getManaPart() == null) {
+            return false;
+        }
+        final Map<AbilityKey, Object> repParams = AbilityKey.mapFromAffected(sourceCard);
+        repParams.put(AbilityKey.Mana, ma.getManaPart().getOrigProduced());
+        repParams.put(AbilityKey.Activator, ai);
+        repParams.put(AbilityKey.AbilityMana, ma);
+        for (ReplacementEffect re : ai.getGame().getReplacementHandler().getReplacementList(ReplacementType.ProduceMana, repParams, ReplacementLayer.Other)) {
+            SpellAbility o = re.getOverridingAbility();
+            if (o != null && o.getApi() == ApiType.ReplaceMana
+                    && ("Any".equals(o.getParam("ReplaceType")) || "Any".equals(o.getParam("ReplaceMana")))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // returns true if sourceCard is reserved as a mana source for payment
