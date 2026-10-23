@@ -1963,6 +1963,9 @@ public class AiController {
             }
         } else if ("Min".equals(logic)) {
             return min;
+        } else if ("AtLeastOne".equals(logic)) {
+            // Squee's Revenge: one coin flip is the best bet, zero flips draws nothing
+            return Math.min(max, Math.max(min, 1));
         } else if ("DigACard".equals(logic)) {
             int random = MyRandom.getRandom().nextInt(Math.min(4, max)) + 1;
             if (player.getLife() < random + 5) {

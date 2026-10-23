@@ -82,7 +82,12 @@ public class BlocCards3AiTest extends AITest {
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
         game.getAction().checkStateEffects(true);
 
-        AssertJUnit.assertTrue(willCast(ai, suppress.getFirstSpellAbility()));
+        // ChangeZoneAllAi plays on an 80% chance
+        boolean cast = false;
+        for (int i = 0; i < 20 && !cast; i++) {
+            cast = willCast(ai, suppress.getFirstSpellAbility());
+        }
+        AssertJUnit.assertTrue(cast);
     }
 
     @Test
@@ -214,6 +219,43 @@ public class BlocCards3AiTest extends AITest {
         game.getAction().checkStateEffects(true);
 
         AssertJUnit.assertFalse(willCast(ai, card.getFirstSpellAbility()));
+    }
+
+    @Test
+    public void testSquEesRevengeFlipsOnce() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Card revenge = addCardToZone("Squee's Revenge", ai, ZoneType.Hand);
+        addCards("Island", 2, ai);
+        addCard("Mountain", ai);
+        fillLibrary(ai, 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        game.getAction().checkStateEffects(true);
+
+        AssertJUnit.assertTrue(willCast(ai, revenge.getFirstSpellAbility()));
+        AssertJUnit.assertEquals(1, ((forge.ai.PlayerControllerAi) ai.getController()).getAi()
+                .chooseNumber(revenge.getFirstSpellAbility(), "", 0, 99));
+    }
+
+    @Test
+    public void testDesperateResearchNamesItsMostCommonCard() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards("Swamp", 2, ai);
+        // DigAi won't exile seven cards from a library of nine or fewer
+        for (int i = 0; i < 7; i++) {
+            addCardToZone("Grizzly Bears", ai, ZoneType.Library);
+        }
+        fillLibrary(ai, 3);
+        addCardToZone("Desperate Research", ai, ZoneType.Hand);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        game.getAction().checkStateEffects(true);
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        playUntilStackClear(game);
+
+        AssertJUnit.assertTrue("it names the Bears, its most common card", countCardsWithName(game, "Grizzly Bears", ZoneType.Hand) > 0);
+        AssertJUnit.assertEquals(0, countCardsWithName(game, "Runeclaw Bear", ZoneType.Hand));
     }
 
     private SpellAbility sanctuaryTrigger(Game game, Player ai, int lands) {
