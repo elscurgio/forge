@@ -1693,6 +1693,9 @@ public class ComputerUtilCard {
                     threat *= 4; //over-value self +attack for 0 power creatures which may be pumped further after attacking 
                 }
                 chance += threat;
+                if (hasSpareManaFor(ai, sa)) {
+                    return true;
+                }
 
                 // -- Hold combat trick (the AI will try to delay the pump until Declare Blockers) --
                 // Enable combat trick mode only in case it's a pure buff spell in hand with no keywords or with Trample,
@@ -1741,6 +1744,9 @@ public class ComputerUtilCard {
             if (oppCreatures.stream().anyMatch(CardPredicates.possibleBlockers(c))) {
                 if (oppCreatures.stream().noneMatch(CardPredicates.possibleBlockers(pumped))
                         && doesSpecifiedCreatureAttackAI(ai, pumped)) {
+                    if (hasSpareManaFor(ai, sa)) {
+                        return true;
+                    }
                     chance += 0.5f * ComputerUtilCombat.damageIfUnblocked(pumped, opp, combat, true) / opp.getLife();
                 }
             }
@@ -1874,6 +1880,10 @@ public class ComputerUtilCard {
                     }
                 }
 
+                if (pumpedDmg > dmg && hasSpareManaFor(ai, sa)) {
+                    return true;
+                }
+
                 float value = pumpedDmg - dmg;
                 if (c == sa.getHostCard() && power > 0) {
                     int divisor = sa.getPayCosts().getTotalMana().getCMC();
@@ -1964,6 +1974,26 @@ public class ComputerUtilCard {
         }
 
         return simAI || MyRandom.getRandom().nextFloat() < chance;
+    }
+
+    /**
+     * Whether a repeatable ability of a permanent can be paid from mana the turn leaves unused: what remains after the
+     * most expensive spell in hand that the AI could still cast in its second main phase.
+     */
+    private static boolean hasSpareManaFor(final Player ai, final SpellAbility sa) {
+        if (!AiProfileUtil.getBoolProperty(ai, AiProps.PUMP_ATTACKERS_WITH_SPARE_MANA)
+                || !sa.isActivatedAbility() || !sa.getHostCard().isInPlay() || sa.getPayCosts().getTotalMana() == null
+                || !sa.getPayCosts().isOnlyManaCost()) {
+            return false;
+        }
+        final int available = ComputerUtilMana.getAvailableManaEstimate(ai);
+        int reserve = 0;
+        for (Card card : ai.getCardsIn(ZoneType.Hand)) {
+            if (!card.isLand() && !card.isInstant() && !card.hasKeyword(Keyword.FLASH) && card.getCMC() <= available) {
+                reserve = Math.max(reserve, card.getCMC());
+            }
+        }
+        return available - reserve >= sa.getPayCosts().getTotalMana().getCMC();
     }
 
     /**

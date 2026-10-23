@@ -359,3 +359,6 @@ USE_MANA_REPLACEMENT_COLORS=true
 
 # A sweep that sacrifices its source (Bloodfire Kavu) is used when it gains more than the source is worth.
 SAC_SELF_FOR_GOOD_SWEEP=true
+
+# After blockers, a repeatable pump that adds attacking damage spends mana the turn would leave unused.
+PUMP_ATTACKERS_WITH_SPARE_MANA=true
