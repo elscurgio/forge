@@ -277,7 +277,16 @@ public class DrawAi extends SpellAbilityAi {
 
         int numCards = 1;
         if (sa.hasParam("NumCards")) {
-            numCards = AbilityUtils.calculateAmount(source, sa.getParam("NumCards"), sa);
+            final String amount = sa.getParam("NumCards");
+            if (sa.usesTargeting() && sa.getSVar(amount).startsWith("TargetedPlayer$") && sa.canTarget(ai)) {
+                // the count depends on the target (Allied Strategies: domain of the targeted player): the AI's own
+                sa.resetTargets();
+                sa.getTargets().add(ai);
+                numCards = AbilityUtils.calculateAmount(source, amount, sa);
+                sa.resetTargets();
+            } else {
+                numCards = AbilityUtils.calculateAmount(source, amount, sa);
+            }
         }
 
         boolean xPaid = false;
