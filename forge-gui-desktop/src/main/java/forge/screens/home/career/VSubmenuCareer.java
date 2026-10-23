@@ -35,6 +35,7 @@ public enum VSubmenuCareer implements IVSubmenu<CSubmenuCareer> {
     private final FComboBox<String> cbxCareers = new FComboBox<>();
     private final FButton btnLoad = new FButton(localizer.getMessage("lblCareerLoad"));
     private final FButton btnNew = new FButton(localizer.getMessage("lblCareerNew"));
+    private final FButton btnDelete = new FButton(localizer.getMessage("lblCareerDelete"));
 
     private final FTextArea txtStatus = new FTextArea();
     private final FButton btnEnter = new FButton(localizer.getMessage("lblCareerEnter"));
@@ -59,9 +60,10 @@ public enum VSubmenuCareer implements IVSubmenu<CSubmenuCareer> {
         // Each row is its own panel so its columns do not have to line up with the others
         JPanel pnlCareers = new JPanel(new MigLayout("insets 0, gap 1%"));
         pnlCareers.setOpaque(false);
-        pnlCareers.add(cbxCareers, "w 58%!, h 30px!");
+        pnlCareers.add(cbxCareers, "w 40%!, h 30px!");
         pnlCareers.add(btnLoad, "w 19%!, h 30px!");
         pnlCareers.add(btnNew, "w 19%!, h 30px!");
+        pnlCareers.add(btnDelete, "w 19%!, h 30px!");
 
         // Three per row so the labels fit at Forge's smallest window width
         JPanel pnlActions = new JPanel(new MigLayout("insets 0, gap 1% 6px, wrap 3"));
@@ -85,6 +87,7 @@ public enum VSubmenuCareer implements IVSubmenu<CSubmenuCareer> {
     public FComboBox<String> getCbxCareers() { return cbxCareers; }
     public FButton getBtnLoad() { return btnLoad; }
     public FButton getBtnNew() { return btnNew; }
+    public FButton getBtnDelete() { return btnDelete; }
     public FTextArea getTxtStatus() { return txtStatus; }
     public FButton getBtnEnter() { return btnEnter; }
     public FButton getBtnPlay() { return btnPlay; }

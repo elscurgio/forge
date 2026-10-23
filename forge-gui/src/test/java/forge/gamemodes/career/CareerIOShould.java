@@ -66,6 +66,18 @@ public class CareerIOShould {
     }
 
     @Test
+    public void deleteOnlyTheCareerAsked() throws IOException {
+        CareerData kept = CareerRun.newCareer("Kept", invasion, pools.get(OpponentPool.PRECONS).find("Domain"), 1);
+        CareerData deleted = CareerRun.newCareer("Deleted", invasion, pools.get(OpponentPool.PRECONS).find("Domain"), 2);
+        CareerIO.save(dir, kept);
+        CareerIO.save(dir, deleted);
+
+        CareerIO.delete(dir, "Deleted");
+
+        assertThat(CareerIO.list(dir)).containsExactly(CareerIO.getFile(dir, "Kept"));
+    }
+
+    @Test
     public void bringBackTheCareerItSaved() throws IOException {
         CareerRun run = startedRun(1);
 

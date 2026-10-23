@@ -77,6 +77,12 @@ public final class CareerIO {
         }
     }
 
+    /** Deletes a career's save, and a temporary file a crash mid-save may have left. */
+    public static void delete(File dir, String careerName) throws IOException {
+        Files.deleteIfExists(getFile(dir, careerName).toPath());
+        Files.deleteIfExists(new File(dir, careerName + SUFFIX_DATA + ".tmp").toPath());
+    }
+
     /** The saved careers in a folder, by name. */
     public static List<File> list(File dir) {
         File[] files = dir.listFiles((folder, name) -> name.endsWith(SUFFIX_DATA));

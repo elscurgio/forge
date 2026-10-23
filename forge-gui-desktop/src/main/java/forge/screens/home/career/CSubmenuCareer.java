@@ -59,6 +59,7 @@ public enum CSubmenuCareer implements ICDoc {
     public void initialize() {
         view.getBtnLoad().addActionListener(e -> load());
         view.getBtnNew().addActionListener(e -> newCareer());
+        view.getBtnDelete().addActionListener(e -> delete());
         view.getBtnEnter().addActionListener(e -> enter());
         view.getBtnPlay().addActionListener(e -> play());
         view.getBtnBooster().addActionListener(e -> openBoosters());
@@ -96,6 +97,26 @@ public enum CSubmenuCareer implements ICDoc {
         } catch (IOException | RuntimeException e) {
             FOptionPane.showErrorDialog(localizer.getMessage("lblCareerLoadError", e.getMessage()));
         }
+        refresh();
+    }
+
+    private void delete() {
+        String name = (String) view.getCbxCareers().getSelectedItem();
+        if (name == null || !FOptionPane.showConfirmDialog(localizer.getMessage("lblCareerDeleteConfirm", name),
+                localizer.getMessage("lblCareerDelete"))) {
+            return;
+        }
+        try {
+            CareerIO.delete(CareerSession.getSaveDir(), name);
+        } catch (IOException e) {
+            FOptionPane.showErrorDialog(localizer.getMessage("lblCareerDeleteError", e.getMessage()));
+            return;
+        }
+        if (run != null && run.getData().getName().equals(name)) {
+            run = null;
+            session = null;
+        }
+        refreshCareerList();
         refresh();
     }
 
