@@ -5,6 +5,7 @@ import forge.game.ability.AbilityUtils;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardLists;
+import forge.game.cost.Cost;
 import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -76,6 +77,19 @@ public class  DamageAllAi extends SpellAbilityAi {
         }
     }
 
+    @Override
+    protected boolean willPayCosts(final Player payer, final SpellAbility sa, final Cost cost, final Card source) {
+        // a sweep that sacrifices its source (Bloodfire Kavu): worth it when the sweep gains more than the source is worth
+        if (ComputerUtilCost.isSacrificeSelfCost(cost) && source.isCreature()
+                && AiProfileUtil.getBoolProperty(payer, AiProps.SAC_SELF_FOR_GOOD_SWEEP)) {
+            int dmg = AbilityUtils.calculateAmount(source, sa.getParam("NumDmg"), sa);
+            if (evaluateDamageAll(payer, sa, source, dmg) > ComputerUtilCard.evaluateCreature(source)) {
+                return ComputerUtilCost.checkLifeCost(payer, cost, source, 4, sa);
+            }
+        }
+        return super.willPayCosts(payer, sa, cost, source);
+    }
+
     private Player determineOppToKill(Player ai, SpellAbility sa, Card source, int x) {
         // Attempt to determine which opponent can be finished off such that the most players
         // are killed at the same time, given X damage tops
@@ -103,6 +117,10 @@ public class  DamageAllAi extends SpellAbilityAi {
         final Player opp = ai.getWeakestOpponent();
         final CardCollection humanList = getKillableCreatures(sa, opp, dmg);
         CardCollection computerList = getKillableCreatures(sa, ai, dmg);
+        if (ComputerUtilCost.isSacrificeSelfCost(sa.getPayCosts())) {
+            // Bloodfire Kavu: the source is gone anyway, as the cost
+            computerList.remove(source);
+        }
 
         if (sa.usesTargeting() && sa.canTarget(opp)) {
             sa.resetTargets();

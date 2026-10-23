@@ -156,7 +156,8 @@ public enum AiProps {
     KICKER_MIN_LANDS_AFTER_SACRIFICE("5"),
     SAC_CREATURE_MANA_ONLY_FOR_BIGGER_SPELLS("true"),
     CHARM_PREFER_MORE_TARGETS("true"),
-    USE_MANA_REPLACEMENT_COLORS("true");
+    USE_MANA_REPLACEMENT_COLORS("true"),
+    SAC_SELF_FOR_GOOD_SWEEP("true");
     // Experimental features, must be promoted or removed after extensive testing and, ideally, defaulting
     // <-- There are no experimental options here -->
 

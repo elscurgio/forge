@@ -9,6 +9,7 @@ import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
 import forge.game.card.CardPredicates;
 import forge.game.combat.CombatUtil;
+import forge.game.cost.Cost;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -97,6 +98,18 @@ public class ChooseColorAi extends SpellAbilityAi {
             }
         }
 
+        if (logic.equals("SweepColor")) {
+            // Root Greevil: destroy all [cards] of the chosen color, the color that costs the opponent the most
+            String color = ComputerUtilCard.bestColorToSweep(ai, sa);
+            if (color == null) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            ColorTricks.remember(sa.getHostCard(), color);
+            // the sub-ability reads the color (ChosenColor) when the AI checks it
+            sa.getHostCard().setChosenColors(java.util.List.of(color));
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
+
         if (logic.equals("ExcessOpponentCreatures")) {
             // Searing Rays: each player takes damage for their creatures of the color; worth it for a clear excess
             String color = ComputerUtilCard.colorWithMostExcessOpponentCreatures(ai);
@@ -160,6 +173,17 @@ public class ChooseColorAi extends SpellAbilityAi {
         }
 
         return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+    }
+
+    @Override
+    protected boolean willPayCosts(final Player payer, final SpellAbility sa, final Cost cost, final Card source) {
+        // Root Greevil sacrifices itself: worth it when the sweep takes at least a 3-mana card's worth (40 + 15 per mana)
+        if ("SweepColor".equals(sa.getParam("AILogic")) && ComputerUtilCost.isSacrificeSelfCost(cost) && source.isCreature()
+                && AiProfileUtil.getBoolProperty(payer, AiProps.SAC_SELF_FOR_GOOD_SWEEP)
+                && ComputerUtilCard.sweepColorScore(payer, sa).getRight() >= 40 + 15 * 3) {
+            return true;
+        }
+        return super.willPayCosts(payer, sa, cost, source);
     }
 
     @Override

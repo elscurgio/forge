@@ -1170,6 +1170,38 @@ public class ComputerUtilCard {
         return best;
     }
 
+    /**
+     * For "destroy all [cards] of the chosen color" (AILogic$ SweepColor, Root Greevil): the color whose cards, as the
+     * sub-ability's DestroyAll names them, are worth the most more to the opponents than to the AI; null when none.
+     */
+    public static String bestColorToSweep(final Player ai, final SpellAbility sa) {
+        return sweepColorScore(ai, sa).getLeft();
+    }
+
+    /** The best color for a SweepColor ability and how much it gains (opponent value minus the AI's); (null, 0) if none. */
+    public static Pair<String, Integer> sweepColorScore(final Player ai, final SpellAbility sa) {
+        final SpellAbility destroy = sa.findSubAbilityByType(ApiType.DestroyAll);
+        if (destroy == null) {
+            return Pair.of(null, 0);
+        }
+        String best = null;
+        int bestScore = 0;
+        for (byte color : MagicColor.WUBRG) {
+            String name = MagicColor.toLongString(color);
+            String valid = destroy.getParam("ValidCards").replace("ChosenColor", Character.toUpperCase(name.charAt(0)) + name.substring(1));
+            int score = 0;
+            for (Card c : CardLists.getValidCards(ai.getGame().getCardsIn(ZoneType.Battlefield), valid, ai, sa.getHostCard(), sa)) {
+                int value = c.isCreature() ? evaluateCreature(c) : 40 + 15 * c.getCMC();
+                score += c.getController().isOpponentOf(ai) ? value : -value;
+            }
+            if (score > bestScore) {
+                bestScore = score;
+                best = name;
+            }
+        }
+        return Pair.of(best, bestScore);
+    }
+
     /** The color in which the opponents have the most creatures more than the AI; null when no color has more. */
     public static String colorWithMostExcessOpponentCreatures(final Player ai) {
         String best = null;
@@ -1208,7 +1240,7 @@ public class ComputerUtilCard {
                 chosen.add(prominence.get(1));
             } else if (logic.equals("MostProminentInGame")) {
                 chosen.add(getMostProminentColor(getCardsKnownTo(ai, game.getPlayers()), colorChoices));
-            } else if (logic.equals("ColorTrick")) {
+            } else if (logic.equals("ColorTrick") || logic.equals("SweepColor")) {
                 String planned = ColorTricks.takePlanned(sa.getHostCard());
                 chosen.add(planned != null ? planned : Iterables.getFirst(colorChoices, MagicColor.Constant.WHITE));
             } else if (logic.equals("ExcessOpponentCreatures")) {
