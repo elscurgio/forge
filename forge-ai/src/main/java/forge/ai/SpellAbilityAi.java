@@ -15,6 +15,7 @@ import forge.game.ability.SpellAbilityEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.card.CardCopyService;
+import forge.game.card.CardLists;
 import forge.game.card.CardState;
 import forge.game.card.CounterType;
 import forge.game.cost.Cost;
@@ -56,6 +57,10 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
     };
 
     public final AiAbilityDecision canPlayWithSubs(final Player aiPlayer, final SpellAbility sa) {
+        if ("Cantrip".equals(sa.getParam("AILogic"))) {
+            // the whole chain is decided and targeted by the cantrip logic, whatever the API's own canPlay does
+            return cantrip(aiPlayer, sa);
+        }
         AiAbilityDecision decision = canPlay(aiPlayer, sa);
         if (!decision.willingToPlay() && !"PlayForSub".equals(sa.getParam("AILogic"))) {
             return decision;
@@ -120,6 +125,32 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
             }
         }
         return decision;
+    }
+
+    /**
+     * AILogic$ Cantrip: a weak instant whose card draw is the point (Sway of Illusion, Shimmering Mirage). The AI casts
+     * it at the end of the opponent's turn with the mana it has left, aiming any required target at its own permanents
+     * so the effect does no harm.
+     */
+    private static AiAbilityDecision cantrip(final Player ai, final SpellAbility sa) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if (!ph.is(PhaseType.END_OF_TURN) || !ph.getNextTurn().equals(ai) || !ai.getGame().getStack().isEmpty()) {
+            return new AiAbilityDecision(0, AiPlayDecision.WaitForEndOfTurn);
+        }
+        for (SpellAbility part = sa; part != null; part = part.getSubAbility()) {
+            if (!part.usesTargeting()) {
+                continue;
+            }
+            part.resetTargets();
+            if (part.getMinTargets() > 0) {
+                CardCollection own = CardLists.getTargetableCards(ai.getCardsIn(ZoneType.Battlefield), part);
+                if (own.isEmpty()) {
+                    return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+                }
+                part.getTargets().add(own.getFirst());
+            }
+        }
+        return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
     }
 
     protected boolean checkConditions(final Player ai, final SpellAbility sa) {

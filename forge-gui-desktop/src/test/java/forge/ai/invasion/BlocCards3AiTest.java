@@ -13,6 +13,7 @@ import forge.game.spellability.SpellAbility;
 import forge.game.trigger.Trigger;
 import forge.game.zone.ZoneType;
 import org.testng.AssertJUnit;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 /** A third set of Invasion bloc cards outside the Career AI decks. */
@@ -175,6 +176,44 @@ public class BlocCards3AiTest extends AITest {
         game.getAction().checkStateEffects(true);
 
         AssertJUnit.assertTrue(willCast(ai, fate.getFirstSpellAbility()));
+    }
+
+    @DataProvider(name = "cantrips")
+    public static Object[][] cantrips() {
+        return new Object[][] {{"Skyshroud Blessing"}, {"Shimmering Mirage"}, {"Sway of Illusion"}, {"Crystal Spray"}};
+    }
+
+    @Test(dataProvider = "cantrips")
+    public void testCantripCycledAtTheEndOfTheOpponentsTurn(String name) {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCardToZone(name, ai, ZoneType.Hand);
+        for (String basic : new String[] {"Island", "Forest", "Plains"}) {
+            addCards(basic, 2, ai);
+        }
+        addCard("Grizzly Bears", ai);
+        fillLibrary(ai, 10);
+        fillLibrary(opponent, 10);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, opponent);
+        game.getAction().checkStateEffects(true);
+
+        playUntilNextTurn(game);
+
+        AssertJUnit.assertEquals(name + " cycled", 1, countCardsWithName(game, name, ZoneType.Graveyard));
+    }
+
+    @Test(dataProvider = "cantrips")
+    public void testCantripKeptOnTheAisOwnTurn(String name) {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Card card = addCardToZone(name, ai, ZoneType.Hand);
+        addCards("Island", 3, ai);
+        fillLibrary(ai, 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        game.getAction().checkStateEffects(true);
+
+        AssertJUnit.assertFalse(willCast(ai, card.getFirstSpellAbility()));
     }
 
     private SpellAbility sanctuaryTrigger(Game game, Player ai, int lands) {
