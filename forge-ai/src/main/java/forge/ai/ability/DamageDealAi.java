@@ -1029,7 +1029,12 @@ public class DamageDealAi extends DamageAiBase {
         Player opponent = ai.getWeakestOpponent();
 
         // TODO: somehow account for the possible cost reduction?
-        int dmg = ComputerUtilMana.determineLeftoverMana(sa, ai, MagicColor.toShortString(saTgt.getParam("XColor")), false);
+        // X payable with any of several colors (Soul Burn: "Black,Red") counts as a hybrid shard
+        List<String> xColors = Lists.newArrayList();
+        for (String color : saTgt.getParam("XColor").split(",")) {
+            xColors.add(MagicColor.toShortString(color.trim()));
+        }
+        int dmg = ComputerUtilMana.determineLeftoverMana(sa, ai, String.join("/", xColors), false);
 
         while (!ComputerUtilMana.canPayManaCost(sa, ai, dmg, false) && dmg > 0) {
             // TODO: ideally should never get here, currently put here as a precaution for complex mana base cases where the miscalculation might occur. Will remove later if it proves to never trigger.

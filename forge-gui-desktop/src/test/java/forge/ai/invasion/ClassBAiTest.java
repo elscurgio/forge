@@ -216,6 +216,32 @@ public class ClassBAiTest extends AITest {
         AssertJUnit.assertFalse("only white permanents: no green to share", willActivate(ai, dogs));
     }
 
+    @Test
+    public void testSoulBurnKillsABigCreatureWithBlackAndRedMana() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCards("Swamp", 3, ai);
+        addCards("Mountain", 3, ai);
+        addCard("Hill Giant", opponent);
+        playTurnWith(game, ai, "Soul Burn");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Soul Burn", ZoneType.Graveyard));
+        AssertJUnit.assertEquals(0, countCardsWithName(game, "Hill Giant", ZoneType.Battlefield));
+    }
+
+    @Test
+    public void testSoulBurnWaitsWithoutEnoughMana() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCards("Swamp", 3, ai);
+        addCard("Hill Giant", opponent);
+        playTurnWith(game, ai, "Soul Burn");
+
+        AssertJUnit.assertEquals("X = 0 deals nothing", 1, countCardsWithName(game, "Soul Burn", ZoneType.Hand));
+    }
+
     private void inCombat(Game game, Player attacker, Card creature, Player defender) {
         creature.setSickness(false);
         game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, attacker);
