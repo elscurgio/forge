@@ -52,6 +52,21 @@ public class ChooseColorAi extends SpellAbilityAi {
             }
         }
 
+        if (logic.equals("ExcessOpponentCreatures")) {
+            // Searing Rays: each player takes damage for their creatures of the color; worth it for a clear excess
+            String color = ComputerUtilCard.colorWithMostExcessOpponentCreatures(ai);
+            if (color == null) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            byte mask = MagicColor.fromName(color);
+            Player opp = ai.getWeakestOpponent();
+            int theirs = CardLists.count(opp.getCreaturesInPlay(), CardPredicates.isColor(mask));
+            int ours = CardLists.count(ai.getCreaturesInPlay(), CardPredicates.isColor(mask));
+            boolean lethal = theirs >= opp.getLife() && ours < ai.getLife();
+            return theirs - ours >= 2 || lethal ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+
         if (logic.equals("BounceColor")) {
             // e.g. Dromar, the Banisher: worth it only if some color sends back more of theirs than of ours
             return ComputerUtilCard.bestColorToBounce(ai) != null ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)

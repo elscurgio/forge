@@ -1170,6 +1170,21 @@ public class ComputerUtilCard {
         return best;
     }
 
+    /** The color in which the opponents have the most creatures more than the AI; null when no color has more. */
+    public static String colorWithMostExcessOpponentCreatures(final Player ai) {
+        String best = null;
+        int bestExcess = 0;
+        for (byte color : MagicColor.WUBRG) {
+            int excess = CardLists.count(ai.getOpponents().getCreaturesInPlay(), CardPredicates.isColor(color))
+                    - CardLists.count(ai.getCreaturesInPlay(), CardPredicates.isColor(color));
+            if (excess > bestExcess) {
+                bestExcess = excess;
+                best = MagicColor.toLongString(color);
+            }
+        }
+        return best;
+    }
+
     /** The opponent's untapped creatures that could block this attacker. */
     public static CardCollection getPossibleBlockers(final Card attacker, final Player opp) {
         return CardLists.filter(opp.getCreaturesInPlay(), CardPredicates.UNTAPPED, CardPredicates.possibleBlockers(attacker));
@@ -1193,6 +1208,9 @@ public class ComputerUtilCard {
                 chosen.add(prominence.get(1));
             } else if (logic.equals("MostProminentInGame")) {
                 chosen.add(getMostProminentColor(getCardsKnownTo(ai, game.getPlayers()), colorChoices));
+            } else if (logic.equals("ExcessOpponentCreatures")) {
+                String best = colorWithMostExcessOpponentCreatures(ai);
+                chosen.add(best != null ? best : Iterables.getFirst(colorChoices, MagicColor.Constant.WHITE));
             } else if (logic.equals("BounceColor")) {
                 String best = bestColorToBounce(ai);
                 chosen.add(best != null ? best : Iterables.getFirst(colorChoices, MagicColor.Constant.WHITE));
