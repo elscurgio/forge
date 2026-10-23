@@ -2567,7 +2567,9 @@ public class ComputerUtil {
 
         } else if (kindOfType.equals("Basic Land")) {
             if (logic != null) {
-                if (logic.equals("MostProminentOppControls")) {
+                if (logic.equals("LandTypeFix")) {
+                    chosen = LandTypeFix.takePlanned(sa.getHostCard());
+                } else if (logic.equals("MostProminentOppControls")) {
                     CardCollection list = ai.getOpponents().getCardsIn(ZoneType.Battlefield);
                     chosen = ComputerUtilCard.getMostProminentType(list, validTypes);
                 } else  if (logic.equals("MostNeededType")) {

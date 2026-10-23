@@ -147,6 +147,16 @@ public class AnimateAi extends SpellAbilityAi {
             return colorTrick(ai, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                     : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
+        if ("LandTypeFix".equals(sa.getParam("AILogic"))) {
+            // Kavu Recluse: target land becomes a Forest, to cast a spell missing green
+            LandTypeFix.Fix fix = LandTypeFix.plan(ai, java.util.List.of(sa.getParam("Types")), sa.getHostCard());
+            sa.resetTargets();
+            if (fix == null || !sa.canTarget(fix.land())) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            sa.getTargets().add(fix.land());
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
         return super.canPlay(ai, sa);
     }
 

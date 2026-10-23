@@ -2,5 +2,5 @@ Name:Kavu Recluse
 ManaCost:2 R
 Types:Creature Kavu
 PT:2/2
-A:AB$ Animate | Cost$ T | ValidTgts$ Land | Types$ Forest | RemoveLandTypes$ True | SpellDescription$ Target land becomes a Forest until end of turn.
+A:AB$ Animate | AILogic$ LandTypeFix | Cost$ T | ValidTgts$ Land | Types$ Forest | RemoveLandTypes$ True | SpellDescription$ Target land becomes a Forest until end of turn.
 Oracle:{T}: Target land becomes a Forest until end of turn.

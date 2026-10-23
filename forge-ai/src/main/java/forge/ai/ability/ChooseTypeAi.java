@@ -51,6 +51,18 @@ public class ChooseTypeAi extends SpellAbilityAi {
             return !chooseType(sa, aiPlayer.getOpponents().getCardsIn(ZoneType.Battlefield)).isEmpty()
                     ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                     : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        } else if ("LandTypeFix".equals(aiLogic)) {
+            // Dream Thrush: target land becomes the basic type of your choice, to cast a spell missing a color
+            final SpellAbility animate = sa.findSubAbilityByType(ApiType.Animate);
+            final LandTypeFix.Fix fix = animate == null ? null : LandTypeFix.plan(aiPlayer, CardType.getBasicTypes(), sa.getHostCard());
+            if (fix == null || !animate.canTarget(fix.land())) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            animate.resetTargets();
+            animate.getTargets().add(fix.land());
+            sa.getHostCard().setChosenType(fix.type());
+            LandTypeFix.remember(sa.getHostCard(), fix.type());
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         } else if ("ShareTypeForSweep".equals(aiLogic)) {
             return shareTypeForSweep(aiPlayer, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                     : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
