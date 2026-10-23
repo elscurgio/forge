@@ -3,6 +3,7 @@ package forge.ai.ability;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 import forge.ai.*;
+import forge.card.CardType;
 import forge.game.Game;
 import forge.game.card.*;
 import forge.game.combat.Combat;
@@ -42,6 +43,16 @@ public class ChooseCardAi extends SpellAbilityAi {
     /**
      * Checks if the AI will play a SpellAbility with the specified AiLogic
      */
+    private static int basicTypes(final Player p) {
+        int count = 0;
+        for (String type : CardType.getBasicTypes()) {
+            if (p.getLandsInPlay().anyMatch(land -> land.getType().hasSubtype(type))) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     @Override
     protected boolean checkAiLogic(final Player ai, final SpellAbility sa, final String aiLogic) {
         final Card host = sa.getHostCard();
@@ -61,7 +72,10 @@ public class ChooseCardAi extends SpellAbilityAi {
         if (sa.hasParam("TargetControls")) {
             choices = CardLists.filterControlledBy(choices, ai.getOpponents());
         }
-        if (aiLogic.equals("AtLeast1") || aiLogic.equals("OppPreferred")) {
+        if (aiLogic.equals("BasicTypesAdvantage")) {
+            // Planar Overlay: each player returns a land of each basic type, worth it against a wider domain
+            return basicTypes(ai.getWeakestOpponent()) - basicTypes(ai) >= 2;
+        } else if (aiLogic.equals("AtLeast1") || aiLogic.equals("OppPreferred")) {
             return !choices.isEmpty();
         } else if (aiLogic.equals("AtLeast2") || aiLogic.equals("BestBlocker")) {
             return choices.size() >= 2;

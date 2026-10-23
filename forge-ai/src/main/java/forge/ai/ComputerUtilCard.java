@@ -2265,6 +2265,20 @@ public class ComputerUtilCard {
                 }
             }
 
+            if (needsToPlay.equalsIgnoreCase("OpponentOneColor")) {
+                // Mana Maze: a lock on chaining spells of a color, worth it against one color when the AI plays more
+                Player ai = card.getController();
+                byte theirs = 0, ours = 0;
+                for (Card c : getCardsKnownTo(ai, ai.getOpponents())) {
+                    theirs |= c.getColor().getColor();
+                }
+                for (Card c : ai.getAllCards()) {
+                    ours |= c.getColor().getColor();
+                }
+                return Integer.bitCount(theirs & 0x1F) == 1 && Integer.bitCount(ours & 0x1F) >= 2
+                        ? AiPlayDecision.WillPlay : AiPlayDecision.NeedsToPlayCriteriaNotMet;
+            }
+
             CardCollectionView list = game.getCardsIn(ZoneType.Battlefield);
 
             list = CardLists.getValidCards(list, needsToPlay, card.getController(), card, sa);

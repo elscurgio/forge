@@ -118,6 +118,94 @@ public class BlocCards4AiTest extends AITest {
         AssertJUnit.assertFalse(willCast(ai, wave.getFirstSpellAbility()));
     }
 
+    @Test
+    public void testNoxiousVaporsAgainstAFullHand() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Card vapors = addCardToZone("Noxious Vapors", ai, ZoneType.Hand);
+        addCards("Swamp", 3, ai);
+        for (int i = 0; i < 5; i++) {
+            addCardToZone("Grizzly Bears", game.getPlayers().get(0), ZoneType.Hand);
+        }
+        AssertJUnit.assertTrue(willCast(ai, mainPhase(game, ai, vapors)));
+    }
+
+    @Test
+    public void testNoxiousVaporsNotWithAHandOfItsOwn() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Card vapors = addCardToZone("Noxious Vapors", ai, ZoneType.Hand);
+        addCards("Swamp", 3, ai);
+        for (int i = 0; i < 4; i++) {
+            addCardToZone("Hill Giant", ai, ZoneType.Hand);
+            addCardToZone("Grizzly Bears", game.getPlayers().get(0), ZoneType.Hand);
+        }
+        AssertJUnit.assertFalse(willCast(ai, mainPhase(game, ai, vapors)));
+    }
+
+    @Test
+    public void testPlanarOverlayAgainstADomainDeck() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card overlay = addCardToZone("Planar Overlay", ai, ZoneType.Hand);
+        addCards("Island", 3, ai);
+        for (String basic : new String[] {"Plains", "Swamp", "Mountain", "Forest"}) {
+            addCard(basic, opponent);
+        }
+        AssertJUnit.assertTrue(willCast(ai, mainPhase(game, ai, overlay)));
+    }
+
+    @Test
+    public void testPlanarOverlayNotAgainstAnEvenDomain() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card overlay = addCardToZone("Planar Overlay", ai, ZoneType.Hand);
+        addCards("Island", 2, ai);
+        addCard("Swamp", ai);
+        addCard("Plains", opponent);
+        addCard("Forest", opponent);
+        AssertJUnit.assertFalse(willCast(ai, mainPhase(game, ai, overlay)));
+    }
+
+    @Test
+    public void testManaMazeAgainstAOneColorDeck() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCards("Island", 2, ai);
+        addCardToZone("Lightning Bolt", ai, ZoneType.Library);
+        addCards("Grizzly Bears", 2, opponent);
+        playTurnWith(game, ai, "Mana Maze");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Mana Maze", ZoneType.Battlefield));
+    }
+
+    @Test
+    public void testManaMazeNotAgainstTwoColors() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCards("Island", 2, ai);
+        addCardToZone("Lightning Bolt", ai, ZoneType.Library);
+        addCard("Grizzly Bears", opponent);
+        addCard("Serra Angel", opponent);
+        playTurnWith(game, ai, "Mana Maze");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Mana Maze", ZoneType.Hand));
+    }
+
+    private void playTurnWith(Game game, Player ai, String spell) {
+        addCardToZone(spell, ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        playUntilStackClear(game);
+    }
+
     private SpellAbility mainPhase(Game game, Player ai, Card card) {
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
         game.getAction().checkStateEffects(true);
