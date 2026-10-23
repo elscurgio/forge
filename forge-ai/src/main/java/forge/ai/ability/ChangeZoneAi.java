@@ -721,7 +721,10 @@ public class ChangeZoneAi extends SpellAbilityAi {
                 final List<GameObject> objects = ComputerUtil.predictThreatenedObjects(ai, sa);
                 boolean contains = false;
                 for (final Card c : retrieval) {
-                    if (objects.contains(c)) {
+                    // an aura goes to the graveyard with the permanent it enchants (Shackles, Mourning); that
+                    // permanent isn't the one bounced, so it is threatened whoever owns it
+                    if (objects.contains(c) || c.isAttachedToEntity()
+                            && ComputerUtil.predictThreatenedObjects(ai, null).contains(c.getEntityAttachedTo())) {
                         contains = true;
                         break;
                     }
