@@ -111,7 +111,8 @@ public final class CareerBench {
             }
             long ms = System.currentTimeMillis() - start;
             totalMs += ms;
-            System.out.printf("Game %d: %s vs %s -> %s (%d ms)%n", g + 1, first.getName(), second.getName(), result, ms);
+            System.out.printf("Game %d: %s vs %s -> %s (%d turns, %d ms)%n", g + 1, first.getName(), second.getName(), result,
+                    game.getPhaseHandler().getTurn(), ms);
         }
 
         write(out, stats);
