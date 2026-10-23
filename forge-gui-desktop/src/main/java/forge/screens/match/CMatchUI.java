@@ -24,6 +24,7 @@ import java.awt.image.BufferedImage;
 import java.util.*;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JMenu;
@@ -73,6 +74,7 @@ import forge.gamemodes.net.client.FGameClient;
 import forge.interfaces.IGameController;
 import forge.interfaces.IMacroSystem;
 import forge.gui.FNetOverlay;
+import forge.gui.FSideboardDialog;
 import forge.gui.FThreads;
 import forge.gui.GuiBase;
 import forge.gui.GuiChoose;
@@ -1353,7 +1355,17 @@ public final class CMatchUI
 
     @Override
     public List<PaperCard> sideboard(final CardPool sideboard, final CardPool main, final String message) {
-        return GuiChoose.sideboard(this, sideboard.toFlatList(), main.toFlatList(), message);
+        final String title = Localizer.getInstance().getMessage("lblSideboardForPlayer", message);
+        final List<PaperCard> sideboardCards = sideboard.toFlatList();
+        final List<PaperCard> mainCards = main.toFlatList();
+        final FutureTask<List<PaperCard>> task = new FutureTask<>(() -> FSideboardDialog.show(title, sideboardCards, mainCards));
+        FThreads.invokeInEdtAndWait(task);
+        try {
+            return task.get();
+        } catch (final Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     @Override
