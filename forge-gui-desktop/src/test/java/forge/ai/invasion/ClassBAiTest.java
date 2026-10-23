@@ -64,6 +64,19 @@ public class ClassBAiTest extends AITest {
         AssertJUnit.assertEquals("unkicked it would destroy only the AI's lands", 1, countCardsWithName(game, "Desolation Angel", ZoneType.Hand));
     }
 
+    @Test
+    public void testHonorableScoutGainsLifeFromRedCreatures() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCard("Plains", ai);
+        addCard("Raging Kavu", opponent);
+        playTurnWith(game, ai, "Honorable Scout");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "Honorable Scout", ZoneType.Battlefield));
+        AssertJUnit.assertEquals(22, ai.getLife());
+    }
+
     private void playTurnWith(Game game, Player ai, String spell) {
         addCardToZone(spell, ai, ZoneType.Hand);
         fillLibrary(ai, 10);

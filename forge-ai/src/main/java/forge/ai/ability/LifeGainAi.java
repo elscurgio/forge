@@ -192,6 +192,29 @@ public class LifeGainAi extends SpellAbilityAi {
         // If the Target is gaining life, target self.
         // if the Target is modifying how much life is gained, this needs to be
         // handled better
+        if (sa.usesTargeting() && "You".equals(sa.getParam("Defined")) && !sa.canTarget(ai)) {
+            // the AI gains the life and the target only sets the amount (Honorable Scout): the opponent worth the most
+            Player best = null;
+            int bestAmount = -1;
+            for (Player opp : ai.getOpponents()) {
+                if (!sa.canTarget(opp)) {
+                    continue;
+                }
+                sa.resetTargets();
+                sa.getTargets().add(opp);
+                int amount = AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParam("LifeAmount"), sa);
+                if (amount > bestAmount) {
+                    bestAmount = amount;
+                    best = opp;
+                }
+            }
+            sa.resetTargets();
+            if (best == null) {
+                return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+            }
+            sa.getTargets().add(best);
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
         if (sa.usesTargeting()) {
             if (!target(ai, sa, mandatory)) {
                 return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
