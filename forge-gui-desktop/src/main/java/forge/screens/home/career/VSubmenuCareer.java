@@ -40,7 +40,6 @@ public enum VSubmenuCareer implements IVSubmenu<CSubmenuCareer> {
     private final FTextArea txtStatus = new FTextArea();
     private final FButton btnEnter = new FButton(localizer.getMessage("lblCareerEnter"));
     private final FButton btnPlay = new FButton(localizer.getMessage("lblCareerPlayMatch"));
-    private final FButton btnBooster = new FButton(localizer.getMessage("lblCareerOpenBooster"));
     private final FButton btnTrade = new FButton(localizer.getMessage("lblCareerTrade"));
     private final FButton btnDeck = new FButton(localizer.getMessage("lblCareerEditDeck"));
     private final FTextArea txtEvent = new FTextArea();
@@ -68,7 +67,7 @@ public enum VSubmenuCareer implements IVSubmenu<CSubmenuCareer> {
         // Three per row so the labels fit at Forge's smallest window width
         JPanel pnlActions = new JPanel(new MigLayout("insets 0, gap 1% 6px, wrap 3"));
         pnlActions.setOpaque(false);
-        for (FButton button : new FButton[] {btnEnter, btnPlay, btnBooster, btnTrade, btnDeck}) {
+        for (FButton button : new FButton[] {btnEnter, btnPlay, btnTrade, btnDeck}) {
             pnlActions.add(button, "w 32%!, h 30px!");
         }
 
@@ -91,7 +90,6 @@ public enum VSubmenuCareer implements IVSubmenu<CSubmenuCareer> {
     public FTextArea getTxtStatus() { return txtStatus; }
     public FButton getBtnEnter() { return btnEnter; }
     public FButton getBtnPlay() { return btnPlay; }
-    public FButton getBtnBooster() { return btnBooster; }
     public FButton getBtnTrade() { return btnTrade; }
     public FButton getBtnDeck() { return btnDeck; }
     public FTextArea getTxtEvent() { return txtEvent; }

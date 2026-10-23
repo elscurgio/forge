@@ -4,11 +4,9 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JPanel;
@@ -25,7 +23,6 @@ import forge.gamemodes.career.OpponentDeck;
 import forge.gui.SOverlayUtils;
 import forge.gui.framework.FScreen;
 import forge.gui.framework.ICDoc;
-import forge.item.PaperCard;
 import forge.screens.deckeditor.CDeckEditorUI;
 import forge.screens.deckeditor.controllers.CEditorCareer;
 import forge.screens.deckeditor.controllers.CEditorCareerTrade;
@@ -44,7 +41,6 @@ public enum CSubmenuCareer implements ICDoc {
 
     private static final int MIN_DECK = 60;
     private static final int MAX_SIDEBOARD = 15;
-    private static final List<String> RARITY_ORDER = Arrays.asList("M", "R", "U", "C", "S", "L", "null");
 
     private final VSubmenuCareer view = VSubmenuCareer.SINGLETON_INSTANCE;
     private final Localizer localizer = Localizer.getInstance();
@@ -62,7 +58,6 @@ public enum CSubmenuCareer implements ICDoc {
         view.getBtnDelete().addActionListener(e -> delete());
         view.getBtnEnter().addActionListener(e -> enter());
         view.getBtnPlay().addActionListener(e -> play());
-        view.getBtnBooster().addActionListener(e -> openBoosters());
         view.getBtnTrade().addActionListener(e -> trade());
         view.getBtnDeck().addActionListener(e -> editDeck());
     }
@@ -165,24 +160,26 @@ public enum CSubmenuCareer implements ICDoc {
         refresh();
     }
 
-    // Every tier is listed; those the rating cannot pay are greyed out with their entry
+    // Every tier is listed; those without an invitation are greyed out with the result that earns it
     private void enter() {
         if (!isDeckLegal()) {
             FOptionPane.showErrorDialog(localizer.getMessage("lblCareerDeckInvalid", MIN_DECK, MAX_SIDEBOARD));
             return;
         }
-        int rating = run.getData().getProgress().getRating();
+        List<CareerEventTier> tiers = run.getTiers();
         JPanel panel = new JPanel(new MigLayout("insets 0, gap 4, wrap 1"));
         panel.setOpaque(false);
         ButtonGroup group = new ButtonGroup();
         Map<FRadioButton, CareerEventTier> options = new LinkedHashMap<>();
-        for (CareerEventTier tier : run.getTiers()) {
-            boolean payable = run.canEnter(tier);
-            FRadioButton option = new FRadioButton(payable
-                    ? localizer.getMessage("lblCareerEventOption", tier.getName(), tier.getEntry())
-                    : localizer.getMessage("lblCareerEventLocked", tier.getName(), tier.getEntry(), rating));
-            option.setEnabled(payable);
-            option.setSelected(payable && group.getSelection() == null);
+        for (int i = 0; i < tiers.size(); i++) {
+            CareerEventTier tier = tiers.get(i);
+            boolean invited = run.canEnter(tier);
+            CareerEventTier previous = i == 0 ? null : tiers.get(i - 1);
+            FRadioButton option = new FRadioButton(invited || previous == null
+                    ? localizer.getMessage("lblCareerEventOption", tier.getName())
+                    : localizer.getMessage("lblCareerEventLocked", tier.getName(), previous.getQualifyWins(), previous.getName()));
+            option.setEnabled(invited);
+            option.setSelected(invited && group.getSelection() == null);
             group.add(option);
             options.put(option, tier);
             panel.add(option);
@@ -208,27 +205,42 @@ public enum CSubmenuCareer implements ICDoc {
             return;
         }
         int eventsBefore = run.getData().getHistory().size();
+        int invitationBefore = run.getData().getProgress().getHighestInvitation();
         SwingUtilities.invokeLater(() -> {
             SOverlayUtils.startGameOverlay();
             SOverlayUtils.showOverlay();
         });
-        session.playMatch(run, () -> SwingUtilities.invokeLater(() -> afterMatch(eventsBefore)));
+        session.playMatch(run, () -> SwingUtilities.invokeLater(() -> afterMatch(eventsBefore, invitationBefore)));
         SwingUtilities.invokeLater(SOverlayUtils::hideOverlay);
     }
 
-    private void afterMatch(int eventsBefore) {
+    private void afterMatch(int eventsBefore, int invitationBefore) {
+        // The rare earned by a win comes first, then what the event paid if it is over
+        chooseRares();
         List<CareerData.EventRecord> history = run.getData().getHistory();
         if (history.size() > eventsBefore) {
             CareerData.EventRecord last = history.get(history.size() - 1);
-            CareerEventTier.Payout payout = tier(last.getTierName()).getPayout(last.getSwissWins());
             String message = localizer.getMessage("lblCareerEventFinished", last.getSwissWins(), last.getSwissLosses(),
-                    payout.getBoosters(), payout.getRating());
+                    last.getSwissWins() + 1);
+            int invitation = run.getData().getProgress().getHighestInvitation();
+            if (invitation > invitationBefore) {
+                message += "\n" + localizer.getMessage("lblCareerInvited", run.getTiers().get(invitation).getName());
+            }
             if (last.isChampion()) {
-                message = localizer.getMessage("lblCareerChampionTitle") + "\n" + message;
+                message = localizer.getMessage("lblCareerChampionTitle", last.getTierName()) + "\n" + message;
             }
             FOptionPane.showMessageDialog(message, last.getTierName());
         }
         refresh();
+    }
+
+    // A rare offered after a win is taken before anything else; it is saved, so a reload offers it again
+    private void chooseRares() {
+        if (run == null || run.getData().getRareChoice().isEmpty()) {
+            return;
+        }
+        run.chooseRare(CareerRareChoiceDialog.choose(session, run.getData().getRareChoice()));
+        save();
     }
 
     private boolean isDeckLegal() {
@@ -242,28 +254,6 @@ public enum CSubmenuCareer implements ICDoc {
         return main >= MIN_DECK && side <= MAX_SIDEBOARD;
     }
 
-    private void openBoosters() {
-        int reserve = run.getData().getProgress().getUnopenedBoosters();
-        Map<String, Integer> split = CareerBoosterDialog.chooseSplit(session.getEditions().getSetCodes(), reserve,
-                new Random());
-        if (split == null) {
-            return;
-        }
-        List<String> opened = run.openBoosters(split);
-        save();
-        refresh();
-        List<PaperCard> cards = new ArrayList<>();
-        for (String card : opened) {
-            PaperCard paper = session.toPaperCard(card);
-            if (paper != null) {
-                cards.add(paper);
-            }
-        }
-        cards.sort(Comparator.<PaperCard>comparingInt(card -> RARITY_ORDER.indexOf(
-                String.valueOf(session.getEditions().getRarity(card.getName())))).thenComparing(PaperCard::getName));
-        CareerBoosterDialog.showOpened(localizer.getMessage("lblCareerBoostersOpened", count(split)), cards);
-    }
-
     private void trade() {
         Singletons.getControl().setCurrentScreen(FScreen.CAREER_TRADE);
         CDeckEditorUI.SINGLETON_INSTANCE.setEditorController(new CEditorCareerTrade(run, session, this::refresh,
@@ -274,14 +264,6 @@ public enum CSubmenuCareer implements ICDoc {
         Singletons.getControl().setCurrentScreen(FScreen.DECK_EDITOR_CAREER);
         CDeckEditorUI.SINGLETON_INSTANCE.setEditorController(new CEditorCareer(run, session, this::refresh,
                 CDeckEditorUI.SINGLETON_INSTANCE.getCDetailPicture()));
-    }
-
-    private static int count(Map<String, Integer> split) {
-        int total = 0;
-        for (int boosters : split.values()) {
-            total += boosters;
-        }
-        return total;
     }
 
     private void save() {
@@ -297,23 +279,14 @@ public enum CSubmenuCareer implements ICDoc {
         return options.isEmpty() ? null : options.get(0);
     }
 
-    private CareerEventTier tier(String name) {
-        for (CareerEventTier tier : session.getTiers()) {
-            if (tier.getName().equals(name)) {
-                return tier;
-            }
-        }
-        throw new IllegalArgumentException(name);
-    }
-
     private void refresh() {
+        chooseRares();
         boolean loaded = run != null;
         CareerData data = loaded ? run.getData() : null;
         boolean inEvent = loaded && data.getCurrentEvent() != null;
 
         view.getBtnEnter().setEnabled(loaded && !inEvent && !data.getProgress().isChampion());
         view.getBtnPlay().setEnabled(inEvent);
-        view.getBtnBooster().setEnabled(loaded && data.getProgress().getUnopenedBoosters() > 0);
         // The binder belongs between events: it is refilled when each one ends
         view.getBtnTrade().setEnabled(loaded && !inEvent);
         view.getBtnDeck().setEnabled(loaded);
@@ -339,8 +312,9 @@ public enum CSubmenuCareer implements ICDoc {
         StringBuilder text = new StringBuilder();
         text.append(localizer.getMessage("lblCareerBloc", data.getBlocName())).append('\n');
         text.append(localizer.getMessage("lblCareerStarter", data.getStarterDeck())).append('\n');
-        text.append(localizer.getMessage("lblCareerRating", data.getProgress().getRating())).append('\n');
-        text.append(localizer.getMessage("lblCareerBoosters", data.getProgress().getUnopenedBoosters())).append('\n');
+        text.append(localizer.getMessage("lblCareerInvitation",
+                run.getTiers().get(data.getProgress().getHighestInvitation()).getName())).append('\n');
+        text.append(localizer.getMessage("lblCareerJokers", data.getProgress().getJokers())).append('\n');
         text.append(localizer.getMessage("lblCareerEvents", data.getProgress().getEventsPlayed())).append('\n');
         text.append(localizer.getMessage("lblCareerDeckCount", main, side));
         if (data.getProgress().isChampion()) {

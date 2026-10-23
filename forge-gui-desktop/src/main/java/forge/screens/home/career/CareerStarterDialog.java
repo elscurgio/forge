@@ -14,6 +14,8 @@ import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 
+import forge.StaticData;
+import forge.card.CardEdition;
 import forge.card.ColorSet;
 import forge.gamemodes.career.CareerSession;
 import forge.gamemodes.career.OpponentDeck;
@@ -65,6 +67,11 @@ final class CareerStarterDialog {
         return choice == 0 ? list.getSelectedValue() : null;
     }
 
+    private static String editionName(String code) {
+        CardEdition edition = StaticData.instance().getEditions().get(code);
+        return edition == null ? code : edition.getName() + " (" + code + ")";
+    }
+
     private static List<PaperCard> featured(CareerSession session, OpponentDeck deck) {
         List<PaperCard> cards = new ArrayList<>();
         for (String card : session.getFeaturedCards(deck, FEATURED)) {
@@ -98,7 +105,7 @@ final class CareerStarterDialog {
         public Component getListCellRendererComponent(JList<? extends OpponentDeck> source, OpponentDeck deck,
                 int index, boolean isSelected, boolean cellHasFocus) {
             name.setText(deck.getName());
-            set.setText(deck.getSetCode() == null ? "" : CareerBoosterDialog.setName(deck.getSetCode()));
+            set.setText(deck.getSetCode() == null ? "" : editionName(deck.getSetCode()));
             colors = session.getColors(deck);
             setOpaque(true);
             setBackground(isSelected ? source.getSelectionBackground() : source.getBackground());

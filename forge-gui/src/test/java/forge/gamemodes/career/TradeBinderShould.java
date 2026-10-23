@@ -4,6 +4,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -11,8 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * The trade binder offered between events: bloc cards with rares over-represented, traded one for one at the same
- * rarity.
+ * The trade binder offered between events: 30 rares the collection lacks, each playset bought for one joker.
  */
 public class TradeBinderShould {
     private CareerEditions invasion;
@@ -22,27 +22,26 @@ public class TradeBinderShould {
         invasion = CareerEditions.forBloc(Paths.get("res"), "Invasion Block");
     }
 
-    private static Map<String, Integer> collection(Object... nameThenCount) {
-        Map<String, Integer> cards = new HashMap<>();
-        for (int i = 0; i < nameThenCount.length; i += 2) {
-            cards.put((String) nameThenCount[i], (Integer) nameThenCount[i + 1]);
+    private static CareerProgress withJokers(int jokers) {
+        CareerProgress progress = new CareerProgress();
+        if (jokers > 0) {
+            progress.finish(CareerEventTier.parse(Arrays.asList("Solo|8|3|1|false|precons|-")).get(0),
+                    CareerEventTier.parse(Arrays.asList("Solo|8|3|1|false|precons|-")), jokers - 1);
         }
-        return cards;
+        return progress;
     }
 
     @Test
-    public void offerAThirdOfItsCardsAtEachRarity() {
-        TradeBinder binder = TradeBinder.fill(invasion, collection(), 1);
+    public void offerThirtyDifferentRares() {
+        TradeBinder binder = TradeBinder.fill(invasion, new HashMap<>(), 1);
 
-        assertThat(binder.getCards()).hasSize(30).doesNotHaveDuplicates();
-        assertThat(binder.getCards()).filteredOn(card -> invasion.getRarity(card).equals("R")).hasSize(10);
-        assertThat(binder.getCards()).filteredOn(card -> invasion.getRarity(card).equals("U")).hasSize(10);
-        assertThat(binder.getCards()).filteredOn(card -> invasion.getRarity(card).equals("C")).hasSize(10);
+        assertThat(binder.getCards()).hasSize(TradeBinder.SIZE).doesNotHaveDuplicates();
+        assertThat(binder.getCards()).allMatch(card -> "R".equals(invasion.getRarity(card)) || "M".equals(invasion.getRarity(card)));
     }
 
     @Test
-    public void neverOfferABasicLandOrACardAlreadyOwnedFourTimes() {
-        Map<String, Integer> owned = collection();
+    public void neverOfferARareAlreadyOwned() {
+        Map<String, Integer> owned = new HashMap<>();
         for (String card : invasion.getCardNames()) {
             if ("R".equals(invasion.getRarity(card)) && !card.equals("Pernicious Deed")) {
                 owned.put(card, 4);
@@ -51,48 +50,45 @@ public class TradeBinderShould {
 
         TradeBinder binder = TradeBinder.fill(invasion, owned, 2);
 
-        assertThat(binder.getCards()).noneMatch(card -> "L".equals(invasion.getRarity(card)));
-        assertThat(binder.getCards()).filteredOn(card -> invasion.getRarity(card).equals("R")).containsExactly("Pernicious Deed");
+        assertThat(binder.getCards()).containsExactly("Pernicious Deed");
     }
 
     @Test
     public void fillTheSameBinderFromTheSameSeed() {
-        assertThat(TradeBinder.fill(invasion, collection(), 3).getCards())
-                .isEqualTo(TradeBinder.fill(invasion, collection(), 3).getCards());
+        assertThat(TradeBinder.fill(invasion, new HashMap<>(), 3).getCards())
+                .isEqualTo(TradeBinder.fill(invasion, new HashMap<>(), 3).getCards());
     }
 
     @Test
-    public void tradeOneCardForOneOfTheSameRarity() {
-        TradeBinder binder = TradeBinder.fill(invasion, collection(), 4);
-        String rare = binder.getCards().stream().filter(card -> invasion.getRarity(card).equals("R")).findFirst().get();
-        Map<String, Integer> owned = collection("Pernicious Deed", 1);
-        if (rare.equals("Pernicious Deed")) {
-            owned = collection("Spiritmonger", 1);
-        }
-        String given = owned.keySet().iterator().next();
+    public void sellAPlaysetForOneJoker() {
+        TradeBinder binder = TradeBinder.fill(invasion, new HashMap<>(), 4);
+        String rare = binder.getCards().get(0);
+        Map<String, Integer> owned = new HashMap<>();
+        CareerProgress progress = withJokers(2);
 
-        binder.trade(given, rare, owned);
+        binder.buy(rare, owned, progress);
 
-        assertThat(owned).doesNotContainKey(given).containsEntry(rare, 1);
-        assertThat(binder.getCards()).doesNotContain(rare).hasSize(29);
+        assertThat(owned).containsEntry(rare, 4);
+        assertThat(progress.getJokers()).isEqualTo(1);
+        assertThat(binder.getCards()).doesNotContain(rare).hasSize(TradeBinder.SIZE - 1);
     }
 
     @Test
-    public void refuseATradeAcrossRarities() {
-        TradeBinder binder = TradeBinder.fill(invasion, collection(), 5);
-        String rare = binder.getCards().stream().filter(card -> invasion.getRarity(card).equals("R")).findFirst().get();
+    public void refuseToSellWithoutAJoker() {
+        TradeBinder binder = TradeBinder.fill(invasion, new HashMap<>(), 5);
+        String rare = binder.getCards().get(0);
+        Map<String, Integer> owned = new HashMap<>();
 
-        assertThatThrownBy(() -> binder.trade("Harrow", rare, collection("Harrow", 2)))
-                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> binder.buy(rare, owned, withJokers(0))).isInstanceOf(IllegalStateException.class);
+        assertThat(owned).isEmpty();
+        assertThat(binder.getCards()).contains(rare);
     }
 
     @Test
-    public void refuseToGiveACardThatIsNotOwned() {
-        TradeBinder binder = TradeBinder.fill(invasion, collection(), 6);
-        String common = binder.getCards().stream().filter(card -> invasion.getRarity(card).equals("C")).findFirst().get();
-        String otherCommon = common.equals("Harrow") ? "Recoil" : "Harrow";
+    public void refuseACardThatIsNotInTheBinder() {
+        TradeBinder binder = TradeBinder.fill(invasion, new HashMap<>(), 6);
 
-        assertThatThrownBy(() -> binder.trade(otherCommon, common, collection()))
+        assertThatThrownBy(() -> binder.buy("Harrow", new HashMap<>(), withJokers(1)))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

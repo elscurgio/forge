@@ -9,8 +9,9 @@ import java.util.Random;
 
 /**
  * The decks a tier draws its field from. {@link #PRECONS} reads the bloc's precons from res/quest/precons; any other
- * source is a folder of historical lists under res/career/&lt;bloc&gt;/opponents. Cards are put on bloc printings as
- * they are read, so the shared Quest precons stay untouched.
+ * source is a folder of historical lists under res/career/&lt;bloc&gt;/opponents, optionally kept to the places those
+ * decks finished in: {@code tournament:5-} is every deck placed 5th or lower, {@code tournament:1-8} the top 8s.
+ * Cards are put on bloc printings as they are read, so the shared Quest precons stay untouched.
  */
 public final class OpponentPool {
     public static final String PRECONS = "precons";
@@ -31,15 +32,40 @@ public final class OpponentPool {
                 }
             }
         } else {
-            Path dir = editions.getDataDir(resDir).resolve("opponents").resolve(source);
+            Path dir = editions.getDataDir(resDir).resolve("opponents").resolve(folderOf(source));
+            int[] places = placesOf(source);
             for (Path file : CareerEditions.list(dir, "*.dck")) {
-                decks.add(DeckFile.read(file).toOpponent(file, editions));
+                OpponentDeck deck = DeckFile.read(file).toOpponent(file, editions);
+                if (deck.getPlace() >= places[0] && deck.getPlace() <= places[1]) {
+                    decks.add(deck);
+                }
             }
         }
         if (decks.isEmpty()) {
             throw new IllegalArgumentException("No " + source + " decks for " + editions.getBlocName());
         }
         return new OpponentPool(decks);
+    }
+
+    /** The folder under the bloc's opponents that a historical source reads. */
+    public static String folderOf(String source) {
+        int colon = source.indexOf(':');
+        return colon < 0 ? source : source.substring(0, colon);
+    }
+
+    // The places kept, both ends included; a missing end is open
+    private static int[] placesOf(String source) {
+        int colon = source.indexOf(':');
+        if (colon < 0) {
+            return new int[] {Integer.MIN_VALUE, Integer.MAX_VALUE};
+        }
+        String[] range = source.substring(colon + 1).split("-", -1);
+        if (range.length != 2) {
+            throw new IllegalArgumentException("Places must read min-max: " + source);
+        }
+        return new int[] {
+                range[0].trim().isEmpty() ? Integer.MIN_VALUE : Integer.parseInt(range[0].trim()),
+                range[1].trim().isEmpty() ? Integer.MAX_VALUE : Integer.parseInt(range[1].trim())};
     }
 
     public List<OpponentDeck> getDecks() { return decks; }

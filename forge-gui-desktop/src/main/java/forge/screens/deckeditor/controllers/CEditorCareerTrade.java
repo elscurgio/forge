@@ -1,6 +1,5 @@
 package forge.screens.deckeditor.controllers;
 
-import java.util.Map;
 import java.util.Map.Entry;
 
 import forge.deck.CardPool;
@@ -23,9 +22,8 @@ import forge.toolbox.FOptionPane;
 import forge.util.Localizer;
 
 /**
- * The career's trade binder in Forge's card screens: the binder on the left, the owned cards the deck does not use on
- * the right, both with pictures. Selecting a binder card narrows the right side to its rarity; trading gives the card
- * selected on the right for the one selected on the left.
+ * The career's trade binder in Forge's card screens: the binder's rares on the left, the collection on the right, both
+ * with pictures. Adding a binder rare spends one joker on its playset.
  *
  * <br><br><i>(C at beginning of class name denotes a control class.)</i>
  */
@@ -56,12 +54,6 @@ public final class CEditorCareerTrade extends ACEditorBase<PaperCard, DeckBase> 
         deckManager.setAlwaysNonUnique(true);
         setCatalogManager(catalogManager);
         setDeckManager(deckManager);
-
-        catalogManager.addSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                showGivable(catalogManager.getSelectedItem());
-            }
-        });
     }
 
     @Override
@@ -69,23 +61,17 @@ public final class CEditorCareerTrade extends ACEditorBase<PaperCard, DeckBase> 
         return CardLimit.None;
     }
 
-    /** Trades the selected binder card for the card selected on the right, if it is of the same rarity. */
+    /** Buys the playset of the selected binder rare for one joker. */
     @Override
     protected void onAddItems(Iterable<Entry<PaperCard, Integer>> items, boolean toAlternate) {
         if (toAlternate || !items.iterator().hasNext()) {
             return;
         }
-        PaperCard received = items.iterator().next().getKey();
-        PaperCard given = getDeckManager().getSelectedItem();
-        String rarity = session.getEditions().getRarity(received.getName());
-        if (given == null || !rarity.equals(session.getEditions().getRarity(given.getName()))) {
-            showGivable(received);
-            FOptionPane.showMessageDialog(getDeckManager().getPool().isEmpty()
-                    ? localizer.getMessage("lblCareerNothingToGive")
-                    : localizer.getMessage("lblCareerChooseGiven", received.getName()));
+        if (run.getData().getProgress().getJokers() == 0) {
+            FOptionPane.showMessageDialog(localizer.getMessage("lblCareerNoJoker"));
             return;
         }
-        run.trade(given.getName(), received.getName());
+        run.buy(items.iterator().next().getKey().getName());
         CareerSession.save(run.getData());
         resetTables();
     }
@@ -109,28 +95,12 @@ public final class CEditorCareerTrade extends ACEditorBase<PaperCard, DeckBase> 
         for (String card : run.getBinder().getCards()) {
             PaperCard paper = session.toPaperCard(card);
             if (paper != null) {
-                binder.add(paper);
+                binder.add(paper, CareerRun.PLAYSET);
             }
         }
         getCatalogManager().setPool(binder);
-        showGivable(getCatalogManager().getSelectedItem());
-    }
-
-    // The owned copies the deck does not use, of the binder card's rarity when one is selected
-    private void showGivable(PaperCard received) {
-        String rarity = received == null ? null : session.getEditions().getRarity(received.getName());
-        CardPool givable = new CardPool();
-        for (Map.Entry<String, Integer> owned : run.getData().getCollection().entrySet()) {
-            String card = owned.getKey();
-            int spare = owned.getValue() - run.countInDeck(card);
-            if (spare > 0 && (rarity == null || rarity.equals(session.getEditions().getRarity(card)))) {
-                PaperCard paper = session.toPaperCard(card);
-                if (paper != null) {
-                    givable.add(paper, spare);
-                }
-            }
-        }
-        getDeckManager().setPool(givable);
+        getCatalogManager().setCaption(localizer.getMessage("lblCareerBinderJokers", run.getData().getProgress().getJokers()));
+        getDeckManager().setPool(session.toCardPool(run.getData().getCollection()));
     }
 
     @Override

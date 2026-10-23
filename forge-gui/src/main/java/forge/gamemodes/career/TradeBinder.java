@@ -7,78 +7,58 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * The cards offered for trade between two events, refilled after each one. A third of the binder is rares (mythics
- * share their slot), so it is where the fourth copy of a key rare comes from. A trade is one card for one card of the
- * same rarity.
+ * The rares offered for jokers between two events, refilled after each one: up to 30 different rares (mythics
+ * included) the collection does not hold yet. One joker buys the playset of one of them.
  */
 public final class TradeBinder {
-    private static final int PER_RARITY = 10;
-    private static final int MAX_COPIES = 4;
+    public static final int SIZE = 30;
 
-    private final CareerEditions editions;
     private final List<String> cards;
 
-    private TradeBinder(CareerEditions editions, List<String> cards) {
-        this.editions = editions;
+    private TradeBinder(List<String> cards) {
         this.cards = cards;
     }
 
     /**
-     * Fills a binder from the bloc, leaving out basic lands, banned cards and cards the collection already holds four
-     * of.
+     * Fills a binder with rares the collection does not hold, leaving out banned cards.
      *
      * @param collection card name to copies owned
      */
     public static TradeBinder fill(CareerEditions editions, Map<String, Integer> collection, long seed) {
-        List<String> names = new ArrayList<>(editions.getCardNames());
-        // The name set has no order of its own, so sort before shuffling to keep the seed meaningful
-        Collections.sort(names);
-        Collections.shuffle(names, new Random(seed));
-
-        List<String> rares = new ArrayList<>(), uncommons = new ArrayList<>(), commons = new ArrayList<>();
-        for (String name : names) {
-            if (editions.isBanned(name) || collection.getOrDefault(name, 0) >= MAX_COPIES) {
-                continue;
-            }
-            String rarity = editions.getRarity(name);
-            List<String> slot = "R".equals(rarity) || "M".equals(rarity) ? rares
-                    : "U".equals(rarity) ? uncommons : "C".equals(rarity) ? commons : null;
-            if (slot != null && slot.size() < PER_RARITY) {
-                slot.add(name);
-            }
-        }
-        List<String> cards = new ArrayList<>();
-        cards.addAll(rares);
-        cards.addAll(uncommons);
-        cards.addAll(commons);
-        return new TradeBinder(editions, cards);
+        List<String> rares = unownedRares(editions, collection);
+        Collections.shuffle(rares, new Random(seed));
+        return new TradeBinder(new ArrayList<>(rares.subList(0, Math.min(SIZE, rares.size()))));
     }
 
-    /** A binder over a saved card list; trades remove cards from that list. */
-    public static TradeBinder restore(CareerEditions editions, List<String> cards) {
-        return new TradeBinder(editions, cards);
+    /** A binder over a saved card list; purchases remove cards from that list. */
+    public static TradeBinder restore(List<String> cards) {
+        return new TradeBinder(cards);
+    }
+
+    /** The bloc's rares and mythics, not banned, of which the collection holds no copy, sorted by name. */
+    public static List<String> unownedRares(CareerEditions editions, Map<String, Integer> collection) {
+        List<String> rares = new ArrayList<>();
+        for (String name : editions.getCardNames()) {
+            String rarity = editions.getRarity(name);
+            if (("R".equals(rarity) || "M".equals(rarity)) && !editions.isBanned(name)
+                    && collection.getOrDefault(name, 0) == 0) {
+                rares.add(name);
+            }
+        }
+        // The name set has no order of its own, so sort before any seeded shuffle
+        Collections.sort(rares);
+        return rares;
     }
 
     public List<String> getCards() { return Collections.unmodifiableList(cards); }
 
-    /** Gives one owned card for one binder card of the same rarity; the collection is updated in place. */
-    public void trade(String given, String received, Map<String, Integer> collection) {
+    /** Spends one joker on the playset of a binder card; the collection and the progress are updated in place. */
+    public void buy(String received, Map<String, Integer> collection, CareerProgress progress) {
         if (!cards.contains(received)) {
             throw new IllegalArgumentException(received + " is not in the binder");
         }
-        if (collection.getOrDefault(given, 0) < 1) {
-            throw new IllegalArgumentException(given + " is not in the collection");
-        }
-        String givenRarity = editions.getRarity(given);
-        if (givenRarity == null || !givenRarity.equals(editions.getRarity(received))) {
-            throw new IllegalArgumentException(given + " and " + received + " are not the same rarity");
-        }
-        if (collection.getOrDefault(received, 0) >= MAX_COPIES) {
-            throw new IllegalArgumentException(received + " is already owned " + MAX_COPIES + " times");
-        }
+        progress.spendJoker();
         cards.remove(received);
-        collection.merge(given, -1, Integer::sum);
-        collection.remove(given, 0);
-        collection.merge(received, 1, Integer::sum);
+        collection.put(received, CareerRun.PLAYSET);
     }
 }

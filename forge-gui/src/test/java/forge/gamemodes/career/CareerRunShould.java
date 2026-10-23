@@ -9,17 +9,15 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * A career from start to title on the shipped Invasion data: entering events, reporting the human's matches, opening
- * boosters and trading, with no game engine and no screen involved.
+ * A career from start to title on the shipped Invasion data: entering events, reporting the human's matches, taking
+ * rares and spending jokers, with no game engine and no screen involved.
  */
 public class CareerRunShould {
     private CareerEditions invasion;
@@ -40,47 +38,156 @@ public class CareerRunShould {
     }
 
     private CareerRun newRun(long seed) {
-        return new CareerRun(CareerRun.newCareer("Test", invasion, domain, seed), invasion, tiers, pools, card -> true);
+        return new CareerRun(CareerRun.newCareer("Test", invasion, domain, seed), invasion, tiers, pools);
     }
 
     private CareerEventTier tier(String name) {
         return tiers.stream().filter(t -> t.getName().equals(name)).findFirst().get();
     }
 
-    @Test
-    public void startWithTheStarterDeckAsCollectionAndNoRating() {
-        CareerRun run = newRun(1);
+    // Plays the human's matches with these results, taking the first rare offered after each win
+    private static void play(CareerRun run, boolean... results) {
+        for (boolean won : results) {
+            run.startMatch();
+            run.reportMatch(won);
+            if (!run.getData().getRareChoice().isEmpty()) {
+                run.chooseRare(run.getData().getRareChoice().get(0));
+            }
+        }
+    }
 
-        assertThat(run.getData().getCollection().get("Harrow")).isEqualTo(3);
-        assertThat(run.getData().getDeckMain()).isEqualTo(domain.getMain());
-        assertThat(run.getData().getProgress().getRating()).isZero();
-        assertThat(run.getEnterableTiers()).extracting(CareerEventTier::getName).containsExactly("FNM");
-        assertThat(run.getBinder().getCards()).hasSize(30);
+    private void inviteToTheProTour(CareerRun run) {
+        run.getData().getProgress().finish(tier("FNM"), tiers, 3);
+        run.getData().getProgress().finish(tier("PTQ"), tiers, 4);
     }
 
     @Test
-    public void payAFinishedEventAndRefillTheBinder() {
+    public void startWithEveryCommonAndUncommonAsPlaysets() {
+        CareerRun run = newRun(1);
+        Map<String, Integer> collection = run.getData().getCollection();
+
+        for (String card : invasion.getCardNames()) {
+            String rarity = invasion.getRarity(card);
+            if (("C".equals(rarity) || "U".equals(rarity)) && !invasion.isBanned(card)) {
+                assertThat(collection.get(card)).as(card).isEqualTo(4);
+            }
+        }
+        assertThat(collection.get("Harrow")).isEqualTo(4);
+        assertThat(collection.values()).allMatch(copies -> copies == 4);
+        assertThat(run.getData().getDeckMain()).isEqualTo(domain.getMain());
+        assertThat(run.getData().getProgress().getJokers()).isZero();
+        assertThat(run.getEnterableTiers()).extracting(CareerEventTier::getName).containsExactly("FNM");
+    }
+
+    @Test
+    public void ownTheStarterRaresAsPlaysets() {
         CareerRun run = newRun(2);
+
+        for (String line : domain.getMain()) {
+            String card = CareerRun.cardName(line);
+            if (!"L".equals(invasion.getRarity(card))) {
+                assertThat(run.getData().getCollection().get(card)).as(card).isEqualTo(4);
+            }
+        }
+    }
+
+    @Test
+    public void offerThreeUnownedRaresAfterAWin() {
+        CareerRun run = newRun(3);
+        run.enter(tier("FNM"));
+
+        run.startMatch();
+        run.reportMatch(true);
+
+        List<String> offered = run.getData().getRareChoice();
+        assertThat(offered).hasSize(3).doesNotHaveDuplicates();
+        for (String rare : offered) {
+            assertThat(invasion.getRarity(rare)).isIn("R", "M");
+            assertThat(run.getData().getCollection()).doesNotContainKey(rare);
+        }
+    }
+
+    @Test
+    public void offerNothingAfterALoss() {
+        CareerRun run = newRun(4);
+        run.enter(tier("FNM"));
+
+        run.startMatch();
+        run.reportMatch(false);
+
+        assertThat(run.getData().getRareChoice()).isEmpty();
+    }
+
+    @Test
+    public void addThePlaysetOfTheChosenRare() {
+        CareerRun run = newRun(5);
+        run.enter(tier("FNM"));
+        run.startMatch();
+        run.reportMatch(true);
+        String chosen = run.getData().getRareChoice().get(1);
+
+        run.chooseRare(chosen);
+
+        assertThat(run.getData().getCollection().get(chosen)).isEqualTo(4);
+        assertThat(run.getData().getRareChoice()).isEmpty();
+    }
+
+    @Test
+    public void waitForTheRareChoiceBeforeTheNextMatch() {
+        CareerRun run = newRun(6);
+        run.enter(tier("FNM"));
+        run.startMatch();
+        run.reportMatch(true);
+
+        assertThatThrownBy(run::startMatch).isInstanceOf(IllegalStateException.class);
+        assertThatThrownBy(() -> run.chooseRare("Grizzly Bears")).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    public void payJokersInviteAndRefillTheBinderAtTheEnd() {
+        CareerRun run = newRun(7);
         List<String> binderBefore = new ArrayList<>(run.getBinder().getCards());
 
         run.enter(tier("FNM"));
-        assertThat(run.getCurrentOpponent()).isNotNull();
-        for (int round = 0; round < 3; round++) {
-            run.startMatch();
-            run.reportMatch(true);
-        }
+        play(run, true, true, false);
 
         assertThat(run.getData().getCurrentEvent()).isNull();
-        assertThat(run.getData().getProgress().getRating()).isEqualTo(4);
-        assertThat(run.getData().getProgress().getUnopenedBoosters()).isEqualTo(8);
+        assertThat(run.getData().getProgress().getJokers()).isEqualTo(3);
+        assertThat(run.canEnter(tier("PTQ"))).isTrue();
+        assertThat(run.canEnter(tier("Pro Tour"))).isFalse();
         assertThat(run.getData().getHistory()).hasSize(1);
-        assertThat(run.getData().getHistory().get(0).getSwissWins()).isEqualTo(3);
         assertThat(run.getBinder().getCards()).isNotEqualTo(binderBefore);
     }
 
     @Test
+    public void fillTheBinderWithThirtyUnownedRares() {
+        CareerRun run = newRun(8);
+
+        assertThat(run.getBinder().getCards()).hasSize(30).doesNotHaveDuplicates();
+        for (String rare : run.getBinder().getCards()) {
+            assertThat(invasion.getRarity(rare)).isIn("R", "M");
+            assertThat(run.getData().getCollection()).doesNotContainKey(rare);
+        }
+    }
+
+    @Test
+    public void buyABinderRareForAJoker() {
+        CareerRun run = newRun(9);
+        run.getData().getProgress().finish(tier("FNM"), tiers, 0);
+        String rare = run.getBinder().getCards().get(0);
+
+        run.buy(rare);
+
+        assertThat(run.getData().getCollection().get(rare)).isEqualTo(4);
+        assertThat(run.getData().getProgress().getJokers()).isZero();
+        assertThat(run.getBinder().getCards()).doesNotContain(rare);
+        String next = run.getBinder().getCards().get(0);
+        assertThatThrownBy(() -> run.buy(next)).isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
     public void refuseASecondEventWhileOneIsUnderWay() {
-        CareerRun run = newRun(3);
+        CareerRun run = newRun(10);
         run.enter(tier("FNM"));
 
         assertThatThrownBy(() -> run.enter(tier("FNM"))).isInstanceOf(IllegalStateException.class);
@@ -88,7 +195,7 @@ public class CareerRunShould {
 
     @Test
     public void countAMatchLeftUnfinishedAsALoss() {
-        CareerRun run = newRun(4);
+        CareerRun run = newRun(11);
         run.enter(tier("FNM"));
         run.startMatch();
 
@@ -100,7 +207,7 @@ public class CareerRunShould {
 
     @Test
     public void leaveAnEventWithNoMatchStartedAlone() {
-        CareerRun run = newRun(5);
+        CareerRun run = newRun(12);
         run.enter(tier("FNM"));
 
         run.resolveAbandonedMatch();
@@ -109,112 +216,13 @@ public class CareerRunShould {
     }
 
     @Test
-    public void openABoosterIntoTheCollection() {
-        CareerRun run = newRun(6);
-        run.getData().getProgress().award(new CareerEventTier.Payout(1, 0));
-
-        List<String> booster = run.openBooster("APC");
-
-        assertThat(booster).hasSize(15);
-        assertThat(run.getData().getProgress().getUnopenedBoosters()).isZero();
-        for (String card : booster) {
-            assertThat(run.getData().getCollection().get(card)).isPositive();
-        }
-    }
-
-    @Test
-    public void openSeveralBoostersSplitAmongTheSets() {
-        CareerRun run = newRun(12);
-        run.getData().getProgress().award(new CareerEventTier.Payout(8, 0));
-        Map<String, Integer> split = new LinkedHashMap<>();
-        split.put("INV", 3);
-        split.put("APC", 2);
-
-        List<String> cards = run.openBoosters(split);
-
-        assertThat(cards).hasSize(5 * 15);
-        assertThat(run.getData().getProgress().getUnopenedBoosters()).isEqualTo(3);
-        assertThat(cards).noneMatch(card -> "L".equals(invasion.getRarity(card)));
-        for (String card : cards) {
-            assertThat(run.getData().getCollection().get(card)).isLessThanOrEqualTo(4);
-        }
-    }
-
-    @Test
-    public void refuseToOpenMoreBoostersThanTheReserveHolds() {
+    public void crownTheHumanWhoWinsTheProTour() {
         CareerRun run = newRun(13);
-        run.getData().getProgress().award(new CareerEventTier.Payout(2, 0));
-        Map<String, Integer> split = new LinkedHashMap<>();
-        split.put("INV", 3);
+        inviteToTheProTour(run);
 
-        assertThatThrownBy(() -> run.openBoosters(split)).isInstanceOf(IllegalStateException.class);
-        assertThat(run.getData().getProgress().getUnopenedBoosters()).isEqualTo(2);
-    }
-
-    @Test
-    public void splitBoostersRandomlyAcrossEverySet() {
-        Map<String, Integer> split = CareerRun.randomSplit(invasion.getSetCodes(), 8, new Random(14));
-
-        assertThat(split.keySet()).containsExactlyElementsOf(invasion.getSetCodes());
-        assertThat(split.values().stream().mapToInt(Integer::intValue).sum()).isEqualTo(8);
-    }
-
-    @Test
-    public void listEveryTierButOnlyLetTheRatingPayTheEntry() {
-        CareerRun run = newRun(15);
-        run.getData().getProgress().award(new CareerEventTier.Payout(0, 4));
-
-        assertThat(run.getTiers()).extracting(CareerEventTier::getName)
-                .containsExactly("FNM", "PTQ", "Pro Tour", "Worlds");
-        assertThat(run.canEnter(tier("FNM"))).isTrue();
-        assertThat(run.canEnter(tier("PTQ"))).isFalse();
-        run.enter(tier("FNM"));
-        assertThat(run.canEnter(tier("FNM"))).isFalse();
-    }
-
-    @Test
-    public void keepBoostersToTheStarterColorsUntilTheFirstPtq() {
-        CareerRun run = new CareerRun(CareerRun.newCareer("Test", invasion, domain, 7), invasion, tiers, pools,
-                card -> card.startsWith("S"));
-        run.getData().getProgress().award(new CareerEventTier.Payout(2, 6));
-
-        assertThat(run.openBooster("INV")).allMatch(card -> card.startsWith("S"));
-        run.enter(tier("PTQ"));
-        assertThat(run.openBooster("INV")).anyMatch(card -> !card.startsWith("S"));
-    }
-
-    @Test
-    public void refuseToTradeAwayACopyTheDeckStillUses() {
-        CareerRun run = newRun(8);
-        String common = run.getBinder().getCards().stream()
-                .filter(card -> invasion.getRarity(card).equals("C") && !card.equals("Harrow")).findFirst().get();
-
-        assertThatThrownBy(() -> run.trade("Harrow", common)).isInstanceOf(IllegalStateException.class);
-    }
-
-    @Test
-    public void tradeACopyTheDeckDoesNotUse() {
-        CareerRun run = newRun(9);
-        run.getData().getCollection().merge("Harrow", 1, Integer::sum);
-        String common = run.getBinder().getCards().stream()
-                .filter(card -> invasion.getRarity(card).equals("C") && !card.equals("Harrow")).findFirst().get();
-
-        run.trade("Harrow", common);
-
-        assertThat(run.getData().getCollection().get("Harrow")).isEqualTo(3);
-        assertThat(run.getData().getCollection().get(common)).isPositive();
-        assertThat(run.getData().getBinderCards()).doesNotContain(common);
-    }
-
-    @Test
-    public void crownTheHumanWhoWinsWorlds() {
-        CareerRun run = newRun(10);
-        run.getData().getProgress().award(new CareerEventTier.Payout(0, 96));
-
-        run.enter(tier("Worlds"));
+        run.enter(tier("Pro Tour"));
         while (run.getData().getCurrentEvent() != null) {
-            run.startMatch();
-            run.reportMatch(true);
+            play(run, true);
         }
 
         assertThat(run.getData().getProgress().isChampion()).isTrue();
@@ -224,11 +232,25 @@ public class CareerRunShould {
     }
 
     @Test
-    public void drawWorldsOpponentsFromTheHistoricalTop8() {
-        CareerRun run = newRun(11);
-        run.getData().getProgress().award(new CareerEventTier.Payout(0, 96));
+    public void drawPtqOpponentsFromOutsideTheHistoricalTop4() {
+        CareerRun run = newRun(14);
+        run.getData().getProgress().finish(tier("FNM"), tiers, 2);
 
-        run.enter(tier("Worlds"));
+        run.enter(tier("PTQ"));
+
+        CareerEvent event = run.getData().getCurrentEvent().getEvent();
+        OpponentPool pool = pools.get(tier("PTQ").getPool());
+        for (int seat = 1; seat < event.getSeats(); seat++) {
+            assertThat(pool.find(event.getDeck(seat)).getPlace()).isGreaterThanOrEqualTo(5);
+        }
+    }
+
+    @Test
+    public void drawProTourOpponentsFromTheHistoricalTop8() {
+        CareerRun run = newRun(15);
+        inviteToTheProTour(run);
+
+        run.enter(tier("Pro Tour"));
 
         assertThat(run.getCurrentOpponent().getPlace()).isBetween(1, 8);
     }

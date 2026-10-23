@@ -12,8 +12,8 @@ import java.util.Random;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Whole careers with a human who wins each match with a fixed probability and always enters the dearest tier they can
- * pay: the shipped tier table must lead such a player to a title, and a better player must get there in fewer events.
+ * Whole careers with a human who wins each match with a fixed probability and always enters the highest tier they are
+ * invited to: the shipped ladder must lead such a player to a title, and a better player must get there in fewer events.
  */
 public class CareerSimulationShould {
     private static int eventsToTitle(List<CareerEventTier> tiers, double winChance, long seed) {
@@ -22,7 +22,7 @@ public class CareerSimulationShould {
         while (!progress.isChampion()) {
             CareerEventTier tier = tiers.get(0);
             for (CareerEventTier candidate : tiers) {
-                if (progress.canEnter(candidate)) {
+                if (progress.canEnter(candidate, tiers)) {
                     tier = candidate;
                 }
             }
@@ -35,7 +35,7 @@ public class CareerSimulationShould {
             while (!event.isOver()) {
                 event.reportHumanMatch(human.nextDouble() < winChance);
             }
-            progress.award(tier.getPayout(event.getSwissWins(CareerEvent.HUMAN)));
+            progress.finish(tier, tiers, event.getSwissWins(CareerEvent.HUMAN));
             if (Integer.valueOf(CareerEvent.HUMAN).equals(event.getChampion())) {
                 progress.crown();
             }

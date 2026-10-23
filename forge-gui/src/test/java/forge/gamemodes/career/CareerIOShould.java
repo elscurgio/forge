@@ -52,13 +52,13 @@ public class CareerIOShould {
     }
 
     private CareerRun run(CareerData data) {
-        return new CareerRun(data, invasion, tiers, pools, card -> true);
+        return new CareerRun(data, invasion, tiers, pools);
     }
 
     private CareerRun startedRun(long seed) {
         CareerRun run = run(CareerRun.newCareer("Saved", invasion, pools.get(OpponentPool.PRECONS).find("Domain"), seed));
-        run.getData().getProgress().award(new CareerEventTier.Payout(2, 30));
-        run.openBooster("PLS");
+        run.getData().getProgress().finish(tiers.get(0), tiers, 3);
+        run.getData().getProgress().finish(tiers.get(1), tiers, 4);
         run.enter(tiers.get(2));
         run.startMatch();
         run.reportMatch(true);
@@ -89,8 +89,9 @@ public class CareerIOShould {
         assertThat(loaded.getCollection()).isEqualTo(run.getData().getCollection());
         assertThat(loaded.getDeckMain()).isEqualTo(run.getData().getDeckMain());
         assertThat(loaded.getBinderCards()).isEqualTo(run.getData().getBinderCards());
-        assertThat(loaded.getProgress().getRating()).isEqualTo(run.getData().getProgress().getRating());
-        assertThat(loaded.getProgress().getUnopenedBoosters()).isEqualTo(1);
+        assertThat(loaded.getProgress().getJokers()).isEqualTo(9);
+        assertThat(loaded.getProgress().getHighestInvitation()).isEqualTo(2);
+        assertThat(loaded.getRareChoice()).hasSize(3).isEqualTo(run.getData().getRareChoice());
         assertThat(loaded.getCurrentEvent().getTierName()).isEqualTo("Pro Tour");
         assertThat(loaded.getCurrentEvent().getEvent().getSwissWins(CareerEvent.HUMAN)).isEqualTo(1);
     }
@@ -102,17 +103,23 @@ public class CareerIOShould {
         CareerRun reloaded = run(CareerIO.load(CareerIO.getFile(dir, "Saved")));
 
         while (original.getData().getCurrentEvent() != null) {
+            assertThat(reloaded.getData().getRareChoice()).isEqualTo(original.getData().getRareChoice());
+            if (!original.getData().getRareChoice().isEmpty()) {
+                original.chooseRare(original.getData().getRareChoice().get(0));
+                reloaded.chooseRare(reloaded.getData().getRareChoice().get(0));
+            }
             assertThat(reloaded.getCurrentOpponent().getName()).isEqualTo(original.getCurrentOpponent().getName());
             original.reportMatch(true);
             reloaded.reportMatch(true);
         }
-        assertThat(reloaded.openBooster("APC")).isEqualTo(original.openBooster("APC"));
+        assertThat(reloaded.getData().getCollection()).isEqualTo(original.getData().getCollection());
         assertThat(reloaded.getData().getBinderCards()).isEqualTo(original.getData().getBinderCards());
     }
 
     @Test
     public void loseAMatchThatWasStartedBeforeTheSave() throws IOException {
         CareerRun run = startedRun(3);
+        run.chooseRare(run.getData().getRareChoice().get(0));
         run.startMatch();
         CareerIO.save(dir, run.getData());
 

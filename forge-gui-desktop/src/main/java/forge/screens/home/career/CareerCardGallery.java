@@ -18,6 +18,7 @@ final class CareerCardGallery extends JPanel {
 
     private final CardImageGrid grid;
     private final CardPicturePanel picture = new CardPicturePanel();
+    private PaperCard selected = null;
 
     CareerCardGallery(int columns, int thumbWidth, int thumbHeight) {
         super(new MigLayout("insets 0, gap 8, fill"));
@@ -26,6 +27,7 @@ final class CareerCardGallery extends JPanel {
         picture.setOpaque(false);
         grid.addSelectionListener(card -> {
             if (card != null) {
+                selected = card;
                 picture.setItem(card);
             }
         });
@@ -38,9 +40,13 @@ final class CareerCardGallery extends JPanel {
         grid.setItems(cards);
         if (!cards.isEmpty()) {
             grid.setSelected(cards.get(0));
+            selected = cards.get(0);
             picture.setItem(cards.get(0));
         }
     }
+
+    /** The card last selected, or null before any. */
+    PaperCard getSelected() { return selected; }
 
     void dispose() {
         grid.dispose();

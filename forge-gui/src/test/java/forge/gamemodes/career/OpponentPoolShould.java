@@ -11,8 +11,8 @@ import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * The shipped Invasion data: the bloc's precons for FNM and PTQ, the historical decks for Pro Tour and Worlds, every
- * card on a bloc printing.
+ * The shipped Invasion data: the bloc's precons for FNM, the historical tournament decks kept by the place they
+ * finished in for PTQ (outside the top 4) and Pro Tour (the top 8), every card on a bloc printing.
  */
 public class OpponentPoolShould {
     private CareerEditions invasion;
@@ -37,16 +37,24 @@ public class OpponentPoolShould {
 
     @Test
     public void readTheHistoricalPoolsByPlace() {
-        List<OpponentDeck> worlds = pool("worlds").getDecks();
-        List<OpponentDeck> proTour = pool("pt").getDecks();
+        List<OpponentDeck> outsideTop4 = pool("tournament:5-").getDecks();
+        List<OpponentDeck> top8 = pool("tournament:1-8").getDecks();
 
-        assertThat(worlds).hasSize(40).allMatch(deck -> deck.getPlace() >= 1 && deck.getPlace() <= 8);
-        assertThat(proTour).hasSize(28).allMatch(deck -> deck.getPlace() >= 5 && deck.getPlace() <= 16);
+        assertThat(outsideTop4).hasSize(28).allMatch(deck -> deck.getPlace() >= 5);
+        assertThat(top8).hasSize(40).allMatch(deck -> deck.getPlace() >= 1 && deck.getPlace() <= 8);
+        assertThat(pool("tournament").getDecks()).hasSize(48);
+    }
+
+    @Test
+    public void holdEveryHistoricalDeckOnce() {
+        List<String> names = pool("tournament").getDecks().stream().map(OpponentDeck::getName).collect(Collectors.toList());
+
+        assertThat(names).doesNotHaveDuplicates();
     }
 
     @Test
     public void putEveryCardOnABlocPrinting() {
-        for (String source : new String[] {OpponentPool.PRECONS, "pt", "worlds"}) {
+        for (String source : new String[] {OpponentPool.PRECONS, "tournament"}) {
             for (OpponentDeck deck : pool(source).getDecks()) {
                 for (String line : deck.getMain()) {
                     assertThat(line).as(deck.getName()).matches(".*\\|(INV|PLS|APC)(\\|\\d+)?");
@@ -60,7 +68,7 @@ public class OpponentPoolShould {
 
     @Test
     public void giveHistoricalDecksAFullMainDeckAndTheirSideboard() {
-        OpponentDeck budde = pool("worlds").getDecks().stream()
+        OpponentDeck budde = pool("tournament:1-8").getDecks().stream()
                 .filter(deck -> deck.getName().contains("Kai Budde")).findFirst().get();
 
         assertThat(budde.getEvent()).isEqualTo("GP London 2001");
@@ -71,7 +79,7 @@ public class OpponentPoolShould {
 
     @Test
     public void useEveryDeckOnceBeforeRepeatingOneInAField() {
-        List<OpponentDeck> field = pool("worlds").drawField(63, 1);
+        List<OpponentDeck> field = pool("tournament:1-8").drawField(63, 1);
 
         Set<String> names = field.stream().map(OpponentDeck::getName).collect(Collectors.toSet());
         assertThat(field).hasSize(63);
@@ -80,7 +88,7 @@ public class OpponentPoolShould {
 
     @Test
     public void drawTheSameFieldFromTheSameSeed() {
-        OpponentPool worlds = pool("worlds");
+        OpponentPool worlds = pool("tournament:1-8");
 
         assertThat(worlds.drawField(63, 5)).extracting(OpponentDeck::getName)
                 .isEqualTo(worlds.drawField(63, 5).stream().map(OpponentDeck::getName).collect(Collectors.toList()));

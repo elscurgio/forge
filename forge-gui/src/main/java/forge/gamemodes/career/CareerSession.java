@@ -116,7 +116,7 @@ public final class CareerSession {
         Path opponents = CareerEditions.dataDir(resDir, blocName).resolve("opponents");
         for (CareerEventTier tier : tiers) {
             if (!tier.getPool().equals(OpponentPool.PRECONS)
-                    && CareerEditions.list(opponents.resolve(tier.getPool()), "*.dck").isEmpty()) {
+                    && CareerEditions.list(opponents.resolve(OpponentPool.folderOf(tier.getPool())), "*.dck").isEmpty()) {
                 return false;
             }
         }
@@ -145,7 +145,7 @@ public final class CareerSession {
     }
 
     public CareerRun open(CareerData data) {
-        CareerRun run = new CareerRun(data, editions, tiers, pools, starterColors(data));
+        CareerRun run = new CareerRun(data, editions, tiers, pools);
         run.resolveAbandonedMatch();
         return run;
     }
@@ -205,15 +205,6 @@ public final class CareerSession {
             }
         }
         return pool;
-    }
-
-    // A card fits when its colors are within the starter's; colorless cards and lands always fit
-    private Predicate<String> starterColors(CareerData data) {
-        ColorSet starter = getColors(pools.get(OpponentPool.PRECONS).find(data.getStarterDeck()));
-        return card -> {
-            CardRules rules = rules(card);
-            return rules != null && rules.getColor().hasNoColorsExcept(starter);
-        };
     }
 
     private static CardRules rules(String cardName) {
