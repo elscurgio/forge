@@ -46,6 +46,33 @@ public class EffectAi extends SpellAbilityAi {
     }
 
     /**
+     * AILogic$ PreventCombatDamageFrom (Radiant Kavu: prevent all combat damage blue and black creatures would deal). Once
+     * blockers are declared, when an opponent creature in combat is one of the sources the effect's replacement names.
+     */
+    private static boolean preventCombatDamageFrom(final Player ai, final SpellAbility sa) {
+        final Combat combat = ai.getGame().getCombat();
+        if (combat == null || !ai.getGame().getPhaseHandler().is(PhaseType.COMBAT_DECLARE_BLOCKERS) || !ai.getGame().getStack().isEmpty()) {
+            return false;
+        }
+        String valid = "Creature";
+        for (String name : sa.getParamOrDefault("ReplacementEffects", "").split(",")) {
+            String rep = sa.getHostCard().getSVar(name.trim());
+            int at = rep.indexOf("ValidSource$");
+            if (at >= 0) {
+                valid = rep.substring(at + "ValidSource$".length()).split("\\|")[0].trim();
+            }
+        }
+        final CardCollection inCombat = new CardCollection(combat.getAttackers());
+        inCombat.addAll(combat.getAllBlockers());
+        for (Card c : CardLists.filter(inCombat, c -> c.getController().isOpponentOf(ai) && c.getNetCombatDamage() > 0)) {
+            if (c.isValid(valid.split(","), ai, sa.getHostCard(), sa)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * AILogic$ ShieldAttackers (Divine Light: prevent all damage to your creatures this turn). In the first main
      * phase, when an untapped opponent creature could kill one of the AI's attackers in a block.
      */
@@ -102,7 +129,10 @@ public class EffectAi extends SpellAbilityAi {
 
         if (sa.hasParam("AILogic")) {
             logic = sa.getParam("AILogic");
-            if (logic.equals("ShieldAttackers")) {
+            if (logic.equals("PreventCombatDamageFrom")) {
+                return preventCombatDamageFrom(ai, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                        : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            } else if (logic.equals("ShieldAttackers")) {
                 return shieldAttackers(ai) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                         : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
             } else if (logic.equals("FixColorsForHand")) {

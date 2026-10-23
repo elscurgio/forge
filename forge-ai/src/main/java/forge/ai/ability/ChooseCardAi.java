@@ -43,6 +43,16 @@ public class ChooseCardAi extends SpellAbilityAi {
     /**
      * Checks if the AI will play a SpellAbility with the specified AiLogic
      */
+    /** A permanent of the AI that shares a color with this card, or null. */
+    private static Card sharesColorWithOwn(final Player ai, final Card c) {
+        for (Card own : ai.getCardsIn(ZoneType.Battlefield)) {
+            if (own.getColor().sharesColorWith(c.getColor())) {
+                return own;
+            }
+        }
+        return null;
+    }
+
     private static int basicTypes(final Player p) {
         int count = 0;
         for (String type : CardType.getBasicTypes()) {
@@ -72,7 +82,32 @@ public class ChooseCardAi extends SpellAbilityAi {
         if (sa.hasParam("TargetControls")) {
             choices = CardLists.filterControlledBy(choices, ai.getOpponents());
         }
-        if (aiLogic.equals("BasicTypesAdvantage")) {
+        if (aiLogic.equals("PreventSharedColor")) {
+            // Guard Dogs: prevent the combat damage of the opponent's most dangerous creature in combat that shares a
+            // color with a permanent of the AI
+            final forge.game.combat.Combat combat = game.getCombat();
+            final SpellAbility prevent = sa.findSubAbilityByType(forge.game.ability.ApiType.Effect);
+            if (combat == null || prevent == null || !game.getPhaseHandler().is(forge.game.phase.PhaseType.COMBAT_DECLARE_BLOCKERS)
+                    || !game.getStack().isEmpty()) {
+                return false;
+            }
+            CardCollection threats = new CardCollection(combat.getAttackers());
+            threats.addAll(combat.getAllBlockers());
+            threats = CardLists.filter(threats, c -> c.getController().isOpponentOf(ai) && c.getNetCombatDamage() > 0
+                    && prevent.canTarget(c) && sharesColorWithOwn(ai, c) != null);
+            Card worst = null;
+            for (Card c : threats) {
+                if (worst == null || c.getNetCombatDamage() > worst.getNetCombatDamage()) {
+                    worst = c;
+                }
+            }
+            if (worst == null) {
+                return false;
+            }
+            prevent.resetTargets();
+            prevent.getTargets().add(worst);
+            return true;
+        } else if (aiLogic.equals("BasicTypesAdvantage")) {
             // Planar Overlay: each player returns a land of each basic type, worth it against a wider domain
             return basicTypes(ai.getWeakestOpponent()) - basicTypes(ai) >= 2;
         } else if (aiLogic.equals("AtLeast1") || aiLogic.equals("OppPreferred")) {
@@ -172,6 +207,16 @@ public class ChooseCardAi extends SpellAbilityAi {
             logic = logic.replace("NotSelf", "");
         }
         Card choice = null;
+        if ("PreventSharedColor".equals(logic)) {
+            // the permanent that shares a color with the creature the sub-ability targets
+            SpellAbility prevent = sa.findSubAbilityByType(forge.game.ability.ApiType.Effect);
+            Card target = prevent == null ? null : prevent.getTargetCard();
+            for (Card c : options) {
+                if (target != null && c.getColor().sharesColorWith(target.getColor())) {
+                    return c;
+                }
+            }
+        }
         if (logic.isEmpty()) {
             // Base Logic is choose "best"
             choice = ComputerUtilCard.getBestAI(options);

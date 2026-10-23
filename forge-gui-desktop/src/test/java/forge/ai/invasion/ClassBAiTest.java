@@ -142,6 +142,89 @@ public class ClassBAiTest extends AITest {
         AssertJUnit.assertFalse(willActivate(ai, greevil));
     }
 
+    @Test
+    public void testPlaneswalkersScornAimsAtASmallCreature() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card scorn = addCard("Planeswalker's Scorn", ai);
+        addCards("Swamp", 4, ai);
+        addCard("Llanowar Elves", opponent);
+        addCardToZone("Hill Giant", opponent, ZoneType.Hand);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        game.getAction().checkStateEffects(true);
+
+        AssertJUnit.assertTrue(willActivate(ai, scorn));
+    }
+
+    @Test
+    public void testRadiantKavuStopsABlackAttacker() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card kavu = addCard("Radiant Kavu", ai);
+        addCard("Mountain", ai);
+        addCard("Forest", ai);
+        addCard("Plains", ai);
+        Card attacker = addCard("Phyrexian Scuta", opponent);
+        inCombat(game, opponent, attacker, ai);
+
+        AssertJUnit.assertTrue(willActivate(ai, kavu));
+    }
+
+    @Test
+    public void testRadiantKavuIgnoresAGreenAttacker() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card kavu = addCard("Radiant Kavu", ai);
+        addCard("Mountain", ai);
+        addCard("Forest", ai);
+        addCard("Plains", ai);
+        Card attacker = addCard("Craw Wurm", opponent);
+        inCombat(game, opponent, attacker, ai);
+
+        AssertJUnit.assertFalse(willActivate(ai, kavu));
+    }
+
+    @Test
+    public void testGuardDogsStopAnAttackerSharingAColor() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card dogs = addCard("Guard Dogs", ai);
+        dogs.setSickness(false);
+        addCards("Plains", 3, ai);
+        addCard("Llanowar Elves", ai);
+        Card attacker = addCard("Craw Wurm", opponent);
+        inCombat(game, opponent, attacker, ai);
+
+        AssertJUnit.assertTrue(willActivate(ai, dogs));
+    }
+
+    @Test
+    public void testGuardDogsNeedASharedColor() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card dogs = addCard("Guard Dogs", ai);
+        dogs.setSickness(false);
+        addCards("Plains", 3, ai);
+        Card attacker = addCard("Craw Wurm", opponent);
+        inCombat(game, opponent, attacker, ai);
+
+        AssertJUnit.assertFalse("only white permanents: no green to share", willActivate(ai, dogs));
+    }
+
+    private void inCombat(Game game, Player attacker, Card creature, Player defender) {
+        creature.setSickness(false);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, attacker);
+        forge.game.combat.Combat combat = new forge.game.combat.Combat(attacker);
+        combat.addAttacker(creature, defender);
+        game.getPhaseHandler().setCombat(combat);
+        game.getAction().checkStateEffects(true);
+    }
+
     private boolean willActivate(Player ai, Card card) {
         SpellAbility sa = card.getSpellAbilities().stream().filter(SpellAbility::isActivatedAbility).findFirst().get();
         sa.setActivatingPlayer(ai);
