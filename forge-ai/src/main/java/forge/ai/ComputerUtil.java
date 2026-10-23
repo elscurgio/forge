@@ -2549,7 +2549,7 @@ public class ComputerUtil {
                         list = new CardCollection(ComputerUtilCard.getCardsKnownTo(ai, ai.getOpponents()));
                         chosen = ComputerUtilCard.getMostProminentType(list, validTypes);
                     }
-                } else if (logic.equals("SweepOpponentType")) {
+                } else if (logic.equals("SweepOpponentType") || logic.equals("ShareTypeForSweep")) {
                     chosen = ChooseTypeAi.bestOpponentCreatureType(ai, validTypes);
                 } else if (logic.startsWith("MostProminentInComputerDeck")) {
                     boolean includeTokens = !logic.endsWith("NonToken");

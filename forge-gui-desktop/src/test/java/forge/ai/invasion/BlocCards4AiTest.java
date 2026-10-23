@@ -263,6 +263,42 @@ public class BlocCards4AiTest extends AITest {
         AssertJUnit.assertEquals("cast with white mana", 1, countCardsWithName(game, "Merfolk of the Pearl Trident", ZoneType.Battlefield));
     }
 
+    @Test
+    public void testUnnaturalSelectionLinesUpATsabosDecree() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card selection = addCard("Unnatural Selection", ai);
+        addCardToZone("Tsabo's Decree", ai, ZoneType.Hand);
+        addCards("Swamp", 7, ai);
+        addCards("Grizzly Bears", 2, opponent);
+        addCard("Hill Giant", opponent);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, opponent);
+        game.getAction().checkStateEffects(true);
+        SpellAbility sa = selection.getSpellAbilities().stream().filter(SpellAbility::isActivatedAbility).findFirst().get();
+
+        AssertJUnit.assertTrue(willCast(ai, sa));
+        AssertJUnit.assertEquals("the Bears' type, the most common", "Bear", selection.getChosenType());
+        AssertJUnit.assertTrue("on the Hill Giant", sa.findSubAbilityByType(forge.game.ability.ApiType.Animate)
+                .getTargets().getTargetCards().stream().allMatch(c -> c.getName().equals("Hill Giant")));
+    }
+
+    @Test
+    public void testUnnaturalSelectionWaitsWithoutASweep() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card selection = addCard("Unnatural Selection", ai);
+        addCards("Swamp", 7, ai);
+        addCards("Grizzly Bears", 2, opponent);
+        addCard("Hill Giant", opponent);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, opponent);
+        game.getAction().checkStateEffects(true);
+        SpellAbility sa = selection.getSpellAbilities().stream().filter(SpellAbility::isActivatedAbility).findFirst().get();
+
+        AssertJUnit.assertFalse(willCast(ai, sa));
+    }
+
     private void playTurnWith(Game game, Player ai, String spell) {
         addCardToZone(spell, ai, ZoneType.Hand);
         fillLibrary(ai, 10);

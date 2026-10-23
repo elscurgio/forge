@@ -234,6 +234,10 @@ public class AnimateAi extends SpellAbilityAi {
 
     @Override
     public AiAbilityDecision chkDrawback(Player aiPlayer, SpellAbility sa) {
+        // the root ability's AI logic already chose this target (Unnatural Selection)
+        if (sa.usesTargeting() && sa.isTargetNumberValid() && sa.getTargets().size() > 0 && sa.getRootAbility().hasParam("AILogic")) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
         if (sa.usesTargeting()) {
             sa.resetTargets();
             return animateTgtAI(sa);

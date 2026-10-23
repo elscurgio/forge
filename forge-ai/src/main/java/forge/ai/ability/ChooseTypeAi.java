@@ -51,6 +51,9 @@ public class ChooseTypeAi extends SpellAbilityAi {
             return !chooseType(sa, aiPlayer.getOpponents().getCardsIn(ZoneType.Battlefield)).isEmpty()
                     ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
                     : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        } else if ("ShareTypeForSweep".equals(aiLogic)) {
+            return shareTypeForSweep(aiPlayer, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         } else if ("SweepOpponentType".equals(aiLogic)) {
             // Tsabo's Decree: an instant, best on the opponent's turn
             if (aiPlayer.getGame().getPhaseHandler().isPlayerTurn(aiPlayer)) {
@@ -71,6 +74,38 @@ public class ChooseTypeAi extends SpellAbilityAi {
         }
 
         return doTriggerNoCost(aiPlayer, sa, false);
+    }
+
+    /**
+     * AILogic$ ShareTypeForSweep (Unnatural Selection: target creature becomes the chosen type). When the AI holds a
+     * spell that destroys a creature type (AILogic$ SweepOpponentType, Tsabo's Decree) and has the mana for both, give
+     * that type to the opponent's best creature that lacks it, so the sweep takes it too.
+     */
+    private static boolean shareTypeForSweep(final Player ai, final SpellAbility sa) {
+        Card sweep = null;
+        for (Card c : ai.getCardsIn(ZoneType.Hand)) {
+            for (SpellAbility s : c.getSpells()) {
+                if ("SweepOpponentType".equals(s.getParam("AILogic"))) {
+                    sweep = c;
+                }
+            }
+        }
+        final String type = bestOpponentCreatureType(ai, CardType.getAllCreatureTypes());
+        final SpellAbility animate = sa.findSubAbilityByType(ApiType.Animate);
+        if (sweep == null || type == null || animate == null
+                || ComputerUtilMana.getAvailableManaEstimate(ai, false) < sweep.getCMC() + sa.getPayCosts().getTotalMana().getCMC()) {
+            return false;
+        }
+        CardCollection others = CardLists.filter(CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), animate),
+                c -> !c.getType().hasCreatureType(type));
+        Card best = ComputerUtilCard.getBestCreatureAI(others);
+        if (best == null) {
+            return false;
+        }
+        sa.getHostCard().setChosenType(type);
+        animate.resetTargets();
+        animate.getTargets().add(best);
+        return true;
     }
 
     /**
