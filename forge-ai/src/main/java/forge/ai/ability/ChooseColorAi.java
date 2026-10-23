@@ -3,6 +3,7 @@ package forge.ai.ability;
 import forge.ai.*;
 import forge.card.MagicColor;
 import forge.game.Game;
+import forge.game.ability.ApiType;
 import forge.game.card.Card;
 import forge.game.card.CardCollectionView;
 import forge.game.card.CardLists;
@@ -15,6 +16,50 @@ import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 
 public class ChooseColorAi extends SpellAbilityAi {
+
+    @Override
+    protected AiAbilityDecision canPlay(final Player ai, final SpellAbility sa) {
+        if ("ColorTrick".equals(sa.getParam("AILogic"))) {
+            return colorTrick(ai, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+        return super.canPlay(ai, sa);
+    }
+
+    /** "Becomes the color of your choice" (Tidal Visionary, Rainbow Crow): dodge a color-based spell, or evade a blocker. */
+    private static boolean colorTrick(final Player ai, final SpellAbility sa) {
+        final SpellAbility animate = sa.findSubAbilityByType(ApiType.Animate);
+        final Card threatened = ColorTricks.threatenedByColor(ai);
+        if (animate == null) {
+            return false;
+        }
+        if (!animate.usesTargeting()) {
+            if (threatened == null || !threatened.equals(sa.getHostCard())) {
+                return false;
+            }
+            String color = ColorTricks.dodgeColor(ai, threatened, null);
+            if (color != null) {
+                ColorTricks.remember(sa.getHostCard(), color);
+            }
+            return color != null;
+        }
+        animate.resetTargets();
+        if (threatened != null && animate.canTarget(threatened)) {
+            String color = ColorTricks.dodgeColor(ai, threatened, null);
+            if (color != null) {
+                animate.getTargets().add(threatened);
+                ColorTricks.remember(sa.getHostCard(), color);
+                return true;
+            }
+        }
+        final ColorTricks.Trick trick = ColorTricks.evasion(ai, null);
+        if (trick != null && animate.canTarget(trick.creature())) {
+            animate.getTargets().add(trick.creature());
+            ColorTricks.remember(sa.getHostCard(), trick.color());
+            return true;
+        }
+        return false;
+    }
 
     @Override
     protected AiAbilityDecision checkApiLogic(Player ai, SpellAbility sa) {

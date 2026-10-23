@@ -142,6 +142,35 @@ public class AnimateAi extends SpellAbilityAi {
     }
 
     @Override
+    protected AiAbilityDecision canPlay(final Player ai, final SpellAbility sa) {
+        if ("ColorTrick".equals(sa.getParam("AILogic"))) {
+            return colorTrick(ai, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+        return super.canPlay(ai, sa);
+    }
+
+    /** "Becomes [color]" (Aurora Griffin, Metathran Transport, Ancient Kavu): dodge a color-based spell, or evade a blocker. */
+    private static boolean colorTrick(final Player ai, final SpellAbility sa) {
+        final String color = sa.getParam("Colors");
+        final Card threatened = ColorTricks.threatenedByColor(ai);
+        if (!sa.usesTargeting()) {
+            return threatened != null && threatened.equals(sa.getHostCard()) && ColorTricks.dodgeColor(ai, threatened, color) != null;
+        }
+        sa.resetTargets();
+        if (threatened != null && sa.canTarget(threatened) && ColorTricks.dodgeColor(ai, threatened, color) != null) {
+            sa.getTargets().add(threatened);
+            return true;
+        }
+        final ColorTricks.Trick trick = ColorTricks.evasion(ai, color);
+        if (trick != null && sa.canTarget(trick.creature())) {
+            sa.getTargets().add(trick.creature());
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     protected AiAbilityDecision checkApiLogic(Player aiPlayer, SpellAbility sa) {
         final Card source = sa.getHostCard();
         final Game game = aiPlayer.getGame();

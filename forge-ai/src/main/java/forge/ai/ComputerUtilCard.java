@@ -1208,6 +1208,9 @@ public class ComputerUtilCard {
                 chosen.add(prominence.get(1));
             } else if (logic.equals("MostProminentInGame")) {
                 chosen.add(getMostProminentColor(getCardsKnownTo(ai, game.getPlayers()), colorChoices));
+            } else if (logic.equals("ColorTrick")) {
+                String planned = ColorTricks.takePlanned(sa.getHostCard());
+                chosen.add(planned != null ? planned : Iterables.getFirst(colorChoices, MagicColor.Constant.WHITE));
             } else if (logic.equals("ExcessOpponentCreatures")) {
                 String best = colorWithMostExcessOpponentCreatures(ai);
                 chosen.add(best != null ? best : Iterables.getFirst(colorChoices, MagicColor.Constant.WHITE));
