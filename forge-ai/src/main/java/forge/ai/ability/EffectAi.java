@@ -45,6 +45,54 @@ public class EffectAi extends SpellAbilityAi {
         return super.chkDrawback(ai, sa);
     }
 
+    /**
+     * AILogic$ ShieldAttackers (Divine Light: prevent all damage to your creatures this turn). In the first main
+     * phase, when an untapped opponent creature could kill one of the AI's attackers in a block.
+     */
+    private static boolean shieldAttackers(final Player ai) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if (!ph.is(PhaseType.MAIN1, ai)) {
+            return false;
+        }
+        final Player opp = ai.getWeakestOpponent();
+        final CardCollection attackers = CardLists.filter(ai.getCreaturesInPlay(), c -> CombatUtil.canAttack(c, opp));
+        for (Card blocker : CardLists.filter(opp.getCreaturesInPlay(), CardPredicates.UNTAPPED)) {
+            for (Card attacker : attackers) {
+                if (CombatUtil.canBlock(attacker, blocker) && blocker.getNetPower() >= attacker.getNetToughness()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * AILogic$ FixColorsForHand (False Dawn: all your mana becomes white, spendable as any color, then draw). When a spell
+     * in hand can't be paid for its colors but the total mana covers it with this spell; otherwise, in the second main
+     * phase with nothing else to cast, as a card draw.
+     */
+    private static boolean fixColorsForHand(final Player ai, final SpellAbility sa) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if (!ph.isPlayerTurn(ai) || !ph.getPhase().isMain()) {
+            return false;
+        }
+        final int mana = ComputerUtilMana.getAvailableManaEstimate(ai, false) - sa.getPayCosts().getTotalMana().getCMC();
+        boolean otherPlay = false;
+        for (Card c : ai.getCardsIn(ZoneType.Hand)) {
+            if (c.isLand() || c.equals(sa.getHostCard()) || c.getFirstSpellAbility() == null) {
+                continue;
+            }
+            SpellAbility spell = c.getFirstSpellAbility();
+            spell.setActivatingPlayer(ai);
+            if (ComputerUtilMana.canPayManaCost(spell, ai, 0, false)) {
+                otherPlay = true;
+            } else if (c.getCMC() <= mana) {
+                return true;
+            }
+        }
+        return ph.is(PhaseType.MAIN2) && !otherPlay;
+    }
+
     @Override
     protected AiAbilityDecision checkApiLogic(final Player ai, final SpellAbility sa) {
         final Game game = ai.getGame();
@@ -54,6 +102,13 @@ public class EffectAi extends SpellAbilityAi {
 
         if (sa.hasParam("AILogic")) {
             logic = sa.getParam("AILogic");
+            if (logic.equals("ShieldAttackers")) {
+                return shieldAttackers(ai) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                        : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            } else if (logic.equals("FixColorsForHand")) {
+                return fixColorsForHand(ai, sa) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                        : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
             if (logic.equals("BeginningOfOppTurn")) {
                 if (!phase.getPlayerTurn().isOpponentOf(ai) || phase.getPhase().isAfter(PhaseType.DRAW)) {
                     return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);

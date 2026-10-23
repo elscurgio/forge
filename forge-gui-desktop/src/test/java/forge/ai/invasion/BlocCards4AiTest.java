@@ -196,6 +196,73 @@ public class BlocCards4AiTest extends AITest {
         AssertJUnit.assertEquals(1, countCardsWithName(game, "Mana Maze", ZoneType.Hand));
     }
 
+    @Test
+    public void testMaliciousAdviceTapsTheBlockerForLethal() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card advice = addCardToZone("Malicious Advice", ai, ZoneType.Hand);
+        addCards("Island", 2, ai);
+        addCards("Swamp", 2, ai);
+        addCards("Hill Giant", 2, ai).forEach(c -> c.setSickness(false));
+        Card bears = addCard("Grizzly Bears", opponent);
+        opponent.setLife(6, null);
+        SpellAbility sa = mainPhase(game, ai, advice);
+
+        AssertJUnit.assertTrue(willCast(ai, sa));
+        AssertJUnit.assertTrue(sa.getTargets().contains(bears));
+        AssertJUnit.assertEquals(1, sa.getXManaCostPaid().intValue());
+    }
+
+    @Test
+    public void testMaliciousAdviceNotWithoutLethal() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        Card advice = addCardToZone("Malicious Advice", ai, ZoneType.Hand);
+        addCards("Island", 2, ai);
+        addCards("Swamp", 2, ai);
+        addCards("Hill Giant", 2, ai).forEach(c -> c.setSickness(false));
+        addCard("Grizzly Bears", opponent);
+
+        AssertJUnit.assertFalse(willCast(ai, mainPhase(game, ai, advice)));
+    }
+
+    @Test
+    public void testDivineLightShieldsAnAttackIntoABiggerBlocker() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Card light = addCardToZone("Divine Light", ai, ZoneType.Hand);
+        addCard("Plains", ai);
+        addCard("Hill Giant", ai).setSickness(false);
+        addCard("Serra Angel", game.getPlayers().get(0));
+
+        AssertJUnit.assertTrue(willCast(ai, mainPhase(game, ai, light)));
+    }
+
+    @Test
+    public void testDivineLightNotWithoutBlockers() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Card light = addCardToZone("Divine Light", ai, ZoneType.Hand);
+        addCard("Plains", ai);
+        addCard("Hill Giant", ai).setSickness(false);
+
+        AssertJUnit.assertFalse(willCast(ai, mainPhase(game, ai, light)));
+    }
+
+    @Test
+    public void testFalseDawnUnlocksABlueSpell() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards("Plains", 3, ai);
+        addCardToZone("Merfolk of the Pearl Trident", ai, ZoneType.Hand);
+        playTurnWith(game, ai, "False Dawn");
+
+        AssertJUnit.assertEquals(1, countCardsWithName(game, "False Dawn", ZoneType.Graveyard));
+        AssertJUnit.assertEquals("cast with white mana", 1, countCardsWithName(game, "Merfolk of the Pearl Trident", ZoneType.Battlefield));
+    }
+
     private void playTurnWith(Game game, Player ai, String spell) {
         addCardToZone(spell, ai, ZoneType.Hand);
         fillLibrary(ai, 10);

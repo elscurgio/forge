@@ -25,6 +25,10 @@ public class TapAi extends TapAiBase {
         final PhaseHandler phase = ai.getGame().getPhaseHandler();
         final Player turn = phase.getPlayerTurn();
 
+        if ("TapBlockersForLethal".equals(sa.getParam("AILogic"))) {
+            return tapBlockersForLethal(ai, sa);
+        }
+
         if (turn.isOpponentOf(ai) && phase.getPhase().isBefore(PhaseType.COMBAT_DECLARE_ATTACKERS)) {
             // Tap things down if it's Human's turn
         } else if (turn.equals(ai)) {
@@ -84,6 +88,36 @@ public class TapAi extends TapAiBase {
             }
             return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
+    }
+
+    /**
+     * AILogic$ TapBlockersForLethal (Malicious Advice: tap X targets, lose X life). Before the AI's attack, tap every
+     * creature that could block when the attackers then deal lethal damage and the AI keeps 5 life after paying X.
+     */
+    private static AiAbilityDecision tapBlockersForLethal(final Player ai, final SpellAbility sa) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if (!ph.isPlayerTurn(ai) || ph.getPhase().isAfter(PhaseType.COMBAT_BEGIN) || ph.getPhase().isBefore(PhaseType.MAIN1)) {
+            return new AiAbilityDecision(0, AiPlayDecision.AnotherTime);
+        }
+        final Player opp = ai.getWeakestOpponent();
+        final CardCollection attackers = CardLists.filter(ai.getCreaturesInPlay(), c -> CombatUtil.canAttack(c, opp));
+        final CardCollection blockers = CardLists.getTargetableCards(
+                CardLists.filter(opp.getCreaturesInPlay(), CardPredicates.UNTAPPED), sa);
+        int power = 0;
+        for (Card c : attackers) {
+            power += ComputerUtilCombat.damageIfUnblocked(c, opp, null, false);
+        }
+        final int x = blockers.size();
+        final int available = ComputerUtilMana.getAvailableManaEstimate(ai, false) - sa.getPayCosts().getTotalMana().getCMC();
+        if (x == 0 || power < opp.getLife() || ai.getLife() - x < 5 || available < x) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+        sa.setXManaCostPaid(x);
+        sa.resetTargets();
+        for (Card c : blockers) {
+            sa.getTargets().add(c);
+        }
+        return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
     }
 
     @Override
