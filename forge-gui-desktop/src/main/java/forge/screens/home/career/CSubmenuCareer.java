@@ -46,6 +46,7 @@ public enum CSubmenuCareer implements ICDoc {
     private final Localizer localizer = Localizer.getInstance();
     private CareerSession session;
     private CareerRun run;
+    private boolean choosingRare = false;
 
     @Override
     public void register() {
@@ -234,13 +235,21 @@ public enum CSubmenuCareer implements ICDoc {
         refresh();
     }
 
-    // A rare offered after a win is taken before anything else; it is saved, so a reload offers it again
+    // A rare offered after a win is taken before anything else; it is saved, so a reload offers it again.
+    // Leaving the match refreshes the screen and reports the match at once: while the dialog is open, a second call
+    // must not open another one over it
     private void chooseRares() {
-        if (run == null || run.getData().getRareChoice().isEmpty()) {
+        if (choosingRare || run == null || run.getData().getRareChoice().isEmpty()) {
             return;
         }
-        run.chooseRare(CareerRareChoiceDialog.choose(session, run.getData().getRareChoice()));
-        save();
+        choosingRare = true;
+        try {
+            List<String> offered = new ArrayList<>(run.getData().getRareChoice());
+            run.chooseRare(CareerRareChoiceDialog.choose(session, offered));
+            save();
+        } finally {
+            choosingRare = false;
+        }
     }
 
     private boolean isDeckLegal() {
