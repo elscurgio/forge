@@ -20,7 +20,8 @@ import org.testng.annotations.Test;
  * Triage tool, not a regular test: for each card name of the file given by -Dpremodern.probe, plays one round of
  * {@link #boardFor} with the card in the AI's hand, then another with the card already on the battlefield, and writes
  * what the AI cast or activated to -Dpremodern.probe.out. With -Dpremodern.probe.part=i/n it probes every n-th card from
- * the i-th, so several JVMs can share a list. Skipped without -Dpremodern.probe.
+ * the i-th, so several JVMs can share a list; -Dpremodern.probe.variant picks a {@link Variant}. Skipped without
+ * -Dpremodern.probe.
  */
 public class PremodernProbe extends PremodernAiTest {
 
@@ -40,6 +41,7 @@ public class PremodernProbe extends PremodernAiTest {
         List<String> names = Files.readAllLines(Paths.get(list), StandardCharsets.UTF_8);
         String[] part = System.getProperty("premodern.probe.part", "0/1").split("/");
         int index = Integer.parseInt(part[0]), parts = Integer.parseInt(part[1]);
+        Variant variant = Variant.valueOf(System.getProperty("premodern.probe.variant", "GENERIC"));
         ExecutorService pool = newPool();
         try (PrintWriter w = new PrintWriter(Files.newBufferedWriter(out, StandardCharsets.UTF_8))) {
             w.println("name\tscenario\tcast\tactivated\tresult\tlog");
@@ -50,7 +52,7 @@ public class PremodernProbe extends PremodernAiTest {
                 }
                 for (boolean onBattlefield : new boolean[] {false, true}) {
                     Round[] round = new Round[1];
-                    Future<?> f = pool.submit(() -> round[0] = genericRound(name, onBattlefield));
+                    Future<?> f = pool.submit(() -> round[0] = variantRound(name, onBattlefield, variant));
                     String result = "ok";
                     try {
                         f.get(30, TimeUnit.SECONDS);

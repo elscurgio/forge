@@ -13,12 +13,13 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 /**
- * Smoke tests for the Premodern cards that lost AI:RemoveDeck:All: on the board of {@link #boardFor}, the AI casts each
- * card of smoke-cast.txt from its hand, and uses each card of smoke-activate.txt from its battlefield. A card the AI
- * never plays (marked, or with an AI that refuses it) fails here. Some decisions are random, so a card gets three tries.
+ * Smoke tests for the Premodern cards that lost AI:RemoveDeck:All: on the board of {@link #boardFor}, the AI casts (or
+ * plays, for a land) each card of smoke-cast.txt from its hand, and uses each card of smoke-activate.txt from its
+ * battlefield. A card the AI never plays (marked, or with an AI that refuses it) fails here. Some decisions are random
+ * and some cards need a fight, so a card gets a try on each variant of the board.
  */
 public class PremodernSmokeTest extends PremodernAiTest {
-    private static final int TRIES = 3;
+    private static final Variant[] TRIES = {Variant.GENERIC, Variant.DEFENSE, Variant.ATTACK, Variant.GRAVEYARD, Variant.GENERIC};
 
     @DataProvider(name = "cast")
     public static Object[][] cast() {
@@ -49,9 +50,9 @@ public class PremodernSmokeTest extends PremodernAiTest {
     @Test(dataProvider = "cast")
     public void testAiCastsIt(String name) {
         List<String> logs = new ArrayList<>();
-        for (int i = 0; i < TRIES; i++) {
-            Round round = useRound(name, false);
-            if (round.cast > 0) {
+        for (Variant variant : TRIES) {
+            Round round = useRound(name, false, variant);
+            if (round.cast > 0 || round.played > 0) {
                 return;
             }
             logs.add(String.join(" | ", round.log));
@@ -62,8 +63,8 @@ public class PremodernSmokeTest extends PremodernAiTest {
     @Test(dataProvider = "activate")
     public void testAiUsesIt(String name) {
         List<String> logs = new ArrayList<>();
-        for (int i = 0; i < TRIES; i++) {
-            Round round = useRound(name, true);
+        for (Variant variant : TRIES) {
+            Round round = useRound(name, true, variant);
             if (round.activated > 0) {
                 return;
             }

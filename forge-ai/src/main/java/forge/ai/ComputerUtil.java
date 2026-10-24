@@ -799,6 +799,41 @@ public class ComputerUtil {
         return returnList;
     }
 
+    /** The AI's own optional "sacrifice any number" effect (Renounce, Reprocess, Landslide), with no logic of its own. */
+    public static boolean isAnyNumberSacrifice(final Player ai, final SpellAbility sa) {
+        return sa.getApi() == ApiType.Sacrifice && sa.hasParam("Optional") && ai.equals(sa.getActivatingPlayer())
+                && !sa.hasParam("AILogic") && AiProfileUtil.getBoolProperty(ai, AiProps.SAC_ONLY_SPARE_FOR_MINOR_EFFECTS);
+    }
+
+    /**
+     * What the AI sacrifices to a "sacrifice any number" effect: only what it can spare, unless the damage that follows
+     * is lethal with enough permanents, then just enough of the least valuable ones.
+     */
+    public static CardCollection chooseAnyNumberToSacrifice(final Player ai, final CardCollectionView choices, final SpellAbility sa) {
+        final int lethal = sacrificesForLethalDamage(ai, sa);
+        if (lethal > 0 && lethal <= choices.size()) {
+            final CardCollection sorted = new CardCollection(choices);
+            ComputerUtilCard.sortByEvaluateCreature(sorted);
+            Collections.reverse(sorted);
+            return new CardCollection(sorted.subList(0, lethal));
+        }
+        return ComputerUtilCost.spareForMinorEffect(ai, choices, sa);
+    }
+
+    /**
+     * How many permanents a "sacrifice any number" effect needs for the damage it deals to a player afterwards (one per
+     * permanent, as Landslide) to kill the weakest opponent, or 0 if it deals no such damage.
+     */
+    private static int sacrificesForLethalDamage(final Player ai, final SpellAbility sa) {
+        for (SpellAbility sub = sa.getSubAbility(); sub != null; sub = sub.getSubAbility()) {
+            if (sub.getApi() == ApiType.DealDamage && "Remembered$Amount".equals(sub.getSVar(sub.getParamOrDefault("NumDmg", "")))) {
+                final Player opp = ai.getWeakestOpponent();
+                return opp != null && opp.canLoseLife() && !opp.cantLoseForZeroOrLessLife() ? opp.getLife() : 0;
+            }
+        }
+        return 0;
+    }
+
     public static CardCollection choosePermanentsToSacrifice(final Player ai, final CardCollectionView cardlist, final int amount, final SpellAbility source,
             final boolean destroy, final boolean isOptional) {
         CardCollection remaining = new CardCollection(cardlist);
@@ -867,6 +902,10 @@ public class ComputerUtil {
         }
         boolean exceptSelf = "ExceptSelf".equals(source.getParam("AILogic"));
         boolean removedSelf = false;
+
+        if (isOptional && isAnyNumberSacrifice(ai, source)) {
+            return chooseAnyNumberToSacrifice(ai, remaining, source);
+        }
 
         if (isOptional && (source.isKeyword(Keyword.DEVOUR) || source.isKeyword(Keyword.EXPLOIT))) {
             if (source.isKeyword(Keyword.EXPLOIT)) {

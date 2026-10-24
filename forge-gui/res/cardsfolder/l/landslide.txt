@@ -6,5 +6,4 @@ SVar:DBDamage:DB$ DealDamage | ValidTgts$ Player,Planeswalker | TgtPrompt$ Selec
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:SacX:Count$Valid Mountain.YouCtrl
 SVar:DmgX:Remembered$Amount
-AI:RemoveDeck:All
 Oracle:Sacrifice any number of Mountains. Landslide deals that much damage to target player or planeswalker.

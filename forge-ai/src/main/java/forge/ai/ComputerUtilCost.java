@@ -271,7 +271,7 @@ public class ComputerUtilCost {
      * What may be sacrificed for a minor effect: tokens, permanents marked SacMe or about to be lost anyway, useless
      * creatures, and lands beyond seven and beyond two more than the costliest card in hand.
      */
-    private static CardCollection spareForMinorEffect(final Player ai, final CardCollection choices, final SpellAbility sa) {
+    public static CardCollection spareForMinorEffect(final Player ai, final CardCollectionView choices, final SpellAbility sa) {
         final int lands = ai.getLandsInPlay().size();
         int highestCMC = 0;
         for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
@@ -279,11 +279,18 @@ public class ComputerUtilCost {
                 highestCMC = Math.max(highestCMC, c.getCMC());
             }
         }
-        final boolean flooded = lands > Math.max(7, highestCMC + 2);
-        return CardLists.filter(choices, c -> c.isToken() || c.hasSVar("SacMe")
+        final int spareLands = lands - Math.max(7, highestCMC + 2);
+        final CardCollection spare = CardLists.filter(choices, c -> !c.isLand() && (c.isToken() || c.hasSVar("SacMe")
                 || ComputerUtil.shouldSacrificeThreatenedCard(ai, c, sa)
-                || c.isCreature() && ComputerUtilCard.isUselessCreature(ai, c)
-                || c.isLand() && flooded);
+                || c.isCreature() && ComputerUtilCard.isUselessCreature(ai, c)));
+        // only as many lands as there are too many, the worst ones
+        final CardCollection landChoices = CardLists.filter(choices, Card::isLand);
+        for (int i = 0; i < spareLands && !landChoices.isEmpty(); i++) {
+            final Card land = ComputerUtilCard.getWorstLand(landChoices);
+            spare.add(land);
+            landChoices.remove(land);
+        }
+        return spare;
     }
 
     /** An activated ability that can be activated again in the same turn: no tap or untap, no sacrifice, no limit. */
@@ -776,7 +783,11 @@ public class ComputerUtilCost {
                         continue;
                     }
 
-                    final CardCollection typeList = CardLists.getValidCards(ai.getCardsIn(ZoneType.Battlefield), part.getType().split(";"), source.getController(), source, sa);
+                    CardCollection typeList = CardLists.getValidCards(ai.getCardsIn(ZoneType.Battlefield), part.getType().split(";"), source.getController(), source, sa);
+                    if (isMinorEffect(root) && AiProfileUtil.getBoolProperty(ai, AiProps.SAC_ONLY_SPARE_FOR_MINOR_EFFECTS)) {
+                        // Copper-Leaf Angel grows only on the lands the AI can spare
+                        typeList = spareForMinorEffect(ai, typeList, root);
+                    }
 
                     int count = 0;
                     while (count < val) {

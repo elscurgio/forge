@@ -13,6 +13,7 @@ import forge.card.mana.ManaCostShard;
 import forge.game.Game;
 import forge.game.card.Card;
 import forge.game.event.GameEvent;
+import forge.game.event.GameEventLandPlayed;
 import forge.game.event.GameEventSpellAbilityCast;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -29,9 +30,16 @@ public abstract class PremodernAiTest extends AITest {
 
     /** What the AI did with one card during a round. */
     public static final class Round {
-        public int cast, activated;
+        public int cast, activated, played;
         public final List<String> log = new ArrayList<>();
     }
+
+    /**
+     * Variants of {@link #boardFor}: GENERIC starts on the AI's turn; DEFENSE starts on the opponent's turn with the AI
+     * at 12 life; ATTACK leaves the opponent at 7 life with only Llanowar Elves to block; GRAVEYARD fills both
+     * graveyards and the AI's hand.
+     */
+    public enum Variant { GENERIC, DEFENSE, ATTACK, GRAVEYARD }
 
     /**
      * A board sized for one card: the AI's lands pay for the card and for each of its abilities (at least seven lands,
@@ -42,6 +50,11 @@ public abstract class PremodernAiTest extends AITest {
      * ready to use.
      */
     protected Game boardFor(String name, boolean onBattlefield) {
+        return boardFor(name, onBattlefield, Variant.GENERIC);
+    }
+
+    /** {@link #boardFor(String, boolean)} changed by a {@link Variant}. */
+    protected Game boardFor(String name, boolean onBattlefield, Variant variant) {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);
         Player opponent = game.getPlayers().get(0);
@@ -94,9 +107,11 @@ public abstract class PremodernAiTest extends AITest {
         addCard("Grizzly Bears", ai).setSickness(false);
         addCard("Serra Angel", ai).setSickness(false);
         addCard("Wall of Stone", ai);
-        addCard("Hill Giant", opponent).setSickness(false);
+        if (variant != Variant.ATTACK) {
+            addCard("Hill Giant", opponent).setSickness(false);
+            addCard("Craw Wurm", opponent).setSickness(false);
+        }
         addCard("Llanowar Elves", opponent).setSickness(false);
-        addCard("Craw Wurm", opponent).setSickness(false);
         addCard("Glorious Anthem", opponent);
         addCard("Howling Mine", opponent);
         addCardToZone(fill.get(0), ai, ZoneType.Hand);
@@ -108,6 +123,21 @@ public abstract class PremodernAiTest extends AITest {
         addCardToZone("Grizzly Bears", opponent, ZoneType.Hand);
         fillLibrary(ai, 20);
         fillLibrary(opponent, 20);
+        switch (variant) {
+            case DEFENSE -> ai.setLife(12, null);
+            case ATTACK -> opponent.setLife(7, null);
+            case GRAVEYARD -> {
+                for (String c : new String[] {"Serra Angel", "Grizzly Bears", "Craw Wurm", "Giant Growth", "Forest", "Island"}) {
+                    addCardToZone(c, ai, ZoneType.Graveyard);
+                }
+                for (String c : new String[] {"Shock", "Grizzly Bears", "Mountain", "Deep Analysis", "Hill Giant"}) {
+                    addCardToZone(c, opponent, ZoneType.Graveyard);
+                }
+                addCardToZone("Grizzly Bears", ai, ZoneType.Hand);
+                addCardToZone("Lightning Bolt", ai, ZoneType.Hand);
+            }
+            default -> { }
+        }
         return game;
     }
 
@@ -118,6 +148,9 @@ public abstract class PremodernAiTest extends AITest {
         game.subscribeToEvents(new Object() {
             @Subscribe
             public void receive(GameEvent ev) {
+                if (ev instanceof GameEventLandPlayed l && l.land().getName().equals(name) && l.player().getId() == ai.getId()) {
+                    round.played++;
+                }
                 if (ev instanceof GameEventSpellAbilityCast c && !c.si().isTrigger() && c.sa().getHostCard() != null
                         && c.sa().getHostCard().getName().equals(name)
                         && c.sa().getHostCard().getController() != null
@@ -155,8 +188,12 @@ public abstract class PremodernAiTest extends AITest {
 
     /** {@link #playRound(Game, int)} that stops as soon as {@code done} holds. */
     protected boolean playRound(Game game, int maxSteps, BooleanSupplier done) {
-        Player ai = game.getPlayers().get(1);
-        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        return playRound(game, game.getPlayers().get(1), maxSteps, done);
+    }
+
+    /** Plays from {@code first}'s first main phase until its next turn starts, or until {@code done} holds. */
+    protected boolean playRound(Game game, Player first, int maxSteps, BooleanSupplier done) {
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, first);
         game.getAction().checkStateEffects(true);
         boolean passed = false;
         for (int steps = 0; steps < maxSteps && !game.isGameOver(); steps++) {
@@ -164,7 +201,7 @@ public abstract class PremodernAiTest extends AITest {
             if (done.getAsBoolean()) {
                 return true;
             }
-            if (game.getPhaseHandler().getPlayerTurn() != ai) {
+            if (game.getPhaseHandler().getPlayerTurn() != first) {
                 passed = true;
             } else if (passed) {
                 return true;
@@ -178,20 +215,31 @@ public abstract class PremodernAiTest extends AITest {
 
     /** {@link #boardFor} with one round played, or until the AI casts the card (from hand) or activates it (on the battlefield). */
     protected Round useRound(String name, boolean onBattlefield) {
-        Game game = boardFor(name, onBattlefield);
+        return useRound(name, onBattlefield, Variant.GENERIC);
+    }
+
+    /** {@link #useRound(String, boolean)} on a {@link Variant} of the board (from the opponent's turn for DEFENSE). */
+    protected Round useRound(String name, boolean onBattlefield, Variant variant) {
+        Game game = boardFor(name, onBattlefield, variant);
         Round round = record(game, name);
-        playRound(game, 3000, () -> onBattlefield ? round.activated > 0 : round.cast > 0);
+        Player first = variant == Variant.DEFENSE ? game.getPlayers().get(0) : game.getPlayers().get(1);
+        playRound(game, first, 3000, () -> onBattlefield ? round.activated > 0 : round.cast > 0 || round.played > 0);
         return round;
     }
 
     /** {@link #boardFor} with one round played. */
     protected Round genericRound(String name, boolean onBattlefield) {
-        Game game = boardFor(name, onBattlefield);
+        return variantRound(name, onBattlefield, Variant.GENERIC);
+    }
+
+    /** {@link #boardFor(String, boolean, Variant)} with one round played, from the opponent's turn for DEFENSE. */
+    protected Round variantRound(String name, boolean onBattlefield, Variant variant) {
+        Game game = boardFor(name, onBattlefield, variant);
         Player ai = game.getPlayers().get(1);
         Round round = record(game, name);
-        playRound(game, 3000);
+        playRound(game, variant == Variant.DEFENSE ? game.getPlayers().get(0) : ai, 3000, () -> false);
         Player opponent = game.getPlayers().get(0);
-        round.log.add("end " + ai.getLife() + "/" + opponent.getLife() + " bf " + ai.getCardsIn(ZoneType.Battlefield).size()
+        round.log.add((round.played > 0 ? "played; " : "") + "end " + ai.getLife() + "/" + opponent.getLife() + " bf " + ai.getCardsIn(ZoneType.Battlefield).size()
                 + "/" + opponent.getCardsIn(ZoneType.Battlefield).size() + " hand " + ai.getCardsIn(ZoneType.Hand).size()
                 + " lib " + ai.getCardsIn(ZoneType.Library).size());
         return round;

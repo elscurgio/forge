@@ -2,6 +2,7 @@ package forge.ai.ability;
 
 import forge.ai.AiAbilityDecision;
 import forge.ai.AiPlayDecision;
+import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilCard;
 import forge.ai.ComputerUtilCost;
 import forge.ai.SpellAbilityAi;
@@ -136,6 +137,11 @@ public class SacrificeAi extends SpellAbilityAi {
             return humanList.size() >= amount ? new AiAbilityDecision(100, AiPlayDecision.WillPlay) : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         } else if (defined.equals("You")) {
             List<Card> computerList = CardLists.getValidCards(ai.getCardsIn(ZoneType.Battlefield), valid, sa.getActivatingPlayer(), source, sa);
+            if (ComputerUtil.isAnyNumberSacrifice(ai, sa)) {
+                // Renounce with nothing to spare would be a wasted card
+                return ComputerUtil.chooseAnyNumberToSacrifice(ai, new CardCollection(computerList), sa).isEmpty()
+                        ? new AiAbilityDecision(0, AiPlayDecision.CantPlayAi) : new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+            }
             for (Card c : computerList) {
                 if ("Lethal".equals(aiLogic)) {
                     boolean isLethal = false;
