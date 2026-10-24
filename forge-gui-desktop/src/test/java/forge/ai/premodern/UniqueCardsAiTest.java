@@ -291,4 +291,20 @@ public class UniqueCardsAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals(1, round.cast);
         AssertJUnit.assertTrue(round.log.get(0), round.log.get(0).contains("COMBAT"));
     }
+
+    @Test
+    public void testRazeTakesANonbasicLand() {
+        Game game = turn("Raze", "Mountain");
+        addCards("Mountain", 2, ai(game));
+        addCards("Island", 3, opponent(game));
+        addCard("City of Brass", opponent(game));
+        Round round = record(game, "Raze");
+        for (int i = 0; i < 5 && round.cast == 0; i++) {
+            playUntilPhase(game, PhaseType.END_OF_TURN);
+            playUntilNextTurn(game);
+            playUntilNextTurn(game);
+        }
+        AssertJUnit.assertEquals(1, round.cast);
+        AssertJUnit.assertEquals("City of Brass destroyed", 0, countCardsWithName(game, "City of Brass"));
+    }
 }

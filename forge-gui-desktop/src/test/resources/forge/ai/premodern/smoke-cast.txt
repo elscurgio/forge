@@ -599,7 +599,6 @@ Gaea's Blessing
 Krosan Reclamation
 Vengeful Dreams
 Kamahl's Summons
-Raze
 Reckless Abandon
 Standstill
 An-Havva Township
@@ -649,3 +648,51 @@ Karona's Zealot
 Mischievous Quanar
 Skirk Volcanist
 Foresight
+Dire Wolves
+Ritual of Subdual
+Johan
+Cyclone
+Daughter of Autumn
+Splintering Wind
+Whip Vine
+Winter's Night
+Phelddagrif
+Maro
+Cadaverous Bloom
+Pygmy Hippo
+Squandered Resources
+Fungus Elemental
+Segmented Wurm
+Wood Sage
+Tempting Licid
+Jackalope Herd
+Spike Rogue
+Giant Trap Door Spider
+Abundance
+Greater Good
+Midsummer Revel
+Marker Beetles
+Megatherium
+Rushwood Herbalist
+Saproling Burst
+Spitting Spider
+Krosan Archer
+Nantuko Mentor
+Lithatog
+Thaumatog
+Krosan Restorer
+Nantuko Cultivator
+Nullmage Advocate
+Anurid Brushhopper
+Ebonblade Reaper
+Words of Wilding
+Squallmonger
+Ill-Gotten Gains
+Weird Harvest
+Memory Jar
+Winds of Change
+Iceberg
+Last-Ditch Effort
+Skeletal Scrying
+Brand
+Wild Dogs

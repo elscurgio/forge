@@ -6,5 +6,4 @@ SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ DmgX | SubAbility$ DBCle
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:SacX:Count$Valid Creature.YouCtrl
 SVar:DmgX:Remembered$Amount
-AI:RemoveDeck:All
 Oracle:Sacrifice any number of creatures. Last-Ditch Effort deals that much damage to any target.

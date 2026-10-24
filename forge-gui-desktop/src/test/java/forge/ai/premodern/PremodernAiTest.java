@@ -44,7 +44,7 @@ public abstract class PremodernAiTest extends AITest {
 
     /**
      * A board sized for one card: the AI's lands pay for the card and for each of its abilities (at least seven lands,
-     * more for X costs), with Grizzly Bears, Serra Angel and Wall of Stone, a basic and Craw Wurm in hand, Hill Giant
+     * more for X costs), with Grizzly Bears, Serra Angel and Wall of Stone, a basic and a creature it can't cast in hand, Hill Giant
      * and Lightning Bolt in its graveyard. The opponent has seven lands (one of each basic, a Mountain and an Island),
      * Hill Giant, Llanowar Elves and Craw Wurm ready to attack, Glorious Anthem, Howling Mine, and Shock, Giant Growth
      * and Grizzly Bears in hand. Both libraries have twenty cards. The card is in the AI's hand, or on its battlefield
@@ -116,7 +116,7 @@ public abstract class PremodernAiTest extends AITest {
         addCard("Glorious Anthem", opponent);
         addCard("Howling Mine", opponent);
         addCardToZone(fill.get(0), ai, ZoneType.Hand);
-        addCardToZone("Craw Wurm", ai, ZoneType.Hand);
+        addCardToZone(fodder(pips, fill), ai, ZoneType.Hand);
         addCardToZone("Hill Giant", ai, ZoneType.Graveyard);
         addCardToZone("Lightning Bolt", ai, ZoneType.Graveyard);
         addCardToZone("Shock", opponent, ZoneType.Hand);
@@ -140,6 +140,21 @@ public abstract class PremodernAiTest extends AITest {
             default -> { }
         }
         return game;
+    }
+
+    /**
+     * A card for the AI's hand that it can't cast and may discard: a creature needing two mana of a color its lands don't
+     * make (Craw Wurm first), or Colossus of Sardia when its lands make every color.
+     */
+    private static String fodder(int[] pips, List<String> fill) {
+        String[] creatures = {"Craw Wurm", "Shivan Dragon", "Sengir Vampire", "Serra Angel", "Air Elemental"};
+        int[] colors = {4, 3, 2, 0, 1};
+        for (int i = 0; i < creatures.length; i++) {
+            if (pips[colors[i]] == 0 && !fill.contains(BASICS[colors[i]])) {
+                return creatures[i];
+            }
+        }
+        return "Colossus of Sardia";
     }
 
     /** Records every spell cast and ability activated by the AI from cards named {@code name}. */
@@ -226,7 +241,7 @@ public abstract class PremodernAiTest extends AITest {
         Game game = boardFor(name, onBattlefield, variant);
         Round round = record(game, name);
         Player first = variant == Variant.DEFENSE ? game.getPlayers().get(0) : game.getPlayers().get(1);
-        playRound(game, first, 3000, () -> onBattlefield ? round.activated > 0 : round.cast > 0 || round.played > 0);
+        playRound(game, first, 3000, () -> onBattlefield ? round.activated > 0 : round.cast > 0 || round.played > 0 || round.activated > 0);
         return round;
     }
 

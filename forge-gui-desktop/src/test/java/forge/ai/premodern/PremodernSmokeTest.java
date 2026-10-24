@@ -14,7 +14,7 @@ import org.testng.annotations.Test;
 
 /**
  * Smoke tests for the Premodern cards that lost AI:RemoveDeck:All: on the board of {@link #boardFor}, the AI casts (or
- * plays, for a land) each card of smoke-cast.txt from its hand, and uses each card of smoke-activate.txt from its
+ * plays, for a land, or cycles) each card of smoke-cast.txt from its hand, and uses each card of smoke-activate.txt from its
  * battlefield. A card the AI never plays (marked, or with an AI that refuses it) fails here. Some decisions are random
  * and some cards need a fight, so a card gets a try on each variant of the board.
  */
@@ -52,7 +52,8 @@ public class PremodernSmokeTest extends PremodernAiTest {
         List<String> logs = new ArrayList<>();
         for (Variant variant : TRIES) {
             Round round = useRound(name, false, variant);
-            if (round.cast > 0 || round.played > 0) {
+            // cycling counts: Brand is cycled when there is nothing to get back
+            if (round.cast > 0 || round.played > 0 || round.activated > 0) {
                 return;
             }
             logs.add(String.join(" | ", round.log));
