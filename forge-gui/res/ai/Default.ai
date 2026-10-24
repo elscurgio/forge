@@ -373,3 +373,12 @@ HOLD_PUMP_TRICKS_FOR_BLOCKS=true
 
 # Removal skips a creature its controller can protect right now (Crimson Acolyte: protection from the removal's color).
 AVOID_PROTECTABLE_REMOVAL_TARGETS=true
+
+# A repeatable ability that pays life (no tap, no sacrifice, no activation limit) is activated only while
+# the AI keeps at least this much life after paying (Unspeakable Symbol, Phyrexian Reclamation).
+MIN_LIFE_FOR_REPEATABLE_LIFE_COSTS=10
+
+# For a minor effect (life, a counter, a card, mill, scry) the AI sacrifices only spare permanents: tokens,
+# SacMe cards, cards about to be lost, useless creatures, and lands beyond seven and beyond two more than its
+# costliest card in hand (Claws of Gix, Coral Reef).
+SAC_ONLY_SPARE_FOR_MINOR_EFFECTS=true

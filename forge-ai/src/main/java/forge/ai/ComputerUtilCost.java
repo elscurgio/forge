@@ -240,6 +240,9 @@ public class ComputerUtilCost {
                 // check if there's override for the remainingLife threshold
                 if (sourceAbility != null && sourceAbility.hasParam("AILifeThreshold")) {
                     remainingLife = Integer.parseInt(sourceAbility.getParam("AILifeThreshold"));
+                } else if (sourceAbility != null && isRepeatableActivation(sourceAbility)) {
+                    // paid again and again in one turn (Unspeakable Symbol, Phyrexian Reclamation), it would drain the AI
+                    remainingLife = Math.max(remainingLife, AiProfileUtil.getIntProperty(ai, AiProps.MIN_LIFE_FOR_REPEATABLE_LIFE_COSTS));
                 }
 
                 if (ai.getLife() - amount < remainingLife && !ai.cantLoseForZeroOrLessLife()) {
@@ -248,6 +251,49 @@ public class ComputerUtilCost {
             }
         }
         return true;
+    }
+
+    /**
+     * Effects too small to be worth a permanent: gaining life, a counter, a card, milling, scrying (Claws of Gix, Coral
+     * Reef, Infernal Tribute, Reaping the Rewards's buyback).
+     */
+    private static boolean isMinorEffect(final SpellAbility sa) {
+        if (sa == null || sa.getApi() == null) {
+            return false;
+        }
+        return switch (sa.getApi()) {
+            case GainLife, PutCounter, Draw, Mill, Scry, Surveil -> true;
+            default -> false;
+        };
+    }
+
+    /**
+     * What may be sacrificed for a minor effect: tokens, permanents marked SacMe or about to be lost anyway, useless
+     * creatures, and lands beyond seven and beyond two more than the costliest card in hand.
+     */
+    private static CardCollection spareForMinorEffect(final Player ai, final CardCollection choices, final SpellAbility sa) {
+        final int lands = ai.getLandsInPlay().size();
+        int highestCMC = 0;
+        for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
+            if (!c.isLand()) {
+                highestCMC = Math.max(highestCMC, c.getCMC());
+            }
+        }
+        final boolean flooded = lands > Math.max(7, highestCMC + 2);
+        return CardLists.filter(choices, c -> c.isToken() || c.hasSVar("SacMe")
+                || ComputerUtil.shouldSacrificeThreatenedCard(ai, c, sa)
+                || c.isCreature() && ComputerUtilCard.isUselessCreature(ai, c)
+                || c.isLand() && flooded);
+    }
+
+    /** An activated ability that can be activated again in the same turn: no tap or untap, no sacrifice, no limit. */
+    private static boolean isRepeatableActivation(final SpellAbility sa) {
+        if (!sa.isActivatedAbility() || sa.isManaAbility() || sa.getPayCosts() == null) {
+            return false;
+        }
+        final Cost cost = sa.getPayCosts();
+        return !cost.hasTapCost() && !cost.hasSpecificCostType(CostUntap.class) && !isSacrificeSelfCost(cost)
+                && sa.getRestrictions().getLimitToCheck() == null;
     }
 
     public static boolean checkForManaSacrificeCost(final Player ai, final Cost cost, final SpellAbility sourceAbility, final boolean effect) {
@@ -321,6 +367,9 @@ public class ComputerUtilCost {
 
                 // don't sacrifice the card we're pumping
                 typeList = paymentChoicesWithoutTargets(typeList, sourceAbility, ai);
+                if (isMinorEffect(sourceAbility) && AiProfileUtil.getBoolProperty(ai, AiProps.SAC_ONLY_SPARE_FOR_MINOR_EFFECTS)) {
+                    typeList = spareForMinorEffect(ai, typeList, sourceAbility);
+                }
 
                 int count = 0;
                 while (count < amount) {
@@ -403,6 +452,9 @@ public class ComputerUtilCost {
                 final int amount = AbilityUtils.calculateAmount(source, sac.getAmount(), sourceAbility);
                 // don't sacrifice the card we're pumping
                 typeList = paymentChoicesWithoutTargets(typeList, sourceAbility, ai);
+                if (isMinorEffect(sourceAbility) && AiProfileUtil.getBoolProperty(ai, AiProps.SAC_ONLY_SPARE_FOR_MINOR_EFFECTS)) {
+                    typeList = spareForMinorEffect(ai, typeList, sourceAbility);
+                }
 
                 int count = 0;
                 while (count < amount) {

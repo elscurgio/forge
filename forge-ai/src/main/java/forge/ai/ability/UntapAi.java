@@ -54,6 +54,10 @@ public class UntapAi extends SpellAbilityAi {
         if (!ComputerUtilCost.checkAddM1M1CounterCost(cost, source)) {
             return false;
         }
+        // Phyrexian Colossus pays 8 life to untap
+        if (!ComputerUtilCost.checkLifeCost(payer, cost, source, 4, sa)) {
+            return false;
+        }
 
         return ComputerUtilCost.checkDiscardCost(payer, cost, source, sa);
     }

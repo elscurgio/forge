@@ -4,8 +4,13 @@ Reads the bloc's edition files and card scripts, and counts how many copies of e
 (the bloc's precons in res/quest/precons and the historical lists in res/career/<bloc>/opponents). Writes one CSV row
 per card and prints the dead copies: copies of cards marked AI:RemoveDeck:All, which the AI never casts.
 
+With --format, the sets are those of a format file (res/formats/<Type>/<Name>.txt, by set code) and --exclude names a
+banlist whose cards are flagged in the "excluded" column (ante cards are flagged too).
+
 Usage: python -I docs/career-ai/tools/inventory.py [--res forge-gui/res] [--bloc invasion]
        [--sets Invasion,Planeshift,Apocalypse] [--out docs/career-ai/inventaire-invasion.csv]
+       python -I docs/career-ai/tools/inventory.py --format Casual/Premodern
+       --exclude docs/career-ai/banlist-duel-commander.txt --out docs/career-ai/inventaire-premodern.csv
 """
 import argparse
 import collections
@@ -39,6 +44,27 @@ def bloc_cards(res, sets):
                 codes.append(code)
             cards[name] = (codes, rarity)
     return cards
+
+
+def format_sets(res, fmt):
+    """Edition file names (without .txt) of a format's sets, in the format's order."""
+    text = read(os.path.join(res, "formats", fmt + ".txt"))
+    codes = [c.strip() for c in re.search(r"^Sets:(.*)$", text, re.M).group(1).split(",")]
+    by_code = {}
+    folder = os.path.join(res, "editions")
+    for f in os.listdir(folder):
+        m = re.search(r"^Code=(\S+)", read(os.path.join(folder, f)), re.M)
+        if m:
+            by_code[m.group(1)] = os.path.splitext(f)[0]
+    return [by_code[c] for c in codes]
+
+
+def banlist(path):
+    """Card names of a banlist file: one per line, # comments and [section] headers skipped."""
+    if not path:
+        return set()
+    lines = (l.strip() for l in read(path).splitlines())
+    return {l for l in lines if l and not l.startswith("#") and not l.startswith("[")}
 
 
 def card_scripts(res):
@@ -113,10 +139,14 @@ def main():
     parser.add_argument("--res", default="forge-gui/res")
     parser.add_argument("--bloc", default="invasion")
     parser.add_argument("--sets", default="Invasion,Planeshift,Apocalypse")
+    parser.add_argument("--format", help="format file under res/formats, e.g. Casual/Premodern; replaces --sets")
+    parser.add_argument("--exclude", help="banlist file; its cards and ante cards are flagged as excluded")
     parser.add_argument("--out", default="docs/career-ai/inventaire-invasion.csv")
     args = parser.parse_args()
 
-    cards = bloc_cards(args.res, args.sets.split(","))
+    sets = format_sets(args.res, args.format) if args.format else args.sets.split(",")
+    cards = bloc_cards(args.res, sets)
+    banned = banlist(args.exclude)
     scripts = card_scripts(args.res)
     set_codes = {c for codes, _ in cards.values() for c in codes}
 
@@ -128,7 +158,7 @@ def main():
             copies[name] += n
             decks[name].add(deck)
 
-    columns = ["name", "sets", "rarity", "remAll", "remRandom", "type", "cost", "apis", "triggers", "statics",
+    columns = ["name", "sets", "rarity", "excluded", "remAll", "remRandom", "type", "cost", "apis", "triggers", "statics",
                "keywords", "ailogic", "aiCopies", "aiDecks", "path", "oracle"]
     rows, missing = [], []
     for name, (codes, rarity) in cards.items():
@@ -136,7 +166,10 @@ def main():
             missing.append(name)
             continue
         path, text = scripts[name]
-        row = {"name": name, "sets": " ".join(codes), "rarity": rarity, **script_fields(text),
+        fields = script_fields(text)
+        ante = re.search(r"\bante\b", fields["oracle"], re.I) is not None
+        row = {"name": name, "sets": " ".join(codes), "rarity": rarity,
+               "excluded": "banned" if name in banned else "ante" if ante else "", **fields,
                "aiCopies": copies[name], "aiDecks": len(decks[name]),
                "path": os.path.relpath(path).replace(os.sep, "/")}
         rows.append(row)
@@ -146,10 +179,16 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
 
-    marked = [r for r in rows if r["remAll"]]
+    excluded = [r for r in rows if r["excluded"]]
+    if excluded:
+        print("%d excluded cards, %d of them AI:RemoveDeck:All" % (len(excluded), sum(1 for r in excluded if r["remAll"])))
+        rows_in = [r for r in rows if not r["excluded"]]
+    else:
+        rows_in = rows
+    marked = [r for r in rows_in if r["remAll"]]
     dead = sorted((r for r in marked if r["aiCopies"]), key=lambda r: -r["aiCopies"])
     print("%d cards, %d AI:RemoveDeck:All, %d AI:RemoveDeck:Random only" % (
-        len(rows), len(marked), sum(1 for r in rows if r["remRandom"] and not r["remAll"])))
+        len(rows_in), len(marked), sum(1 for r in rows_in if r["remRandom"] and not r["remAll"])))
     print("%d dead copies of %d cards in Career AI decks" % (sum(r["aiCopies"] for r in dead), len(dead)))
     for r in dead:
         print("  %3d  %-28s %d decks" % (r["aiCopies"], r["name"], r["aiDecks"]))
