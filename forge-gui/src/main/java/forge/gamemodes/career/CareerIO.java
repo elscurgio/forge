@@ -49,6 +49,8 @@ public final class CareerIO {
         xStream.allowTypesByWildcard(new String[] {CareerIO.class.getPackage().getName() + ".*"});
         xStream.setMode(XStream.NO_REFERENCES);
         xStream.alias("career", CareerData.class);
+        // Careers saved when a win offered a choice of rares: that list now holds the rares received
+        xStream.aliasField("rareChoice", CareerData.class, "newRares");
         return xStream;
     }
 

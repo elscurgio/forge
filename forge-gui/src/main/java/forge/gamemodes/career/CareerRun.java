@@ -8,12 +8,13 @@ import java.util.Random;
 
 /**
  * Drives one career over its saved {@link CareerData}: entering events, reporting the human's matches, paying
- * results in rares and jokers, and buying from the binder. It plays no game and shows nothing, so the screens only
- * call it and save. Every card is owned as a playset.
+ * results in rares, rare boosters and jokers, and buying from the binder. It plays no game and shows nothing, so the
+ * screens only call it and save. Every card is owned as a playset, and every rare received is one not owned yet.
  */
 public final class CareerRun {
     public static final int PLAYSET = 4;
-    public static final int RARE_CHOICES = 3;
+    public static final int MATCH_RARES = 3;
+    public static final int BOOSTER_RARES = 15;
 
     private final CareerData data;
     private final CareerEditions editions;
@@ -61,12 +62,9 @@ public final class CareerRun {
     /** Every tier, lowest first, whether the career is invited to it or not. */
     public List<CareerEventTier> getTiers() { return tiers; }
 
-    /**
-     * Whether the human can register now: no event under way, no rare waiting to be chosen, the career not won, and
-     * an invitation to the tier.
-     */
+    /** Whether the human can register now: no event under way, the career not won, and an invitation to the tier. */
     public boolean canEnter(CareerEventTier tier) {
-        return data.getCurrentEvent() == null && data.getRareChoice().isEmpty() && data.getProgress().canEnter(tier, tiers);
+        return data.getCurrentEvent() == null && data.getProgress().canEnter(tier, tiers);
     }
 
     /** The tiers the career can enter now, lowest first; none once the career is won or an event is under way. */
@@ -87,9 +85,6 @@ public final class CareerRun {
     public void enter(CareerEventTier tier) {
         if (data.getCurrentEvent() != null) {
             throw new IllegalStateException("An event is already under way");
-        }
-        if (!data.getRareChoice().isEmpty()) {
-            throw new IllegalStateException("Choose a rare first");
         }
         data.getProgress().enter(tier, tiers);
         List<String> seats = new ArrayList<>();
@@ -120,9 +115,6 @@ public final class CareerRun {
         if (data.getCurrentEvent() == null) {
             throw new IllegalStateException("No event under way");
         }
-        if (!data.getRareChoice().isEmpty()) {
-            throw new IllegalStateException("Choose a rare first");
-        }
         data.getCurrentEvent().setMatchInProgress(true);
     }
 
@@ -135,7 +127,7 @@ public final class CareerRun {
         OpponentDeck opponent = getCurrentOpponent();
         current.getEvent().reportHumanMatch(humanWon);
         if (humanWon) {
-            offerRares(opponent);
+            grantRares(raresOf(opponent), MATCH_RARES);
         }
         if (current.getEvent().isOver()) {
             finishEvent(current);
@@ -148,6 +140,10 @@ public final class CareerRun {
         if (current != null && current.isMatchInProgress()) {
             reportMatch(false);
         }
+        // A save from when wins offered a choice of three holds that choice: all three are given now
+        for (String rare : data.getNewRares()) {
+            data.getCollection().put(rare, PLAYSET);
+        }
     }
 
     private void finishEvent(CareerData.CurrentEvent current) {
@@ -155,6 +151,10 @@ public final class CareerRun {
         int wins = event.getSwissWins(CareerEvent.HUMAN);
         boolean champion = Integer.valueOf(CareerEvent.HUMAN).equals(event.getChampion());
         data.getProgress().finish(tier(current.getTierName()), tiers, wins);
+        // One rare booster per joker the event pays
+        for (int booster = 0; booster < wins + 1; booster++) {
+            grantRares(TradeBinder.unownedRares(editions, data.getCollection()), BOOSTER_RARES);
+        }
         if (champion) {
             data.getProgress().crown();
         }
@@ -165,36 +165,39 @@ public final class CareerRun {
     }
 
     /**
-     * A match win offers rares the collection lacks from the deck just beaten, its sideboard included; only once that
-     * deck has none left are they drawn from the whole bloc. Drawn from the career's seed so a reload offers the same.
+     * The rares the collection lacks in a beaten deck, its sideboard included; once that deck has none left, every
+     * rare of the bloc the collection lacks.
      */
-    private void offerRares(OpponentDeck beaten) {
-        List<String> rares = TradeBinder.unownedRares(editions, data.getCollection());
+    private List<String> raresOf(OpponentDeck beaten) {
+        List<String> unowned = TradeBinder.unownedRares(editions, data.getCollection());
         List<String> fromDeck = new ArrayList<>();
         for (List<String> lines : List.of(beaten.getMain(), beaten.getSideboard())) {
             for (String line : lines) {
                 String card = cardName(line);
-                if (rares.contains(card) && !fromDeck.contains(card)) {
+                if (unowned.contains(card) && !fromDeck.contains(card)) {
                     fromDeck.add(card);
                 }
             }
         }
-        if (!fromDeck.isEmpty()) {
-            rares = fromDeck;
-        }
-        Collections.shuffle(rares, new Random(data.nextSeed()));
-        data.getRareChoice().clear();
-        data.getRareChoice().addAll(rares.subList(0, Math.min(RARE_CHOICES, rares.size())));
+        return fromDeck.isEmpty() ? unowned : fromDeck;
     }
 
-    /** Takes the playset of one of the rares offered after a match win. */
-    public void chooseRare(String rare) {
-        if (!data.getRareChoice().contains(rare)) {
-            throw new IllegalArgumentException(rare + " is not offered");
+    // Gives the playsets of up to this many of the candidates, drawn from the career's seed so a reload gives the same
+    private void grantRares(List<String> candidates, int count) {
+        List<String> rares = new ArrayList<>(candidates);
+        Collections.shuffle(rares, new Random(data.nextSeed()));
+        for (String rare : rares.subList(0, Math.min(count, rares.size()))) {
+            data.getCollection().put(rare, PLAYSET);
+            data.getBinderCards().remove(rare);
+            data.getNewRares().add(rare);
         }
-        data.getRareChoice().clear();
-        data.getCollection().put(rare, PLAYSET);
-        data.getBinderCards().remove(rare);
+    }
+
+    /** The rares received since the last call, for the screens to show; the list is emptied. */
+    public List<String> takeNewRares() {
+        List<String> rares = new ArrayList<>(data.getNewRares());
+        data.getNewRares().clear();
+        return rares;
     }
 
     /** Spends a joker on the playset of a binder rare. */

@@ -46,7 +46,7 @@ public enum CSubmenuCareer implements ICDoc {
     private final Localizer localizer = Localizer.getInstance();
     private CareerSession session;
     private CareerRun run;
-    private boolean choosingRare = false;
+    private boolean showingRares = false;
 
     @Override
     public void register() {
@@ -216,8 +216,7 @@ public enum CSubmenuCareer implements ICDoc {
     }
 
     private void afterMatch(int eventsBefore, int invitationBefore) {
-        // The rare earned by a win comes first, then what the event paid if it is over
-        chooseRares();
+        // What the event paid if it is over, then every rare received: the match's and the rare boosters'
         List<CareerData.EventRecord> history = run.getData().getHistory();
         if (history.size() > eventsBefore) {
             CareerData.EventRecord last = history.get(history.size() - 1);
@@ -232,23 +231,23 @@ public enum CSubmenuCareer implements ICDoc {
             }
             FOptionPane.showMessageDialog(message, last.getTierName());
         }
+        showNewRares();
         refresh();
     }
 
-    // A rare offered after a win is taken before anything else; it is saved, so a reload offers it again.
     // Leaving the match refreshes the screen and reports the match at once: while the dialog is open, a second call
     // must not open another one over it
-    private void chooseRares() {
-        if (choosingRare || run == null || run.getData().getRareChoice().isEmpty()) {
+    private void showNewRares() {
+        if (showingRares || run == null || run.getData().getNewRares().isEmpty()) {
             return;
         }
-        choosingRare = true;
+        showingRares = true;
         try {
-            List<String> offered = new ArrayList<>(run.getData().getRareChoice());
-            run.chooseRare(CareerRareChoiceDialog.choose(session, offered));
+            List<String> rares = run.takeNewRares();
             save();
+            CareerRaresDialog.show(session, rares);
         } finally {
-            choosingRare = false;
+            showingRares = false;
         }
     }
 
@@ -289,7 +288,7 @@ public enum CSubmenuCareer implements ICDoc {
     }
 
     private void refresh() {
-        chooseRares();
+        showNewRares();
         boolean loaded = run != null;
         CareerData data = loaded ? run.getData() : null;
         boolean inEvent = loaded && data.getCurrentEvent() != null;

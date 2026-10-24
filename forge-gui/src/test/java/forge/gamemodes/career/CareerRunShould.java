@@ -45,14 +45,11 @@ public class CareerRunShould {
         return tiers.stream().filter(t -> t.getName().equals(name)).findFirst().get();
     }
 
-    // Plays the human's matches with these results, taking the first rare offered after each win
+    // Plays the human's matches with these results
     private static void play(CareerRun run, boolean... results) {
         for (boolean won : results) {
             run.startMatch();
             run.reportMatch(won);
-            if (!run.getData().getRareChoice().isEmpty()) {
-                run.chooseRare(run.getData().getRareChoice().get(0));
-            }
         }
     }
 
@@ -107,22 +104,25 @@ public class CareerRunShould {
     }
 
     @Test
-    public void offerRaresOfTheDeckJustBeaten() {
+    public void giveThreeRaresOfTheDeckJustBeaten() {
         CareerRun run = newRun(3);
         run.getData().getProgress().finish(tier("FNM"), tiers, 2);
         run.enter(tier("PTQ"));
         List<String> deckRares = unownedRaresOf(run, run.getCurrentOpponent());
 
-        run.startMatch();
-        run.reportMatch(true);
+        play(run, true);
 
-        List<String> offered = run.getData().getRareChoice();
-        assertThat(offered).hasSize(Math.min(3, deckRares.size())).doesNotHaveDuplicates();
-        assertThat(deckRares).containsAll(offered);
+        List<String> received = run.takeNewRares();
+        assertThat(received).hasSize(Math.min(3, deckRares.size())).doesNotHaveDuplicates();
+        assertThat(deckRares).containsAll(received);
+        for (String rare : received) {
+            assertThat(run.getData().getCollection().get(rare)).isEqualTo(4);
+        }
+        assertThat(run.takeNewRares()).isEmpty();
     }
 
     @Test
-    public void offerRaresOfTheWholeBlocOnceTheBeatenDeckHasNoneLeft() {
+    public void giveRaresOfTheWholeBlocOnceTheBeatenDeckHasNoneLeft() {
         CareerRun run = newRun(16);
         run.getData().getProgress().finish(tier("FNM"), tiers, 2);
         run.enter(tier("PTQ"));
@@ -130,52 +130,53 @@ public class CareerRunShould {
         for (String rare : unownedRaresOf(run, beaten)) {
             run.getData().getCollection().put(rare, 4);
         }
+        List<String> unowned = TradeBinder.unownedRares(invasion, run.getData().getCollection());
 
-        run.startMatch();
-        run.reportMatch(true);
+        play(run, true);
 
-        List<String> offered = run.getData().getRareChoice();
-        assertThat(offered).hasSize(3).doesNotHaveDuplicates();
-        for (String rare : offered) {
-            assertThat(invasion.getRarity(rare)).isIn("R", "M");
-            assertThat(run.getData().getCollection()).doesNotContainKey(rare);
-        }
+        List<String> received = run.takeNewRares();
+        assertThat(received).hasSize(3).doesNotHaveDuplicates();
+        assertThat(unowned).containsAll(received);
     }
 
     @Test
-    public void offerNothingAfterALoss() {
+    public void giveNothingAfterALoss() {
         CareerRun run = newRun(4);
         run.enter(tier("FNM"));
 
-        run.startMatch();
-        run.reportMatch(false);
+        play(run, false);
 
-        assertThat(run.getData().getRareChoice()).isEmpty();
+        assertThat(run.takeNewRares()).isEmpty();
     }
 
     @Test
-    public void addThePlaysetOfTheChosenRare() {
+    public void openARareBoosterPerJokerAtTheEnd() {
         CareerRun run = newRun(5);
+        List<String> unowned = TradeBinder.unownedRares(invasion, run.getData().getCollection());
         run.enter(tier("FNM"));
-        run.startMatch();
-        run.reportMatch(true);
-        String chosen = run.getData().getRareChoice().get(1);
 
-        run.chooseRare(chosen);
+        play(run, true, true, false);
 
-        assertThat(run.getData().getCollection().get(chosen)).isEqualTo(4);
-        assertThat(run.getData().getRareChoice()).isEmpty();
+        // Up to 3 rares for each of the 2 wins (a precon may have fewer left), then 3 boosters of 15: every one a rare
+        // not owned before
+        List<String> received = run.takeNewRares();
+        assertThat(received).hasSizeBetween(3 * 15 + 2, 3 * 15 + 2 * 3).doesNotHaveDuplicates();
+        assertThat(unowned).containsAll(received);
+        assertThat(run.getBinder().getCards()).doesNotContainAnyElementsOf(received);
     }
 
     @Test
-    public void waitForTheRareChoiceBeforeTheNextMatch() {
+    public void stopGivingRaresOnceTheBlocIsOwned() {
         CareerRun run = newRun(6);
+        for (String rare : TradeBinder.unownedRares(invasion, run.getData().getCollection())) {
+            run.getData().getCollection().put(rare, 4);
+        }
         run.enter(tier("FNM"));
-        run.startMatch();
-        run.reportMatch(true);
 
-        assertThatThrownBy(run::startMatch).isInstanceOf(IllegalStateException.class);
-        assertThatThrownBy(() -> run.chooseRare("Grizzly Bears")).isInstanceOf(IllegalArgumentException.class);
+        play(run, true, true, true);
+
+        assertThat(run.takeNewRares()).isEmpty();
+        assertThat(run.getData().getProgress().getJokers()).isEqualTo(4);
     }
 
     @Test

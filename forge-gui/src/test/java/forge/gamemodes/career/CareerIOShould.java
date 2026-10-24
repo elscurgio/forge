@@ -91,7 +91,7 @@ public class CareerIOShould {
         assertThat(loaded.getBinderCards()).isEqualTo(run.getData().getBinderCards());
         assertThat(loaded.getProgress().getJokers()).isEqualTo(9);
         assertThat(loaded.getProgress().getHighestInvitation()).isEqualTo(2);
-        assertThat(loaded.getRareChoice()).hasSize(3).isEqualTo(run.getData().getRareChoice());
+        assertThat(loaded.getNewRares()).hasSize(3).isEqualTo(run.getData().getNewRares());
         assertThat(loaded.getCurrentEvent().getTierName()).isEqualTo("Pro Tour");
         assertThat(loaded.getCurrentEvent().getEvent().getSwissWins(CareerEvent.HUMAN)).isEqualTo(1);
     }
@@ -103,11 +103,7 @@ public class CareerIOShould {
         CareerRun reloaded = run(CareerIO.load(CareerIO.getFile(dir, "Saved")));
 
         while (original.getData().getCurrentEvent() != null) {
-            assertThat(reloaded.getData().getRareChoice()).isEqualTo(original.getData().getRareChoice());
-            if (!original.getData().getRareChoice().isEmpty()) {
-                original.chooseRare(original.getData().getRareChoice().get(0));
-                reloaded.chooseRare(reloaded.getData().getRareChoice().get(0));
-            }
+            assertThat(reloaded.getData().getNewRares()).isEqualTo(original.getData().getNewRares());
             assertThat(reloaded.getCurrentOpponent().getName()).isEqualTo(original.getCurrentOpponent().getName());
             original.reportMatch(true);
             reloaded.reportMatch(true);
@@ -119,7 +115,6 @@ public class CareerIOShould {
     @Test
     public void loseAMatchThatWasStartedBeforeTheSave() throws IOException {
         CareerRun run = startedRun(3);
-        run.chooseRare(run.getData().getRareChoice().get(0));
         run.startMatch();
         CareerIO.save(dir, run.getData());
 

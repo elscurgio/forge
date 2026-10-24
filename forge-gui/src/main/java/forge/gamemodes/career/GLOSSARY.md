@@ -44,9 +44,13 @@ _Éviter_ : set, x4
 Ce que rapporte la fin d'un événement : un par victoire suisse, plus un. Un joker achète le playset d'une rare du classeur.
 _Éviter_ : wildcard, crédit, points
 
-**Choix de rare** :
-Après chaque match gagné, trois rares que la collection n'a pas, dont le joueur prend une en playset.
-_Éviter_ : butin, récompense, loot
+**Rares de victoire** :
+Après chaque match gagné, trois rares du deck battu que la collection n'a pas, reçues en playsets ; le bloc entier ne sert qu'une fois ce deck épuisé.
+_Éviter_ : butin, loot, choix de rare
+
+**Booster de rares** :
+Quinze rares du bloc que la collection n'a pas, reçues en playsets ; la fin d'un événement en donne un par joker.
+_Éviter_ : booster, pack
 
 **Top 8** :
 L'élimination directe qui suit les rondes suisses du Pro Tour. La gagner, c'est remporter la carrière.

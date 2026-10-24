@@ -12,13 +12,14 @@ import forge.toolbox.FOptionPane;
 import forge.util.Localizer;
 import net.miginfocom.swing.MigLayout;
 
-/** After a match win: the rares offered, as images, and the one the player takes as a playset. */
-final class CareerRareChoiceDialog {
-    private CareerRareChoiceDialog() {
+/** The rare playsets just received, after a match win or from rare boosters, shown as images. */
+final class CareerRaresDialog {
+    private static final int COLUMNS = 5;
+
+    private CareerRaresDialog() {
     }
 
-    /** The rare chosen; the dialog cannot be dismissed without one, so the choice is never lost. */
-    static String choose(CareerSession session, List<String> rares) {
+    static void show(CareerSession session, List<String> rares) {
         Localizer localizer = Localizer.getInstance();
         List<PaperCard> cards = new ArrayList<>();
         for (String rare : rares) {
@@ -28,18 +29,17 @@ final class CareerRareChoiceDialog {
             }
         }
         if (cards.isEmpty()) {
-            return rares.get(0);
+            return;
         }
-        CareerCardGallery gallery = new CareerCardGallery(cards.size(), 146, 204);
+        CareerCardGallery gallery = new CareerCardGallery(Math.min(COLUMNS, cards.size()), 146, 204);
         gallery.setCards(cards);
         JPanel panel = new JPanel(new MigLayout("insets 0, gap 8"));
         panel.setOpaque(false);
         panel.add(gallery, "h 470!");
 
-        FOptionPane.showOptionDialog(localizer.getMessage("lblCareerRareChoice"), localizer.getMessage("lblCareerRareChoiceTitle"),
-                null, panel, Collections.singletonList(localizer.getMessage("lblCareerRareChoose")), 0);
-        PaperCard chosen = gallery.getSelected();
+        FOptionPane.showOptionDialog(localizer.getMessage("lblCareerRaresReceived", cards.size()),
+                localizer.getMessage("lblCareerRaresTitle"), null, panel,
+                Collections.singletonList(localizer.getMessage("lblOK")), 0);
         gallery.dispose();
-        return chosen == null ? cards.get(0).getName() : chosen.getName();
     }
 }
