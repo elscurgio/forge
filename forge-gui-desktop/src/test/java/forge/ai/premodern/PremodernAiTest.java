@@ -8,6 +8,7 @@ import java.util.List;
 import com.google.common.eventbus.Subscribe;
 
 import forge.ai.AITest;
+import forge.card.CardStateName;
 import forge.card.mana.ManaCost;
 import forge.card.mana.ManaCostShard;
 import forge.game.Game;
@@ -151,10 +152,12 @@ public abstract class PremodernAiTest extends AITest {
                 if (ev instanceof GameEventLandPlayed l && l.land().getName().equals(name) && l.player().getId() == ai.getId()) {
                     round.played++;
                 }
-                if (ev instanceof GameEventSpellAbilityCast c && !c.si().isTrigger() && c.sa().getHostCard() != null
-                        && c.sa().getHostCard().getName().equals(name)
-                        && c.sa().getHostCard().getController() != null
-                        && c.sa().getHostCard().getController().getId() == ai.getId()) {
+                // a face-down spell (morph) hides its name, so look at the card itself
+                Card host = ev instanceof GameEventSpellAbilityCast c0 && c0.sa().getHostCard() != null
+                        ? game.findById(c0.sa().getHostCard().getId()) : null;
+                if (ev instanceof GameEventSpellAbilityCast c && !c.si().isTrigger() && host != null
+                        && host.getState(CardStateName.Original).getName().equals(name)
+                        && host.getController() != null && host.getController().equals(ai)) {
                     if (c.sa().isSpell()) {
                         round.cast++;
                     } else {

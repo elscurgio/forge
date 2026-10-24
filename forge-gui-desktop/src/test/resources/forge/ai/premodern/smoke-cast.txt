@@ -46,7 +46,6 @@ Cloak of Confusion
 Infernal Darkness
 Minion of Leshrac
 Norritt
-Oath of Lim-Dûl
 Soul Kiss
 Aggression
 Barbarian Guides
@@ -587,8 +586,6 @@ Chill Haunting
 Decree of Pain
 Fatal Mutation
 Wirewood Symbiote
-Piety
-Righteousness
 Mana Short
 Spoils of Evil
 Meteor Shower
@@ -635,3 +632,20 @@ Unspeakable Symbol
 Jinxed Idol
 Jinxed Ring
 Copper-Leaf Angel
+Aphetto Alchemist
+Mistform Shrieker
+Quicksilver Dragon
+Birchlore Rangers
+Chromeshell Crab
+Master of the Veil
+Mistform Seaswift
+Voidmage Apprentice
+Weaver of Lies
+Willbender
+Bane of the Living
+Warbreak Trumpeter
+Aven Liberator
+Karona's Zealot
+Mischievous Quanar
+Skirk Volcanist
+Foresight

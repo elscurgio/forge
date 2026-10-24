@@ -1,9 +1,9 @@
 Name:Retraced Image
 ManaCost:U
 Types:Sorcery
-A:SP$ Reveal | RememberRevealed$ True | SubAbility$ DBChangeZone | SpellDescription$ Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent.
+A:SP$ Reveal | RememberRevealed$ True | SubAbility$ DBChangeZone | SpellDescription$ Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent. | AICheckSVar$ AIMatchingCard | AISVarCompare$ GE1
 SVar:DBChangeZone:DB$ ChangeZone | Defined$ Remembered | Origin$ Hand | Destination$ Battlefield | ConditionDefined$ Remembered | ConditionPresent$ Card.sharesNameWith Battlefield | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-AI:RemoveDeck:All
 AI:RemoveDeck:Random
+SVar:AIMatchingCard:Count$ValidHand Card.YouOwn+sharesNameWith Battlefield
 Oracle:Reveal a card in your hand, then put that card onto the battlefield if it has the same name as a permanent.

@@ -37,7 +37,8 @@ public class ChooseCardNameAi extends SpellAbilityAi {
             final TargetRestrictions tgt = sa.getTargetRestrictions();
             if (tgt != null) {
                 sa.resetTargets();
-                if (tgt.canOnlyTgtOpponent()) {
+                // AITgts$ Opponent: the opponent names a card and pays for a wrong guess (Vexing Arcanix)
+                if (tgt.canOnlyTgtOpponent() || "Opponent".equals(sa.getParam("AITgts"))) {
                     sa.getTargets().add(AiAttackController.choosePreferredDefenderPlayer(ai));
                 } else {
                     sa.getTargets().add(ai);
