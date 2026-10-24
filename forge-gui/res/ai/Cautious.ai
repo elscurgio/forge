@@ -369,3 +369,6 @@ PREDICT_TARGETED_PUMPS_FROM_PERMANENTS=true
 # A +X/+X instant in hand is kept until blockers are declared instead of being cast so a creature can attack;
 # against a tapped-out opponent the AI always attacks and holds it (see TRY_TO_HOLD_COMBAT_TRICKS_UNTIL_BLOCK).
 HOLD_PUMP_TRICKS_FOR_BLOCKS=true
+
+# Removal skips a creature its controller can protect right now (Crimson Acolyte: protection from the removal's color).
+AVOID_PROTECTABLE_REMOVAL_TARGETS=true

@@ -1041,6 +1041,72 @@ public class ComputerUtil {
         return false;
     }
 
+    /**
+     * Whether the opponent controlling a card can make it an illegal target of this removal right now with an
+     * activated ability on the battlefield: protection from one of the removal's colors (Crimson Acolyte), shroud or
+     * hexproof.
+     */
+    public static boolean canBeProtectedFrom(final Player ai, final Card card, final SpellAbility removal) {
+        final Player controller = card.getController();
+        if (!controller.isOpponentOf(ai) || !AiProfileUtil.getBoolProperty(ai, AiProps.AVOID_PROTECTABLE_REMOVAL_TARGETS)) {
+            return false;
+        }
+        final ColorSet removalColors = removal.getHostCard().getColor();
+        final Game game = controller.getGame();
+        for (final Card c : controller.getCardsIn(ZoneType.Battlefield)) {
+            for (final SpellAbility sa : c.getSpellAbilities()) {
+                if (!sa.isActivatedAbility() || !protectsFrom(sa, removalColors)) {
+                    continue;
+                }
+                final TargetRestrictions tgt = sa.getTargetRestrictions();
+                if (tgt != null) {
+                    if (!CardLists.getValidCards(game.getCardsIn(ZoneType.Battlefield), tgt.getValidTgts(), controller, c, sa).contains(card)) {
+                        continue;
+                    }
+                } else if (!AbilityUtils.getDefinedCards(c, sa.getParam("Defined"), sa).contains(card)) {
+                    continue;
+                }
+                sa.setActivatingPlayer(controller);
+                if (sa.canPlay() && ComputerUtilCost.canPayCost(sa, controller, false)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // A protection ability that gains a color of the removal (or a color of choice), or a pump granting shroud,
+    // hexproof or protection from such a color
+    private static boolean protectsFrom(final SpellAbility sa, final ColorSet removalColors) {
+        if (sa.getApi() == ApiType.Protection) {
+            final String gains = sa.getParamOrDefault("Gains", "");
+            if (gains.contains("Choice") || gains.contains("all") || gains.contains("All")) {
+                return !removalColors.isColorless();
+            }
+            for (final String color : gains.split(",")) {
+                final byte mask = MagicColor.fromName(color.trim());
+                if (mask != 0 && removalColors.hasAnyColor(mask)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        if (sa.getApi() == ApiType.Pump && sa.hasParam("KW")) {
+            for (final String kw : sa.getParam("KW").split(" & ")) {
+                if (kw.equals("Shroud") || kw.equals("Hexproof")) {
+                    return true;
+                }
+                if (kw.startsWith("Protection from ")) {
+                    final byte mask = MagicColor.fromName(kw.substring("Protection from ".length()).trim());
+                    if (mask != 0 && removalColors.hasAnyColor(mask)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
     public static int possibleDamagePrevention(final Card card) {
         int prevented = 0;
 

@@ -196,6 +196,9 @@ public class DestroyAi extends SpellAbilityAi {
                 list = CardLists.filter(list, c -> c.getShieldCount() == 0 && !ComputerUtil.canRegenerate(ai, c));
             }
 
+            // Nor a creature its controller can protect in response (Crimson Acolyte)
+            list = CardLists.filter(list, c -> !ComputerUtil.canBeProtectedFrom(ai, c, sa));
+
             // Try to avoid targeting creatures that are dead on board
             list = ComputerUtil.filterCreaturesThatWillDieThisTurn(ai, list);
             if (list.isEmpty()) {
