@@ -78,12 +78,8 @@ public class DigAi extends SpellAbilityAi {
             return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         }
 
-        if ((!game.getPhaseHandler().getNextTurn().equals(ai)
-                || game.getPhaseHandler().getPhase().isBefore(PhaseType.END_OF_TURN))
-            && !sa.hasParam("PlayerTurn") && !isSorcerySpeed(sa, ai)
-            && (ai.getCardsIn(ZoneType.Hand).size() > 1 || game.getPhaseHandler().getPhase().isBefore(PhaseType.DRAW))
-            && !ComputerUtil.activateForCost(sa, ai)) {
-        	return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        if (waitsForOpponentEndStep(ai, sa)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
 
         if ("MadSarkhanDigDmg".equals(sa.getParam("AILogic"))) {

@@ -63,6 +63,11 @@ public class PeekAndRevealAi extends SpellAbilityAi {
             }
         }
 
+        // revealing its own cards to keep some (Fact or Fiction) is a card gain like Dig
+        if (libraryOwner == aiPlayer && !sa.isTrigger() && !playReusable(aiPlayer, sa) && waitsForOpponentEndStep(aiPlayer, sa)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+
         if ("X".equals(sa.getParam("PeekAmount")) && sa.getSVar("X").equals("Count$xPaid")) {
             int xPay = ComputerUtilCost.setMaxXValue(sa, aiPlayer, sa.isTrigger());
             if (xPay == 0) {

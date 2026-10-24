@@ -510,6 +510,18 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
     }
 
     /**
+     * Whether an instant-speed card gain (Dig, Fact or Fiction) should wait for the end of the opponent's turn, keeping
+     * its mana and the information until then. A near-empty hand after the draw does not wait.
+     */
+    protected static boolean waitsForOpponentEndStep(final Player ai, final SpellAbility sa) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        return (!ph.getNextTurn().equals(ai) || ph.getPhase().isBefore(PhaseType.END_OF_TURN))
+                && !sa.hasParam("PlayerTurn") && !isSorcerySpeed(sa, ai)
+                && (ai.getCardsIn(ZoneType.Hand).size() > 1 || ph.getPhase().isBefore(PhaseType.DRAW))
+                && !ComputerUtil.activateForCost(sa, ai);
+    }
+
+    /**
      * <p>
      * isSorcerySpeed.
      * </p>
