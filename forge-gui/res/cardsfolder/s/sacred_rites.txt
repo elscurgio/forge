@@ -5,5 +5,4 @@ A:SP$ Discard | Defined$ You | AnyNumber$ True | Mode$ TgtChoose | Optional$ Tru
 SVar:DBPumpAll:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumDef$ +X | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:Remembered$Amount
-AI:RemoveDeck:All
 Oracle:Discard any number of cards. Creatures you control get +0/+1 until end of turn for each card discarded this way.

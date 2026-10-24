@@ -8,5 +8,4 @@ SVar:DBScryingGlassDraw:DB$ Draw | ConditionCheckSVar$ ScryingGlassX | Condition
 SVar:DBScryingGlassCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:ScryingGlassX:Remembered$Valid Card.ChosenColor
 SVar:ScryingGlassY:Count$ChosenNumber
-AI:RemoveDeck:All
 Oracle:{3}, {T}: Choose a number greater than 0 and a color. Target opponent reveals their hand. If that opponent reveals exactly the chosen number of cards of the chosen color, you draw a card.

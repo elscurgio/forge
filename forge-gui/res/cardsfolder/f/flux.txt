@@ -7,6 +7,5 @@ SVar:DBFluxDraw:DB$ Draw | NumCards$ X | Defined$ Player.IsRemembered | SubAbili
 SVar:CleanTheFlux:DB$ Cleanup | ClearRemembered$ True
 SVar:DBDraw:DB$ Draw
 SVar:X:Remembered$Amount
-AI:RemoveDeck:All
 AI:RemoveDeck:Random
 Oracle:Each player discards any number of cards, then draws that many cards.\nDraw a card.

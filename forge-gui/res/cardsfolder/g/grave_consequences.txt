@@ -11,5 +11,4 @@ SVar:DBLoseLife:DB$ LoseLife | Defined$ Player.IsRemembered | LifeAmount$ X
 SVar:DBDraw:DB$ Draw
 SVar:X:Count$ValidGraveyard Card.RememberedPlayerCtrl
 SVar:Y:Count$ChosenNumber
-AI:RemoveDeck:All
 Oracle:Each player may exile any number of cards from their graveyard. Then each player loses 1 life for each card in their graveyard.\nDraw a card.

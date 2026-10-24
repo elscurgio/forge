@@ -5,5 +5,4 @@ A:AB$ Effect | Cost$ X U | StaticAbilities$ AttackTax | SetChosenNumber$ X | Spe
 SVar:AttackTax:Mode$ CantAttackUnless | ValidCard$ Creature | Cost$ XChosen | Description$ Creatures can't attack unless their controller pays {X} for each attacking creature they control.
 SVar:X:Count$xPaid
 SVar:XChosen:Count$ChosenNumber
-AI:RemoveDeck:All
 Oracle:{X}{U}: This turn, creatures can't attack unless their controller pays {X} for each attacking creature they control.

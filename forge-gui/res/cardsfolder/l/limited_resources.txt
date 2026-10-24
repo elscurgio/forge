@@ -7,7 +7,6 @@ SVar:SacRest:DB$ SacrificeAll | ValidCards$ Land.nonChosenCard | SubAbility$ DBC
 SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
 S:Mode$ CantPlayLand | IsPresent$ Land | PresentCompare$ GE10 | Description$ Players can't play lands as long as ten or more lands are on the battlefield.
 SVar:NonStackingEffect:True
-AI:RemoveDeck:All
 AI:RemoveDeck:Random
 DeckHas:Ability$Sacrifice
 Oracle:When Limited Resources enters, each player chooses five lands they control and sacrifices the rest.\nPlayers can't play lands as long as ten or more lands are on the battlefield.

@@ -10,6 +10,5 @@ SVar:DBChooseOpp:DB$ ChoosePlayer | Defined$ You | Choices$ Player.Opponent | Ch
 SVar:DBDonate:DB$ GainControl | Defined$ Self | NewController$ Player.Chosen | SubAbility$ DBReset
 SVar:DBReset:DB$ Cleanup | ClearChosenPlayer$ True
 SVar:Y:Count$CardCounters.WAGE/Twice
-AI:RemoveDeck:All
 AI:RemoveDeck:Random
 Oracle:Flying\nAt the beginning of your upkeep, put a wage counter on Rogue Skycaptain. You may pay {2} for each wage counter on it. If you don't, remove all wage counters from Rogue Skycaptain and an opponent gains control of it.

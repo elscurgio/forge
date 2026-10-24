@@ -7,5 +7,4 @@ SVar:DBReplace:DB$ ChangeZoneAll | Origin$ Exile | Destination$ Library | Change
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:XFetch:Count$ValidHand Card.YouOwn
 SVar:X:Remembered$Amount
-AI:RemoveDeck:All
 Oracle:{1}, {T}: Exile any number of cards from your hand face down. Put that many cards from the top of your library into your hand. Then look at the exiled cards and put them on top of your library in any order.

@@ -5,5 +5,4 @@ A:SP$ Untap | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creatur
 SVar:DBEffect:DB$ Effect | StaticAbilities$ MustBlock | RememberObjects$ Targeted | ExileOnMoved$ Battlefield | SubAbility$ DBDraw | SpellDescription$ That creature blocks this turn if able.
 SVar:MustBlock:Mode$ MustBlock | ValidCreature$ Card.IsRemembered | Description$ This creature blocks this turn if able.
 SVar:DBDraw:DB$ Draw | SpellDescription$ Draw a card.
-AI:RemoveDeck:All
 Oracle:Untap target creature you don't control. That creature blocks this turn if able.\nDraw a card.

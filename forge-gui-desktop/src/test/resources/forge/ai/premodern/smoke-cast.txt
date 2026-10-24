@@ -1,0 +1,589 @@
+# Premodern cards the AI casts on the board of PremodernAiTest.boardFor (PremodernSmokeTest). One name per line.
+Fortified Area
+Island Sanctuary
+Personal Incarnation
+Visions
+Leviathan
+Mind Bomb
+Psionic Entity
+Relic Bind
+Time Elemental
+Twiddle
+Xenic Poltergeist
+Hurr Jackal
+Sylvan Library
+Wild Growth
+Aladdin's Lamp
+Armageddon Clock
+Celestial Prism
+Coral Helm
+Ebony Horse
+Glasses of Urza
+Jade Monolith
+Jandor's Saddlebags
+Shapeshifter
+Sunglasses of Urza
+Urza's Avenger
+Cooperation
+Enduring Renewal
+General Jarkeld
+Hallowed Ground
+Balduvian Shaman
+Clairvoyance
+Enervate
+Essence Flare
+Illusionary Terrain
+Krovikan Sorcerer
+Magus of the Unseen
+Mesmeric Trance
+Phantasmal Mount
+Reality Twist
+Snowfall
+Winter's Chill
+Zur's Weirding
+Brine Shaman
+Cloak of Confusion
+Infernal Darkness
+Minion of Leshrac
+Norritt
+Oath of Lim-Dûl
+Soul Kiss
+Aggression
+Barbarian Guides
+Bone Shaman
+Brand of Ill Omen
+Chaos Lord
+Chaos Moon
+Dwarven Armory
+Game of Chaos
+Goblin Sappers
+Goblin Ski Patrol
+Orcish Farmer
+Orcish Librarian
+Orcish Lumberjack
+Total War
+Forgotten Lore
+Freyalise Supplicant
+Tinder Wall
+Chromatic Armor
+Mountain Titan
+Arcum's Sleigh
+Arcum's Whistle
+Barbed Sextant
+Crown of the Ages
+Goblin Lyre
+Ice Cauldron
+Jester's Cap
+Jester's Mask
+Naked Singularity
+Soldevi Golem
+Urza's Bauble
+Recall
+Wall of Vapor
+Banshee
+Cuombajj Witches
+Giant Slug
+Takklemaggot
+Wall of Shadows
+Goblin Artisans
+Land's Edge
+Primordial Ooze
+Revelation
+Nebuchadnezzar
+Gauntlets of Chaos
+Rakalite
+Sentinel
+Voodoo Doll
+Hazduhr the Abbot
+Truce
+Dark Maze
+Giant Oyster
+Black Carriage
+Anaba Ancestor
+Dwarven Sea Clan
+Winter Sky
+Autumn Willow
+Errand of Duty
+Ivory Gargoyle
+Sworn Defender
+Unlikely Alliance
+Browse
+Phantasmal Sphere
+Thought Lash
+Tidal Control
+Contagion
+Fatal Lore
+Krovikan Plague
+Ritual of the Machine
+Soldevi Adnate
+Stromgald Spy
+Agent of Stromgald
+Chaos Harlequin
+Rogue Skycaptain
+Varchild's Crusader
+Veteran's Voice
+Bounty of the Hunt
+Gargantuan Gorilla
+Lim-Dûl's Vault
+Lim-Dûl's Paladin
+Ashnod's Cylix
+Astrolabe
+Gustha's Scepter
+Mystic Compass
+Phyrexian Devourer
+Phyrexian Portal
+Scarab of the Unseen
+Civic Guildmage
+Ethereal Champion
+Ivory Charm
+Prismatic Circle
+Vigilant Martyr
+Ward of Lights
+Coral Fighters
+Energy Vortex
+Flash
+Jolt
+Kukemssa Serpent
+Sea Scryer
+Tidal Wave
+Wave Elemental
+Ebony Charm
+Forbidden Crypt
+Ravenous Vampire
+Shauku, Endbringer
+Urborg Panther
+Consuming Ferocity
+Pyric Salamander
+Searing Spear Askari
+Armor of Thorns
+Seedling Charm
+Waiting in the Weeds
+Circle of Despair
+Emberwilde Caliph
+Phyrexian Purge
+Sealed Fate
+Acidic Dagger
+Amber Prison
+Chariot of the Sun
+Ersatz Gnomes
+Grinning Totem
+Mana Prism
+Mangara's Tome
+Phyrexian Vault
+Razor Pendulum
+Unerring Sling
+Ventifact Bottle
+Gossamer Chains
+Jamuraan Lion
+Resistance Fighter
+Righteous Aura
+Zhalfirin Crusader
+Chronatog
+Ovinomancer
+Three Wishes
+Vanishing
+Vision Charm
+Dark Privilege
+Desolation
+Forbidden Ritual
+Pillar Tombs of Aku
+Vampirism
+Heat Wave
+Emerald Charm
+Quirion Ranger
+Guiding Spirit
+Brass-Talon Chimera
+Dragon Mask
+Iron-Heart Chimera
+Juju Bubble
+Lead-Belly Chimera
+Tin-Wing Chimera
+Wand of Denial
+Initiates of the Ebon Hand
+Benalish Missionary
+Inner Sanctum
+Kithkin Armor
+Peacekeeper
+Tariff
+Ancestral Knowledge
+Avizoa
+Flux
+Ophidian
+Psychic Vortex
+Teferi's Veil
+Timid Drake
+Vodalian Illusionist
+Gallowbraid
+Morinfen
+Shattered Crypt
+Spinning Darkness
+Strands of Night
+Wave of Terror
+Betrothed of Fire
+Dwarven Thaumaturgist
+Heat Stroke
+Maraxus of Keld
+Orcish Settlers
+Llanowar Druid
+Bösium Strip
+Jangling Automaton
+Steel Golem
+Thran Forge
+Flickering Ward
+Quickening Licid
+Duplicity
+Ertai's Meddling
+Fylamarid
+Precognition
+Steal Enchantment
+Stinging Licid
+Thalakos Mistfolk
+Twitch
+Leeching Licid
+Maddening Imp
+Marsh Lurker
+Minion of the Wastes
+Canyon Drake
+Deadshot
+Enraging Licid
+Goblin Bombardment
+Mogg Raider
+Starke of Rath
+Tahngarth's Rage
+Nurturing Licid
+Skyshroud Elf
+Soltari Guerrillas
+Altar of Dementia
+Cold Storage
+Essence Bottle
+Excavator
+Phyrexian Grimoire
+Phyrexian Splicer
+Puppet Strings
+Scroll Rack
+Static Orb
+Torture Chamber
+Calming Licid
+Lancers en-Kor
+Nomads en-Kor
+Pursuit of Knowledge
+Shaman en-Kor
+Spirit en-Kor
+Warrior en-Kor
+Gliding Licid
+Hesitation
+Mind Games
+Ransack
+Silver Wyvern
+Tidal Warrior
+Cannibalize
+Corrupting Licid
+Crovax the Cursed
+Morgue Thrull
+Stronghold Assassin
+Tortured Existence
+Amok
+Convulsing Licid
+Duct Crawler
+Provoke
+Limited Resources
+Reconnaissance
+Dominating Licid
+Forbid
+Mind Over Matter
+Mirozel
+Oath of Scholars
+Furnace Brood
+Paroxysm
+Spellshock
+Elven Palisade
+Manabond
+Medicine Bag
+Transmogrifying Licid
+Faith Healer
+Rune of Protection: Artifacts
+Rune of Protection: Black
+Rune of Protection: Blue
+Rune of Protection: Green
+Rune of Protection: Lands
+Rune of Protection: Red
+Rune of Protection: White
+Sanctum Guardian
+Serra's Hymn
+Soul Sculptor
+Telepathy
+Tolarian Winds
+Windfall
+Blood Vassal
+Contamination
+Flesh Reaver
+Reclusive Wight
+Skirge Familiar
+Skittering Skirge
+Tainted Aether
+Witch Engine
+Bulwark
+Falter
+Goblin Cadets
+Rumbling Crescendo
+Carpet of Flowers
+Fortitude
+Hidden Stag
+Chimeric Staff
+Karn, Silver Golem
+Lotus Blossom
+Mishra's Helix
+Phyrexian Processor
+Temporal Aperture
+Martyr's Cause
+Anthroplasm
+Walking Sponge
+Phyrexian Plaguelord
+Treacherous Link
+Goblin Welder
+Pyromancy
+Harmonic Convergence
+Angel's Trumpet
+Damping Engine
+Ring of Gix
+Thran Weaponry
+Fatigue
+Illuminated Wings
+Mental Discipline
+Opposition
+Phyrexian Negator
+Skittering Horror
+Slinking Skirge
+Bloodshot Cyclops
+Heart Warden
+Masticore
+Metalworker
+Powder Keg
+Scrying Glass
+Storage Matrix
+Charm Peddler
+Wishmonger
+Customs Depot
+Extravagant Spirit
+Sand Squid
+Saprazzan Outrigger
+Soothsaying
+Tidal Bore
+Trade Routes
+War Tax
+Waterfront Bouncer
+Bog Witch
+Conspiracy
+Haunted Crossroads
+Instigator
+Silent Assassin
+Soul Channeling
+Unmask
+Flailing Manticore
+Flailing Ogre
+Flailing Soldier
+Kris Mage
+Tectonic Break
+Thieves' Auction
+Deepwood Elder
+Pangosaur
+Silverglade Pathfinder
+Assembly Hall
+Bargaining Table
+Credit Voucher
+Distorting Lens
+Eye of Ramos
+General's Regalia
+Heart of Ramos
+Horn of Ramos
+Mercadian Lift
+Panacea
+Tooth of Ramos
+Angelic Favor
+Fanatical Devotion
+Oracle's Attendants
+Parallax Wave
+Spiritual Asylum
+Jolting Merfolk
+Parallax Tide
+Trickster Mage
+Wandering Eye
+Divining Witch
+Mind Slash
+Mind Swords
+Parallax Dementia
+Bola Warrior
+Flowstone Slide
+Flowstone Surge
+Mana Cache
+Stronghold Gambit
+Fog Patch
+Harvest Mage
+Saproling Cluster
+Belbe's Armor
+Complex Automaton
+Kill Switch
+Celestial Convergence
+Jeweled Spirit
+Mageta the Lion
+Rhystic Circle
+Shield Dancer
+Trenching Steed
+Alexi, Zephyr Mage
+Psychic Theft
+Rhystic Deluge
+Agent of Shauku
+Bog Elemental
+Coffin Puppets
+Greel, Mind Raker
+Wall of Vipers
+Fault Riders
+Flameshot
+Latulla, Keldon Overseer
+Search for Survivors
+Chimeric Idol
+Keldon Battlewagon
+Devoted Caretaker
+Graceful Antelope
+Lieutenant Kirtar
+Resilient Wanderer
+Sacred Rites
+Testament of Faith
+Aven Windreader
+Cephalid Broker
+Chamber of Manipulation
+Dreamwinder
+Extract
+Laquatus's Creativity
+Peek
+Puppeteer
+Rites of Refusal
+Shifty Doppelganger
+Think Tank
+Cabal Patriarch
+Crypt Creeper
+Decaying Soil
+Famished Ghoul
+Innocent Blood
+Malevolent Awakening
+Nefarious Lich
+Overeager Apprentice
+Painbringer
+Patriarch's Desire
+Rotting Giant
+Zombie Infestation
+Frenetic Ogre
+Magma Vein
+Need for Speed
+Pardic Miner
+Pardic Swordsmith
+Price of Glory
+Savage Firecat
+Whipkeeper
+Rites of Spring
+Phantatog
+Psychatog
+Darkwater Egg
+Limestone Golem
+Mossfire Egg
+Sandstone Deadfall
+Shadowblood Egg
+Skycloud Egg
+Sungrass Egg
+Floating Shield
+Hypochondria
+Aquamoeba
+Cephalid Illusionist
+Cephalid Snitch
+Compulsion
+Hydromorph Guardian
+Hydromorph Gull
+Carrion Rats
+Putrid Imp
+Shambling Swarm
+Zombie Trailblazer
+Flash of Defiance
+Hell-Bent Raider
+Pardic Lancer
+Pitchstone Wall
+Pyromania
+Gurzigost
+Cagemail
+Funeral Pyre
+Pulsemage Advocate
+Selfless Exorcist
+Shieldmage Advocate
+Solitary Confinement
+Flash of Insight
+Hapless Researcher
+Telekinetic Bonds
+Wormfang Behemoth
+Wormfang Crab
+Balthor the Defiled
+Grave Consequences
+Treacherous Vampire
+Firecat Blitz
+Seedtime
+Sylvan Safekeeper
+Akroma's Blessing
+Astral Slide
+Crown of Awe
+Glarecaster
+Harsh Mercy
+Shieldmage Elder
+Words of Worship
+Aphetto Grifter
+Callous Oppressor
+Crown of Ascension
+Dispersing Orb
+Imagecrafter
+Mistform Dreamer
+Mistform Mutant
+Mistform Skyreaver
+Mistform Stalker
+Mistform Wall
+Riptide Chronologist
+Riptide Shapeshifter
+Rummaging Wizard
+Words of Wind
+Crown of Suspicion
+Head Games
+Patriarch's Bidding
+Strongarm Tactics
+Walking Desecration
+Words of Waste
+Airdrop Condor
+Butcher Orgg
+Crown of Fury
+Goblin Machinist
+Kaboom!
+Spurred Wolverine
+Words of War
+Crown of Vigor
+Slate of Ancestry
+Beacon of Destiny
+Deftblade Elite
+Whipgrass Entangler
+Mistform Sliver
+Mistform Wakecaster
+Riptide Mangler
+Blood Celebrant
+Dark Supplicant
+Deathmark Prelate
+Embalmed Brawler
+Crested Craghorn
+Goblin Clearcutter
+Goblin Dynamo
+Skirk Alarmist
+Zealous Inquisitor
+Dispersal Shield
+Long-Term Plans
+Metamorphose
+Mistform Warchief
+Parallel Thoughts
+Stifle
+Cabal Interrogator
+Chill Haunting
+Decree of Pain
+Fatal Mutation
+Wirewood Symbiote

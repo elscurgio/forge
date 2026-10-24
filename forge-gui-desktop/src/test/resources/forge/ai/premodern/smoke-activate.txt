@@ -1,0 +1,12 @@
+# Premodern cards the AI uses from the battlefield on the board of PremodernAiTest.boardFor (PremodernSmokeTest).
+Hecatomb
+Elder Druid
+Tornado
+Soldevi Excavations
+Sacred Mesa
+Giant Caterpillar
+Volrath's Stronghold
+Rishadan Port
+Holistic Wisdom
+Narcissism
+Voidmage Prodigy

@@ -2,6 +2,7 @@ package forge.ai.premodern;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.function.BooleanSupplier;
 import java.util.List;
 
 import com.google.common.eventbus.Subscribe;
@@ -149,12 +150,20 @@ public abstract class PremodernAiTest extends AITest {
 
     /** Plays from the AI's first main phase until the start of its next turn, at most {@code maxSteps} steps. */
     protected boolean playRound(Game game, int maxSteps) {
+        return playRound(game, maxSteps, () -> false);
+    }
+
+    /** {@link #playRound(Game, int)} that stops as soon as {@code done} holds. */
+    protected boolean playRound(Game game, int maxSteps, BooleanSupplier done) {
         Player ai = game.getPlayers().get(1);
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
         game.getAction().checkStateEffects(true);
         boolean passed = false;
         for (int steps = 0; steps < maxSteps && !game.isGameOver(); steps++) {
             game.getPhaseHandler().mainLoopStep();
+            if (done.getAsBoolean()) {
+                return true;
+            }
             if (game.getPhaseHandler().getPlayerTurn() != ai) {
                 passed = true;
             } else if (passed) {
@@ -165,6 +174,14 @@ public abstract class PremodernAiTest extends AITest {
             }
         }
         return game.isGameOver();
+    }
+
+    /** {@link #boardFor} with one round played, or until the AI casts the card (from hand) or activates it (on the battlefield). */
+    protected Round useRound(String name, boolean onBattlefield) {
+        Game game = boardFor(name, onBattlefield);
+        Round round = record(game, name);
+        playRound(game, 3000, () -> onBattlefield ? round.activated > 0 : round.cast > 0);
+        return round;
     }
 
     /** {@link #boardFor} with one round played. */

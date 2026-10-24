@@ -10,5 +10,4 @@ SVar:StillTopCheck:Mode$ Always | TriggerZones$ Command | IsPresent$ Card.TopLib
 SVar:ShuffleCheck:Mode$ Shuffled | ValidPlayer$ You | TriggerZones$ Command | Execute$ ExileEffect | Static$ True
 SVar:ExileEffect:DB$ ChangeZone | Defined$ Self | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ2 | Origin$ Command | Destination$ Exile
 SVar:Resolved:Count$ResolvedThisTurn
-AI:RemoveDeck:All
 Oracle:{5}, {T}: Shuffle your library, then reveal the top card. Until end of turn, for as long as that card remains on top of your library, play with the top card of your library revealed and you may play that card without paying its mana cost. (If it has X in its mana cost, X is 0.)
