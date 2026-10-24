@@ -132,9 +132,10 @@ public final class CareerRun {
             throw new IllegalStateException("No event under way");
         }
         current.setMatchInProgress(false);
+        OpponentDeck opponent = getCurrentOpponent();
         current.getEvent().reportHumanMatch(humanWon);
         if (humanWon) {
-            offerRares();
+            offerRares(opponent);
         }
         if (current.getEvent().isOver()) {
             finishEvent(current);
@@ -163,9 +164,24 @@ public final class CareerRun {
         refillBinder(data, editions);
     }
 
-    // A match win offers rares the collection lacks, drawn from the career's seed so a reload offers the same ones
-    private void offerRares() {
+    /**
+     * A match win offers rares the collection lacks from the deck just beaten, its sideboard included; only once that
+     * deck has none left are they drawn from the whole bloc. Drawn from the career's seed so a reload offers the same.
+     */
+    private void offerRares(OpponentDeck beaten) {
         List<String> rares = TradeBinder.unownedRares(editions, data.getCollection());
+        List<String> fromDeck = new ArrayList<>();
+        for (List<String> lines : List.of(beaten.getMain(), beaten.getSideboard())) {
+            for (String line : lines) {
+                String card = cardName(line);
+                if (rares.contains(card) && !fromDeck.contains(card)) {
+                    fromDeck.add(card);
+                }
+            }
+        }
+        if (!fromDeck.isEmpty()) {
+            rares = fromDeck;
+        }
         Collections.shuffle(rares, new Random(data.nextSeed()));
         data.getRareChoice().clear();
         data.getRareChoice().addAll(rares.subList(0, Math.min(RARE_CHOICES, rares.size())));

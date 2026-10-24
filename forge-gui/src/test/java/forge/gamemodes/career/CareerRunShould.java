@@ -91,10 +91,45 @@ public class CareerRunShould {
         }
     }
 
+    // The beaten deck's rares, main and sideboard, that the collection lacks
+    private List<String> unownedRaresOf(CareerRun run, OpponentDeck deck) {
+        List<String> rares = new ArrayList<>();
+        for (List<String> lines : List.of(deck.getMain(), deck.getSideboard())) {
+            for (String line : lines) {
+                String card = CareerRun.cardName(line);
+                if (("R".equals(invasion.getRarity(card)) || "M".equals(invasion.getRarity(card)))
+                        && !run.getData().getCollection().containsKey(card) && !rares.contains(card)) {
+                    rares.add(card);
+                }
+            }
+        }
+        return rares;
+    }
+
     @Test
-    public void offerThreeUnownedRaresAfterAWin() {
+    public void offerRaresOfTheDeckJustBeaten() {
         CareerRun run = newRun(3);
-        run.enter(tier("FNM"));
+        run.getData().getProgress().finish(tier("FNM"), tiers, 2);
+        run.enter(tier("PTQ"));
+        List<String> deckRares = unownedRaresOf(run, run.getCurrentOpponent());
+
+        run.startMatch();
+        run.reportMatch(true);
+
+        List<String> offered = run.getData().getRareChoice();
+        assertThat(offered).hasSize(Math.min(3, deckRares.size())).doesNotHaveDuplicates();
+        assertThat(deckRares).containsAll(offered);
+    }
+
+    @Test
+    public void offerRaresOfTheWholeBlocOnceTheBeatenDeckHasNoneLeft() {
+        CareerRun run = newRun(16);
+        run.getData().getProgress().finish(tier("FNM"), tiers, 2);
+        run.enter(tier("PTQ"));
+        OpponentDeck beaten = run.getCurrentOpponent();
+        for (String rare : unownedRaresOf(run, beaten)) {
+            run.getData().getCollection().put(rare, 4);
+        }
 
         run.startMatch();
         run.reportMatch(true);
