@@ -507,6 +507,11 @@ public class DamageDealAi extends DamageAiBase {
      *            a int.
      * @return a boolean.
      */
+    /** Targets {@code sa} like a burn spell dealing {@code dmg} (for a spell whose damage comes from a sub-ability). */
+    public static boolean chooseBurnTargets(final Player ai, final SpellAbility sa, final int dmg) {
+        return new DamageDealAi().damageTargetAI(ai, sa, dmg, false);
+    }
+
     private boolean damageTargetAI(final Player ai, final SpellAbility saMe, final int dmg, final boolean immediately) {
         final TargetRestrictions tgt = saMe.getTargetRestrictions();
 

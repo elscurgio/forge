@@ -859,6 +859,16 @@ public class AiController {
         }
     }
 
+    /** Each targeting part of the ability has its targets, except those another player chooses later. */
+    private static boolean targetsChosen(final SpellAbility sa) {
+        for (SpellAbility s = sa; s != null; s = s.getSubAbility()) {
+            if (s.usesTargeting() && !s.hasParam("TargetingPlayer") && !s.isTargetNumberValid()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // This is for playing spells regularly (no Cascade/Ripple etc.)
     private AiPlayDecision canPlayAndPayForFace(final SpellAbility sa) {
         final Card host = sa.getHostCard();
@@ -872,6 +882,12 @@ public class AiController {
 
         if (canPlay != AiPlayDecision.WillPlay) {
             return canPlay;
+        }
+
+        if (!targetsChosen(sa)) {
+            // an AI that agreed without choosing its targets (Rhystic Lightning's StoreSVar): the spell would be cast
+            // with no target and the card lost on the stack
+            return AiPlayDecision.TargetingFailed;
         }
 
         if (!ComputerUtilCost.canPayCost(sa, player, sa.isTrigger())) {

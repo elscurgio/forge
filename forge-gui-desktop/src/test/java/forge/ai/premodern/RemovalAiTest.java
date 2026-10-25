@@ -1,0 +1,87 @@
+package forge.ai.premodern;
+
+import forge.game.Game;
+import forge.game.phase.PhaseType;
+import forge.game.player.Player;
+import forge.game.zone.ZoneType;
+import org.testng.AssertJUnit;
+import org.testng.annotations.Test;
+
+/** Removal and sweepers with a narrow target or a variable cost, on a board where they pay off. */
+public class RemovalAiTest extends PremodernAiTest {
+
+    /** The AI's main phase with eight basics of {@code land}, Grizzly Bears and {@code card} in hand. */
+    private Game turn(String card, String land) {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards(land, 8, ai);
+        addCard("Grizzly Bears", ai).setSickness(false);
+        addCardToZone(card, ai, ZoneType.Hand);
+        addCardToZone("Island", ai, ZoneType.Hand);
+        addCardToZone("Island", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        return game;
+    }
+
+    private Player opp(Game game) {
+        return game.getPlayers().get(0);
+    }
+
+    private int cast(Game game, String card) {
+        Round round = record(game, card);
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        playUntilNextTurn(game);
+        return round.cast;
+    }
+
+    @Test
+    public void testRhysticLightning() {
+        Game game = turn("Rhystic Lightning", "Mountain");
+        addCard("Hill Giant", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Rhystic Lightning"));
+    }
+
+    @Test
+    public void testMeltdown() {
+        Game game = turn("Meltdown", "Mountain");
+        addCard("Howling Mine", opp(game));
+        addCard("Icy Manipulator", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Meltdown"));
+    }
+
+    @Test
+    public void testSeedsOfInnocence() {
+        Game game = turn("Seeds of Innocence", "Forest");
+        addCard("Icy Manipulator", opp(game));
+        addCard("Howling Mine", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Seeds of Innocence"));
+    }
+
+    @Test
+    public void testTropicalStorm() {
+        Game game = turn("Tropical Storm", "Forest");
+        addCard("Serra Angel", opp(game));
+        addCard("Air Elemental", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Tropical Storm"));
+    }
+
+    @Test
+    public void testSickeningDreams() {
+        Game game = turn("Sickening Dreams", "Swamp");
+        addCards("Llanowar Elves", 3, opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Sickening Dreams"));
+    }
+
+    @Test
+    public void testHauntingMisery() {
+        Game game = turn("Haunting Misery", "Swamp");
+        for (int i = 0; i < 4; i++) {
+            addCardToZone("Hill Giant", game.getPlayers().get(1), ZoneType.Graveyard);
+        }
+        opp(game).setLife(4, null);
+        AssertJUnit.assertEquals(1, cast(game, "Haunting Misery"));
+    }
+}

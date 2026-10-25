@@ -121,6 +121,18 @@ public class ComputerUtil {
                 return false;
             }
         }
+        for (SpellAbility s = sa; s != null; s = s.getSubAbility()) {
+            if (s.usesTargeting() && !s.isTargetNumberValid()) {
+                // without its targets the spell can't be cast: put the card back where it was instead of losing it
+                System.out.println("[" + sa.getActivatingPlayer() + "] AI has no target for " + sa.getHostCard());
+                sa.setSkip(true);
+                if (sa.isSpell() && hz != null && !hz.is(ZoneType.Stack) && sa.getHostCard().isInZone(ZoneType.Stack)) {
+                    game.getAction().moveTo(hz.getZoneType(), sa.getHostCard(), null, null);
+                }
+                return false;
+            }
+        }
+
         // Spell Permanents inherit their cost from Mana Cost
         final Cost cost = sa.getPayCosts();
 

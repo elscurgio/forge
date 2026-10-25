@@ -8,6 +8,7 @@ import java.util.List;
 import com.google.common.eventbus.Subscribe;
 
 import forge.ai.AITest;
+import forge.ai.PlayerControllerAi;
 import forge.card.CardStateName;
 import forge.card.mana.ManaCost;
 import forge.card.mana.ManaCostShard;
@@ -155,6 +156,24 @@ public abstract class PremodernAiTest extends AITest {
             }
         }
         return "Colossus of Sardia";
+    }
+
+    /** The AI's decision for each spell of the card named {@code name} in its hand, for failure messages. */
+    protected String decisionFor(Game game, String name) {
+        Player ai = game.getPlayers().get(1);
+        StringBuilder sb = new StringBuilder();
+        for (Card c : ai.getCardsIn(ZoneType.Hand)) {
+            if (!c.getName().equals(name)) {
+                continue;
+            }
+            for (SpellAbility sa : c.getAllSpellAbilities()) {
+                if (sa.isSpell()) {
+                    sa.setActivatingPlayer(ai);
+                    sb.append(((PlayerControllerAi) ai.getController()).getAi().canPlaySa(sa)).append(' ');
+                }
+            }
+        }
+        return sb.toString().trim();
     }
 
     /** Records every spell cast and ability activated by the AI from cards named {@code name}. */
