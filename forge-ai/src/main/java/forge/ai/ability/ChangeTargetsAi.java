@@ -2,7 +2,14 @@ package forge.ai.ability;
 
 import forge.ai.*;
 import forge.card.mana.ManaCost;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+
 import forge.game.Game;
+import forge.game.GameEntity;
+import forge.game.GameObject;
+import forge.game.GameObjectPredicates;
 import forge.game.card.Card;
 import forge.game.mana.ManaCostBeingPaid;
 import forge.game.player.Player;
@@ -27,12 +34,75 @@ public class ChangeTargetsAi extends SpellAbilityAi {
             return doSpellMagnet(sa, topSa, ai);
         }
 
+        // Deflection, Misdirection, Rebound: send an opponent's spell that hurts us somewhere else
+        if (topSa != null && sa.usesTargeting() && sa.canTarget(topSa) && threatensUs(ai, topSa)) {
+            Predicate<GameObject> filter = sa.hasParam("TargetRestriction")
+                    ? GameObjectPredicates.restriction(sa.getParam("TargetRestriction").split(","), ai,
+                            topSa.getTargetCard() != null ? topSa.getTargetCard() : sa.getHostCard(), sa) : null;
+            if (chooseRedirectTarget(ai, topSa, filter) != null) {
+                sa.resetTargets();
+                sa.getTargets().add(topSa);
+                return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+            }
+        }
+
         // The AI can't otherwise play this ability, but should at least not
         // miss mandatory activations (e.g. triggers).
         if (sa.isMandatory()) {
             return new AiAbilityDecision(50, AiPlayDecision.MandatoryPlay);
         }
         return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+    }
+
+    /** An opponent's single-target spell aimed at the AI or one of its permanents, that would hurt it. */
+    private static boolean threatensUs(Player ai, SpellAbility topSa) {
+        if (topSa.getActivatingPlayer() == null || !topSa.getActivatingPlayer().isOpponentOf(ai)
+                || !topSa.usesTargeting() || topSa.getTargets().size() != 1) {
+            return false;
+        }
+        GameObject target = topSa.getTargets().getFirstTargetedCard() != null
+                ? topSa.getTargets().getFirstTargetedCard() : topSa.getTargets().getFirstTargetedPlayer();
+        if (target instanceof Player p) {
+            return p.equals(ai) && ComputerUtil.predictDamageFromSpell(topSa, ai) > 0;
+        }
+        return target instanceof Card c && c.getController().equals(ai)
+                && ComputerUtil.predictThreatenedObjects(ai, null, true).contains(c);
+    }
+
+    /**
+     * A new target for {@code tgtSa}, legal and allowed by {@code filter}: for a spell that was aimed at the AI's side,
+     * the opponent (for damage to a player) or the opponent's best creature; for one aimed at the opponent's side, the
+     * AI's best creature. Null if there is none.
+     */
+    public static GameObject chooseRedirectTarget(Player ai, SpellAbility tgtSa, Predicate<GameObject> filter) {
+        if (tgtSa.getTargetRestrictions() == null) {
+            return null;
+        }
+        final Card oldCard = tgtSa.getTargets().getFirstTargetedCard();
+        final Player oldPlayer = tgtSa.getTargets().getFirstTargetedPlayer();
+        final boolean wasOurs = oldCard != null ? oldCard.getController().equals(ai) : ai.equals(oldPlayer);
+        final List<Card> cards = new ArrayList<>();
+        final List<Player> players = new ArrayList<>();
+        for (GameEntity e : tgtSa.getTargetRestrictions().getAllCandidates(tgtSa)) {
+            if (e == oldCard || e == oldPlayer || !tgtSa.canTarget(e) || filter != null && !filter.test(e)) {
+                continue;
+            }
+            Player side = e instanceof Card c ? c.getController() : (Player) e;
+            if (wasOurs == side.isOpponentOf(ai)) {
+                if (e instanceof Card c) {
+                    cards.add(c);
+                } else {
+                    players.add((Player) e);
+                }
+            }
+        }
+        if (wasOurs && !players.isEmpty()) {
+            return players.get(0);
+        }
+        if (!cards.isEmpty()) {
+            return ComputerUtilCard.getBestAI(cards);
+        }
+        return players.isEmpty() ? null : players.get(0);
     }
 
     private AiAbilityDecision doSpellMagnet(SpellAbility sa, SpellAbility topSa, Player aiPlayer) {

@@ -1426,8 +1426,23 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public TargetChoices chooseNewTargetsFor(SpellAbility ability, Predicate<GameObject> filter, boolean optional) {
-        // AI currently can't do this. But when it can it will need to be based on Ability API
-        return null;
+        // a single target only (Deflection, Misdirection, Meddle, Rebound): turn it against the other side
+        final SpellAbility sa = ability.isWrapper() ? ((WrappedAbility) ability).getWrappedAbility() : ability;
+        if (!sa.usesTargeting() || sa.getTargets().size() != 1) {
+            return null;
+        }
+        final GameObject newTarget = forge.ai.ability.ChangeTargetsAi.chooseRedirectTarget(player, sa, filter);
+        if (newTarget == null) {
+            return null;
+        }
+        final TargetChoices oldTarget = sa.getTargets();
+        final int divided = sa.isDividedAsYouChoose() ? sa.getTotalDividedValue() : 0;
+        sa.resetTargets();
+        sa.getTargets().add(newTarget);
+        if (sa.isDividedAsYouChoose()) {
+            sa.addDividedAllocation(newTarget, divided);
+        }
+        return oldTarget == null ? null : sa.getTargets();
     }
 
     @Override
