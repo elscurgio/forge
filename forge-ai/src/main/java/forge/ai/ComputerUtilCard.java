@@ -1606,6 +1606,10 @@ public class ComputerUtilCard {
         if (c.getNetToughness() + toughness <= 0) {
             return false;
         }
+        // switched, its power becomes its toughness: Transmutation on Wall of Stone (0/8) would kill it
+        if (keywords.stream().anyMatch(kw -> kw.contains("power and toughness are switched")) && c.getNetPower() + power <= 0) {
+            return false;
+        }
 
         if (sa.getHostCard().equals(c) && ComputerUtilCost.isSacrificeSelfCost(sa.getPayCosts())) {
             return false;

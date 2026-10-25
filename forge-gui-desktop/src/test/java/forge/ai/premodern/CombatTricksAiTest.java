@@ -105,4 +105,18 @@ public class CombatTricksAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals(round.log.toString(), 1, round.cast);
         AssertJUnit.assertEquals("the Bears live", 1, countCardsWithName(game, "Grizzly Bears"));
     }
+
+    @Test
+    public void testUndergrowthStopsALethalAttack() {
+        Game game = blockingTurn("Undergrowth");
+        Player ai = game.getPlayers().get(1);
+        ai.getZone(ZoneType.Battlefield).remove(findCardWithName(game, "Hill Giant"));
+        addCards("Forest", 2, ai);
+        Round round = record(game, "Undergrowth");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals(round.log.toString(), 1, round.cast);
+        AssertJUnit.assertEquals("no damage", 5, ai.getLife());
+    }
 }

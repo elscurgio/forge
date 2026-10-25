@@ -686,6 +686,33 @@ public class ComputerUtil {
         return list;
     }
 
+    /**
+     * Whether the AI may need its untapped creatures to block before they untap: on its own turn, or on the opponent's
+     * before blockers, when the opponent has creatures. An ability that taps or hits an opponent's permanent (Opposition)
+     * trades a creature for one of theirs and doesn't count.
+     */
+    private static boolean blockersNeededBeforeUntap(final Player ai, final SpellAbility sa) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if (!ph.isPlayerTurn(ai) && ph.getPhase().isAfter(PhaseType.COMBAT_DECLARE_BLOCKERS)) {
+            return false;
+        }
+        if (ai.getOpponents().getCreaturesInPlay().isEmpty()) {
+            return false;
+        }
+        for (SpellAbility s = sa; s != null; s = s.getSubAbility()) {
+            if (s.usesTargeting() && Iterables.any(s.getTargets().getTargetCards(), c -> c.getController().isOpponentOf(ai))) {
+                return false;
+            }
+            if (s.usesTargeting() && s.getTargets().isEmpty() && s.getTargetRestrictions() != null
+                    && (s.getApi() == ApiType.Tap || s.getApi() == ApiType.TapOrUntap || s.getApi() == ApiType.Destroy
+                    || s.getApi() == ApiType.DealDamage)) {
+                // targets not chosen yet: an ability that can hit the opponent is judged by its own AI
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static CardCollection chooseTapType(final Player ai, final String type, final Card activate, final boolean tap, final int amount, final CardCollectionView exclude, SpellAbility sa) {
         CardCollection all = new CardCollection(ai.getCardsIn(ZoneType.Battlefield));
         all.removeAll(exclude);
@@ -695,6 +722,11 @@ public class ComputerUtil {
 
         if (tap) {
             typeList.remove(activate);
+        }
+
+        if (sa != null && AiProfileUtil.getBoolProperty(ai, AiProps.KEEP_BLOCKERS_FOR_TAP_COSTS) && blockersNeededBeforeUntap(ai, sa)) {
+            // Earthcraft, Volrath's Gardens: a creature tapped now can't block the opponent's next attack
+            typeList = CardLists.filter(typeList, c -> !c.isCreature() || !CombatUtil.canBlock(c, true));
         }
 
         if (typeList.size() < amount) {

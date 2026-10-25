@@ -590,7 +590,6 @@ Mana Short
 Spoils of Evil
 Meteor Shower
 Misinformation
-Undergrowth
 Wicked Reward
 Rapid Decay
 Rats' Feast
@@ -696,3 +695,7 @@ Last-Ditch Effort
 Skeletal Scrying
 Brand
 Wild Dogs
+Earthcraft
+Volrath's Gardens
+Cryptic Gateway
+Gabriel Angelfire

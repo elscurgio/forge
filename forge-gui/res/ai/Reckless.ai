@@ -382,3 +382,7 @@ MIN_LIFE_FOR_REPEATABLE_LIFE_COSTS=10
 # SacMe cards, cards about to be lost, useless creatures, and lands beyond seven and beyond two more than its
 # costliest card in hand (Claws of Gix, Coral Reef).
 SAC_ONLY_SPARE_FOR_MINOR_EFFECTS=true
+
+# A cost that taps the AI's own creatures (Earthcraft, Volrath's Gardens) uses only creatures that can't block while the
+# opponent may still attack before they untap, unless the ability taps or hits one of the opponent's permanents.
+KEEP_BLOCKERS_FOR_TAP_COSTS=true

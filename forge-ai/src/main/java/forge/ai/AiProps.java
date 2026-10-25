@@ -163,7 +163,8 @@ public enum AiProps {
     HOLD_PUMP_TRICKS_FOR_BLOCKS("true"),
     AVOID_PROTECTABLE_REMOVAL_TARGETS("true"),
     MIN_LIFE_FOR_REPEATABLE_LIFE_COSTS("10"),
-    SAC_ONLY_SPARE_FOR_MINOR_EFFECTS("true");
+    SAC_ONLY_SPARE_FOR_MINOR_EFFECTS("true"),
+    KEEP_BLOCKERS_FOR_TAP_COSTS("true");
     // Experimental features, must be promoted or removed after extensive testing and, ideally, defaulting
     // <-- There are no experimental options here -->
 
