@@ -133,4 +133,54 @@ public class CombatTricksAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals(round.log.toString(), 1, round.cast);
         AssertJUnit.assertEquals("the Wurm is exiled", 1, countCardsWithName(game, "Craw Wurm", ZoneType.Exile));
     }
+
+    /** At 3 life the AI must block both attackers; the Elves would die for nothing, so they pay for the trick. */
+    @Test
+    public void testWickedRewardSacrificesADoomedBlocker() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCards("Swamp", 2, ai);
+        addCard("Grizzly Bears", ai);
+        addCard("Llanowar Elves", ai);
+        ai.setLife(3, null);
+        addCard("Hill Giant", opponent).setSickness(false);
+        addCard("Balduvian Bears", opponent).setSickness(false);
+        addCardToZone("Wicked Reward", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(opponent, 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, opponent);
+        game.getAction().checkStateEffects(true);
+        Round round = record(game, "Wicked Reward");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals(round.log.toString(), 1, round.cast);
+        AssertJUnit.assertEquals("the AI lives", 3, ai.getLife());
+        AssertJUnit.assertEquals("the Elves paid", 0, countCardsWithName(game, "Llanowar Elves"));
+        AssertJUnit.assertEquals("a block won", 1, countCardsWithName(game, "Hill Giant") + countCardsWithName(game, "Balduvian Bears"));
+    }
+
+    /** Sacrificing a healthy creature to pump a chump blocker that dies anyway is refused. */
+    @Test
+    public void testWickedRewardNotForAChumpBlock() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player opponent = game.getPlayers().get(0);
+        addCards("Swamp", 2, ai);
+        addCard("Grizzly Bears", ai);
+        addCard("Llanowar Elves", ai);
+        ai.setLife(3, null);
+        addCard("Craw Wurm", opponent).setSickness(false);
+        addCardToZone("Wicked Reward", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(opponent, 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, opponent);
+        game.getAction().checkStateEffects(true);
+        Round round = record(game, "Wicked Reward");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals(round.log.toString(), 0, round.cast);
+    }
 }

@@ -13,6 +13,7 @@ import forge.game.ability.ApiType;
 import forge.game.card.*;
 import forge.game.cost.Cost;
 import forge.game.cost.CostPartMana;
+import forge.game.cost.CostPayLife;
 import forge.game.cost.CostPutCounter;
 import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseHandler;
@@ -166,7 +167,15 @@ public class DamageDealAi extends DamageAiBase {
         int dmg = calculateDamageAmount(sa, source, damage);
 
         if (damage.equals("X") || (dmg == 0 && source.getSVar("X").equals("Count$xPaid"))) {
-            if (sa.getSVar("X").equals("Count$xPaid") || sa.getSVar(damage).equals("Count$xPaid")) {
+            final CostPayLife lifeX = abCost == null ? null : abCost.getCostPartByType(CostPayLife.class);
+            if (lifeX != null && "X".equals(lifeX.getAmount()) && sa.usesTargeting() && sa.isDividedAsYouChoose()) {
+                // Fire Covenant: pay just the life that kills the opponent's best creatures, keeping ten life
+                dmg = lifeForDividedKills(ai, sa, ai.getLife() - 10);
+                if (dmg <= 0) {
+                    return new AiAbilityDecision(0, AiPlayDecision.CostNotAcceptable);
+                }
+                sa.getRootAbility().setXManaCostPaid(dmg);
+            } else if (sa.getSVar("X").equals("Count$xPaid") || sa.getSVar(damage).equals("Count$xPaid")) {
                 dmg = ComputerUtilCost.setMaxXValue(sa, ai, sa.isTrigger());
 
                 // Try not to waste spells like Blaze or Fireball on early targets, try to do more damage with them if possible
@@ -519,6 +528,20 @@ public class DamageDealAi extends DamageAiBase {
      *            a int.
      * @return a boolean.
      */
+    /** Damage, at most {@code budget}, that kills as many of the opponent's best creatures as it can, one by one. */
+    private static int lifeForDividedKills(final Player ai, final SpellAbility sa, final int budget) {
+        final CardCollection creatures = CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), sa);
+        ComputerUtilCard.sortByEvaluateCreature(creatures);
+        int total = 0;
+        for (final Card c : creatures) {
+            final int kill = ComputerUtilCombat.getEnoughDamageToKill(c, budget - total, sa.getHostCard(), false);
+            if (kill > 0 && total + kill <= budget) {
+                total += kill;
+            }
+        }
+        return total;
+    }
+
     /** Targets {@code sa} like a burn spell dealing {@code dmg} (for a spell whose damage comes from a sub-ability). */
     public static boolean chooseBurnTargets(final Player ai, final SpellAbility sa, final int dmg) {
         return new DamageDealAi().damageTargetAI(ai, sa, dmg, false);

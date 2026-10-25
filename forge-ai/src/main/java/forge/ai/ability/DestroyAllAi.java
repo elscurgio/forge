@@ -2,6 +2,7 @@ package forge.ai.ability;
 
 import forge.ai.*;
 import forge.card.MagicColor;
+import forge.game.ability.ApiType;
 import forge.game.card.*;
 import forge.game.combat.Combat;
 import forge.game.cost.Cost;
@@ -33,6 +34,12 @@ public class DestroyAllAi extends SpellAbilityAi {
 
     @Override
     public AiAbilityDecision chkDrawback(Player aiPlayer, SpellAbility sa) {
+        // a follow-up that would destroy nothing is harmless (Calming Verse when the AI has no enchantment)
+        if (sa.getParent() != null && sa.getParent().getApi() != ApiType.GenericChoice
+                && CardLists.getValidCards(aiPlayer.getGame().getCardsIn(ZoneType.Battlefield), sa.getParamOrDefault("ValidCards", ""),
+                aiPlayer, sa.getHostCard(), sa).isEmpty()) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
         return doMassRemovalLogic(aiPlayer, sa);
     }
 

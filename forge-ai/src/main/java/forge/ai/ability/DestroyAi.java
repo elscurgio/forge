@@ -205,6 +205,9 @@ public class DestroyAi extends SpellAbilityAi {
                 return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
             }
 
+            // "destroy X target creatures" (Dregs of Sorrow): X is the number of targets worth it, not all the mana
+            final boolean xTargets = "X".equals(sa.getTargetRestrictions().getMinTargets()) && sa.getSVar("X").equals("Count$xPaid");
+
             // target loop
             while (sa.getTargets().size() < maxTargets) {
                 // filter by MustTarget requirement
@@ -214,6 +217,10 @@ public class DestroyAi extends SpellAbilityAi {
                 list = CardLists.canSubsequentlyTarget(list, sa);
 
                 if (list.isEmpty()) {
+                    if (xTargets && !sa.getTargets().isEmpty()) {
+                        sa.getRootAbility().setXManaCostPaid(sa.getTargets().size());
+                        break;
+                    }
                     if (!sa.isMinTargetChosen() || sa.isZeroTargets()) {
                         sa.resetTargets();
                         return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
@@ -253,6 +260,10 @@ public class DestroyAi extends SpellAbilityAi {
                 }
 
                 if (choice == null) { // can't find anything left
+                    if (xTargets && !sa.getTargets().isEmpty()) {
+                        sa.getRootAbility().setXManaCostPaid(sa.getTargets().size());
+                        break;
+                    }
                     if (!sa.isMinTargetChosen() || sa.isZeroTargets()) {
                         sa.resetTargets();
                         return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);

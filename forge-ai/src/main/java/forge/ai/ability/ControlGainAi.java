@@ -62,6 +62,11 @@ public class ControlGainAi extends SpellAbilityAi {
         final Game game = ai.getGame();
         final PlayerCollection opponents = ai.getOpponents();
 
+        if (tgt != null && "Count$xPaid".equals(sa.getSVar("X")) && sa.getParamOrDefault("ValidTgts", "").contains("X")) {
+            // Dominate: the creatures it can take depend on X, so set X before looking at them
+            ComputerUtilCost.setMaxXValue(sa, ai, sa.isTrigger());
+        }
+
         // if Defined, then don't worry about targeting
         if (tgt == null) {
             if (sa.hasParam("AllValid")) {

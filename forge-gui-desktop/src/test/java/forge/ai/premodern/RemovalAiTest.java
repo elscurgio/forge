@@ -130,4 +130,58 @@ public class RemovalAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals(0, cast(game, "Reign of Terror"));
         AssertJUnit.assertEquals(2, countCardsWithName(game, "Craw Wurm"));
     }
+
+    @Test
+    public void testCalmingVerse() {
+        Game game = turn("Calming Verse", "Forest");
+        addCard("Glorious Anthem", opp(game));
+        addCard("Bad Moon", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Calming Verse"));
+    }
+
+    @Test
+    public void testCalmingVerseKeepsItsOwnEnchantments() {
+        Game game = turn("Calming Verse", "Forest");
+        addCard("Glorious Anthem", opp(game));
+        addCard("Glorious Anthem", game.getPlayers().get(1));
+        addCard("Crusade", game.getPlayers().get(1));
+        AssertJUnit.assertEquals(0, cast(game, "Calming Verse"));
+    }
+
+    @Test
+    public void testDregsOfSorrow() {
+        Game game = turn("Dregs of Sorrow", "Swamp");
+        addCard("Serra Angel", opp(game));
+        addCard("Hill Giant", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Dregs of Sorrow"));
+        AssertJUnit.assertEquals("both destroyed", 0, countCardsWithName(game, "Serra Angel") + countCardsWithName(game, "Hill Giant"));
+    }
+
+    @Test
+    public void testDominate() {
+        Game game = turn("Dominate", "Island");
+        addCard("Hill Giant", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Dominate"));
+        AssertJUnit.assertEquals("the Giant is ours", 1, game.getPlayers().get(1).getCreaturesInPlay().filter(c -> c.getName().equals("Hill Giant")).size());
+    }
+
+    @Test
+    public void testFireCovenant() {
+        Game game = turn("Fire Covenant", "Swamp");
+        addCards("Mountain", 2, game.getPlayers().get(1));
+        addCard("Serra Angel", opp(game));
+        String decision = decisionFor(game, "Fire Covenant");
+        AssertJUnit.assertEquals(decision, 1, cast(game, "Fire Covenant"));
+        AssertJUnit.assertEquals(0, countCardsWithName(game, "Serra Angel"));
+        AssertJUnit.assertEquals("pays just the Angel's toughness", 16, game.getPlayers().get(1).getLife());
+    }
+
+    @Test
+    public void testFireCovenantNotAtLowLife() {
+        Game game = turn("Fire Covenant", "Swamp");
+        game.getPlayers().get(1).setLife(11, null);
+        addCards("Mountain", 2, game.getPlayers().get(1));
+        addCard("Serra Angel", opp(game));
+        AssertJUnit.assertEquals(0, cast(game, "Fire Covenant"));
+    }
 }

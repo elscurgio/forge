@@ -590,7 +590,6 @@ Mana Short
 Spoils of Evil
 Meteor Shower
 Misinformation
-Wicked Reward
 Rapid Decay
 Rats' Feast
 Dwell on the Past
