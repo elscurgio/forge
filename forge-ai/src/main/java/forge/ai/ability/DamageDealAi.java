@@ -188,6 +188,22 @@ public class DamageDealAi extends DamageAiBase {
                         return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
                     }
                 }
+            } else if (sa.getSVar(damage).equals("TargetedObjects$Amount") && sa.usesTargeting()) {
+                return targetCountAsDamage(ai, sa);
+            } else if (sa.getSVar(damage).equals("Count$ChosenNumber") && "ChooseNumber".equals(sa.getParam("AnnounceType"))) {
+                // Liquid Fire: announce the smallest number that kills a target, what is left may go elsewhere
+                dmg = 0;
+                final int max = Integer.parseInt(sa.getParam("Max"));
+                for (int n = Math.max(1, Integer.parseInt(sa.getParam("Min"))); n <= max; n++) {
+                    if (damageTargetAI(ai, sa, n, false)) {
+                        dmg = n;
+                        break;
+                    }
+                }
+                if (dmg == 0) {
+                    return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+                }
+                sa.getRootAbility().setSVar("AIChosenNumber", String.valueOf(dmg));
             } else if (sa.getSVar(damage).contains("InYourHand") && source.isInZone(ZoneType.Hand)) {
                 dmg -= - 1; // the card will be spent casting the spell, so actual damage is 1 less
             } else if (sa.getSVar(damage).equals("TargetedPlayer$CardsInHand")) {
@@ -517,17 +533,6 @@ public class DamageDealAi extends DamageAiBase {
         return hPlay;
     }
 
-    /**
-     * <p>
-     * damageTargetAI.
-     * </p>
-     *
-     * @param saMe
-     *            a {@link forge.game.spellability.SpellAbility} object.
-     * @param dmg
-     *            a int.
-     * @return a boolean.
-     */
     /** Damage, at most {@code budget}, that kills as many of the opponent's best creatures as it can, one by one. */
     private static int lifeForDividedKills(final Player ai, final SpellAbility sa, final int budget) {
         final CardCollection creatures = CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), sa);
@@ -542,11 +547,59 @@ public class DamageDealAi extends DamageAiBase {
         return total;
     }
 
+    /**
+     * Firestorm: X targets take X damage each and X is paid in cards. Picks the smallest X that kills the most of the
+     * opponents' creatures, the weakest opponent making up for one missing creature.
+     */
+    private static AiAbilityDecision targetCountAsDamage(final Player ai, final SpellAbility sa) {
+        final Card source = sa.getHostCard();
+        final Player opp = ai.getWeakestOpponent();
+        final int affordable = Math.min(sa.getMaxTargets(), CardLists.count(ai.getCardsIn(ZoneType.Hand), c -> !c.equals(source)));
+        List<Card> best = null;
+        int bestN = 0;
+        for (int n = 1; n <= affordable; n++) {
+            final int dmg = n;
+            final CardCollection kills = CardLists.filter(CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), sa),
+                    c -> ComputerUtilCombat.getEnoughDamageToKill(c, dmg, source, false) <= dmg);
+            ComputerUtilCard.sortByEvaluateCreature(kills);
+            final List<Card> chosen = kills.subList(0, Math.min(n, kills.size()));
+            if (chosen.size() < n - 1 || chosen.size() == n - 1 && (opp == null || !sa.canTarget(opp))) {
+                continue;
+            }
+            if (best == null || chosen.size() > best.size()) {
+                best = Lists.newArrayList(chosen);
+                bestN = n;
+            }
+        }
+        if (best == null || best.isEmpty()) {
+            return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+        }
+        sa.resetTargets();
+        for (final Card c : best) {
+            sa.getTargets().add(c);
+        }
+        if (best.size() < bestN) {
+            sa.getTargets().add(opp);
+        }
+        return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+    }
+
     /** Targets {@code sa} like a burn spell dealing {@code dmg} (for a spell whose damage comes from a sub-ability). */
     public static boolean chooseBurnTargets(final Player ai, final SpellAbility sa, final int dmg) {
         return new DamageDealAi().damageTargetAI(ai, sa, dmg, false);
     }
 
+    /**
+     * <p>
+     * damageTargetAI.
+     * </p>
+     *
+     * @param saMe
+     *            a {@link forge.game.spellability.SpellAbility} object.
+     * @param dmg
+     *            a int.
+     * @return a boolean.
+     */
     private boolean damageTargetAI(final Player ai, final SpellAbility saMe, final int dmg, final boolean immediately) {
         final TargetRestrictions tgt = saMe.getTargetRestrictions();
 

@@ -184,4 +184,70 @@ public class RemovalAiTest extends PremodernAiTest {
         addCard("Serra Angel", opp(game));
         AssertJUnit.assertEquals(0, cast(game, "Fire Covenant"));
     }
+
+    @Test
+    public void testEndemicPlagueSacrificesTheirType() {
+        Game game = turn("Endemic Plague", "Swamp");
+        addCard("Llanowar Elves", game.getPlayers().get(1));
+        addCards("Balduvian Bears", 3, opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Endemic Plague"));
+        AssertJUnit.assertEquals("their Bears die", 0, countCardsWithName(game, "Balduvian Bears"));
+        AssertJUnit.assertEquals("the Elves live", 1, countCardsWithName(game, "Llanowar Elves"));
+    }
+
+    @Test
+    public void testEndemicPlagueNotAgainstItsOwnTribe() {
+        Game game = turn("Endemic Plague", "Swamp");
+        addCards("Runeclaw Bear", 2, game.getPlayers().get(1));
+        addCard("Balduvian Bears", opp(game));
+        AssertJUnit.assertEquals(0, cast(game, "Endemic Plague"));
+    }
+
+    @Test
+    public void testLiquidFire() {
+        Game game = turn("Liquid Fire", "Mountain");
+        addCard("Hill Giant", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Liquid Fire"));
+        AssertJUnit.assertEquals("just enough to kill the Giant", 0, countCardsWithName(game, "Hill Giant"));
+        AssertJUnit.assertTrue("the rest goes to its controller", opp(game).getLife() <= 18);
+    }
+
+    @Test
+    public void testFirestorm() {
+        Game game = turn("Firestorm", "Mountain");
+        addCard("Hill Giant", opp(game));
+        addCard("Llanowar Elves", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Firestorm"));
+        AssertJUnit.assertEquals("the Elves die", 0, countCardsWithName(game, "Llanowar Elves"));
+    }
+
+    @Test
+    public void testFirestormNotWithoutCardsToDiscard() {
+        Game game = turn("Firestorm", "Mountain");
+        game.getPlayers().get(1).getZone(ZoneType.Hand).removeAllCards(true);
+        addCardToZone("Firestorm", game.getPlayers().get(1), ZoneType.Hand);
+        addCard("Hill Giant", opp(game));
+        AssertJUnit.assertEquals(0, cast(game, "Firestorm"));
+    }
+
+    @Test
+    public void testHailStormKillsTheAttackers() {
+        Game game = turn("Hail Storm", "Forest");
+        Player ai = game.getPlayers().get(1);
+        addCard("Balduvian Bears", opp(game)).setSickness(false);
+        addCard("Balduvian Bears", opp(game)).setSickness(false);
+        ai.setLife(8, null);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, opp(game));
+        Round round = record(game, "Hail Storm");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals(round.log.toString(), 1, round.cast);
+        AssertJUnit.assertEquals(0, countCardsWithName(game, "Balduvian Bears"));
+    }
+
+    @Test
+    public void testHailStormNotOnItsOwnTurn() {
+        Game game = turn("Hail Storm", "Forest");
+        addCard("Balduvian Bears", opp(game));
+        AssertJUnit.assertEquals(0, cast(game, "Hail Storm"));
+    }
 }

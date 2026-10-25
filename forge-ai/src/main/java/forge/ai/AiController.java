@@ -2025,6 +2025,9 @@ public class AiController {
             return Math.max(min, Math.min(max, ChooseNumberAi.bestManaValueToSweep(player, sa)));
         } else if (sa.hasSVar("EnergyToPay")) {
             return AbilityUtils.calculateAmount(source, sa.getSVar("EnergyToPay"), sa);
+        } else if (sa.getRootAbility().hasSVar("AIChosenNumber")) {
+            // the number the effect's AI settled on when deciding to play it
+            return Math.max(min, Math.min(max, Integer.parseInt(sa.getRootAbility().getSVar("AIChosenNumber"))));
         } else if ("Vermin".equals(logic)) {
             if (player.getLife() < 5) {
                 return min;

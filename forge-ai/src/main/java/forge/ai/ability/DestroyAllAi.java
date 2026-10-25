@@ -7,6 +7,7 @@ import forge.game.card.*;
 import forge.game.combat.Combat;
 import forge.game.cost.Cost;
 import forge.game.cost.CostDamage;
+import forge.game.cost.CostSacrifice;
 import forge.game.keyword.Keyword;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -15,6 +16,8 @@ import forge.game.zone.ZoneType;
 import forge.util.collect.FCollectionView;
 
 import java.util.function.Predicate;
+
+import com.google.common.collect.TreeBasedTable;
 
 public class DestroyAllAi extends SpellAbilityAi {
 
@@ -68,6 +71,14 @@ public class DestroyAllAi extends SpellAbilityAi {
         }
 
         String valid = sa.getParamOrDefault("ValidCards", "");
+
+        // Endemic Plague: what dies depends on the creature sacrificed to cast it
+        if (dependsOnSacrifice(sa)) {
+            final CostSacrifice sac = sa.getPayCosts().getCostPartByType(CostSacrifice.class);
+            final CardCollection candidates = CardLists.getValidCards(ai.getCardsIn(ZoneType.Battlefield), sac.getType().split(";"), ai, source, sa);
+            return chooseSacrificeForSweep(ai, sa, candidates) != null
+                    ? new AiAbilityDecision(100, AiPlayDecision.WillPlay) : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
 
         if (valid.contains("X") && sa.getSVar("X").equals("Count$xPaid")) {
             ComputerUtilCost.setMaxXValue(sa, ai, sa.isTrigger());
@@ -178,6 +189,40 @@ public class DestroyAllAi extends SpellAbilityAi {
         return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
     }
     
+
+    /** A sweeper whose victims are chosen by the card sacrificed to pay for it, not paid yet. */
+    public static boolean dependsOnSacrifice(final SpellAbility sa) {
+        return sa.getApi() == ApiType.DestroyAll && sa.getParamOrDefault("ValidCards", "").contains("Sacrificed")
+                && sa.getPayCosts() != null && sa.getPayCosts().getCostPartByType(CostSacrifice.class) != null
+                && sa.getPaidList("Sacrificed", true) == null;
+    }
+
+    /**
+     * The candidate whose sacrifice makes the sweep cost the opponents the most creature value compared to what it
+     * costs the AI, the sacrificed card included; null if none comes out clearly ahead.
+     */
+    public static Card chooseSacrificeForSweep(final Player ai, final SpellAbility sa, final Iterable<Card> candidates) {
+        final String valid = sa.getParamOrDefault("ValidCards", "");
+        final Card source = sa.getHostCard();
+        final TreeBasedTable<String, Boolean, CardCollection> paid = TreeBasedTable.create(sa.getPaidHash());
+        Card best = null;
+        int bestGain = 200 / ai.getOpponents().size();
+        for (Card c : candidates) {
+            sa.resetPaidHash();
+            sa.addCostToHashList(c, "Sacrificed", true);
+            final CardCollection hit = CardLists.filter(CardLists.getValidCards(ai.getGame().getCardsIn(ZoneType.Battlefield),
+                    valid, ai, source, sa), predicate);
+            hit.remove(c);
+            final int gain = ComputerUtilCard.evaluateCreatureList(CardLists.filterControlledBy(hit, ai.getOpponents()))
+                    - ComputerUtilCard.evaluateCreatureList(CardLists.filterControlledBy(hit, ai)) - ComputerUtilCard.evaluateCreature(c);
+            if (gain > bestGain) {
+                best = c;
+                bestGain = gain;
+            }
+        }
+        sa.setPaidHash(paid);
+        return best;
+    }
 
     @Override
     public boolean willPayUnlessCost(Player payer, SpellAbility sa, Cost cost, boolean alreadyPaid, FCollectionView<Player> payers) {

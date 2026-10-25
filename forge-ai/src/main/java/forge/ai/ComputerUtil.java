@@ -21,6 +21,7 @@ import com.google.common.collect.*;
 
 import forge.ai.AiCardMemory.MemorySet;
 import forge.ai.ability.ChooseTypeAi;
+import forge.ai.ability.DestroyAllAi;
 import forge.ai.ability.ProtectAi;
 import forge.ai.ability.TokenAi;
 import forge.card.CardStateName;
@@ -114,6 +115,11 @@ public class ComputerUtil {
         if (sa.getApi() == ApiType.Charm && !CharmEffect.makeChoices(sa)) {
             // 603.3c If no mode is chosen, the ability is removed from the stack.
             return false;
+        }
+        if ("ChooseNumber".equals(sa.getParam("AnnounceType"))) {
+            // announced as the spell is cast (Liquid Fire): the effect's AI may have settled the number already
+            sa.getHostCard().setChosenNumber(ai.getController().chooseNumber(sa, "",
+                    Integer.parseInt(sa.getParam("Min")), Integer.parseInt(sa.getParam("Max"))));
         }
         if (chooseTargets != null) {
             chooseTargets.accept(sa);
@@ -341,6 +347,9 @@ public class ComputerUtil {
             }
         }
         if (pref.contains("SacCost")) {
+            if (sa != null && DestroyAllAi.dependsOnSacrifice(sa)) {
+                return DestroyAllAi.chooseSacrificeForSweep(ai, sa, typeList);
+            }
             // search for permanents with SacMe. priority 1 is the lowest, priority 5 the highest
             for (int ip = 0; ip < 6; ip++) {
                 final int priority = 6 - ip;
