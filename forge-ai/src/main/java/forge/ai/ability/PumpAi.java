@@ -178,7 +178,18 @@ public class PumpAi extends PumpAiBase {
         final boolean isFight = "Fight".equals(aiLogic) || "PowerDmg".equals(aiLogic);
         final boolean isBerserk = "Berserk".equals(aiLogic);
 
-        if ("Pummeler".equals(aiLogic)) {
+        if ("SameNameInLibrary".equals(aiLogic)) {
+            // Bifurcate, Pack Hunt: name a creature with copies left in the AI's own library (it knows its deck)
+            final CardCollectionView library = ai.getCardsIn(ZoneType.Library);
+            final CardCollection choices = CardLists.filter(CardUtil.getValidCardsToTarget(sa),
+                    c -> library.anyMatch(CardPredicates.sharesNameWith(c)));
+            if (choices.isEmpty()) {
+                return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+            }
+            sa.resetTargets();
+            sa.getTargets().add(ComputerUtilCard.getBestCreatureAI(choices));
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        } else if ("Pummeler".equals(aiLogic)) {
             return SpecialCardAi.ElectrostaticPummeler.consider(ai, sa);
         } else if (aiLogic.startsWith("AristocratCounters")) {
             // the preconditions to this are already tested in checkAiLogic
