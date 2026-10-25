@@ -146,6 +146,18 @@ public class DamageDealAi extends DamageAiBase {
         if ("BonusTargets".equals(sa.getParam("AILogic"))) {
             return doBonusTargetsLogic(ai, sa);
         }
+        if (sa.usesTargeting() && !sa.hasParam("Defined") && "Targeted$CardPower".equals(sa.getSVar(sa.getParam("NumDmg")))
+                && "Targeted".equals(sa.getParam("DamageSource"))) {
+            // Repentance: the target deals its power to itself, so it dies if its power reaches its toughness
+            final CardCollection killed = CardLists.filter(CardLists.getTargetableCards(ai.getOpponents().getCreaturesInPlay(), sa),
+                    c -> c.getNetPower() > 0 && ComputerUtilCombat.getEnoughDamageToKill(c, c.getNetPower(), c, false) <= c.getNetPower());
+            if (killed.isEmpty()) {
+                return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
+            }
+            sa.resetTargets();
+            sa.getTargets().add(ComputerUtilCard.getBestCreatureAI(killed));
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
         final Cost abCost = sa.getPayCosts();
         final Card source = sa.getHostCard();
         final String sourceName = ComputerUtilAbility.getAbilitySourceName(sa);

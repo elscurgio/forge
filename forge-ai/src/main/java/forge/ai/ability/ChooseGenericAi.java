@@ -25,7 +25,10 @@ public class ChooseGenericAi extends SpellAbilityAi {
     protected boolean checkAiLogic(final Player ai, final SpellAbility sa, final String aiLogic) {
         if ("Khans".equals(aiLogic) || "Dragons".equals(aiLogic)) {
             return true;
-        } else if ("Pump".equals(aiLogic) || "BestOption".equals(aiLogic)) {
+        } else if ("BestOption".equals(aiLogic)) {
+            // Reign of Terror: worth casting when one of the options is, on its own
+            return bestChoice(ai, sa, sa.getAdditionalAbilityList("Choices")) != null;
+        } else if ("Pump".equals(aiLogic)) {
             for (AbilitySub sb : sa.getAdditionalAbilityList("Choices")) {
                 if (SpellApiToAi.Converter.get(sb).canPlayWithSubs(ai, sb).willingToPlay()) {
                     return true;
@@ -80,6 +83,23 @@ public class ChooseGenericAi extends SpellAbilityAi {
         return super.doTriggerNoCost(aiPlayer, sa, mandatory);
     }
 
+    /** AILogic$ BestOption: the option whose own AI rates it highest among those it would play, or null. */
+    private static SpellAbility bestChoice(Player ai, SpellAbility sa, List<? extends SpellAbility> choices) {
+        SpellAbility best = null;
+        int bestRating = 0;
+        for (SpellAbility choice : choices) {
+            choice.setActivatingPlayer(ai);
+            AiAbilityDecision d = choice instanceof AbilitySub sub
+                    ? SpellApiToAi.Converter.get(sub).chkDrawbackWithSubs(ai, sub)
+                    : SpellApiToAi.Converter.get(choice).canPlayWithSubs(ai, choice);
+            if (d.willingToPlay() && (best == null || d.rating() > bestRating)) {
+                best = choice;
+                bestRating = d.rating();
+            }
+        }
+        return best;
+    }
+
     @Override
     public SpellAbility chooseSingleSpellAbility(Player player, SpellAbility sa, List<SpellAbility> spells, Map<String, Object> params) {
         Card host = sa.getHostCard();
@@ -87,6 +107,9 @@ public class ChooseGenericAi extends SpellAbilityAi {
         final String logic = sa.getParam("AILogic");
         if (logic == null) {
             return spells.get(0);
+        } else if ("BestOption".equals(logic)) {
+            SpellAbility best = bestChoice(player, sa, spells);
+            return best != null ? best : spells.get(0);
         } else if ("LandTypeFix".equals(logic)) {
             // Tundra Kavu: the option giving the basic type the AI planned when it activated the ability
             String planned = LandTypeFix.takePlanned(host);
@@ -273,7 +296,7 @@ public class ChooseGenericAi extends SpellAbilityAi {
             return life <= bestGuessDamage ? spells.get(0) : spells.get(1);
         }  else if ("SoulEcho".equals(logic)) {
             return sa.getHostCard().getController().getLife() < 10 ? spells.get(0) : Aggregates.random(spells);
-        } else if ("Pump".equals(logic) || "BestOption".equals(logic)) {
+        } else if ("Pump".equals(logic)) {
             List<SpellAbility> filtered = Lists.newArrayList();
             // filter first for the spells which can be done
             for (SpellAbility sp : spells) {

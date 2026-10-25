@@ -119,4 +119,18 @@ public class CombatTricksAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals(round.log.toString(), 1, round.cast);
         AssertJUnit.assertEquals("no damage", 5, ai.getLife());
     }
+
+    @Test
+    public void testVengefulDreamsExilesTheAttacker() {
+        Game game = blockingTurn("Vengeful Dreams");
+        Player ai = game.getPlayers().get(1);
+        ai.getZone(ZoneType.Battlefield).remove(findCardWithName(game, "Hill Giant"));
+        addCardToZone("Plains", ai, ZoneType.Hand);
+        Round round = record(game, "Vengeful Dreams");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals(round.log.toString(), 1, round.cast);
+        AssertJUnit.assertEquals("the Wurm is exiled", 1, countCardsWithName(game, "Craw Wurm", ZoneType.Exile));
+    }
 }

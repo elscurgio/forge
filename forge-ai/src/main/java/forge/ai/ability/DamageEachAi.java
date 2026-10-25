@@ -3,8 +3,15 @@ package forge.ai.ability;
 
 import forge.ai.AiAbilityDecision;
 import forge.ai.AiPlayDecision;
+import forge.ai.ComputerUtilCard;
+import forge.ai.ComputerUtilCombat;
 import forge.ai.SpecialCardAi;
+import java.util.function.Predicate;
+
 import forge.game.ability.AbilityUtils;
+import forge.game.card.Card;
+import forge.game.card.CardCollection;
+import forge.game.card.CardLists;
 import forge.game.player.Player;
 import forge.game.player.PlayerCollection;
 import forge.game.player.PlayerPredicates;
@@ -18,6 +25,16 @@ public class DamageEachAi extends DamageAiBase {
     @Override
     protected AiAbilityDecision canPlay(Player ai, SpellAbility sa) {
         final String logic = sa.getParam("AILogic");
+
+        if (sa.hasParam("EachToItself") && !sa.usesTargeting()) {
+            // Wave of Reckoning: each creature deals its power to itself; a sweeper of the creatures that can't take it
+            final Predicate<Card> dies = c -> c.getNetPower() > 0
+                    && ComputerUtilCombat.getEnoughDamageToKill(c, c.getNetPower(), c, false) <= c.getNetPower();
+            final CardCollection ours = CardLists.filter(ai.getCreaturesInPlay(), dies);
+            final CardCollection theirs = CardLists.filter(ai.getOpponents().getCreaturesInPlay(), dies);
+            return !theirs.isEmpty() && ComputerUtilCard.evaluateCreatureList(theirs) > ComputerUtilCard.evaluateCreatureList(ours) + 200
+                    ? new AiAbilityDecision(100, AiPlayDecision.WillPlay) : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
 
         PlayerCollection targetableOpps = ai.getOpponents().filter(PlayerPredicates.isTargetableBy(sa));
         Player weakestOpp = targetableOpps.min(PlayerPredicates.compareByLife());

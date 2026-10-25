@@ -84,4 +84,50 @@ public class RemovalAiTest extends PremodernAiTest {
         opp(game).setLife(4, null);
         AssertJUnit.assertEquals(1, cast(game, "Haunting Misery"));
     }
+
+    @Test
+    public void testRepentance() {
+        Game game = turn("Repentance", "Plains");
+        addCard("Craw Wurm", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Repentance"));
+    }
+
+    @Test
+    public void testRepentanceNotOnASmallCreature() {
+        Game game = turn("Repentance", "Plains");
+        addCard("Wall of Stone", opp(game));
+        AssertJUnit.assertEquals(0, cast(game, "Repentance"));
+    }
+
+    @Test
+    public void testWaveOfReckoning() {
+        Game game = turn("Wave of Reckoning", "Plains");
+        addCard("Craw Wurm", opp(game));
+        addCard("Hill Giant", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Wave of Reckoning"));
+    }
+
+    @Test
+    public void testWaveOfReckoningNotAgainstWalls() {
+        Game game = turn("Wave of Reckoning", "Plains");
+        addCard("Wall of Stone", opp(game));
+        AssertJUnit.assertEquals(0, cast(game, "Wave of Reckoning"));
+    }
+
+    @Test
+    public void testReignOfTerror() {
+        Game game = turn("Reign of Terror", "Swamp");
+        addCard("Craw Wurm", opp(game));
+        addCard("Llanowar Elves", opp(game));
+        AssertJUnit.assertEquals(1, cast(game, "Reign of Terror"));
+    }
+
+    @Test
+    public void testReignOfTerrorNotOnItsOwnGreenArmy() {
+        Game game = turn("Reign of Terror", "Swamp");
+        addCards("Craw Wurm", 2, game.getPlayers().get(1));
+        addCard("Llanowar Elves", opp(game));
+        AssertJUnit.assertEquals(0, cast(game, "Reign of Terror"));
+        AssertJUnit.assertEquals(2, countCardsWithName(game, "Craw Wurm"));
+    }
 }
