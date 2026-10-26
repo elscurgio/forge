@@ -619,6 +619,7 @@ public class Config {
         AdventureOverrides.instance().load(prefix, FModel.getMagicDb().getEditions(), configData);
         applyTokenEditionFilter();
         RewardData.getAllCards();//initialize before loading custom cards
+        RewardData.applyPlaneCommanderLegality();
         final CardRules.Reader rulesReader = new CardRules.Reader();
         ImageKeys.ADVENTURE_CARD_PICS_DIR = Config.currentConfig.getCommonFilePath(forge.adventure.util.Paths.CUSTOM_CARDS_PICS);// not the cleanest solution
         File[] customCards = new File(getCommonFilePath(forge.adventure.util.Paths.CUSTOM_CARDS)).listFiles();

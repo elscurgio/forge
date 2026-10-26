@@ -8,7 +8,9 @@ import forge.adventure.util.*;
 import forge.adventure.world.WorldSave;
 import forge.card.CardDb;
 import forge.card.CardEdition;
+import forge.card.MagicColor;
 import forge.deck.Deck;
+import forge.deck.DeckFormat;
 import forge.item.PaperCard;
 import forge.item.PaperCardPredicates;
 import forge.localinstance.properties.ForgePreferences.FPref;
@@ -149,6 +151,33 @@ public class RewardData implements Serializable {
 
     public static void invalidateCardPool() {
         allCards = null;
+        allCardNames = null;
+    }
+
+    private static Set<String> allCardNames;
+
+    /** Whether the plane's card pool contains a card of this name, whatever its printing. */
+    public static boolean isInCardPool(PaperCard pc) {
+        if (allCardNames == null) {
+            Set<String> names = new HashSet<>(MagicColor.Constant.BASIC_LANDS);
+            for (PaperCard card : getAllCards())
+                names.add(card.getName());
+            allCardNames = names;
+        }
+        return allCardNames.contains(pc.getName());
+    }
+
+    /**
+     * A plane listing its supported commanders plays its own Commander format:
+     * its card pool and commanders replace the global Commander legality.
+     */
+    public static void applyPlaneCommanderLegality() {
+        String[] commanders = Config.instance().getConfigData().supportedCommanders;
+        if (commanders == null || commanders.length == 0) {
+            DeckFormat.setCommanderPoolOverride(null, null);
+            return;
+        }
+        DeckFormat.setCommanderPoolOverride(RewardData::isInCardPool, new HashSet<>(Arrays.asList(commanders)));
     }
 
     public Array<Reward> generate(boolean isForEnemy, boolean useSeedlessRandom) {
@@ -164,8 +193,68 @@ public class RewardData implements Serializable {
     }
 
     public Array<Reward> generate(boolean isForEnemy, Iterable<PaperCard> cards, boolean useSeedlessRandom, boolean isNoSell) {
-        boolean allCardVariants = Config.instance().getSettingData().useAllCardVariants;
         Random rewardRandom = useSeedlessRandom ? new Random() : WorldSave.getCurrentSave().getWorld().getRandom();
+        return restrictToAllowedEditions(generate(isForEnemy, cards, rewardRandom, isNoSell), rewardRandom);
+    }
+
+    /**
+     * With allowedEditions set, every card reward gets a printing from those editions and
+     * cards outside the plane's pool are dropped; in boosters they are replaced instead.
+     */
+    private static Array<Reward> restrictToAllowedEditions(Array<Reward> rewards, Random random) {
+        String[] allowedEditions = Config.instance().getConfigData().allowedEditions;
+        if (allowedEditions == null || allowedEditions.length == 0)
+            return rewards;
+        Array<Reward> ret = new Array<>();
+        for (Reward reward : rewards) {
+            if (reward.getType() == Reward.Type.Card) {
+                PaperCard card = reward.getCard();
+                if (!isInCardPool(card)) {
+                    System.err.println("Reward outside the plane's card pool dropped: " + card.getName());
+                    continue;
+                }
+                PaperCard printing = CardUtil.ensureAllowedEdition(card);
+                if (printing != card) {
+                    if (card.hasNoSellValue() && !printing.hasNoSellValue())
+                        printing = printing.getNoSellVersion();
+                    reward = new Reward(printing, reward.isNoSell());
+                }
+            } else if (reward.getType() == Reward.Type.CardPack && reward.getDeck() != null) {
+                replaceOutOfPoolCards(reward.getDeck(), random);
+            }
+            ret.add(reward);
+        }
+        return ret;
+    }
+
+    /** Swaps each booster card outside the pool (banned, ante) for a pool card of the same edition and rarity. */
+    private static void replaceOutOfPoolCards(Deck pack, Random random) {
+        List<PaperCard> outOfPool = new ArrayList<>();
+        for (Map.Entry<PaperCard, Integer> entry : pack.getMain())
+            if (!isInCardPool(entry.getKey()))
+                outOfPool.add(entry.getKey());
+        for (PaperCard card : outOfPool) {
+            int amount = pack.getMain().count(card);
+            pack.getMain().remove(card, amount);
+            CardEdition edition = FModel.getMagicDb().getEditions().get(card.getEdition());
+            if (edition == null)
+                continue;
+            List<String> candidates = new ArrayList<>();
+            for (CardEdition.EditionEntry entry : edition.getObtainableCards())
+                if (entry.rarity() == card.getRarity() && !MagicColor.Constant.BASIC_LANDS.contains(entry.name())
+                        && allCardNames.contains(entry.name()))
+                    candidates.add(entry.name());
+            for (int i = 0; i < amount && !candidates.isEmpty(); i++) {
+                PaperCard replacement = FModel.getMagicDb().getCommonCards().getCard(
+                        candidates.get(random.nextInt(candidates.size())), edition.getCode());
+                if (replacement != null)
+                    pack.getMain().add(card.hasNoSellValue() ? replacement.getNoSellVersion() : replacement);
+            }
+        }
+    }
+
+    private Array<Reward> generate(boolean isForEnemy, Iterable<PaperCard> cards, Random rewardRandom, boolean isNoSell) {
+        boolean allCardVariants = Config.instance().getSettingData().useAllCardVariants;
         //Keep using same generation method for shop rewards, but fully randomize loot drops by not using the instance pre-seeded by the map
 
         if (allCards==null)
@@ -288,6 +377,12 @@ public class RewardData implements Serializable {
 
                         if (this.editions != null && this.editions.length > 0) {
                             Set<String> allowed = new HashSet<>(Arrays.asList(this.editions));
+                            if (configData.allowedEditions != null && configData.allowedEditions.length > 0)
+                                allowed.retainAll(Arrays.asList(configData.allowedEditions));
+                            allEditions.removeIf(q -> !allowed.contains(q.getCode()));
+                        } else if (configData.allowedEditions != null && configData.allowedEditions.length > 0) {
+                            // restricted cards are swapped out of the packs instead of removing their editions
+                            Set<String> allowed = new HashSet<>(Arrays.asList(configData.allowedEditions));
                             allEditions.removeIf(q -> !allowed.contains(q.getCode()));
                         } else {
                             for (String restricted : configData.restrictedEditions) {
@@ -300,7 +395,7 @@ public class RewardData implements Serializable {
                             endDate = endDate == 0 ? 9999 : endDate;
                             allEditions.removeIf(q -> q.getDate().getYear()+1900 < startDate || q.getDate().getYear()+1900 > endDate);
                         }
-                        for (int i = 0; i < count + addedCount; i++) {
+                        for (int i = 0; i < count + addedCount && !allEditions.isEmpty(); i++) {
                             ret.add(new Reward(AdventureEventController.instance().generateBooster(
                                 allEditions.get(rewardRandom.nextInt(allEditions.size())).getCode())));
                         }

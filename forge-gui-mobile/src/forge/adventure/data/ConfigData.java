@@ -36,5 +36,9 @@ public class ConfigData {
     public boolean enableGeneticAI = true;
     public String chaosDeckFormat;
     public boolean usePriceListPrices = true;
+    // null keeps the default behaviour; set by planes with their own Commander format (Dominaria)
+    public String[] supportedCommanders;
+    public Boolean commanderDamage;
+    public Boolean eventsEnabled;
 
 }

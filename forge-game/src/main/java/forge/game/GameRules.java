@@ -6,6 +6,7 @@ import java.util.Set;
 public class GameRules {
     private final GameType gameType;
     private boolean manaBurn;
+    private boolean commanderDamageLoss = true; // 21 combat damage from one commander loses the game
     private boolean orderCombatants;
     private int poisonCountersToLose = 10; // is commonly 10, but turns into 15 for 2HG
     private int gamesPerMatch = 3;
@@ -38,6 +39,13 @@ public class GameRules {
     }
     public void setManaBurn(final boolean manaBurn) {
         this.manaBurn = manaBurn;
+    }
+
+    public boolean hasCommanderDamageLoss() {
+        return commanderDamageLoss;
+    }
+    public void setCommanderDamageLoss(final boolean commanderDamageLoss) {
+        this.commanderDamageLoss = commanderDamageLoss;
     }
 
     public boolean hasOrderCombatants() {

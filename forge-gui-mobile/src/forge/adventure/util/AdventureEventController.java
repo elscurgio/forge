@@ -88,7 +88,13 @@ public class AdventureEventController implements Serializable {
         object = null;
     }
 
+    public static boolean eventsEnabled() {
+        return !Boolean.FALSE.equals(Config.instance().getConfigData().eventsEnabled);
+    }
+
     public AdventureEventData createEvent(String pointID) {
+        if (!eventsEnabled())
+            return null;
         if (nextEventDate.containsKey(pointID) && nextEventDate.get(pointID) >= LocalDate.now().toEpochDay()) {
             // No event currently available here
             return null;
@@ -119,6 +125,8 @@ public class AdventureEventController implements Serializable {
     }
 
     public AdventureEventData createEvent(EventFormat format, CardBlock cardBlock, String pointID) {
+        if (!eventsEnabled())
+            return null;
         long eventSeed = getEventSeed(pointID);
         AdventureEventData e = new AdventureEventData(eventSeed, format, cardBlock);
         if(e.cardBlock == null)

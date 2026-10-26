@@ -170,6 +170,8 @@ public class AdventurePlayer implements Serializable, SaveFileContent {
         clearDecks(); // Reset the empty decks to now already have the commander in the command zone.
         deck = startingDeck;
         decks.set(0, deck);
+        for (Map.Entry<DeckSection, CardPool> section : deck) // printings from the plane's allowed editions only
+            CardUtil.sanitizeCardPool(section.getValue());
 
         cards.addAllFlat(deck.getAllCardsInASinglePool(true, true).toFlatList());
 

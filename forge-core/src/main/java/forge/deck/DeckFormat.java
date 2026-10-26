@@ -143,6 +143,9 @@ public enum DeckFormat {
     private final int maxCardCopies;
     private final Predicate<CardRules> cardPoolFilter;
     private final Predicate<PaperCard> paperCardPoolFilter;
+    // An Adventure plane with its own Commander format replaces the global Commander legality
+    private static Predicate<PaperCard> commanderPoolOverride;
+    private static Set<String> commanderNamesOverride;
     private final static String ADVPROCLAMATION = "Advantageous Proclamation";
     // private final static String SOVREALM = "Sovereign's Realm";
 
@@ -168,6 +171,22 @@ public enum DeckFormat {
         maxCardCopies = maxCardCopies0;
         paperCardPoolFilter = null;
         cardPoolFilter = null;
+    }
+
+    /**
+     * Replaces the Commander card pool and commander list, e.g. for an Adventure plane.
+     * Pass nulls to restore the regular Commander legality.
+     */
+    public static void setCommanderPoolOverride(Predicate<PaperCard> cards, Set<String> commanders) {
+        commanderPoolOverride = cards;
+        commanderNamesOverride = commanders;
+    }
+
+    private Predicate<PaperCard> getPaperCardPoolFilter() {
+        if (this == Commander && commanderPoolOverride != null) {
+            return commanderPoolOverride;
+        }
+        return paperCardPoolFilter;
     }
 
     public boolean hasCommander() {
@@ -344,6 +363,18 @@ public enum DeckFormat {
                 }
 
                 return sb.toString();
+            }
+        }
+
+        if (this == Commander && commanderPoolOverride != null) {
+            final List<String> illegal = new ArrayList<>();
+            for (final Entry<PaperCard, Integer> cp : deck.getAllCardsInASinglePool()) {
+                if (!commanderPoolOverride.test(cp.getKey())) {
+                    illegal.add(cp.getKey().getName());
+                }
+            }
+            if (!illegal.isEmpty()) {
+                return "contains the following illegal cards:\n\n" + String.join("\n", illegal);
             }
         }
 
@@ -634,12 +665,12 @@ public enum DeckFormat {
 
     public IDeckGenPool getCardPool(IDeckGenPool basePool) {
         if (cardPoolFilter == null) {
-            if (paperCardPoolFilter == null) {
+            if (getPaperCardPoolFilter() == null) {
                 return basePool;
             }
             DeckGenPool filteredPool = new DeckGenPool();
             for (PaperCard pc : basePool.getAllCards()) {
-                if (paperCardPoolFilter.test(pc)) {
+                if (getPaperCardPoolFilter().test(pc)) {
                     filteredPool.add(pc);
                 }
             }
@@ -664,16 +695,19 @@ public enum DeckFormat {
 
     public boolean isLegalCard(PaperCard pc) {
         if (cardPoolFilter == null) {
-            if (paperCardPoolFilter == null) {
+            if (getPaperCardPoolFilter() == null) {
                 return true;
             }
-            return paperCardPoolFilter.test(pc);
+            return getPaperCardPoolFilter().test(pc);
         }
         return cardPoolFilter.test(pc.getRules());
     }
 
     public boolean isLegalCommander(CardRules rules) {
         if (cardPoolFilter != null && !cardPoolFilter.test(rules)) {
+            return false;
+        }
+        if (this == Commander && commanderNamesOverride != null && !commanderNamesOverride.contains(rules.getName())) {
             return false;
         }
         if (this == DeckFormat.Oathbreaker) {
@@ -703,9 +737,9 @@ public enum DeckFormat {
                     }
                 }
             }
-            if (paperCardPoolFilter != null) {
+            if (getPaperCardPoolFilter() != null) {
                 for (final Entry<PaperCard, Integer> cp : deck.getAllCardsInASinglePool()) {
-                    if (!paperCardPoolFilter.test(cp.getKey())) {
+                    if (!getPaperCardPoolFilter().test(cp.getKey())) {
                         System.err.println(
                                 "Excluding deck: '" + deck +
                                 "' Reason: '" + cp.getKey() + "' is not legal."

@@ -152,6 +152,8 @@ public class InnScene extends UIScene {
 
     private static void initLocalEvent() {
         localEvent = null;
+        if (!AdventureEventController.eventsEnabled())
+            return;
         for (AdventureEventData data :  AdventurePlayer.current().getEvents()){
             if (data.sourceID.equals(localPointOfInterestId) && data.eventOrigin == localObjectId){
                 localEvent = data;
