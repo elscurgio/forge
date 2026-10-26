@@ -1,0 +1,132 @@
+{
+  "id": "alpha-scourge-commander",
+  "name": "Alpha–Scourge Commander",
+  "description": "Toutes les cartes publiées d'Alpha (1993) à Scourge (26 mai 2003) incluses, dans leurs impressions d'origine, jouées en Commander 1 contre 1. Banlist personnalisée qui prévaut sur celles de Duel Commander et du Commander multijoueur.",
+  "universesBeyond": "aucun (aucune réimpression moderne)",
+  "legality": {
+    "rule": "printedInAllowedEditions",
+    "allowedEditions": [
+      "LEA",
+      "LEB",
+      "2ED",
+      "ARN",
+      "ATQ",
+      "3ED",
+      "LEG",
+      "DRC94",
+      "DRK",
+      "PHPR",
+      "FEM",
+      "4ED",
+      "ICE",
+      "CHR",
+      "HML",
+      "ALL",
+      "PRED",
+      "MIR",
+      "VIS",
+      "5ED",
+      "POR",
+      "WTH",
+      "TMP",
+      "STH",
+      "EXO",
+      "PO2",
+      "USG",
+      "ATH",
+      "ULG",
+      "6ED",
+      "PTK",
+      "UDS",
+      "S99",
+      "MMQ",
+      "BRB",
+      "NMS",
+      "S00",
+      "PCY",
+      "BTD",
+      "INV",
+      "PLS",
+      "7ED",
+      "APC",
+      "ODY",
+      "DKM",
+      "TOR",
+      "JUD",
+      "ONS",
+      "LGN",
+      "SCG"
+    ],
+    "editionsFile": "alpha_scourge_editions.csv",
+    "cardList": "alpha_scourge_legal_cards.txt",
+    "printings": "seules les impressions de ces éditions (Scourge et avant) sont légales, avec leurs cadres d'origine ; aucune réimpression moderne, donc aucun Universes Beyond",
+    "boosters": "les 47 éditions de type set (pas les 3 promos)",
+    "buildScript": "build_alpha_scourge_pool.py",
+    "decision": "26 oct. 2026"
+  },
+  "bannedInDeck": [
+    "Karakas",
+    "Chaos Orb",
+    "Falling Star",
+    "Shahrazad"
+  ],
+  "bannedByRule": {
+    "ante": "toute carte utilisant la mécanique de mise (texte « Remove CARDNAME from your deck before playing if you're not playing for ante »)"
+  },
+  "bannedAsCommander": [],
+  "allowedExceptions": {
+    "note": "Cartes bannies par les listes officielles mais légales ici. Aucune n'est bannie par ce format : la liste sert à neutraliser la banlist Commander globale de Forge (DeckFormat.Commander) et la liste restrictedCards de Realm of Legends.",
+    "cards": [
+      "Ancestral Recall",
+      "Balance",
+      "Black Lotus",
+      "Channel",
+      "Fastbond",
+      "Library of Alexandria",
+      "Mana Crypt",
+      "Mox Emerald",
+      "Mox Jet",
+      "Mox Pearl",
+      "Mox Ruby",
+      "Mox Sapphire",
+      "Time Vault",
+      "Time Walk",
+      "Tinker",
+      "Tolarian Academy"
+    ],
+    "offensiveContent": [
+      "Cleanse",
+      "Crusade",
+      "Imprison",
+      "Invoke Prejudice",
+      "Jihad",
+      "Pradesh Gypsies",
+      "Stone-Throwing Devils"
+    ]
+  },
+  "deck": {
+    "totalSize": 100,
+    "commanders": 1,
+    "commanderMustBe": "legendary creature",
+    "singleton": true,
+    "basicLandsExempt": true,
+    "colorIdentity": true,
+    "sideboard": 0
+  },
+  "game": {
+    "players": 2,
+    "startingLife": 20,
+    "commanderDamage": "désactivés",
+    "note": "règles de partie inchangées depuis le plan précédent"
+  },
+  "source": {
+    "decision": "utilisateur, 26 oct. 2026",
+    "replaces": "premodern-duel-commander.json"
+  },
+  "supportedCommanders": {
+    "file": "commanders_supported.csv",
+    "count": 156,
+    "column": "nom",
+    "note": "Commandants jouables et ennemis de l'aventure Dominaria (132 Premodern + 24 Legends/Portal Trois Royaumes ajoutés le 26 oct. 2026). Les 42 autres créatures légendaires du pool restent des cartes légales dans le deck, mais ne sont ni commandant du joueur ni ennemi."
+  }
+}
