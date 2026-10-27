@@ -7,10 +7,9 @@ Comment=Niveau 3 - Contrôle blanc-bleu — gros corps vanilla soutenu par des c
 1 Adarkar Wastes|ICE
 1 Akroma, Angel of Wrath|LGN
 1 Ancestral Recall|LEA
+1 Balance|LEA
 1 Benevolent Bodyguard|JUD
-1 Bloodstained Mire|ONS
 1 Brainstorm|ICE
-1 Brass Secretary|UDS
 1 Cataclysm|EXO
 1 Cephalid Broker|ODY
 1 Cephalid Coliseum|ODY
@@ -22,10 +21,11 @@ Comment=Niveau 3 - Contrôle blanc-bleu — gros corps vanilla soutenu par des c
 1 Crystal Vein|MIR
 1 Daru Lancer|ONS
 1 Daze|NMS
-1 Desert|ARN
 1 Disrupting Scepter|LEA
+1 Enlightened Tutor|MIR
 1 Exalted Angel|ONS
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Force Spike|LEG
 1 Giant Octopus|POR
 1 Grim Monolith|ULG
@@ -33,6 +33,7 @@ Comment=Niveau 3 - Contrôle blanc-bleu — gros corps vanilla soutenu par des c
 1 Juggernaut|LEA
 1 Kjeldoran Outpost|ALL
 1 Knighthood|ULG
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mahamoti Djinn|LEA
 1 Man-o'-War|VIS
@@ -53,7 +54,6 @@ Comment=Niveau 3 - Contrôle blanc-bleu — gros corps vanilla soutenu par des c
 1 Predict|ODY
 1 Prosperity|VIS
 1 Ray of Command|ICE
-1 Reflecting Pool|TMP
 1 Reins of Power|STH
 1 Rhystic Study|PCY
 1 Rout|INV
@@ -69,17 +69,14 @@ Comment=Niveau 3 - Contrôle blanc-bleu — gros corps vanilla soutenu par des c
 1 Thran Dynamo|UDS
 1 Time Spiral|USG
 1 Timetwister|LEA
-1 Tithe|VIS
 1 Tormod's Crypt|DRK
 1 Tundra|LEA
-1 Urza's Tower|ATQ
 1 Wash Out|INV
 1 Windfall|USG
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
-1 Wooded Foothills|ONS
 1 Worthy Cause|TMP
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-11 Island|4ED
-11 Plains|4ED
+16 Island|4ED
+9 Plains|4ED

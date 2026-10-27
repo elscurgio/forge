@@ -7,7 +7,6 @@ Comment=Niveau 3 - Prévention verte-blanche — murs de prévention, créatures
 1 Akroma, Angel of Wrath|LGN
 1 Angelic Protector|TMP
 1 Argothian Enchantress|USG
-1 Armadillo Cloak|INV
 1 Atalya, Samite Master|INV
 1 Aura Shards|INV
 1 Balance|LEA
@@ -15,7 +14,6 @@ Comment=Niveau 3 - Prévention verte-blanche — murs de prévention, créatures
 1 Beast Attack|ODY
 1 Benevolent Bodyguard|JUD
 1 Birds of Paradise|LEA
-1 Bloodstained Mire|ONS
 1 Brushland|ICE
 1 Cataclysm|EXO
 1 City of Brass|ARN
@@ -23,7 +21,6 @@ Comment=Niveau 3 - Prévention verte-blanche — murs de prévention, créatures
 1 Congregate|USG
 1 Crop Rotation|ULG
 1 Crystal Vein|MIR
-1 Daru Encampment|ONS
 1 Diligent Farmhand|ODY
 1 Dust Bowl|MMQ
 1 Earthcraft|TMP
@@ -32,6 +29,7 @@ Comment=Niveau 3 - Prévention verte-blanche — murs de prévention, créatures
 1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
+1 Fastbond|LEA
 1 Flooded Strand|ONS
 1 Fyndhorn Elves|ICE
 1 Gemstone Mine|WTH
@@ -48,13 +46,12 @@ Comment=Niveau 3 - Prévention verte-blanche — murs de prévention, créatures
 1 Mirari's Wake|JUD
 1 Mishra's Factory|ATQ
 1 Mother of Runes|ULG
+1 Mox Diamond|STH
 1 Mox Emerald|LEA
 1 Mox Pearl|LEA
 1 Orim's Chant|PLS
 1 Parallax Wave|NMS
-1 Polluted Delta|ONS
 1 Rancor|ULG
-1 Reflecting Pool|TMP
 1 Reverent Mantra|MMQ
 1 Rout|INV
 1 Sabertooth Nishoba|INV
@@ -67,9 +64,7 @@ Comment=Niveau 3 - Prévention verte-blanche — murs de prévention, créatures
 1 Soltari Priest|TMP
 1 Spike Feeder|STH
 1 Spirit Link|LEG
-1 Stalking Stones|TMP
 1 Survival of the Fittest|EXO
-1 Swords to Plowshares|LEA
 1 Thran Dynamo|UDS
 1 Tithe|VIS
 1 Verduran Enchantress|LEA
@@ -81,5 +76,5 @@ Comment=Niveau 3 - Prévention verte-blanche — murs de prévention, créatures
 1 Wood Elves|POR
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
-14 Forest|4ED
-8 Plains|4ED
+13 Forest|4ED
+14 Plains|4ED

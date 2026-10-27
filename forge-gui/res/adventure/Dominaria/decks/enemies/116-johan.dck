@@ -21,10 +21,8 @@ Comment=Niveau 3 - Attaque sans tapper — go-wide qui attaque sans tapper ses c
 1 Crystal Vein|MIR
 1 Daru Cavalier|ONS
 1 Daru Lancer|ONS
-1 Deserted Temple|ODY
 1 Earthquake|LEA
 1 Eladamri's Call|PLS
-1 Elfhame Palace|INV
 1 Elvish Champion|INV
 1 Elvish Spirit Guide|ALL
 1 Enlightened Tutor|MIR
@@ -81,6 +79,6 @@ Comment=Niveau 3 - Attaque sans tapper — go-wide qui attaque sans tapper ses c
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
 1 Zuran Orb|ICE
-7 Forest|4ED
+5 Forest|4ED
 7 Mountain|4ED
-8 Plains|4ED
+12 Plains|4ED

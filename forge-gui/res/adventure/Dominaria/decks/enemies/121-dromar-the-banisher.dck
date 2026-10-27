@@ -9,6 +9,7 @@ Comment=Niveau 4 - Dragons et bounce — Dragon avec bounce de masse et contrôl
 1 Ancestral Recall|LEA
 1 Ancient Tomb|TMP
 1 Arcane Denial|ALL
+1 Balance|LEA
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
 1 Boomerang|LEG
@@ -20,7 +21,6 @@ Comment=Niveau 4 - Dragons et bounce — Dragon avec bounce de masse et contrôl
 1 City of Traitors|EXO
 1 Contagion|ALL
 1 Control Magic|LEA
-1 Coral Atoll|VIS
 1 Counterspell|LEA
 1 Crystal Vein|MIR
 1 Dark Ritual|LEA
@@ -29,14 +29,15 @@ Comment=Niveau 4 - Dragons et bounce — Dragon avec bounce de masse et contrôl
 1 Ebon Stronghold|FEM
 1 Enlightened Tutor|MIR
 1 Ensnaring Bridge|STH
+1 Entomb|ODY
 1 Eternal Dragon|SCG
 1 Evacuation|STH
 1 Exalted Angel|ONS
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flooded Strand|ONS
 1 Force Spike|LEG
 1 Force of Will|ALL
-1 Gilded Drake|USG
 1 Grim Monolith|ULG
 1 Hibernation|USG
 1 Imperial Seal|PTK
@@ -67,11 +68,9 @@ Comment=Niveau 4 - Dragons et bounce — Dragon avec bounce de masse et contrôl
 1 Polluted Delta|ONS
 1 Rain of Filth|USG
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
 1 Remote Farm|MMQ
 1 Repulse|INV
 1 Rhystic Study|PCY
-1 Riptide Laboratory|ONS
 1 Sadistic Hypnotist|ODY
 1 Scrubland|LEA
 1 Serra's Sanctum|USG
@@ -89,12 +88,8 @@ Comment=Niveau 4 - Dragons et bounce — Dragon avec bounce de masse et contrôl
 1 Undiscovered Paradise|VIS
 1 Unearth|ULG
 1 Vampiric Tutor|VIS
-1 Volrath's Stronghold|STH
-1 Winding Canyons|WTH
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
-1 Wrath of God|LEA
-3 Island|4ED
+8 Island|4ED
 3 Plains|4ED
 2 Swamp|4ED

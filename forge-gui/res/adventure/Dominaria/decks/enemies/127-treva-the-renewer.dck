@@ -12,7 +12,6 @@ Comment=Niveau 4 - Dragons et lifegain — Dragon vert-blanc-bleu avec gain de v
 1 Balance|LEA
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Blue Elemental Blast|LEA
 1 Brainstorm|ICE
 1 Brushland|ICE
@@ -20,24 +19,22 @@ Comment=Niveau 4 - Dragons et lifegain — Dragon vert-blanc-bleu avec gain de v
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Coalition Flag|APC
-1 Coastal Tower|INV
 1 Counterspell|LEA
 1 Crystal Vein|MIR
 1 Daze|NMS
-1 Desert|ARN
 1 Elfhame Palace|INV
 1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Evacuation|STH
 1 Exalted Angel|ONS
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flood Plain|MIR
 1 Flooded Strand|ONS
 1 Force Spike|LEG
 1 Force of Will|ALL
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
-1 Gilded Drake|USG
 1 Grand Coliseum|ONS
 1 Grim Monolith|ULG
 1 Helm of Obedience|ALL
@@ -46,6 +43,7 @@ Comment=Niveau 4 - Dragons et lifegain — Dragon vert-blanc-bleu avec gain de v
 1 Intuition|TMP
 1 Jeweled Amulet|ICE
 1 Llanowar Elves|LEA
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Man-o'-War|VIS
 1 Mana Crypt|PHPR
@@ -64,9 +62,9 @@ Comment=Niveau 4 - Dragons et lifegain — Dragon vert-blanc-bleu avec gain de v
 1 Mystic Remora|ICE
 1 Mystical Tutor|MIR
 1 Natural Order|VIS
+1 Oath of Druids|EXO
 1 Parallax Wave|NMS
 1 Polluted Delta|ONS
-1 Quicksand|VIS
 1 Rainbow Vale|FEM
 1 Ravages of War|PTK
 1 Rhystic Study|PCY
@@ -75,11 +73,9 @@ Comment=Niveau 4 - Dragons et lifegain — Dragon vert-blanc-bleu avec gain de v
 1 Shrieking Drake|VIS
 1 Skyshroud Claim|NMS
 1 Sol Ring|LEA
-1 Sorrow's Path|DRK
 1 Stifle|SCG
 1 Survival of the Fittest|EXO
 1 Swords to Plowshares|LEA
-1 Temple of the False God|SCG
 1 Temporal Manipulation|PO2
 1 Time Walk|LEA
 1 Time Warp|TMP
@@ -87,7 +83,6 @@ Comment=Niveau 4 - Dragons et lifegain — Dragon vert-blanc-bleu avec gain de v
 1 Treetop Village|ULG
 1 Tropical Island|LEA
 1 Tundra|LEA
-1 Urza's Power Plant|ATQ
 1 Wild Growth|LEA
 1 Windswept Heath|ONS
 1 Wirewood Symbiote|SCG
@@ -95,5 +90,5 @@ Comment=Niveau 4 - Dragons et lifegain — Dragon vert-blanc-bleu avec gain de v
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
 3 Forest|4ED
-3 Island|4ED
+8 Island|4ED
 3 Plains|4ED

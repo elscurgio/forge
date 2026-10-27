@@ -5,6 +5,7 @@ Comment=Niveau 2 - Banding et artefacts — contre-mesures artefacts et combats 
 1 Ayesha Tanaka|LEG
 [Main]
 1 Akroma, Angel of Wrath|LGN
+1 Ancestral Recall|LEA
 1 Azure Drake|LEG
 1 Basalt Monolith|LEA
 1 Bottle Gnomes|TMP
@@ -25,6 +26,7 @@ Comment=Niveau 2 - Banding et artefacts — contre-mesures artefacts et combats 
 1 Dream Thrush|INV
 1 Empyrial Armor|WTH
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flood|DRK
 1 Flying Men|ARN
 1 Force Spike|LEG
@@ -33,6 +35,7 @@ Comment=Niveau 2 - Banding et artefacts — contre-mesures artefacts et combats 
 1 Intuition|TMP
 1 Iridescent Angel|ODY
 1 Ivory Cup|LEA
+1 Lonely Sandbar|ONS
 1 Mana Leak|STH
 1 Memory Lapse|HML
 1 Merfolk Raiders|MIR
@@ -51,7 +54,6 @@ Comment=Niveau 2 - Banding et artefacts — contre-mesures artefacts et combats 
 1 Shield Bearer|ICE
 1 Shifting Sliver|LGN
 1 Storage Matrix|UDS
-1 Swords to Plowshares|LEA
 1 Taniwha|MIR
 1 Temporal Fissure|SCG
 1 Thieving Magpie|UDS
@@ -65,13 +67,10 @@ Comment=Niveau 2 - Banding et artefacts — contre-mesures artefacts et combats 
 1 Urza's Armor|USG
 1 Urza's Bauble|ICE
 1 Urza's Filter|INV
-1 Urza's Mine|ATQ
-1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Venerable Monk|POR
 1 Volunteer Reserves|WTH
 1 Water Elemental|LEA
 1 Windswept Heath|ONS
 1 Zuran Spellcaster|ICE
-15 Island|4ED
-15 Plains|4ED
+21 Island|4ED
+10 Plains|4ED

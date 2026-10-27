@@ -10,6 +10,7 @@ Comment=Niveau 4 - Zombies et sacrifice — Zombies (126 dans le pool) avec sacr
 1 Back to Basics|USG
 1 Bad River|MIR
 1 Badlands|LEA
+1 Barbarian Ring|ODY
 1 Black Lotus|LEA
 1 Blood Moon|DRK
 1 Brainstorm|ICE
@@ -23,16 +24,15 @@ Comment=Niveau 4 - Zombies et sacrifice — Zombies (126 dans le pool) avec sacr
 1 Cloud of Faeries|ULG
 1 Corrupt|USG
 1 Counterspell|LEA
-1 Crystal Vein|MIR
 1 Dark Ritual|LEA
 1 Daze|NMS
 1 Defense Grid|ULG
 1 Demonic Tutor|LEA
-1 Deserted Temple|ODY
 1 Duress|USG
+1 Dwarven Ruins|FEM
 1 Entomb|ODY
 1 Fact or Fiction|INV
-1 Flash|MIR
+1 Faerie Conclave|ULG
 1 Flooded Strand|ONS
 1 Force Spike|LEG
 1 Force of Will|ALL
@@ -42,8 +42,10 @@ Comment=Niveau 4 - Zombies et sacrifice — Zombies (126 dans le pool) avec sacr
 1 Imperial Seal|PTK
 1 Intuition|TMP
 1 Lightning Bolt|LEA
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
+1 Mana Drain|LEG
 1 Mana Leak|STH
 1 Mana Vault|LEA
 1 Memory Lapse|HML
@@ -63,10 +65,8 @@ Comment=Niveau 4 - Zombies et sacrifice — Zombies (126 dans le pool) avec sacr
 1 Polluted Delta|ONS
 1 Pyrokinesis|ALL
 1 Rain of Filth|USG
-1 Rath's Edge|NMS
 1 Reanimate|TMP
 1 Recurring Nightmare|EXO
-1 Reflecting Pool|TMP
 1 Remove Soul|LEG
 1 Rhystic Study|PCY
 1 Shivan Reef|APC
@@ -85,9 +85,8 @@ Comment=Niveau 4 - Zombies et sacrifice — Zombies (126 dans le pool) avec sacr
 1 Urborg Volcano|INV
 1 Vampiric Tutor|VIS
 1 Volcanic Island|LEB
-1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Wooded Foothills|ONS
-5 Island|4ED
-5 Mountain|4ED
-5 Swamp|4ED
+6 Island|4ED
+6 Mountain|4ED
+4 Swamp|4ED

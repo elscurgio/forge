@@ -6,7 +6,6 @@ Comment=Niveau 4 - Burn répétable — 3 dégâts par tour, attaque rapide et r
 [Main]
 1 Ancient Tomb|TMP
 1 Arc Lightning|USG
-1 Arena|PHPR
 1 Ball Lightning|DRK
 1 Barbarian Ring|ODY
 1 Black Lotus|LEA
@@ -15,7 +14,6 @@ Comment=Niveau 4 - Burn répétable — 3 dégâts par tour, attaque rapide et r
 1 Chain Lightning|LEG
 1 City of Brass|ARN
 1 City of Traitors|EXO
-1 Crystal Vein|MIR
 1 Disrupting Scepter|LEA
 1 Dwarven Ruins|FEM
 1 Earthquake|LEA
@@ -28,7 +26,6 @@ Comment=Niveau 4 - Burn répétable — 3 dégâts par tour, attaque rapide et r
 1 Flame Jet|UDS
 1 Flame Rift|NMS
 1 Flametongue Kavu|PLS
-1 Flooded Strand|ONS
 1 Forsaken City|PLS
 1 Goblin Bombardment|TMP
 1 Goblin Lackey|USG
@@ -38,11 +35,9 @@ Comment=Niveau 4 - Burn répétable — 3 dégâts par tour, attaque rapide et r
 1 Grim Lavamancer|TOR
 1 Grim Monolith|ULG
 1 Helm of Awakening|VIS
-1 High Market|MMQ
 1 Incinerate|ICE
 1 Jeweled Amulet|ICE
 1 Juntu Stakes|INV
-1 Keldon Necropolis|INV
 1 Landslide|UDS
 1 Lightning Bolt|LEA
 1 Lotus Petal|TMP
@@ -56,19 +51,15 @@ Comment=Niveau 4 - Burn répétable — 3 dégâts par tour, attaque rapide et r
 1 Phyrexian Devourer|ALL
 1 Phyrexian Walker|VIS
 1 Pillage|ALL
-1 Polluted Delta|ONS
 1 Price of Progress|EXO
 1 Pyroblast|ICE
 1 Pyrokinesis|ALL
 1 Pyrostatic Pillar|SCG
-1 Rath's Edge|NMS
 1 Red Elemental Blast|LEA
-1 Reflecting Pool|TMP
 1 Rhystic Lightning|PCY
 1 Sandstone Needle|MMQ
 1 Sapphire Medallion|TMP
 1 Seal of Fire|NMS
-1 Sheltered Valley|ALL
 1 Shock|STH
 1 Skirk Prospector|ONS
 1 Sol Ring|LEA
@@ -76,11 +67,9 @@ Comment=Niveau 4 - Burn répétable — 3 dégâts par tour, attaque rapide et r
 1 Star Compass|PLS
 1 Sulfuric Vortex|SCG
 1 Tangle Wire|NMS
-1 Terminal Moraine|PLS
 1 Thran Dynamo|UDS
 1 Thunderbolt|WTH
 1 Urza's Bauble|ICE
-1 Urza's Power Plant|ATQ
 1 Volcanic Hammer|POR
 1 Wildfire|PO2
 1 Windswept Heath|ONS
@@ -89,4 +78,4 @@ Comment=Niveau 4 - Burn répétable — 3 dégâts par tour, attaque rapide et r
 1 Worldgorger Dragon|JUD
 1 Worn Powerstone|USG
 1 Zuran Orb|ICE
-14 Mountain|4ED
+25 Mountain|4ED

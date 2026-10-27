@@ -4,15 +4,16 @@ Comment=Niveau 2 - Métamorphe Esper — Halfdane devient la meilleure créature
 [Commander]
 1 Halfdane|LEG
 [Main]
-1 Akroma, Angel of Wrath|LGN
 1 Animate Dead|LEA
+1 Aven Fateshaper|ONS
 1 Azure Drake|LEG
 1 Battering Ram|ATQ
-1 Brainstorm|ICE
 1 Cephalid Broker|ODY
 1 Cephalid Retainer|ODY
+1 Cephalid Scout|ODY
 1 Chainer's Edict|TOR
 1 Chimeric Idol|PCY
+1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Clockwork Avian|ATQ
 1 Clone|LEA
@@ -26,11 +27,13 @@ Comment=Niveau 2 - Métamorphe Esper — Halfdane devient la meilleure créature
 1 Drain Life|LEA
 1 Enlightened Tutor|MIR
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Force Spike|LEG
 1 Frantic Search|ULG
 1 Grim Tutor|S99
 1 Hapless Researcher|JUD
 1 Jayemdae Tome|LEA
+1 Lonely Sandbar|ONS
 1 Magical Hack|LEA
 1 Mana Leak|STH
 1 Manta Riders|TMP
@@ -58,6 +61,7 @@ Comment=Niveau 2 - Métamorphe Esper — Halfdane devient la meilleure créature
 1 Test of Endurance|JUD
 1 Tin-Wing Chimera|VIS
 1 Tundra|LEA
+1 Underground River|ICE
 1 Underground Sea|LEA
 1 Unearth|ULG
 1 Unsummon|LEA
@@ -68,6 +72,6 @@ Comment=Niveau 2 - Métamorphe Esper — Halfdane devient la meilleure créature
 1 Wall of Nets|EXO
 1 Worthy Cause|TMP
 1 Wrath of God|LEA
-12 Island|4ED
-12 Plains|4ED
-11 Swamp|4ED
+14 Island|4ED
+8 Plains|4ED
+9 Swamp|4ED

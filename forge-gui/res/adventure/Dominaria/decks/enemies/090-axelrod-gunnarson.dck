@@ -6,9 +6,9 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 [Main]
 1 Anaba Ancestor|HML
 1 Animate Dead|LEA
-1 Arc Lightning|USG
 1 Badlands|LEA
 1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Barrow Ghoul|WTH
 1 Blazing Specter|INV
 1 Bloodstained Mire|ONS
@@ -21,6 +21,7 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 1 Demonic Tutor|LEA
 1 Dragon Mage|SCG
 1 Duress|USG
+1 Dwarven Ruins|FEM
 1 Eron the Relentless|HML
 1 Fire Covenant|ICE
 1 Fire Diamond|MIR
@@ -31,6 +32,7 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 1 Flame Rift|NMS
 1 Flametongue Kavu|PLS
 1 Fountain of Youth|DRK
+1 Ghitu Slinger|ULG
 1 Goblin Glider|PO2
 1 Ihsan's Shade|HML
 1 Keldon Champion|UDS
@@ -71,5 +73,5 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 1 Veldrane of Sengir|HML
 1 Wildfire|PO2
 1 Windswept Heath|ONS
-16 Mountain|4ED
-16 Swamp|4ED
+17 Mountain|4ED
+13 Swamp|4ED

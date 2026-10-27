@@ -6,15 +6,15 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 [Main]
 1 Akroma, Angel of Wrath|LGN
 1 Animate Dead|LEA
-1 Brainstorm|ICE
+1 Aven Cloudchaser|ODY
 1 Cephalid Looter|ODY
 1 Chainer's Edict|TOR
 1 Charcoal Diamond|MIR
+1 City of Brass|ARN
 1 Clockwork Avian|ATQ
 1 Coastal Drake|APC
 1 Coastal Piracy|MMQ
 1 Colossus of Sardia|ATQ
-1 Control Magic|LEA
 1 Counterspell|LEA
 1 Daze|NMS
 1 Death Stroke|STH
@@ -31,6 +31,7 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 1 Flying Men|ARN
 1 Force Spike|LEG
 1 Gerrard's Wisdom|WTH
+1 Giant Albatross|HML
 1 Grim Tutor|S99
 1 Jayemdae Tome|LEA
 1 Mana Chains|WTH
@@ -61,6 +62,7 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 1 Thieving Magpie|UDS
 1 Tundra|LEA
 1 Twiddle|LEA
+1 Underground River|ICE
 1 Underground Sea|LEA
 1 Undermine|INV
 1 Undo|VIS
@@ -69,5 +71,5 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 1 Wall of Nets|EXO
 1 Wrath of God|LEA
 12 Island|4ED
-12 Plains|4ED
-11 Swamp|4ED
+11 Plains|4ED
+10 Swamp|4ED

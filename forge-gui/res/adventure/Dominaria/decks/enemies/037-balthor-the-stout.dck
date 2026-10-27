@@ -5,12 +5,10 @@ Comment=Niveau 3 - Barbares — tribal Barbares (23 dans le pool) avec +1/+1 et 
 1 Balthor the Stout|TOR
 [Main]
 1 Aladdin's Ring|ARN
-1 Anaba Bodyguard|HML
 1 Anaba Spirit Crafter|HML
 1 Ancient Tomb|TMP
 1 Arc Lightning|USG
 1 Archaeological Dig|INV
-1 Arena|PHPR
 1 Barbarian Ring|ODY
 1 Black Lotus|LEA
 1 Blistering Firecat|ONS
@@ -25,11 +23,9 @@ Comment=Niveau 3 - Barbares — tribal Barbares (23 dans le pool) avec +1/+1 et 
 1 City of Traitors|EXO
 1 Crystal Vein|MIR
 1 Cursed Totem|MIR
-1 Desert|ARN
+1 Dwarven Ruins|FEM
 1 Earthquake|LEA
 1 Fanning the Flames|STH
-1 Flame Burst|ODY
-1 Flooded Strand|ONS
 1 Flowstone Salamander|TMP
 1 Flowstone Shambler|STH
 1 Gamble|USG
@@ -43,44 +39,41 @@ Comment=Niveau 3 - Barbares — tribal Barbares (23 dans le pool) avec +1/+1 et 
 1 Jester's Mask|ICE
 1 Jeweled Amulet|ICE
 1 Keldon Arsonist|PCY
-1 Keldon Battlewagon|PCY
 1 Keldon Warlord|LEA
 1 Kormus Bell|LEA
+1 Lightning Bolt|LEA
 1 Lotus Petal|TMP
 1 Mana Clash|DRK
 1 Maraxus of Keld|WTH
 1 Millstone|ATQ
 1 Mishra's Factory|ATQ
 1 Mogg Infestation|STH
+1 Mogg Raider|TMP
 1 Mox Diamond|STH
 1 Mox Ruby|LEA
 1 Márton Stromgald|ICE
 1 Phyrexian Furnace|WTH
 1 Phyrexian Vault|MIR
 1 Phyrexian War Beast|ALL
-1 Polluted Delta|ONS
 1 Price of Progress|EXO
 1 Pyroblast|ICE
 1 Pyrokinesis|ALL
 1 Red Elemental Blast|LEA
-1 Reflecting Pool|TMP
 1 Sands of Time|VIS
 1 Sapphire Medallion|TMP
 1 Seal of Fire|NMS
 1 Serrated Biskelion|WTH
 1 Skirk Fire Marshal|ONS
+1 Skirk Prospector|ONS
 1 Slice and Dice|ONS
 1 Smoke|LEA
+1 Sol Ring|LEA
 1 Squee, Goblin Nabob|MMQ
 1 Tangle Wire|NMS
 1 Thran Dynamo|UDS
 1 Transmogrifying Licid|EXO
 1 Urza's Bauble|ICE
-1 Urza's Tower|ATQ
-1 Voltaic Key|USG
-1 Winding Canyons|WTH
-1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
-20 Mountain|4ED
+27 Mountain|4ED

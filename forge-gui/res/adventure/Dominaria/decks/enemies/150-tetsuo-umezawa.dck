@@ -11,7 +11,6 @@ Comment=Niveau 3 - Contrôle Grixis — removal répété sur créatures tapées
 1 Brainstorm|ICE
 1 Cabal Coffers|TOR
 1 Cabal Torturer|TOR
-1 Cavern Harpy|PLS
 1 Chain Lightning|LEG
 1 Chainer's Edict|TOR
 1 City of Brass|ARN
@@ -40,6 +39,7 @@ Comment=Niveau 3 - Contrôle Grixis — removal répété sur créatures tapées
 1 Lightning Bolt|LEA
 1 Lim-Dûl's Vault|ALL
 1 Living Death|TMP
+1 Lonely Sandbar|ONS
 1 Magical Hack|LEA
 1 Mana Drain|LEG
 1 Mana Leak|STH
@@ -61,10 +61,10 @@ Comment=Niveau 3 - Contrôle Grixis — removal répété sur créatures tapées
 1 Rhystic Study|PCY
 1 Rocky Tar Pit|MIR
 1 Shivan Reef|APC
+1 Sindbad|ARN
 1 Snap|ULG
 1 Snuff Out|MMQ
 1 Soldevi Sage|ALL
-1 Sorrow's Path|DRK
 1 Spinning Darkness|WTH
 1 Stifle|SCG
 1 Tainted Pact|ODY
@@ -81,6 +81,6 @@ Comment=Niveau 3 - Contrôle Grixis — removal répété sur créatures tapées
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Yawgmoth's Will|USG
-8 Island|4ED
-7 Mountain|4ED
+9 Island|4ED
+6 Mountain|4ED
 7 Swamp|4ED

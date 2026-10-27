@@ -12,7 +12,6 @@ Comment=Niveau 4 - Défense blanche — murs, protection de couleur, contrôle d
 1 Balance|LEA
 1 Benevolent Bodyguard|JUD
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Cataclysm|EXO
 1 City of Brass|ARN
 1 City of Traitors|EXO
@@ -51,8 +50,6 @@ Comment=Niveau 4 - Défense blanche — murs, protection de couleur, contrôle d
 1 Parallax Wave|NMS
 1 Phyrexian Furnace|WTH
 1 Phyrexian Processor|USG
-1 Polluted Delta|ONS
-1 Reflecting Pool|TMP
 1 Renewed Faith|ONS
 1 Reverent Mantra|MMQ
 1 Rout|INV
@@ -66,7 +63,6 @@ Comment=Niveau 4 - Défense blanche — murs, protection de couleur, contrôle d
 1 Static Orb|TMP
 1 Swords to Plowshares|LEA
 1 Tangle Wire|NMS
-1 Temple of the False God|SCG
 1 Thran Dynamo|UDS
 1 Tithe|VIS
 1 Tormod's Crypt|DRK
@@ -77,7 +73,6 @@ Comment=Niveau 4 - Défense blanche — murs, protection de couleur, contrôle d
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-23 Plains|4ED
+28 Plains|4ED

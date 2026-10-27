@@ -8,19 +8,19 @@ Comment=Niveau 3 - Dragons réanimés — tribal Dragons avec réanimation de Dr
 1 Animate Dead|LEA
 1 Arc Lightning|USG
 1 Badlands|LEA
+1 Barbarian Ring|ODY
 1 Barren Moor|ONS
+1 Black Lotus|LEA
 1 Blood Moon|DRK
 1 Bloodstained Mire|ONS
 1 Buried Alive|WTH
 1 Cabal Ritual|TOR
 1 Chain Lightning|LEG
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Corpse Dance|TMP
 1 Crypt Rats|VIS
 1 Crystal Vein|MIR
 1 Dance of the Dead|ICE
-1 Demonic Tutor|LEA
 1 Desolation|VIS
 1 Diabolic Intent|PLS
 1 Dragon Breath|SCG
@@ -31,6 +31,7 @@ Comment=Niveau 3 - Dragons réanimés — tribal Dragons avec réanimation de Dr
 1 Dragon Whelp|LEA
 1 Dragonspeaker Shaman|SCG
 1 Duress|USG
+1 Dwarven Ruins|FEM
 1 Earthquake|LEA
 1 Entomb|ODY
 1 Exhume|USG
@@ -80,5 +81,5 @@ Comment=Niveau 3 - Dragons réanimés — tribal Dragons avec réanimation de Dr
 1 Wooded Foothills|ONS
 1 Worldgorger Dragon|JUD
 1 Yawgmoth's Will|USG
-11 Mountain|4ED
-12 Swamp|4ED
+14 Mountain|4ED
+8 Swamp|4ED

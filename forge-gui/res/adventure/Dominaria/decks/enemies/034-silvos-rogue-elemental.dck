@@ -5,14 +5,12 @@ Comment=Niveau 4 - Stompy et gros corps — créatures résilientes avec régén
 1 Silvos, Rogue Elemental|ONS
 [Main]
 1 Ancient Tomb|TMP
-1 Arena|PHPR
 1 Argothian Enchantress|USG
 1 Basalt Monolith|LEA
 1 Berserk|LEA
+1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 City of Brass|ARN
-1 City of Shadows|DRK
 1 City of Traitors|EXO
 1 Concordant Crossroads|LEG
 1 Crop Rotation|ULG
@@ -27,7 +25,6 @@ Comment=Niveau 4 - Stompy et gros corps — créatures résilientes avec régén
 1 Fastbond|LEA
 1 Fecundity|USG
 1 Fellwar Stone|DRK
-1 Flooded Strand|ONS
 1 Food Chain|MMQ
 1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
@@ -35,43 +32,36 @@ Comment=Niveau 4 - Stompy et gros corps — créatures résilientes avec régén
 1 Gaea's Touch|DRK
 1 Grim Monolith|ULG
 1 Grindstone|TMP
-1 Hall of Gemstone|MIR
 1 Hickory Woodlot|MMQ
-1 High Market|MMQ
 1 Jeweled Amulet|ICE
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Manakin|TMP
 1 Memory Jar|ULG
 1 Mind Stone|WTH
-1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Emerald|LEA
 1 Natural Order|VIS
+1 Oath of Druids|EXO
 1 Pattern of Rebirth|UDS
 1 Phyrexian Colossus|USG
 1 Phyrexian Furnace|WTH
 1 Phyrexian Walker|VIS
-1 Polluted Delta|ONS
 1 Priest of Titania|USG
 1 Quirion Ranger|VIS
 1 Rancor|ULG
-1 Reflecting Pool|TMP
 1 Rishadan Port|MMQ
 1 Rofellos, Llanowar Emissary|UDS
 1 Sapphire Medallion|TMP
 1 Skyshroud Claim|NMS
 1 Sol Ring|LEA
-1 Summer Bloom|VIS
 1 Survival of the Fittest|EXO
 1 Sylvan Library|LEG
 1 Sylvan Safekeeper|JUD
 1 Tangle Wire|NMS
 1 Tarnished Citadel|ODY
-1 Temple of the False God|SCG
 1 Thran Dynamo|UDS
 1 Thran Quarry|USG
 1 Time Vault|LEA
@@ -79,19 +69,15 @@ Comment=Niveau 4 - Stompy et gros corps — créatures résilientes avec régén
 1 Treetop Village|ULG
 1 Triskelion|ATQ
 1 Urza's Bauble|ICE
-1 Urza's Tower|ATQ
 1 Verduran Enchantress|LEA
 1 Wall of Blossoms|STH
 1 Wall of Roots|MIR
 1 Wild Growth|LEA
-1 Winding Canyons|WTH
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wirewood Lodge|ONS
 1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
-1 Yavimaya Hollow|UDS
 1 Zuran Orb|ICE
-9 Forest|4ED
+23 Forest|4ED

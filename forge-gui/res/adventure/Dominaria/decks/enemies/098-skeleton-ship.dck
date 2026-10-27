@@ -20,15 +20,14 @@ Comment=Niveau 3 - Squelettes et contrôle — Islands, marqueurs -1/-1 et contr
 1 Crawlspace|ULG
 1 Crystal Vein|MIR
 1 Daze|NMS
-1 Deep Analysis|TOR
 1 Defense Grid|ULG
 1 Demonic Tutor|LEA
-1 Desert|ARN
 1 Diabolic Edict|TMP
 1 Duress|USG
 1 Evasive Action|APC
 1 Exhume|USG
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flood|DRK
 1 Flooded Strand|ONS
 1 Force Spike|LEG
@@ -39,13 +38,13 @@ Comment=Niveau 3 - Squelettes et contrôle — Islands, marqueurs -1/-1 et contr
 1 Imperial Seal|PTK
 1 Intuition|TMP
 1 Jeweled Amulet|ICE
+1 Lonely Sandbar|ONS
 1 Mana Leak|STH
 1 Mana Vault|LEA
 1 Manta Riders|TMP
 1 Memory Lapse|HML
 1 Mindwhip Sliver|TMP
 1 Miscalculation|ULG
-1 Mishra's Factory|ATQ
 1 Mistform Skyreaver|ONS
 1 Mistform Wall|ONS
 1 Mystical Tutor|MIR
@@ -56,7 +55,6 @@ Comment=Niveau 3 - Squelettes et contrôle — Islands, marqueurs -1/-1 et contr
 1 Phyrexian Tower|USG
 1 Predict|ODY
 1 Recurring Nightmare|EXO
-1 Reflecting Pool|TMP
 1 Rhystic Study|PCY
 1 Riptide Shapeshifter|ONS
 1 Sage Owl|WTH
@@ -71,6 +69,7 @@ Comment=Niveau 3 - Squelettes et contrôle — Islands, marqueurs -1/-1 et contr
 1 Terror|LEA
 1 Thran Dynamo|UDS
 1 Thran Golem|UDS
+1 Timetwister|LEA
 1 Treachery|UDS
 1 Underground River|ICE
 1 Underground Sea|LEA
@@ -81,5 +80,5 @@ Comment=Niveau 3 - Squelettes et contrôle — Islands, marqueurs -1/-1 et contr
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Zuran Orb|ICE
-11 Island|4ED
+12 Island|4ED
 11 Swamp|4ED

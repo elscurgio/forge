@@ -4,6 +4,7 @@ Comment=Niveau 2 - Permanentes non tapées — beaucoup de créatures, artefacts
 [Commander]
 1 Maraxus of Keld|WTH
 [Main]
+1 Barbarian Ring|ODY
 1 Basalt Monolith|LEA
 1 Battering Ram|ATQ
 1 Black Lotus|LEA
@@ -21,6 +22,7 @@ Comment=Niveau 2 - Permanentes non tapées — beaucoup de créatures, artefacts
 1 Copper Tablet|LEA
 1 Crystal Vein|MIR
 1 Dragon Mask|VIS
+1 Dwarven Ruins|FEM
 1 Ebony Horse|ARN
 1 Falter|USG
 1 Fervor|WTH
@@ -36,7 +38,6 @@ Comment=Niveau 2 - Permanentes non tapées — beaucoup de créatures, artefacts
 1 Grapeshot Catapult|ATQ
 1 Hivis of the Scale|MIR
 1 Hunter Sliver|LGN
-1 Incinerate|ICE
 1 Inferno|DRK
 1 Iron Maiden|ULG
 1 Jayemdae Tome|LEA
@@ -54,6 +55,7 @@ Comment=Niveau 2 - Permanentes non tapées — beaucoup de créatures, artefacts
 1 Phyrexian Grimoire|TMP
 1 Phyrexian Splicer|TMP
 1 Planar Portal|INV
+1 Pyrokinesis|ALL
 1 Raging Goblin|POR
 1 Seal of Fire|NMS
 1 Starke of Rath|TMP
@@ -68,11 +70,8 @@ Comment=Niveau 2 - Permanentes non tapées — beaucoup de créatures, artefacts
 1 Urza's Bauble|ICE
 1 Urza's Chalice|ATQ
 1 Urza's Filter|INV
-1 Urza's Mine|ATQ
-1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Voltaic Key|USG
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Wooded Foothills|ONS
-28 Mountain|4ED
+29 Mountain|4ED

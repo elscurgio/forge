@@ -9,7 +9,6 @@ Comment=Niveau 4 - Politique et mains pleines — pioche symétrique pour grossi
 1 Basalt Monolith|LEA
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Concordant Crossroads|LEG
@@ -20,10 +19,10 @@ Comment=Niveau 4 - Politique et mains pleines — pioche symétrique pour grossi
 1 Defense Grid|ULG
 1 Disrupting Scepter|LEA
 1 Earthcraft|TMP
+1 Elvish Lyrist|USG
 1 Elvish Spirit Guide|ALL
 1 Exploration|USG
 1 Fastbond|LEA
-1 Flooded Strand|ONS
 1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
@@ -32,12 +31,10 @@ Comment=Niveau 4 - Politique et mains pleines — pioche symétrique pour grossi
 1 Hall of Gemstone|MIR
 1 Helm of Awakening|VIS
 1 Hickory Woodlot|MMQ
-1 High Market|MMQ
 1 Icy Manipulator|LEA
 1 Invigorate|MMQ
 1 Jeweled Amulet|ICE
 1 Kamahl, Fist of Krosa|ONS
-1 Krosan Wayfarer|JUD
 1 Lion's Eye Diamond|MIR
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
@@ -53,17 +50,13 @@ Comment=Niveau 4 - Politique et mains pleines — pioche symétrique pour grossi
 1 Ornithopter|ATQ
 1 Pattern of Rebirth|UDS
 1 Phyrexian Colossus|USG
-1 Polluted Delta|ONS
 1 Powder Keg|UDS
 1 Quirion Ranger|VIS
 1 Rancor|ULG
-1 Reflecting Pool|TMP
 1 Sapphire Medallion|TMP
 1 Skyshroud Ranger|TMP
 1 Sol Ring|LEA
-1 Sorrow's Path|DRK
 1 Squirrel Nest|ODY
-1 Stalking Stones|TMP
 1 Star Compass|PLS
 1 Summer Bloom|VIS
 1 Survival of the Fittest|EXO
@@ -71,28 +64,21 @@ Comment=Niveau 4 - Politique et mains pleines — pioche symétrique pour grossi
 1 Sylvan Safekeeper|JUD
 1 Tangle Wire|NMS
 1 Tarnished Citadel|ODY
-1 Temple of the False God|SCG
 1 Thran Dynamo|UDS
 1 Timberland Ruins|ODY
 1 Tranquil Thicket|ONS
 1 Treetop Village|ULG
 1 Tsabo's Web|INV
 1 Urza's Bauble|ICE
-1 Urza's Mine|ATQ
-1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Verdant Force|TMP
 1 Verduran Enchantress|LEA
 1 Wall of Roots|MIR
 1 Wild Growth|LEA
-1 Winding Canyons|WTH
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wirewood Lodge|ONS
 1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
-1 Yavimaya Hollow|UDS
 1 Zuran Orb|ICE
-8 Forest|4ED
+22 Forest|4ED

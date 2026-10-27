@@ -10,6 +10,7 @@ Comment=Niveau 3 - Démons et swampwalk — Démons, Marécages et lifegain noir
 1 Arc Lightning|USG
 1 Bad River|MIR
 1 Badlands|LEA
+1 Barbarian Ring|ODY
 1 Brainstorm|ICE
 1 Cabal Ritual|TOR
 1 Chain Lightning|LEG
@@ -31,6 +32,7 @@ Comment=Niveau 3 - Démons et swampwalk — Démons, Marécages et lifegain noir
 1 Fireball|LEA
 1 Flying Men|ARN
 1 Force Spike|LEG
+1 Force of Will|ALL
 1 Ghitu Encampment|ULG
 1 Gilded Drake|USG
 1 Goblin Welder|ULG
@@ -41,14 +43,13 @@ Comment=Niveau 3 - Démons et swampwalk — Démons, Marécages et lifegain noir
 1 Intuition|TMP
 1 Life Chisel|LEG
 1 Lightning Bolt|LEA
+1 Lonely Sandbar|ONS
 1 Mana Leak|STH
 1 Memory Lapse|HML
 1 Merfolk Raiders|MIR
 1 Mind Bend|MIR
 1 Mind Ravel|ICE
-1 Miscalculation|ULG
 1 Misdirection|MMQ
-1 Mishra's Factory|ATQ
 1 Mox Ruby|LEA
 1 Necropotence|ICE
 1 Phyrexian Monitor|UDS
@@ -71,7 +72,6 @@ Comment=Niveau 3 - Démons et swampwalk — Démons, Marécages et lifegain noir
 1 Stifle|SCG
 1 Sulfurous Springs|ICE
 1 Tainted Pact|ODY
-1 Temple of the False God|SCG
 1 Thran Dynamo|UDS
 1 Tinker|ULG
 1 Underground River|ICE

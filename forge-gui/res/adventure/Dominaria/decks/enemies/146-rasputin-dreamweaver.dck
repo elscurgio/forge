@@ -7,7 +7,6 @@ Comment=Niveau 3 - Mana et prévention blanc-bleu — Rasputin sert de réserve 
 1 Adarkar Wastes|ICE
 1 Akroma, Angel of Wrath|LGN
 1 Ancestral Recall|LEA
-1 Arena|PHPR
 1 Back to Basics|USG
 1 Brainstorm|ICE
 1 City of Brass|ARN
@@ -21,18 +20,20 @@ Comment=Niveau 3 - Mana et prévention blanc-bleu — Rasputin sert de réserve 
 1 Daze|NMS
 1 Deep Analysis|TOR
 1 Disrupting Scepter|LEA
+1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Evacuation|STH
 1 Exalted Angel|ONS
 1 Exhaustion|POR
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flood Plain|MIR
 1 Force Spike|LEG
 1 Forsaken City|PLS
 1 Frantic Search|ULG
 1 Intuition|TMP
 1 Inviolability|MMQ
-1 Kor Haven|NMS
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Leak|STH
 1 Memory Lapse|HML
@@ -59,7 +60,6 @@ Comment=Niveau 3 - Mana et prévention blanc-bleu — Rasputin sert de réserve 
 1 Soltari Priest|TMP
 1 Spiketail Drake|PCY
 1 Stifle|SCG
-1 Swords to Plowshares|LEA
 1 Tangle Wire|NMS
 1 Tarnished Citadel|ODY
 1 Temporal Manipulation|PO2
@@ -80,5 +80,5 @@ Comment=Niveau 3 - Mana et prévention blanc-bleu — Rasputin sert de réserve 
 1 Wooded Foothills|ONS
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-11 Island|4ED
-12 Plains|4ED
+15 Island|4ED
+8 Plains|4ED

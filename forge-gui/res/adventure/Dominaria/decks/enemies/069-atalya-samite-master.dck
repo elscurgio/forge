@@ -4,14 +4,12 @@ Comment=Niveau 3 - Soutien et gain de vie — prévention, soigneurs et lifegain
 [Commander]
 1 Atalya, Samite Master|INV
 [Main]
-1 Afterlife|MIR
 1 Akroma's Vengeance|ONS
 1 Akroma, Angel of Wrath|LGN
 1 Angelic Page|USG
 1 Balance|LEA
 1 Benevolent Bodyguard|JUD
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Brass Secretary|UDS
 1 Cataclysm|EXO
 1 Circle of Protection: White|LEA
@@ -21,9 +19,9 @@ Comment=Niveau 3 - Soutien et gain de vie — prévention, soigneurs et lifegain
 1 Commander Eesha|JUD
 1 Crystal Vein|MIR
 1 Defender en-Vec|NMS
-1 Deserted Temple|ODY
 1 Dragon Blood|USG
 1 Ebony Horse|ARN
+1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
 1 Favorable Destiny|MIR
@@ -40,17 +38,16 @@ Comment=Niveau 3 - Soutien et gain de vie — prévention, soigneurs et lifegain
 1 Metalworker|UDS
 1 Mishra's Factory|ATQ
 1 Mother of Runes|ULG
+1 Mox Diamond|STH
 1 Nomad Stadium|ODY
 1 Orim's Chant|PLS
 1 Orim, Samite Healer|TMP
 1 Ornithopter|ATQ
 1 Parallax Wave|NMS
 1 Phyrexian Dreadnought|MIR
-1 Polluted Delta|ONS
 1 Rally the Troops|PO2
 1 Reflecting Pool|TMP
 1 Remote Farm|MMQ
-1 Reverent Mantra|MMQ
 1 Reviving Dose|INV
 1 Rout|INV
 1 Sacred Nectar|POR
@@ -66,7 +63,6 @@ Comment=Niveau 3 - Soutien et gain de vie — prévention, soigneurs et lifegain
 1 Soltari Priest|TMP
 1 Soul Warden|EXO
 1 Spirit Link|LEG
-1 Stalking Stones|TMP
 1 Swords to Plowshares|LEA
 1 Tangle Wire|NMS
 1 Tawnos's Wand|ATQ
@@ -79,6 +75,5 @@ Comment=Niveau 3 - Soutien et gain de vie — prévention, soigneurs et lifegain
 1 White Knight|LEA
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
-1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
-22 Plains|4ED
+27 Plains|4ED

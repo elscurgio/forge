@@ -5,9 +5,11 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Darigaaz, the Igniter|INV
 [Main]
 1 Ancient Tomb|TMP
+1 Animate Dead|LEA
 1 Arc Lightning|USG
 1 Badlands|LEA
 1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Barren Moor|ONS
 1 Basalt Monolith|LEA
 1 Bayou|LEA
@@ -15,19 +17,18 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Black Lotus|LEA
 1 Blood Moon|DRK
 1 Bloodstained Mire|ONS
-1 Cabal Pit|ODY
 1 Carpet of Flowers|USG
 1 Chain Lightning|LEG
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Crypt Rats|VIS
-1 Crystal Vein|MIR
 1 Dark Ritual|LEA
 1 Demonic Tutor|LEA
 1 Duress|USG
 1 Dwarven Ruins|FEM
 1 Ebon Stronghold|FEM
 1 Entomb|ODY
+1 Fastbond|LEA
 1 Fire Diamond|MIR
 1 Fireball|LEA
 1 Fireblast|VIS
@@ -35,7 +36,6 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Flame Jet|UDS
 1 Flame Rift|NMS
 1 Flametongue Kavu|PLS
-1 Flooded Strand|ONS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
 1 Goblin Chirurgeon|FEM
@@ -44,7 +44,6 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Grim Monolith|ULG
 1 Hickory Woodlot|MMQ
 1 Imperial Seal|PTK
-1 Incinerate|ICE
 1 Karplusan Forest|ICE
 1 Library of Alexandria|ARN
 1 Lightning Bolt|LEA
@@ -53,13 +52,12 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
-1 Massacre|NMS
-1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Emerald|LEA
 1 Mox Jet|LEA
 1 Mox Ruby|LEA
 1 Natural Order|VIS
+1 Oath of Druids|EXO
 1 Peat Bog|MMQ
 1 Phyrexian Devourer|ALL
 1 Phyrexian Tower|USG
@@ -69,7 +67,6 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Rain of Filth|USG
 1 Rathi Dragon|TMP
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
 1 Rhystic Lightning|PCY
 1 Rolling Thunder|TMP
 1 Seal of Fire|NMS
@@ -77,7 +74,6 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Shivan Dragon|LEA
 1 Slice and Dice|ONS
 1 Sol Ring|LEA
-1 Songs of the Damned|ICE
 1 Spellshock|EXO
 1 Strip Mine|ATQ
 1 Sulfurous Springs|ICE
@@ -85,10 +81,11 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Taiga|LEA
 1 Tainted Pact|ODY
 1 Thunderbolt|WTH
+1 Tranquil Thicket|ONS
+1 Treetop Village|ULG
 1 Unearth|ULG
 1 Vampiric Tutor|VIS
 1 Volcanic Hammer|POR
-1 Volrath's Stronghold|STH
 1 Wild Growth|LEA
 1 Wildfire|PO2
 1 Windswept Heath|ONS
@@ -96,5 +93,4 @@ Comment=Niveau 4 - Dragons — tribal Dragons (45 dans le pool) avec ramp et bur
 1 Worldgorger Dragon|JUD
 1 Worldly Tutor|MIR
 2 Forest|4ED
-3 Mountain|4ED
-3 Swamp|4ED
+9 Mountain|4ED

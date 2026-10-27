@@ -26,7 +26,7 @@ import unicodedata
 from collections import Counter
 
 import validate_deck as v
-from make_provisional_starters import edition_printings
+from dominaria_common import edition_printings
 
 PTS = {"S+": 5, "S": 4, "A": 3, "B": 2, "C": 1}
 BASIC = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
@@ -86,6 +86,7 @@ class Card:
     def __init__(self, name, txt):
         self.name = name
         self.txt = txt or ""
+        self.ident = v.identity(self.txt)
         t = re.search(r"^Types:(.+)$", self.txt, re.M)
         self.types = t.group(1).split() if t else []
         self.is_land = "Land" in self.types
@@ -108,6 +109,161 @@ class Card:
         self.makes_mana = bool(produced) or bool(re.search(r"Add \{C\}|Add \{1\}|mana of any", self.txt))
         oracle = " ".join(re.findall(r"^Oracle:(.*)$", self.txt, re.M)).replace(name, "")
         self.words = {w for w in re.findall(r"[a-z]{4,}", oracle.lower()) if w not in STOPWORDS} | self.subtypes
+        self.land_types = self.subtypes & set(BASIC.values())
+        fetch = re.search(r"[Ss]earch your library for an? ([A-Za-z ]+?) card", oracle) if self.is_land else None
+        self.fetches = {t for t in BASIC.values() if fetch and t in fetch.group(1)}
+        self.pips = Counter()
+        if cost:
+            for tok in cost.group(1).split():
+                for p in set(tok.split("/")):
+                    if p in BASIC:
+                        self.pips[p] += 1
+
+
+FLOOR = {2: 13, 3: 10, 4: 8, 5: 8}  # sources minimales par couleur selon le nombre de couleurs
+UTILITY_CAP = 4                     # terrains qui ne donnent aucune couleur de l'identité
+UTILITY_CAP_COLORLESS = 6
+
+
+def land_colors(card, fixed_names, basics, cards, ident):
+    """Couleurs de l'identité qu'un terrain fournit, fetchlands comprises si une cible existe."""
+    out = set(card.produces & ident)
+    if card.fetches:
+        present = {b for b, k in basics.items() if k > 0} | {t for n in fixed_names if n in cards for t in cards[n].land_types}
+        out |= {c for c, b in BASIC.items() if b in card.fetches and b in present and c in ident}
+    return out
+
+
+def color_sources(fixed, basics, cards, ident):
+    names = [n for n, s in fixed if s == "land"]
+    src = Counter({c: 0 for c in "WUBRG"})
+    src["C"] = 0
+    for n in names:
+        for c in land_colors(cards[n], names, basics, cards, ident):
+            src[c] += 1
+        src["C"] += cards[n].makes_mana
+    for b, k in basics.items():
+        col = next((c for c, name in BASIC.items() if b.endswith(name)), None)
+        if col:
+            src[col] += k
+    return src
+
+
+def min_sources(colors, fixed, basics, cards, cmd_card):
+    """Cible de sources par couleur : part des symboles de mana, avec un plancher."""
+    lands = sum(1 for _, s in fixed if s == "land") + sum(basics.values())
+    if len(colors) <= 1:
+        cap = UTILITY_CAP_COLORLESS if not colors else UTILITY_CAP
+        return {c: lands - cap for c in colors}
+    pips = Counter()
+    for n, s in fixed:
+        if s != "land":
+            pips.update(cards[n].pips)
+    for c, k in cmd_card.pips.items():
+        pips[c] += 3 * k
+    total = sum(pips[c] for c in colors) or 1
+    floor = FLOOR[len(colors)]
+    ceiling = lands - floor * (len(colors) - 1)  # laisser le plancher aux autres couleurs
+    return {c: max(floor, min(ceiling, round(0.9 * lands * pips[c] / total))) for c in colors}
+
+
+def fix_mana_base(fixed, basics, in_deck, cards, tier, ident, colors, cmd_card, legal, tiebreak, allow_ranked=True):
+    """Retire les terrains utilitaires en trop et comble les couleurs sous leur cible.
+
+    Remplaçants, dans l'ordre : terrain classé qui donne la couleur manquante, terrain non classé
+    qui la donne (de préférence avec une autre couleur en manque), terrain de base."""
+    changes = []
+    removed = set()
+    rank = lambda n: PTS.get(tier.get(n), 0)
+
+    def is_utility(n):
+        c = cards[n]
+        if not colors:
+            return not c.makes_mana
+        return not land_colors(c, [x for x, s in fixed if s == "land"], basics, cards, ident)
+
+    def add_source(color, deficits):
+        cands = [c for n, c in cards.items() if c.is_land and n not in in_deck and n not in removed and legal(n)
+                 and c.ai_ok and n not in v.BASICS and (color in c.produces if color else c.makes_mana)
+                 and (c.produces <= ident or c.produces == set("WUBRG")) and (allow_ranked or not rank(n))]
+        # terrains « n'importe quelle couleur » (souvent avec une contrepartie) : seulement à 3 couleurs ou plus
+        if len(colors) < 3:
+            cands = [c for c in cands if c.produces != set("WUBRG") or not color]
+        if cands:
+            exact = lambda c: c.produces <= ident and c.produces != set("WUBRG")
+            best = max(cands, key=lambda c: (rank(c.name), exact(c), len(c.produces & deficits), tiebreak(c.name)))
+            if rank(best.name) > 0 or (exact(best) and len(best.produces) > 1) or len(best.produces & deficits) > 1 \
+                    or not color:
+                fixed.append((best.name, "land"))
+                in_deck.add(best.name)
+                return best.name
+        if color:
+            basics[BASIC[color]] += 1
+            return BASIC[color]
+        return None
+
+    def remove(n):
+        if n in BASIC.values():
+            basics[n] -= 1
+        else:
+            fixed.remove((n, "land"))
+            in_deck.discard(n)
+            removed.add(n)
+
+    for _ in range(80):
+        lands = [n for n, s in fixed if s == "land"]
+        cap = UTILITY_CAP if colors else UTILITY_CAP_COLORLESS
+        utilities = [n for n in lands if is_utility(n)]
+        src = color_sources(fixed, basics, cards, ident)
+        need = min_sources(colors, fixed, basics, cards, cmd_card)
+        deficits = {c for c in colors if src[c] < need[c]}
+        if len(utilities) > cap:
+            out = min(utilities, key=lambda n: (rank(n), tiebreak(n)))
+            why = "base de mana (terrain sans couleur en trop)"
+            color = max(colors, key=lambda c: (need[c] - src[c], c)) if colors else None
+        elif deficits:
+            color = max(deficits, key=lambda c: (need[c] - src[c], c))
+            surplus = {c for c in colors if src[c] > need[c]}
+            # un terrain qui ne donne que des couleurs en surplus, le moins bien classé d'abord
+            cands = [n for n in lands if not is_utility(n)
+                     and land_colors(cards[n], lands, basics, cards, ident) <= surplus]
+            cands += [b for c, b in BASIC.items() if c in surplus and basics.get(b, 0) > 0]
+            cands += [n for n in utilities]
+            if not cands:
+                # rééquilibrer : prendre une source de la couleur la plus au-dessus de sa cible
+                margin = {c: src[c] - need[c] for c in colors}
+                rich = max((c for c in colors if c != color), key=lambda c: (margin[c], c), default=None)
+                if rich is not None and margin[rich] - margin[color] < 2:
+                    # pas de surplus à déplacer : un terrain de base de la couleur la plus riche devient
+                    # un terrain qui donne les deux couleurs
+                    duals = [c for n, c in cards.items() if c.is_land and n not in in_deck and n not in removed
+                             and legal(n) and c.ai_ok and {color, rich} <= c.produces and c.produces <= ident
+                             and (allow_ranked or not rank(n))]
+                    if not duals or basics.get(BASIC[rich], 0) == 0:
+                        break
+                    dual = max(duals, key=lambda c: (rank(c.name), tiebreak(c.name))).name
+                    remove(BASIC[rich])
+                    fixed.append((dual, "land"))
+                    in_deck.add(dual)
+                    changes.append((BASIC[rich], f"base de mana (manque de {color})", dual))
+                    continue
+                if rich is None:
+                    break
+                cands = [n for n in lands if not is_utility(n) and color not in land_colors(cards[n], lands, basics, cards, ident)
+                         and rich in land_colors(cards[n], lands, basics, cards, ident)]
+                cands += [BASIC[rich]] if basics.get(BASIC[rich], 0) > 0 else []
+                if not cands:
+                    break
+            out = min(cands, key=lambda n: (rank(n) if n in cards else 0, n in utilities, tiebreak(n)))
+            why = f"base de mana (manque de {color})"
+        else:
+            break
+        remove(out)
+        new = add_source(color, deficits)
+        if new is None:
+            break
+        changes.append((out, why, new))
+    return changes
 
 
 def main():
@@ -132,6 +288,7 @@ def main():
     report = ["# Import des 156 decks ennemis", "",
               "Source : alpha_scourge_156_decks_v2. Chaque ligne indique la carte retirée, la raison et son remplaçant.", ""]
     totals = Counter()
+    mana_lines = []
 
     for e in manifest:
         cmd = e["commander"]
@@ -155,12 +312,12 @@ def main():
         # profil de texte : mots du commandant (poids 3) et des cartes valides du deck
         profile = Counter({w: 3 for w in cmd_card.words})
         for n, _ in nonbasic:
-            if n in cards and not cards[n].is_land and v.identity(cards[n].txt) <= ident:
+            if n in cards and not cards[n].is_land and cards[n].ident <= ident:
                 profile.update(cards[n].words)
 
         def legal(n):
             c = cards.get(n)
-            return c is not None and n not in rs.banned and v.identity(c.txt) <= ident
+            return c is not None and n not in rs.banned and c.ident <= ident
 
         def pick(removed, want_tier, is_land):
             pool = [c for n, c in cards.items() if n not in in_deck and legal(n) and c.ai_ok
@@ -223,7 +380,16 @@ def main():
             changes.append((n, reason, repl))
             totals[reason] += 1
 
-        # budget : ramener le score réel exactement à la cible
+        # base de mana : la jouabilité passe avant les points (consigne du 27 oct. 2026)
+        before = color_sources(fixed, basics, cards, ident)
+        for old, why, new in fix_mana_base(fixed, basics, in_deck, cards, tier, ident, colors, cmd_card, legal,
+                                           lambda c: hash_key(cmd, c), allow_ranked=e["level"] > 1):
+            changes.append((old, why, new))
+            totals["base de mana"] += 1
+        after = color_sources(fixed, basics, cards, ident)
+        mana_lines.append((e["number"], cmd, "".join(colors) or "C", before, after))
+
+        # budget : se rapprocher de la cible avec les cartes non-terrain seulement
         def real_score():
             return sum(PTS.get(tier.get(n), 0) for n, _ in fixed)
         target = e["target"]
@@ -246,14 +412,14 @@ def main():
                 # terrain de base, contre une carte de tier supérieur ; on sacrifie d'abord le hors-thème
                 best = None
                 tiers_by_pts = sorted(PTS.items(), key=lambda x: -x[1])
-                slots = [(n, s) for n, s in fixed] + [(b, "basic") for b, k in basics.items() if k > 0]
+                slots = [(n, s) for n, s in fixed if s != "land"]
                 for n, s in slots:
                     old = PTS.get(tier.get(n), 0)
                     for want, p in tiers_by_pts:
                         g = p - old
                         if g <= 0 or g > -delta or (best and best[0] > g):
                             continue
-                        repl = pick(cards.get(n), want, s in ("land", "basic"))
+                        repl = pick(cards.get(n), want, False)
                         if repl is not None:
                             key = (g, not (n in cards and cards[n].subtypes & theme))
                             if best is None or key > best[0:2]:
@@ -262,11 +428,7 @@ def main():
                 if best is None:
                     break
                 g, _, n, s, repl, want = best
-                if s == "basic":
-                    basics[n] -= 1
-                    fixed.append((repl, "land"))
-                else:
-                    fixed[fixed.index((n, s))] = (repl, s)
+                fixed[fixed.index((n, s))] = (repl, s)
                 in_deck.add(repl)
                 changes.append((n, f"budget (+{g} : {tier.get(n, 'non classée')} -> {want})", repl))
 
@@ -280,7 +442,10 @@ def main():
 
         errs = rs.check(v.parse_dck(path))
         score = real_score()
-        status = "OK" if not errs and score == target else f"À REVOIR (score {score}/{target}; {errs})"
+        # la part des symboles est un objectif ; le plancher (ou tous les terrains en monocolore) est la règle
+        floor = FLOOR.get(len(colors)) or min_sources(colors, fixed, basics, cards, cmd_card).get(colors[0] if colors else "", 0)
+        short = [c for c in colors if after[c] < floor]
+        status = "OK" if not errs and not short else f"À REVOIR ({errs}; sources insuffisantes : {short})"
         totals["decks"] += 1
         totals["decks modifiés"] += bool(changes)
         totals["decks à revoir"] += status != "OK"
@@ -289,7 +454,12 @@ def main():
             report += [f"- {old} ({why}) → **{new}**" for old, why, new in changes]
             report.append("")
 
-    report[3:3] = ["## Bilan", ""] + [f"- {k} : {n}" for k, n in sorted(totals.items())] + [""]
+    table = ["## Sources de mana par couleur (terrains), avant → après", "",
+             "| # | Commandant | Identité | Avant | Après |", "|---:|---|---|---|---|"]
+    for num, cmd, ident_s, b, a2 in mana_lines:
+        fmt = lambda d: " ".join(f"{c}{d[c]}" for c in ident_s if c in BASIC) or f"incolore {d['C']}"
+        table.append(f"| {num:03d} | {cmd} | {ident_s} | {fmt(b)} | {fmt(a2)} |")
+    report[3:3] = ["## Bilan", ""] + [f"- {k} : {n}" for k, n in sorted(totals.items())] + [""] + table + [""]
     with open(os.path.join(here, "rapport_import_decks.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(report) + "\n")
     for k, n in sorted(totals.items()):

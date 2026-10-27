@@ -5,7 +5,6 @@ Comment=Niveau 2 - Géants Jund — Géants (38 dans le pool) et gros corps avec
 1 Bartel Runeaxe|LEG
 [Main]
 1 Ambition's Cost|PTK
-1 Animate Dead|LEA
 1 Badlands|LEA
 1 Balthor the Stout|TOR
 1 Battering Ram|ATQ
@@ -16,7 +15,6 @@ Comment=Niveau 2 - Géants Jund — Géants (38 dans le pool) et gros corps avec
 1 Bog Imp|DRK
 1 Cabal Executioner|ONS
 1 Cathodion|USG
-1 Chain Lightning|LEG
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Coercion|VIS
@@ -31,11 +29,14 @@ Comment=Niveau 2 - Géants Jund — Géants (38 dans le pool) et gros corps avec
 1 Foul Imp|STH
 1 Fyndhorn Brownie|ICE
 1 Fyndhorn Elves|ICE
+1 Gaea's Cradle|USG
 1 Goblin Goon|LGN
 1 Goblin Raider|PO2
+1 Headhunter|ONS
 1 Karplusan Forest|ICE
 1 King Cheetah|VIS
 1 Krosan Groundshaker|ONS
+1 Krosan Wayfarer|JUD
 1 Lightning Bolt|LEA
 1 Living Wish|JUD
 1 Llanowar Behemoth|WTH
@@ -65,6 +66,8 @@ Comment=Niveau 2 - Géants Jund — Géants (38 dans le pool) et gros corps avec
 1 Taiga|LEA
 1 Tainted Pact|ODY
 1 Thornscape Familiar|PLS
+1 Tranquil Thicket|ONS
+1 Treetop Village|ULG
 1 Unearth|ULG
 1 Unholy Strength|LEA
 1 Wall of Brambles|LEA
@@ -74,6 +77,6 @@ Comment=Niveau 2 - Géants Jund — Géants (38 dans le pool) et gros corps avec
 1 Yavimaya Enchantress|UDS
 1 Yavimaya Granger|ULG
 1 Zombie Cannibal|ODY
-9 Forest|4ED
-10 Mountain|4ED
-10 Swamp|4ED
+10 Forest|4ED
+8 Mountain|4ED
+8 Swamp|4ED

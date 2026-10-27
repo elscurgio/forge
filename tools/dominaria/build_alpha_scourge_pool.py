@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-from make_provisional_starters import CARD_LINE, identity, load_scripts
+from dominaria_common import CARD_LINE, identity, load_scripts
 
 BASICS = {"Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes"} | {
     f"Snow-Covered {n}" for n in ("Plains", "Island", "Swamp", "Mountain", "Forest")}

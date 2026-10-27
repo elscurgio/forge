@@ -8,7 +8,6 @@ Comment=Niveau 3 - Octopus et tempo — tapper des permanentes, contrôle bleu t
 1 Ancestral Recall|LEA
 1 Apprentice Wizard|DRK
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Brainstorm|ICE
 1 Brass Man|ARN
 1 Cephalid Aristocrat|TOR
@@ -27,17 +26,17 @@ Comment=Niveau 3 - Octopus et tempo — tapper des permanentes, contrôle bleu t
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Cloud of Faeries|ULG
-1 Coastal Drake|APC
 1 Control Magic|LEA
-1 Coral Atoll|VIS
 1 Counterspell|LEA
 1 Crystal Vein|MIR
 1 Daze|NMS
 1 Defense Grid|ULG
 1 Evasive Action|APC
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flooded Strand|ONS
 1 Force Spike|LEG
+1 Force of Will|ALL
 1 Frantic Search|ULG
 1 Gemstone Mine|WTH
 1 Giant Octopus|POR
@@ -45,6 +44,7 @@ Comment=Niveau 3 - Octopus et tempo — tapper des permanentes, contrôle bleu t
 1 Intuition|TMP
 1 Jeweled Amulet|ICE
 1 Llawan, Cephalid Empress|TOR
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Drain|LEG
 1 Mana Leak|STH
@@ -59,14 +59,12 @@ Comment=Niveau 3 - Octopus et tempo — tapper des permanentes, contrôle bleu t
 1 Peek|ODY
 1 Polluted Delta|ONS
 1 Predict|ODY
-1 Reflecting Pool|TMP
 1 Remote Isle|USG
 1 Rhystic Study|PCY
 1 Scroll Rack|TMP
 1 Sleight of Hand|PO2
 1 Snap|ULG
 1 Soldevi Sage|ALL
-1 Sorrow's Path|DRK
 1 Stifle|SCG
 1 Tangle Wire|NMS
 1 Thran Dynamo|UDS
@@ -78,6 +76,5 @@ Comment=Niveau 3 - Octopus et tempo — tapper des permanentes, contrôle bleu t
 1 Urza's Bauble|ICE
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
-23 Island|4ED
+26 Island|4ED

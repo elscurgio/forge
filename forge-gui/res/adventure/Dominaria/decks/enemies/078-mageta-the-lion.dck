@@ -12,7 +12,6 @@ Comment=Niveau 3 - Wrath asymétrique — balayeurs de board, contrôle blanc et
 1 Black Lotus|LEA
 1 Black Vise|LEA
 1 Blessed Orator|ODY
-1 Bloodstained Mire|ONS
 1 Bottle Gnomes|TMP
 1 Cataclysm|EXO
 1 Cathodion|USG
@@ -25,9 +24,9 @@ Comment=Niveau 3 - Wrath asymétrique — balayeurs de board, contrôle blanc et
 1 Crystal Rod|LEA
 1 Crystal Vein|MIR
 1 Dedicated Martyr|ODY
-1 Deserted Temple|ODY
 1 Dingus Egg|LEA
 1 Divine Transformation|LEG
+1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
 1 Flooded Strand|ONS
@@ -46,17 +45,14 @@ Comment=Niveau 3 - Wrath asymétrique — balayeurs de board, contrôle blanc et
 1 Mishra's Factory|ATQ
 1 Moment of Silence|MMQ
 1 Mother of Runes|ULG
+1 Mox Diamond|STH
 1 Mox Pearl|LEA
 1 Nova Cleric|ONS
 1 Orim's Chant|PLS
 1 Parallax Wave|NMS
 1 Peace of Mind|EXO
-1 Phyrexian Dreadnought|MIR
 1 Phyrexian Portal|ALL
 1 Phyrexian Vault|MIR
-1 Polluted Delta|ONS
-1 Reflecting Pool|TMP
-1 Reverent Mantra|MMQ
 1 Rishadan Port|MMQ
 1 Rod of Ruin|LEA
 1 Rout|INV
@@ -79,4 +75,4 @@ Comment=Niveau 3 - Wrath asymétrique — balayeurs de board, contrôle blanc et
 1 Winter Orb|LEA
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-24 Plains|4ED
+28 Plains|4ED

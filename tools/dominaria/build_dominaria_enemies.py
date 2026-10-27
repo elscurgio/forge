@@ -14,10 +14,12 @@ Niveau du deck -> difficulty (rang du joueur, PlayerStatistic.rank) :
 Usage : python build_dominaria_enemies.py --src E:/forge_git/alpha_scourge_156_decks_v2 [--res forge-gui/res]
 """
 import argparse
+import hashlib
 import json
 import os
 import re
 import sys
+from collections import Counter
 
 import validate_deck as v
 
@@ -57,6 +59,42 @@ def rewards(level, commander):
         {"type": "gold", "count": 50 * level, "addMaxCount": 250 * level},
         {"type": "shards", "count": level, "addMaxCount": 5 * level},
     ]
+
+
+def life_level(life):
+    """Vie d'un ennemi de Realm of Legends -> niveau de deck recherché."""
+    return 1 if life <= 1 else 2 if life <= 20 else 3 if life <= 30 else 4 if life <= 40 else 5
+
+
+def pick_deck(enemy, decks, ident_of, level):
+    """Deck d'un commandant pour un ennemi non commandant : couleurs proches, niveau selon sa vie,
+    tirage stable selon le nom."""
+    want = set((enemy.get("colors") or "").upper()) & set("WUBRG")
+    target = life_level(enemy.get("life", 20))
+
+    def closeness(cmd):
+        ident = set(ident_of[cmd])
+        if not want:
+            return 0
+        return 3 if ident == want else 2 if ident and ident <= want else 1 if ident & want else -1
+
+    def key(cmd):
+        h = hashlib.md5((enemy["name"] + "|" + cmd).encode("utf-8")).hexdigest()
+        return (closeness(cmd), -abs(level[cmd] - target), h)
+    return max(decks, key=key)
+
+
+def keep_reward(r, pool_cards, allowed):
+    """Récompenses de Realm of Legends conservées : objets, or, éclats, cartes du pool
+    (nommées ou tirées au hasard) dans les éditions autorisées. Les sourceDeck sont retirés."""
+    t = r.get("type")
+    if t in ("item", "gold", "shards", "life", "mana", "landSketchbookShop"):
+        return True
+    if t not in ("card", "randomCard") or r.get("sourceDeck"):
+        return False
+    if any(ed.upper() not in allowed for ed in r.get("editions") or []):
+        return False
+    return not r.get("cardName") or r["cardName"] in pool_cards
 
 
 def main():
@@ -106,6 +144,39 @@ def main():
             enemies[enemies.index(by_name[cmd])] = entry
         else:
             enemies.append(entry)
+
+    # les autres ennemis (donjons, villes de Realm of Legends) jouent un des 156 decks
+    referenced = set()
+    for root, _, files in os.walk(os.path.join(plane, "maps")):
+        for fn in files:
+            if fn.endswith(".tmx"):
+                with open(os.path.join(root, fn), encoding="utf-8") as f:
+                    referenced |= set(re.findall(r'name="enemy" value="([^"]+)"', f.read()))
+    names = {e["name"] for e in enemies}
+    with open(os.path.join(a.res, "adventure", "common", "world", "enemies.json"), encoding="utf-8") as f:
+        common = {e["name"]: e for e in json.load(f)}
+    added = [dict(common[n]) for n in sorted(referenced - names) if n in common]
+    enemies += added
+    ident_of = {cmd: "".join(c for c in "WUBRG" if c in v.identity(scripts[cmd])) for cmd in decks}
+    short = {cmd.split(",")[0]: cmd for cmd in decks}
+    with open(os.path.join(plane, "config.json"), encoding="utf-8") as f:
+        allowed = {c.upper() for c in json.load(f)["allowedEditions"]}
+    pool_cards = set(open(os.path.join(here, "alpha_scourge_legal_cards.txt"), encoding="utf-8").read().split("\n"))
+    reassigned = Counter()
+    for e in enemies:
+        if e["deck"][0].startswith("decks/enemies/"):
+            continue
+        if e.get("copyPlayerDeck"):  # joue le deck du joueur ; ce deck ne sert que de secours
+            e["deck"] = [decks[pick_deck(e, decks, ident_of, level)]]
+            e["rewards"] = [r for r in e.get("rewards", []) if keep_reward(r, pool_cards, allowed)]
+            continue
+        cmd = short.get(e["name"]) or pick_deck(e, decks, ident_of, level)
+        reassigned["nom de commandant" if e["name"] in short else "couleurs et vie"] += 1
+        e["deck"] = [decks[cmd]]
+        e["colors"] = ident_of[cmd] or "C"  # indices de couleur affichés sur la carte
+        e["life"] = 20
+        kept = [r for r in e.get("rewards", []) if keep_reward(r, pool_cards, allowed) and r.get("cardName") != cmd]
+        e["rewards"] = rewards(level[cmd], cmd)[:3] + kept
     with open(enemies_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(enemies, f, indent=2, ensure_ascii=False)
 
@@ -117,7 +188,8 @@ def main():
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
         print(f"{b:10} {len(names):3} ennemis")
-    print(f"{len(decks)} ennemis commandants ; enemies.json : {len(enemies)} entrées")
+    print(f"{len(decks)} ennemis commandants ; {len(added)} ennemis repris de common ; "
+          f"autres ennemis réassignés : {dict(reassigned)} ; enemies.json : {len(enemies)} entrées")
 
 
 if __name__ == "__main__":

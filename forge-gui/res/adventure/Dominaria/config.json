@@ -50,11 +50,11 @@
       "sellFactor": 0.6,
       "shardSellRatio": 0.95,
       "commanderDecks": {
-        "W": "decks/starter/commanderprecon/Provisoire Blanc.dck",
-        "U": "decks/starter/commanderprecon/Provisoire Bleu.dck",
-        "B": "decks/starter/commanderprecon/Provisoire Noir.dck",
-        "R": "decks/starter/commanderprecon/Provisoire Rouge.dck",
-        "G": "decks/starter/commanderprecon/Provisoire Vert.dck"
+        "W": "decks/starter/commanderprecon/Le rempart de Jareth.dck",
+        "U": "decks/starter/commanderprecon/Les archives d'Arcanis.dck",
+        "B": "decks/starter/commanderprecon/Les ombres de Visara.dck",
+        "R": "decks/starter/commanderprecon/L'envol de Rorix.dck",
+        "G": "decks/starter/commanderprecon/La marche de Silvos.dck"
       },
       "startItems": [
         "Steel Boots",
@@ -78,11 +78,11 @@
       "sellFactor": 0.5,
       "shardSellRatio": 0.8,
       "commanderDecks": {
-        "W": "decks/starter/commanderprecon/Provisoire Blanc.dck",
-        "U": "decks/starter/commanderprecon/Provisoire Bleu.dck",
-        "B": "decks/starter/commanderprecon/Provisoire Noir.dck",
-        "R": "decks/starter/commanderprecon/Provisoire Rouge.dck",
-        "G": "decks/starter/commanderprecon/Provisoire Vert.dck"
+        "W": "decks/starter/commanderprecon/Le rempart de Jareth.dck",
+        "U": "decks/starter/commanderprecon/Les archives d'Arcanis.dck",
+        "B": "decks/starter/commanderprecon/Les ombres de Visara.dck",
+        "R": "decks/starter/commanderprecon/L'envol de Rorix.dck",
+        "G": "decks/starter/commanderprecon/La marche de Silvos.dck"
       },
       "startItems": [
         "Steel Boots",
@@ -103,11 +103,11 @@
       "sellFactor": 0.25,
       "shardSellRatio": 0.6,
       "commanderDecks": {
-        "W": "decks/starter/commanderprecon/Provisoire Blanc.dck",
-        "U": "decks/starter/commanderprecon/Provisoire Bleu.dck",
-        "B": "decks/starter/commanderprecon/Provisoire Noir.dck",
-        "R": "decks/starter/commanderprecon/Provisoire Rouge.dck",
-        "G": "decks/starter/commanderprecon/Provisoire Vert.dck"
+        "W": "decks/starter/commanderprecon/Le rempart de Jareth.dck",
+        "U": "decks/starter/commanderprecon/Les archives d'Arcanis.dck",
+        "B": "decks/starter/commanderprecon/Les ombres de Visara.dck",
+        "R": "decks/starter/commanderprecon/L'envol de Rorix.dck",
+        "G": "decks/starter/commanderprecon/La marche de Silvos.dck"
       },
       "startItems": [
         "Steel Armor"
@@ -126,11 +126,11 @@
       "sellFactor": 0.1,
       "shardSellRatio": 0.3,
       "commanderDecks": {
-        "W": "decks/starter/commanderprecon/Provisoire Blanc.dck",
-        "U": "decks/starter/commanderprecon/Provisoire Bleu.dck",
-        "B": "decks/starter/commanderprecon/Provisoire Noir.dck",
-        "R": "decks/starter/commanderprecon/Provisoire Rouge.dck",
-        "G": "decks/starter/commanderprecon/Provisoire Vert.dck"
+        "W": "decks/starter/commanderprecon/Le rempart de Jareth.dck",
+        "U": "decks/starter/commanderprecon/Les archives d'Arcanis.dck",
+        "B": "decks/starter/commanderprecon/Les ombres de Visara.dck",
+        "R": "decks/starter/commanderprecon/L'envol de Rorix.dck",
+        "G": "decks/starter/commanderprecon/La marche de Silvos.dck"
       },
       "startItems": []
     }

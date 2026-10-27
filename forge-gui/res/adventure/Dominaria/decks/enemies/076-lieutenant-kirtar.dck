@@ -24,6 +24,7 @@ Comment=Niveau 2 - Oiseaux et removal — tribal Oiseaux (99 dans le pool) avec 
 1 Crystal Vein|MIR
 1 Death or Glory|INV
 1 Devout Witness|MMQ
+1 Enlightened Tutor|MIR
 1 Exalted Angel|ONS
 1 Forsaken City|PLS
 1 Helm of Chatzuk|LEA
@@ -35,7 +36,6 @@ Comment=Niveau 2 - Oiseaux et removal — tribal Oiseaux (99 dans le pool) avec 
 1 Juggernaut|LEA
 1 Kjeldoran Skycaptain|ICE
 1 Kjeldoran Skyknight|ICE
-1 Kor Haven|NMS
 1 Kormus Bell|LEA
 1 Life Chisel|LEG
 1 Mishra's Factory|ATQ
@@ -44,7 +44,6 @@ Comment=Niveau 2 - Oiseaux et removal — tribal Oiseaux (99 dans le pool) avec 
 1 Parallax Wave|NMS
 1 Phyrexian Hulk|TMP
 1 Phyrexian Portal|ALL
-1 Polluted Delta|ONS
 1 Ramosian Captain|MMQ
 1 Ramosian Commander|MMQ
 1 Reprisal|ALL
@@ -52,7 +51,6 @@ Comment=Niveau 2 - Oiseaux et removal — tribal Oiseaux (99 dans le pool) avec 
 1 Ring of Gix|ULG
 1 Rod of Ruin|LEA
 1 Rout|INV
-1 Rune of Protection: Green|USG
 1 Sapphire Medallion|TMP
 1 Serra Advocate|UDS
 1 Serra Angel|LEA
@@ -73,4 +71,4 @@ Comment=Niveau 2 - Oiseaux et removal — tribal Oiseaux (99 dans le pool) avec 
 1 Wing Shards|SCG
 1 Winter Orb|LEA
 1 Wooded Foothills|ONS
-30 Plains|4ED
+32 Plains|4ED

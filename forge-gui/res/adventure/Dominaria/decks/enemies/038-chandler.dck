@@ -6,6 +6,7 @@ Comment=Niveau 2 - Contrôle rouge anti-artefacts — destruction de créatures 
 [Main]
 1 Arc Lightning|USG
 1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Basalt Monolith|LEA
 1 Blistering Firecat|ONS
 1 Brass Man|ARN
@@ -18,6 +19,7 @@ Comment=Niveau 2 - Contrôle rouge anti-artefacts — destruction de créatures 
 1 Colossus of Sardia|ATQ
 1 Crystal Vein|MIR
 1 Dragon Tyrant|SCG
+1 Dwarven Ruins|FEM
 1 Falter|USG
 1 Fanning the Flames|STH
 1 Fire Diamond|MIR
@@ -65,8 +67,6 @@ Comment=Niveau 2 - Contrôle rouge anti-artefacts — destruction de créatures 
 1 Tormod's Crypt|DRK
 1 Urza's Avenger|ATQ
 1 Urza's Bauble|ICE
-1 Urza's Mine|ATQ
-1 Urza's Power Plant|ATQ
 1 Urza's Tower|ATQ
 1 Viashino Runner|USG
 1 Volcanic Dragon|MIR

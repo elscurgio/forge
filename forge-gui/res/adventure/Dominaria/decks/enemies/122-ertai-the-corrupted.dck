@@ -9,6 +9,7 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 1 Akroma's Vengeance|ONS
 1 Akroma, Angel of Wrath|LGN
 1 Ancestral Recall|LEA
+1 Ancient Spring|INV
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
 1 Back to Basics|USG
@@ -26,41 +27,37 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 1 Caves of Koilos|APC
 1 Chainer's Edict|TOR
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Cloud of Faeries|ULG
 1 Counterspell|LEA
 1 Crypt Rats|VIS
-1 Crystal Vein|MIR
 1 Dark Ritual|LEA
 1 Daze|NMS
 1 Demonic Tutor|LEA
 1 Diabolic Intent|PLS
 1 Duress|USG
-1 Dust Bowl|MMQ
 1 Ebon Stronghold|FEM
 1 Enlightened Tutor|MIR
 1 Entomb|ODY
 1 Exalted Angel|ONS
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flooded Strand|ONS
 1 Force Spike|LEG
 1 Force of Will|ALL
-1 Glacial Chasm|ICE
 1 Grim Monolith|ULG
 1 Humility|TMP
 1 Imperial Seal|PTK
 1 Intuition|TMP
-1 Library of Alexandria|ARN
+1 Lake of the Dead|ALL
 1 Lion's Eye Diamond|MIR
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Drain|LEG
 1 Mana Leak|STH
 1 Mana Vault|LEA
-1 Maze of Ith|DRK
 1 Memory Lapse|HML
 1 Miscalculation|ULG
-1 Mishra's Factory|ATQ
 1 Mishra's Workshop|ATQ
 1 Mother of Runes|ULG
 1 Mox Diamond|STH
@@ -73,16 +70,12 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 1 Polluted Delta|ONS
 1 Rain of Filth|USG
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
 1 Rhystic Study|PCY
-1 Riptide Laboratory|ONS
-1 Rishadan Port|MMQ
 1 Scrubland|LEA
 1 Serra Angel|LEA
 1 Serra's Sanctum|USG
 1 Sol Ring|LEA
 1 Stifle|SCG
-1 Strip Mine|ATQ
 1 Swords to Plowshares|LEA
 1 Tainted Pact|ODY
 1 Temporal Manipulation|PO2
@@ -99,7 +92,8 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 1 Underground Sea|LEA
 1 Unearth|ULG
 1 Vampiric Tutor|VIS
-1 Wasteland|TMP
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
-1 Wooded Foothills|ONS
+5 Island|4ED
+3 Plains|4ED
+1 Swamp|4ED

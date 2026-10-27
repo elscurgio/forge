@@ -9,8 +9,6 @@ Comment=Niveau 3 - Bounce de masse — rebond de X créatures, tempo bleu et fin
 1 Ancestral Recall|LEA
 1 Ancient Tomb|TMP
 1 Back to Basics|USG
-1 Bloodstained Mire|ONS
-1 Boomerang|LEG
 1 Bottle of Suleiman|ARN
 1 Brainstorm|ICE
 1 Celestial Prism|LEA
@@ -18,7 +16,6 @@ Comment=Niveau 3 - Bounce de masse — rebond de X créatures, tempo bleu et fin
 1 Cephalid Sage|TOR
 1 Chill|TMP
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Cloud of Faeries|ULG
 1 Copper Tablet|LEA
 1 Counterspell|LEA
@@ -30,18 +27,22 @@ Comment=Niveau 3 - Bounce de masse — rebond de X créatures, tempo bleu et fin
 1 Evacuation|STH
 1 Evasive Action|APC
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flooded Strand|ONS
 1 Force Spike|LEG
+1 Force of Will|ALL
 1 Frantic Search|ULG
 1 Gilded Drake|USG
 1 Intuition|TMP
 1 Jeweled Amulet|ICE
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Man-o'-War|VIS
 1 Mana Leak|STH
 1 Mana Vault|LEA
 1 Memory Lapse|HML
 1 Merfolk of the Pearl Trident|LEA
+1 Miscalculation|ULG
 1 Misdirection|MMQ
 1 Mishra's Factory|ATQ
 1 Morphling|USG
@@ -50,8 +51,6 @@ Comment=Niveau 3 - Bounce de masse — rebond de X créatures, tempo bleu et fin
 1 Peek|ODY
 1 Phyrexian Hulk|TMP
 1 Polluted Delta|ONS
-1 Reflecting Pool|TMP
-1 Reins of Power|STH
 1 Remote Isle|USG
 1 Repulse|INV
 1 Rescind|USG
@@ -75,6 +74,5 @@ Comment=Niveau 3 - Bounce de masse — rebond de X créatures, tempo bleu et fin
 1 Windfall|USG
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
-26 Island|4ED
+28 Island|4ED

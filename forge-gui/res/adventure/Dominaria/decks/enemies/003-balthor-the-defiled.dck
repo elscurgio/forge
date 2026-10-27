@@ -7,15 +7,16 @@ Comment=Niveau 4 - Zombies et Minions — petites créatures noires et grosses m
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
 1 Ankh of Mishra|LEA
+1 Barren Moor|ONS
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
+1 Bone Shredder|ULG
 1 Buried Alive|WTH
+1 Cabal Coffers|TOR
 1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
 1 Chainer's Edict|TOR
 1 City of Brass|ARN
-1 City of Shadows|DRK
-1 City of Traitors|EXO
 1 Corpse Dance|TMP
 1 Crypt Rats|VIS
 1 Crystal Vein|MIR
@@ -26,10 +27,10 @@ Comment=Niveau 4 - Zombies et Minions — petites créatures noires et grosses m
 1 Diabolic Edict|TMP
 1 Diabolic Intent|PLS
 1 Duress|USG
+1 Ebon Stronghold|FEM
 1 Ensnaring Bridge|STH
 1 Entomb|ODY
 1 Exhume|USG
-1 Flooded Strand|ONS
 1 Gravedigger|POR
 1 Grim Monolith|ULG
 1 Hymn to Tourach|FEM
@@ -39,7 +40,6 @@ Comment=Niveau 4 - Zombies et Minions — petites créatures noires et grosses m
 1 Lake of the Dead|ALL
 1 Living Death|TMP
 1 Lotus Petal|TMP
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Manakin|TMP
@@ -59,7 +59,6 @@ Comment=Niveau 4 - Zombies et Minions — petites créatures noires et grosses m
 1 Rain of Filth|USG
 1 Reanimate|TMP
 1 Recurring Nightmare|EXO
-1 Reflecting Pool|TMP
 1 Sadistic Hypnotist|ODY
 1 Sapphire Medallion|TMP
 1 Shallow Grave|MIR
@@ -69,11 +68,8 @@ Comment=Niveau 4 - Zombies et Minions — petites créatures noires et grosses m
 1 Tainted Pact|ODY
 1 Tangle Wire|NMS
 1 Tendrils of Agony|SCG
-1 Terminal Moraine|PLS
 1 Terror|LEA
-1 Thawing Glaciers|ALL
 1 Thran Dynamo|UDS
-1 Tower of the Magistrate|MMQ
 1 Triskelion|ATQ
 1 Tsabo's Web|INV
 1 Unearth|ULG
@@ -81,9 +77,7 @@ Comment=Niveau 4 - Zombies et Minions — petites créatures noires et grosses m
 1 Vampiric Tutor|VIS
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Worn Powerstone|USG
 1 Yawgmoth's Will|USG
-1 Zombie Trailblazer|TOR
 1 Zuran Orb|ICE
-17 Swamp|4ED
+23 Swamp|4ED

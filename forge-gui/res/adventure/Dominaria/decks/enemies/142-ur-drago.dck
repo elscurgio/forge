@@ -16,9 +16,8 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Cavern Harpy|PLS
 1 Chainer's Edict|TOR
 1 City of Brass|ARN
-1 City of Shadows|DRK
 1 City of Traitors|EXO
-1 Control Magic|LEA
+1 Cloud of Faeries|ULG
 1 Counterspell|LEA
 1 Crystal Vein|MIR
 1 Cursed Totem|MIR
@@ -31,6 +30,7 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Ebon Stronghold|FEM
 1 Entomb|ODY
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Force Spike|LEG
 1 Force of Will|ALL
 1 Forsaken City|PLS
@@ -49,32 +49,26 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Memory Lapse|HML
 1 Millikin|ODY
 1 Miscalculation|ULG
-1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Jet|LEA
 1 Mox Sapphire|LEA
 1 Mystical Tutor|MIR
-1 Opt|INV
+1 Pestilence|LEA
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
 1 Predict|ODY
 1 Rain of Filth|USG
 1 Reanimate|TMP
 1 Rhystic Study|PCY
-1 Riptide Laboratory|ONS
 1 Sadistic Hypnotist|ODY
 1 Scroll Rack|TMP
-1 Sheltered Valley|ALL
-1 Show and Tell|USG
 1 Sol Ring|LEA
-1 Stalking Stones|TMP
-1 Stasis|LEA
 1 Static Orb|TMP
 1 Stifle|SCG
 1 Tainted Pact|ODY
 1 Tangle Wire|NMS
 1 Temporal Manipulation|PO2
-1 Thawing Glaciers|ALL
+1 Time Walk|LEA
 1 Time Warp|TMP
 1 Timetwister|LEA
 1 Tinker|ULG
@@ -83,10 +77,9 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Underground Sea|LEA
 1 Unearth|ULG
 1 Urza's Bauble|ICE
-1 Urza's Mine|ATQ
 1 Vampiric Tutor|VIS
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
-8 Island|4ED
+1 Yawgmoth's Will|USG
+15 Island|4ED
 7 Swamp|4ED

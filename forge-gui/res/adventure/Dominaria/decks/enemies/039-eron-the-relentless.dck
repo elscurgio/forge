@@ -7,12 +7,13 @@ Comment=Niveau 3 - Aggro-burn rouge — célérité, régénération et burn pou
 1 Aladdin's Ring|ARN
 1 Ancient Tomb|TMP
 1 Arc Lightning|USG
+1 Avalanche Riders|ULG
 1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
 1 Chain Lightning|LEG
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Crystal Vein|MIR
 1 Disintegrate|LEA
 1 Dwarven Ruins|FEM
@@ -24,13 +25,9 @@ Comment=Niveau 3 - Aggro-burn rouge — célérité, régénération et burn pou
 1 Fireblast|VIS
 1 Firebolt|ODY
 1 Firebreathing|LEA
-1 Flame Burst|ODY
 1 Flame Jet|UDS
 1 Flame Rift|NMS
-1 Flame Wave|STH
 1 Flametongue Kavu|PLS
-1 Flashfires|LEA
-1 Flooded Strand|ONS
 1 Goblin Balloon Brigade|LEA
 1 Goblin Bombardment|TMP
 1 Goblin Gardener|UDS
@@ -43,7 +40,6 @@ Comment=Niveau 3 - Aggro-burn rouge — célérité, régénération et burn pou
 1 Keldon Arsonist|PCY
 1 Keldon Battlewagon|PCY
 1 Keldon Champion|UDS
-1 Keldon Necropolis|INV
 1 Keldon Vandals|UDS
 1 Lava Burst|ICE
 1 Lightning Bolt|LEA
@@ -58,9 +54,9 @@ Comment=Niveau 3 - Aggro-burn rouge — célérité, régénération et burn pou
 1 Pandemonium|EXO
 1 Pillage|ALL
 1 Pyroblast|ICE
+1 Pyrokinesis|ALL
 1 Ravaged Highlands|ODY
 1 Reckless Charge|ODY
-1 Reflecting Pool|TMP
 1 Rhystic Lightning|PCY
 1 Sapphire Medallion|TMP
 1 Seal of Fire|NMS
@@ -68,15 +64,14 @@ Comment=Niveau 3 - Aggro-burn rouge — célérité, régénération et burn pou
 1 Sizzle|MMQ
 1 Sneak Attack|USG
 1 Sol Ring|LEA
-1 Sorrow's Path|DRK
 1 Spellshock|EXO
-1 Stalking Stones|TMP
 1 Stone Rain|LEA
 1 Tangle Wire|NMS
+1 Thran Dynamo|UDS
 1 Thunderbolt|WTH
 1 Thundermare|POR
 1 Urza's Bauble|ICE
 1 Wildfire|PO2
 1 Windswept Heath|ONS
 1 Zuran Orb|ICE
-24 Mountain|4ED
+29 Mountain|4ED

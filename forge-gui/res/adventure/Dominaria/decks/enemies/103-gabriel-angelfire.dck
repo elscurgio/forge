@@ -12,13 +12,13 @@ Comment=Niveau 3 - Anges et voltron — Anges et adaptation à chaque upkeep.
 1 Aura Shards|INV
 1 Aura of Silence|WTH
 1 Berserk|LEA
-1 Birds of Paradise|LEA
-1 Bloodstained Mire|ONS
+1 Brushland|ICE
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Crop Rotation|ULG
 1 Crystal Vein|MIR
 1 Disenchant|LEA
+1 Druid Lyrist|ODY
 1 Earthcraft|TMP
 1 Eladamri's Call|PLS
 1 Elvish Lyrist|USG
@@ -29,13 +29,13 @@ Comment=Niveau 3 - Anges et voltron — Anges et adaptation à chaque upkeep.
 1 Feldon's Cane|ATQ
 1 Flickering Ward|TMP
 1 Fyndhorn Elves|ICE
+1 Gaea's Cradle|USG
 1 Grim Monolith|ULG
 1 Hickory Woodlot|MMQ
 1 Horn of Deafening|LEG
 1 Krosan Warchief|SCG
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mishra's Factory|ATQ
 1 Mother of Runes|ULG
@@ -48,14 +48,11 @@ Comment=Niveau 3 - Anges et voltron — Anges et adaptation à chaque upkeep.
 1 Radiant, Archangel|ULG
 1 Rampant Growth|MIR
 1 Rancor|ULG
-1 Rath's Edge|NMS
-1 Reflecting Pool|TMP
 1 Regrowth|LEA
 1 Rofellos, Llanowar Emissary|UDS
 1 Rout|INV
 1 Sapphire Medallion|TMP
 1 Savannah|LEA
-1 Scorched Ruins|WTH
 1 Serra Angel|LEA
 1 Serra's Sanctum|USG
 1 Silklash Spider|ONS
@@ -68,6 +65,7 @@ Comment=Niveau 3 - Anges et voltron — Anges et adaptation à chaque upkeep.
 1 Three Visits|PTK
 1 Timberwatch Elf|LGN
 1 Tin-Wing Chimera|VIS
+1 Treetop Village|ULG
 1 Verduran Enchantress|LEA
 1 Wall of Roots|MIR
 1 Ward of Lights|MIR
@@ -76,10 +74,9 @@ Comment=Niveau 3 - Anges et voltron — Anges et adaptation à chaque upkeep.
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 1 Wirewood Elf|ONS
-1 Wirewood Lodge|ONS
 1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
 11 Forest|4ED
-11 Plains|4ED
+14 Plains|4ED

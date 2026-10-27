@@ -7,37 +7,33 @@ Comment=Niveau 3 - Phasing et tempo — Taniwha 7/7 en phase, ses terres dégage
 1 Accumulated Knowledge|NMS
 1 Ambassador Laquatus|TOR
 1 Ancestral Recall|LEA
-1 Bloodstained Mire|ONS
 1 Brainstorm|ICE
 1 Cephalid Broker|ODY
 1 Cephalid Inkshrouder|JUD
 1 Chimeric Sphere|WTH
 1 City of Brass|ARN
-1 City of Shadows|DRK
 1 City of Traitors|EXO
 1 Cloud of Faeries|ULG
-1 Coral Atoll|VIS
 1 Coral Merfolk|USG
 1 Counterspell|LEA
 1 Crystal Vein|MIR
 1 Daze|NMS
 1 Deep Analysis|TOR
-1 Desert|ARN
 1 Evacuation|STH
 1 Evasive Action|APC
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Flooded Strand|ONS
 1 Force Spike|LEG
 1 Force of Will|ALL
 1 Frantic Search|ULG
 1 Gilded Drake|USG
-1 High Market|MMQ
 1 Intuition|TMP
-1 Island Fish Jasconius|ARN
 1 Jandor's Ring|ARN
 1 Jeweled Amulet|ICE
 1 Kormus Bell|LEA
 1 Kukemssa Serpent|MIR
+1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Leak|STH
@@ -59,15 +55,14 @@ Comment=Niveau 3 - Phasing et tempo — Taniwha 7/7 en phase, ses terres dégage
 1 Polluted Delta|ONS
 1 Power Sink|LEA
 1 Prosperity|VIS
-1 Reflecting Pool|TMP
 1 Rhystic Study|PCY
 1 Rootwater Thief|NMS
 1 Sapphire Medallion|TMP
-1 Scorched Ruins|WTH
 1 Snap|ULG
 1 Stifle|SCG
 1 Tangle Wire|NMS
 1 Teferi's Isle|MIR
+1 Temporal Manipulation|PO2
 1 Thran Dynamo|UDS
 1 Tidal Warrior|STH
 1 Time Walk|LEA
@@ -80,4 +75,4 @@ Comment=Niveau 3 - Phasing et tempo — Taniwha 7/7 en phase, ses terres dégage
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Zuran Orb|ICE
-23 Island|4ED
+28 Island|4ED

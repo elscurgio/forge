@@ -7,16 +7,16 @@ Comment=Niveau 4 - Contrôle noir par removal — Visara détruit une créature 
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
 1 Ankh of Mishra|LEA
+1 Barren Moor|ONS
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
+1 Bone Shredder|ULG
 1 Buried Alive|WTH
 1 Cabal Coffers|TOR
+1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
-1 Cathodion|USG
 1 Chainer's Edict|TOR
-1 Chimeric Idol|PCY
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Contagion|ALL
 1 Crypt Rats|VIS
 1 Crystal Vein|MIR
@@ -24,69 +24,59 @@ Comment=Niveau 4 - Contrôle noir par removal — Visara détruit une créature 
 1 Dark Banishing|ICE
 1 Dark Ritual|LEA
 1 Demonic Tutor|LEA
-1 Deserted Temple|ODY
 1 Diabolic Edict|TMP
 1 Diabolic Intent|PLS
 1 Doomsday|WTH
 1 Duress|USG
+1 Ebon Stronghold|FEM
+1 Ebony Charm|MIR
 1 Entomb|ODY
-1 Flooded Strand|ONS
 1 Grim Monolith|ULG
 1 Grim Tutor|S99
-1 High Market|MMQ
-1 Horn of Deafening|LEG
 1 Imperial Seal|PTK
 1 Insidious Dreams|TOR
+1 Jester's Cap|ICE
 1 Jeweled Amulet|ICE
+1 Lake of the Dead|ALL
 1 Living Death|TMP
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Massacre|NMS
-1 Maze of Ith|DRK
+1 Mind Stone|WTH
 1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Jet|LEA
 1 Nantuko Shade|TOR
 1 Necropotence|ICE
 1 Pestilence|LEA
-1 Petrified Field|ODY
 1 Phyrexian Altar|INV
 1 Phyrexian Arena|APC
 1 Phyrexian Colossus|USG
 1 Phyrexian Negator|UDS
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
-1 Quicksand|VIS
+1 Powder Keg|UDS
 1 Rain of Filth|USG
+1 Rancid Earth|TOR
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
-1 Riptide Replicator|ONS
 1 Sacrifice|LEA
 1 Sapphire Medallion|TMP
 1 Scroll Rack|TMP
 1 Sickening Dreams|TOR
-1 Smother|ONS
 1 Snuff Out|MMQ
 1 Sol Ring|LEA
-1 Soul Burn|ICE
-1 Stalking Stones|TMP
 1 Tainted Pact|ODY
 1 Tangle Wire|NMS
 1 Tendrils of Agony|SCG
 1 Terror|LEA
 1 Thran Dynamo|UDS
-1 Tower of the Magistrate|MMQ
 1 Unearth|ULG
-1 Unholy Strength|LEA
 1 Urza's Bauble|ICE
-1 Urza's Tower|ATQ
 1 Vampiric Tutor|VIS
-1 Volrath's Stronghold|STH
-1 Winding Canyons|WTH
+1 Vendetta|MMQ
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-14 Swamp|4ED
+24 Swamp|4ED

@@ -8,7 +8,6 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Animate Dead|LEA
 1 Barren Moor|ONS
 1 Basalt Monolith|LEA
-1 Bazaar of Baghdad|ARN
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
 1 Bone Shredder|ULG
@@ -18,41 +17,32 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Cabal Ritual|TOR
 1 Chainer's Edict|TOR
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Contagion|ALL
 1 Contamination|USG
 1 Crypt Rats|VIS
-1 Crystal Vein|MIR
 1 Dark Ritual|LEA
 1 Demonic Tutor|LEA
 1 Diabolic Intent|PLS
 1 Duress|USG
-1 Dust Bowl|MMQ
 1 Ebon Stronghold|FEM
 1 Entomb|ODY
-1 Flooded Strand|ONS
-1 Glacial Chasm|ICE
 1 Gravedigger|POR
 1 Grim Monolith|ULG
 1 Helm of Obedience|ALL
-1 High Market|MMQ
 1 Howling Mine|LEA
 1 Hymn to Tourach|FEM
 1 Icy Manipulator|LEA
 1 Imperial Seal|PTK
 1 Jeweled Amulet|ICE
 1 Lake of the Dead|ALL
-1 Library of Alexandria|ARN
 1 Lion's Eye Diamond|MIR
 1 Living Death|TMP
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
-1 Maze of Ith|DRK
 1 Mind Rot|POR
 1 Mind Stone|WTH
 1 Mind Twist|LEA
-1 Mishra's Factory|ATQ
 1 Mishra's Workshop|ATQ
 1 Mox Diamond|STH
 1 Mox Jet|LEA
@@ -60,7 +50,6 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Nevinyrral's Disk|LEA
 1 Peat Bog|MMQ
 1 Pestilence|LEA
-1 Petrified Field|ODY
 1 Phyrexian Altar|INV
 1 Phyrexian Arena|APC
 1 Phyrexian Colossus|USG
@@ -72,16 +61,11 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Rancid Earth|TOR
 1 Reanimate|TMP
 1 Recurring Nightmare|EXO
-1 Reflecting Pool|TMP
-1 Rishadan Port|MMQ
 1 Sapphire Medallion|TMP
-1 Sheltered Valley|ALL
 1 Snuff Out|MMQ
 1 Sol Ring|LEA
-1 Strip Mine|ATQ
 1 Tainted Pact|ODY
 1 Tangle Wire|NMS
-1 Temple of the False God|SCG
 1 Tendrils of Agony|SCG
 1 Terror|LEA
 1 The Tabernacle at Pendrell Vale|LEG
@@ -89,17 +73,13 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Time Vault|LEA
 1 Unearth|ULG
 1 Urza's Bauble|ICE
-1 Urza's Mine|ATQ
-1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Vampiric Tutor|VIS
 1 Vendetta|MMQ
 1 Wasteland|TMP
-1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Withered Wretch|LGN
-1 Wooded Foothills|ONS
 1 Worn Powerstone|USG
 1 Yawgmoth's Bargain|UDS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
+21 Swamp|4ED

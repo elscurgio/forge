@@ -4,11 +4,9 @@ Comment=Niveau 3 - Terres-créatures — animation de terres et bêtes vertes ; 
 [Commander]
 1 Jolrael, Empress of Beasts|PCY
 [Main]
-1 Arena|PHPR
 1 Argothian Enchantress|USG
-1 Berserk|LEA
+1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Craw Wurm|LEA
@@ -16,7 +14,6 @@ Comment=Niveau 3 - Terres-créatures — animation de terres et bêtes vertes ; 
 1 Crystal Vein|MIR
 1 Diligent Farmhand|ODY
 1 Earthcraft|TMP
-1 Elephant Ambush|ODY
 1 Elvish Archers|LEA
 1 Elvish Lyrist|USG
 1 Elvish Soultiller|LGN
@@ -24,7 +21,6 @@ Comment=Niveau 3 - Terres-créatures — animation de terres et bêtes vertes ; 
 1 Exploration|USG
 1 Explosive Vegetation|ONS
 1 Fastbond|LEA
-1 Flooded Strand|ONS
 1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
@@ -39,29 +35,26 @@ Comment=Niveau 3 - Terres-créatures — animation de terres et bêtes vertes ; 
 1 Lead-Belly Chimera|VIS
 1 Llanowar Behemoth|WTH
 1 Llanowar Elves|LEA
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Maro|MIR
 1 Might of Oaks|ULG
 1 Mishra's Factory|ATQ
 1 Mobilize|POR
+1 Mox Diamond|STH
 1 Mox Emerald|LEA
 1 Nantuko Blightcutter|TOR
 1 Nantuko Vigilante|LGN
+1 Natural Order|VIS
 1 Naturalize|ONS
 1 Ornithopter|ATQ
 1 Phyrexian Colossus|USG
 1 Phyrexian Devourer|ALL
-1 Polluted Delta|ONS
 1 Rancor|ULG
-1 Reflecting Pool|TMP
 1 Revive|MMQ
 1 Rishadan Port|MMQ
 1 River Boa|VIS
 1 Sapphire Medallion|TMP
-1 Scorched Ruins|WTH
-1 Sheltered Valley|ALL
 1 Silklash Spider|ONS
 1 Sphere of Resistance|EXO
 1 Spike Rogue|EXO
@@ -69,13 +62,11 @@ Comment=Niveau 3 - Terres-créatures — animation de terres et bêtes vertes ; 
 1 Sylvan Library|LEG
 1 Sylvan Safekeeper|JUD
 1 Tangle Wire|NMS
-1 Temple of the False God|SCG
 1 Thallid|FEM
 1 Tranquil Thicket|ONS
 1 Treetop Village|ULG
 1 Uktabi Efreet|WTH
 1 Urza's Bauble|ICE
-1 Urza's Tower|ATQ
 1 Verduran Enchantress|LEA
 1 Wall of Blossoms|STH
 1 Wild Growth|LEA
@@ -83,7 +74,5 @@ Comment=Niveau 3 - Terres-créatures — animation de terres et bêtes vertes ; 
 1 Winter Orb|LEA
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
-1 Yavimaya Hollow|UDS
-1 Yavimaya Wurm|ULG
 1 Zuran Orb|ICE
-17 Forest|4ED
+28 Forest|4ED

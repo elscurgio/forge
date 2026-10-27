@@ -8,10 +8,10 @@ Comment=Niveau 2 - Go-wide blanc — Soldats et tokens attaquant ensemble avec a
 1 Aven Brigadier|ONS
 1 Aven Flock|ODY
 1 Aven Soulgazer|ONS
+1 Balance|LEA
 1 Benevolent Bodyguard|JUD
 1 Black Vise|LEA
 1 Blessed Orator|ODY
-1 Bloodstained Mire|ONS
 1 Capashen Knight|UDS
 1 Cataclysm|EXO
 1 City of Brass|ARN
@@ -21,7 +21,6 @@ Comment=Niveau 2 - Go-wide blanc — Soldats et tokens attaquant ensemble avec a
 1 Crystal Rod|LEA
 1 Crystal Vein|MIR
 1 Daru Warchief|SCG
-1 Enlightened Tutor|MIR
 1 Exalted Angel|ONS
 1 Flooded Strand|ONS
 1 General Jarkeld|ICE
@@ -72,4 +71,4 @@ Comment=Niveau 2 - Go-wide blanc — Soldats et tokens attaquant ensemble avec a
 1 Winter Orb|LEA
 1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
-31 Plains|4ED
+32 Plains|4ED

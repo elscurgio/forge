@@ -9,15 +9,15 @@ Comment=Niveau 2 - Défausse aléatoire Grixis — Gwendlyn vide la main adverse
 1 Black Vise|LEA
 1 Blazing Specter|INV
 1 Brainstorm|ICE
+1 Cabal Inquisitor|ODY
 1 Carnophage|EXO
 1 Chain Lightning|LEG
-1 Chainer's Edict|TOR
+1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Coastal Hornclaw|PCY
 1 Coat of Arms|EXO
 1 Control Magic|LEA
 1 Counterspell|LEA
-1 Crystal Vein|MIR
 1 Daze|NMS
 1 Demonic Tutor|LEA
 1 Diabolic Edict|TMP
@@ -56,6 +56,7 @@ Comment=Niveau 2 - Défausse aléatoire Grixis — Gwendlyn vide la main adverse
 1 Rhystic Study|PCY
 1 Riptide Director|LGN
 1 Sadistic Hypnotist|ODY
+1 Shivan Reef|APC
 1 Spinning Darkness|WTH
 1 Stifle|SCG
 1 Tainted Pact|ODY
@@ -70,5 +71,5 @@ Comment=Niveau 2 - Défausse aléatoire Grixis — Gwendlyn vide la main adverse
 1 Volcanic Geyser|MIR
 1 Volcanic Island|LEB
 10 Island|4ED
-10 Mountain|4ED
+9 Mountain|4ED
 14 Swamp|4ED

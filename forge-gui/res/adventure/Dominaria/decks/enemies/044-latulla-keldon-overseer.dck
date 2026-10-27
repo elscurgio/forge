@@ -4,11 +4,11 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 [Commander]
 1 Latulla, Keldon Overseer|PCY
 [Main]
-1 Aftershock|TMP
 1 Aggravated Assault|ONS
 1 Arc Lightning|USG
 1 Ball Lightning|DRK
 1 Barbarian Outcast|TOR
+1 Barbarian Ring|ODY
 1 Black Lotus|LEA
 1 Chain Lightning|LEG
 1 City of Brass|ARN
@@ -16,6 +16,7 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Crystal Vein|MIR
 1 Defense Grid|ULG
 1 Dragon Tyrant|SCG
+1 Dwarven Ruins|FEM
 1 Dwarven Trader|HML
 1 Dwarven Weaponsmith|ATQ
 1 Earthquake|LEA
@@ -27,7 +28,6 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Flame Rift|NMS
 1 Flametongue Kavu|PLS
 1 Flashfires|LEA
-1 Flooded Strand|ONS
 1 Flowstone Giant|TMP
 1 Flowstone Hellion|STH
 1 Goblin Bombardment|TMP
@@ -40,7 +40,6 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Jeweled Amulet|ICE
 1 Keldon Firebombers|PCY
 1 Keldon Vandals|UDS
-1 Lightning Bolt|LEA
 1 Lotus Petal|TMP
 1 Mana Clash|DRK
 1 Mana Crypt|PHPR
@@ -50,11 +49,11 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Mishra's War Machine|ATQ
 1 Mogg Maniac|STH
 1 Mox Diamond|STH
+1 Mox Ruby|LEA
 1 Overmaster|TOR
-1 Polluted Delta|ONS
 1 Pyroblast|ICE
+1 Pyrokinesis|ALL
 1 Ravaged Highlands|ODY
-1 Reflecting Pool|TMP
 1 Rhystic Lightning|PCY
 1 Sapphire Medallion|TMP
 1 Seal of Fire|NMS
@@ -75,4 +74,4 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Winter Orb|LEA
 1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
-28 Mountain|4ED
+29 Mountain|4ED

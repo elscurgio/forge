@@ -9,6 +9,7 @@ Comment=Niveau 2 - Oiseaux — tribal Oiseaux (99 dans le pool), anthem et bandi
 1 Aven Warhawk|LGN
 1 Benevolent Bodyguard|JUD
 1 Benevolent Unicorn|MIR
+1 Black Lotus|LEA
 1 Blessed Orator|ODY
 1 Blessed Reversal|POR
 1 Capashen Standard|UDS
@@ -31,7 +32,6 @@ Comment=Niveau 2 - Oiseaux — tribal Oiseaux (99 dans le pool), anthem et bandi
 1 Jalum Tome|ATQ
 1 Jareth, Leonine Titan|ONS
 1 Kjeldoran Home Guard|ALL
-1 Kor Haven|NMS
 1 Mageta the Lion|PCY
 1 Major Teroh|TOR
 1 Master Healer|UDS
@@ -53,7 +53,6 @@ Comment=Niveau 2 - Oiseaux — tribal Oiseaux (99 dans le pool), anthem et bandi
 1 Soltari Lancer|TMP
 1 Soltari Trooper|TMP
 1 Su-Chi|ATQ
-1 Swords to Plowshares|LEA
 1 Tangle Wire|NMS
 1 Teremko Griffin|MIR
 1 Thran Dynamo|UDS
@@ -72,4 +71,4 @@ Comment=Niveau 2 - Oiseaux — tribal Oiseaux (99 dans le pool), anthem et bandi
 1 Wooded Foothills|ONS
 1 Worthy Cause|TMP
 1 Zuran Orb|ICE
-31 Plains|4ED
+32 Plains|4ED

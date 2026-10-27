@@ -6,10 +6,9 @@ Comment=Niveau 3 - Ramp rouge-vert — accélération vers de gros corps et sort
 [Main]
 1 Arc Lightning|USG
 1 Argothian Enchantress|USG
-1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Basalt Monolith|LEA
 1 Birds of Paradise|LEA
-1 Blasted Landscape|USG
 1 Blistering Firecat|ONS
 1 Bloodstained Mire|ONS
 1 Burning Wish|JUD
@@ -19,6 +18,7 @@ Comment=Niveau 3 - Ramp rouge-vert — accélération vers de gros corps et sort
 1 Crop Rotation|ULG
 1 Crystal Vein|MIR
 1 Dingus Egg|LEA
+1 Dwarven Ruins|FEM
 1 Elvish Spirit Guide|ALL
 1 Ensnaring Bridge|STH
 1 Fire Diamond|MIR
@@ -37,6 +37,8 @@ Comment=Niveau 3 - Ramp rouge-vert — accélération vers de gros corps et sort
 1 Incinerate|ICE
 1 Jeweled Amulet|ICE
 1 Karn, Silver Golem|USG
+1 Karplusan Forest|ICE
+1 Keldon Arsonist|PCY
 1 Lightning Bolt|LEA
 1 Llanowar Elves|LEA
 1 Mana Crypt|PHPR
@@ -71,9 +73,6 @@ Comment=Niveau 3 - Ramp rouge-vert — accélération vers de gros corps et sort
 1 Urza's Bauble|ICE
 1 Urza's Chalice|ATQ
 1 Urza's Filter|INV
-1 Urza's Mine|ATQ
-1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Wild Growth|LEA
 1 Wildfire|PO2
 1 Windswept Heath|ONS
@@ -82,5 +81,5 @@ Comment=Niveau 3 - Ramp rouge-vert — accélération vers de gros corps et sort
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
 1 Zuran Orb|ICE
-10 Forest|4ED
-11 Mountain|4ED
+9 Forest|4ED
+13 Mountain|4ED

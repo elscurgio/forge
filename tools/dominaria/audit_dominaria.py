@@ -17,7 +17,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-from make_provisional_starters import edition_printings
+from dominaria_common import edition_printings
 
 BASICS = {"Plains", "Island", "Swamp", "Mountain", "Forest"}
 REWARD_PROP = re.compile(r'<property name="reward">(.*?)</property>', re.S)

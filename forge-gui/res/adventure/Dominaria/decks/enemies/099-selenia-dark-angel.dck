@@ -13,15 +13,16 @@ Comment=Niveau 2 - Anges et récursion — Anges blancs-noirs résistants au rem
 1 Animate Dead|LEA
 1 Arrest|MMQ
 1 Aven Archer|ODY
+1 Balance|LEA
 1 Blessed Reversal|POR
 1 Brass Man|ARN
+1 Caves of Koilos|APC
 1 Chainer's Edict|TOR
 1 Charcoal Diamond|MIR
 1 Circle of Protection: Black|LEB
 1 Circle of Protection: Blue|LEA
 1 Circle of Protection: White|LEA
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Crystal Vein|MIR
 1 Daru Lancer|ONS
 1 Demonic Tutor|LEA
@@ -40,7 +41,6 @@ Comment=Niveau 2 - Anges et récursion — Anges blancs-noirs résistants au rem
 1 Lieutenant Kirtar|ODY
 1 Mesa Pegasus|LEA
 1 Mind Ravel|ICE
-1 Mishra's Factory|ATQ
 1 Mishra's Helix|USG
 1 Moment of Silence|MMQ
 1 Mother of Runes|ULG
@@ -52,7 +52,6 @@ Comment=Niveau 2 - Anges et récursion — Anges blancs-noirs résistants au rem
 1 Scrubland|LEA
 1 Serra Advocate|UDS
 1 Serra Angel|LEA
-1 Serra's Embrace|USG
 1 Soltari Champion|STH
 1 Soltari Monk|TMP
 1 Steadfast Guard|MMQ
@@ -69,5 +68,5 @@ Comment=Niveau 2 - Anges et récursion — Anges blancs-noirs résistants au rem
 1 Wall of Glare|UDS
 1 Warrior's Honor|VIS
 1 Yawgmoth's Will|USG
-17 Plains|4ED
-17 Swamp|4ED
+23 Plains|4ED
+12 Swamp|4ED

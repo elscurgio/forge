@@ -14,15 +14,11 @@ Comment=Niveau 5 - Légendaires — deck de cartes légendaires avec tutor et va
 1 Benevolent Bodyguard|JUD
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Brushland|ICE
 1 Cataclysm|EXO
 1 Channel|LEA
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Crop Rotation|ULG
-1 Crystal Vein|MIR
-1 Dust Bowl|MMQ
 1 Earthcraft|TMP
 1 Eladamri's Call|PLS
 1 Elvish Spirit Guide|ALL
@@ -33,24 +29,19 @@ Comment=Niveau 5 - Légendaires — deck de cartes légendaires avec tutor et va
 1 Fastbond|LEA
 1 Flooded Strand|ONS
 1 Food Chain|MMQ
+1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
-1 Glacial Chasm|ICE
 1 Grim Monolith|ULG
 1 Hermit Druid|STH
 1 Hickory Woodlot|MMQ
-1 High Market|MMQ
 1 Humility|TMP
 1 Jeweled Amulet|ICE
-1 Library of Alexandria|ARN
 1 Lion's Eye Diamond|MIR
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
-1 Maze of Ith|DRK
-1 Mishra's Factory|ATQ
-1 Mishra's Workshop|ATQ
 1 Mother of Runes|ULG
 1 Mox Diamond|STH
 1 Mox Emerald|LEA
@@ -59,17 +50,13 @@ Comment=Niveau 5 - Légendaires — deck de cartes légendaires avec tutor et va
 1 Oath of Druids|EXO
 1 Orim's Chant|PLS
 1 Parallax Wave|NMS
-1 Polluted Delta|ONS
 1 Rancor|ULG
-1 Reflecting Pool|TMP
 1 Reverent Mantra|MMQ
-1 Rishadan Port|MMQ
 1 Rout|INV
 1 Sapphire Medallion|TMP
 1 Savannah|LEA
 1 Serra Angel|LEA
 1 Serra's Sanctum|USG
-1 Sheltered Valley|ALL
 1 Sol Ring|LEA
 1 Soltari Priest|TMP
 1 Strip Mine|ATQ
@@ -78,7 +65,6 @@ Comment=Niveau 5 - Légendaires — deck de cartes légendaires avec tutor et va
 1 Sylvan Library|LEG
 1 Sylvan Safekeeper|JUD
 1 Tangle Wire|NMS
-1 Temple of the False God|SCG
 1 The Tabernacle at Pendrell Vale|LEG
 1 Thran Dynamo|UDS
 1 Time Vault|LEA
@@ -86,20 +72,17 @@ Comment=Niveau 5 - Légendaires — deck de cartes légendaires avec tutor et va
 1 Tranquil Thicket|ONS
 1 Treetop Village|ULG
 1 Urza's Bauble|ICE
-1 Urza's Tower|ATQ
 1 Verduran Enchantress|LEA
 1 Wall of Roots|MIR
-1 Wasteland|TMP
 1 Weathered Wayfarer|ONS
 1 Wild Growth|LEA
-1 Winding Canyons|WTH
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 1 Winter Orb|LEA
-1 Wirewood Lodge|ONS
 1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
-1 Yavimaya Hollow|UDS
 1 Zuran Orb|ICE
+6 Forest|4ED
+13 Plains|4ED

@@ -6,7 +6,9 @@ Comment=Niveau 2 - Shades et beatdown noir ‚Äî Shades tribal et gros corps prot√
 [Main]
 1 Ambition's Cost|PTK
 1 Animate Dead|LEA
+1 Barren Moor|ONS
 1 Battering Ram|ATQ
+1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
 1 Bottle Gnomes|TMP
 1 Brass Man|ARN
@@ -28,7 +30,6 @@ Comment=Niveau 2 - Shades et beatdown noir ‚Äî Shades tribal et gros corps prot√
 1 Diabolic Intent|PLS
 1 Disease Carriers|UDS
 1 Dragon Blood|USG
-1 Duress|USG
 1 Evincar's Justice|TMP
 1 Fountain of Youth|DRK
 1 Greel, Mind Raker|PCY
@@ -36,6 +37,7 @@ Comment=Niveau 2 - Shades et beatdown noir ‚Äî Shades tribal et gros corps prot√
 1 Jeweled Amulet|ICE
 1 Junk Diver|UDS
 1 Karn, Silver Golem|USG
+1 Lake of the Dead|ALL
 1 Life Chisel|LEG
 1 Maggot Carrier|PLS
 1 Masticore|UDS
@@ -51,7 +53,6 @@ Comment=Niveau 2 - Shades et beatdown noir ‚Äî Shades tribal et gros corps prot√
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
 1 Pox|ICE
-1 Reflecting Pool|TMP
 1 Ring of Ma'r√ªf|ARN
 1 Sapphire Medallion|TMP
 1 Sarcomancy|TMP
@@ -72,6 +73,5 @@ Comment=Niveau 2 - Shades et beatdown noir ‚Äî Shades tribal et gros corps prot√
 1 Victimize|USG
 1 Visara the Dreadful|ONS
 1 Windswept Heath|ONS
-1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
 29 Swamp|4ED

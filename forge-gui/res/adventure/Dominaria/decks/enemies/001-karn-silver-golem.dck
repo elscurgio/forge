@@ -10,7 +10,6 @@ Comment=Niveau 5 - Artefacts animés — Golems et artefacts non-créatures tran
 1 Basalt Monolith|LEA
 1 Bazaar of Baghdad|ARN
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Brass Secretary|UDS
 1 Chromatic Sphere|INV
 1 City of Brass|ARN
@@ -21,6 +20,7 @@ Comment=Niveau 5 - Artefacts animés — Golems et artefacts non-créatures tran
 1 Cursed Totem|MIR
 1 Defense Grid|ULG
 1 Desert|ARN
+1 Deserted Temple|ODY
 1 Disrupting Scepter|LEA
 1 Dust Bowl|MMQ
 1 Emerald Medallion|TMP
@@ -28,7 +28,6 @@ Comment=Niveau 5 - Artefacts animés — Golems et artefacts non-créatures tran
 1 Fellwar Stone|DRK
 1 Flooded Strand|ONS
 1 Forsaken City|PLS
-1 Glacial Chasm|ICE
 1 Grim Monolith|ULG
 1 Grindstone|TMP
 1 Helm of Awakening|VIS
@@ -81,6 +80,8 @@ Comment=Niveau 5 - Artefacts animés — Golems et artefacts non-créatures tran
 1 Strip Mine|ATQ
 1 Tangle Wire|NMS
 1 Temple of the False God|SCG
+1 Terminal Moraine|PLS
+1 Terrain Generator|NMS
 1 The Tabernacle at Pendrell Vale|LEG
 1 Thran Dynamo|UDS
 1 Thran Quarry|USG
@@ -100,6 +101,5 @@ Comment=Niveau 5 - Artefacts animés — Golems et artefacts non-créatures tran
 1 Winding Canyons|WTH
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Worn Powerstone|USG
 1 Zuran Orb|ICE

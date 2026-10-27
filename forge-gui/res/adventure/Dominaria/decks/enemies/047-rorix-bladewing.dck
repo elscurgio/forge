@@ -6,6 +6,7 @@ Comment=Niveau 4 - Dragons — tribal Dragons avec ramp rouge et burn pour le so
 [Main]
 1 Ancient Tomb|TMP
 1 Arc Lightning|USG
+1 Archaeological Dig|INV
 1 Avalanche Riders|ULG
 1 Ball Lightning|DRK
 1 Barbarian Ring|ODY
@@ -14,11 +15,8 @@ Comment=Niveau 4 - Dragons — tribal Dragons avec ramp rouge et burn pour le so
 1 Bloodstained Mire|ONS
 1 Chain Lightning|LEG
 1 City of Brass|ARN
-1 City of Shadows|DRK
 1 City of Traitors|EXO
-1 Crystal Vein|MIR
 1 Cursed Scroll|TMP
-1 Deserted Temple|ODY
 1 Dwarven Ruins|FEM
 1 Earthquake|LEA
 1 Emerald Medallion|TMP
@@ -29,7 +27,6 @@ Comment=Niveau 4 - Dragons — tribal Dragons avec ramp rouge et burn pour le so
 1 Flame Jet|UDS
 1 Flame Rift|NMS
 1 Flametongue Kavu|PLS
-1 Flooded Strand|ONS
 1 Forsaken City|PLS
 1 Ghitu Encampment|ULG
 1 Goblin Bombardment|TMP
@@ -40,7 +37,6 @@ Comment=Niveau 4 - Dragons — tribal Dragons avec ramp rouge et burn pour le so
 1 Goblin Welder|ULG
 1 Grim Lavamancer|TOR
 1 Grim Monolith|ULG
-1 High Market|MMQ
 1 Incinerate|ICE
 1 Jeweled Amulet|ICE
 1 Jokulhaups|ICE
@@ -54,16 +50,12 @@ Comment=Niveau 4 - Dragons — tribal Dragons avec ramp rouge et burn pour le so
 1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Ruby|LEA
-1 Polluted Delta|ONS
 1 Price of Progress|EXO
 1 Pyroblast|ICE
 1 Pyrokinesis|ALL
 1 Pyrostatic Pillar|SCG
-1 Rath's Edge|NMS
 1 Rathi Dragon|TMP
-1 Reflecting Pool|TMP
 1 Rhystic Lightning|PCY
-1 Rishadan Port|MMQ
 1 Ruination|STH
 1 Sapphire Medallion|TMP
 1 Seal of Fire|NMS
@@ -76,8 +68,6 @@ Comment=Niveau 4 - Dragons — tribal Dragons avec ramp rouge et burn pour le so
 1 Sphere of Resistance|EXO
 1 Star Compass|PLS
 1 Tangle Wire|NMS
-1 Temple of the False God|SCG
-1 Terminal Moraine|PLS
 1 Thran Dynamo|UDS
 1 Thunderbolt|WTH
 1 Undiscovered Paradise|VIS
@@ -89,4 +79,4 @@ Comment=Niveau 4 - Dragons — tribal Dragons avec ramp rouge et burn pour le so
 1 Wooded Foothills|ONS
 1 Worldgorger Dragon|JUD
 1 Zuran Orb|ICE
-14 Mountain|4ED
+24 Mountain|4ED

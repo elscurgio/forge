@@ -5,9 +5,9 @@ Comment=Niveau 2 - Défense noire-rouge — pingeurs, Archers et contrôle.
 1 Tor Wauki|LEG
 [Main]
 1 Animate Dead|LEA
-1 Arc Lightning|USG
 1 Badlands|LEA
 1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Black Vise|LEA
 1 Celestial Prism|LEA
 1 Chain Lightning|LEG
@@ -22,6 +22,7 @@ Comment=Niveau 2 - Défense noire-rouge — pingeurs, Archers et contrôle.
 1 Diabolic Tutor|ODY
 1 Dingus Egg|LEA
 1 Duress|USG
+1 Dwarven Ruins|FEM
 1 Dwarven Vigilantes|VIS
 1 Festering Goblin|ONS
 1 Fire Bowman|PTK
@@ -60,6 +61,7 @@ Comment=Niveau 2 - Défense noire-rouge — pingeurs, Archers et contrôle.
 1 Seal of Fire|NMS
 1 Shock|STH
 1 Skirk Commando|ONS
+1 Skirk Volcanist|SCG
 1 Spellshock|EXO
 1 Tainted Pact|ODY
 1 Terror|LEA
@@ -68,5 +70,5 @@ Comment=Niveau 2 - Défense noire-rouge — pingeurs, Archers et contrôle.
 1 Urza's Blueprints|ULG
 1 Wildfire|PO2
 1 Windswept Heath|ONS
-15 Mountain|4ED
-20 Swamp|4ED
+16 Mountain|4ED
+17 Swamp|4ED

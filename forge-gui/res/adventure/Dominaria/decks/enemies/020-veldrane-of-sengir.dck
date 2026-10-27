@@ -8,6 +8,7 @@ Comment=Niveau 2 - Évasion noire anti-vert — forestwalk et créatures évasiv
 1 Ambition's Cost|PTK
 1 Amulet of Kroog|ATQ
 1 Animate Dead|LEA
+1 Barren Moor|ONS
 1 Black Vise|LEA
 1 Bottle of Suleiman|ARN
 1 Bottomless Pit|STH
@@ -22,14 +23,12 @@ Comment=Niveau 2 - Évasion noire anti-vert — forestwalk et créatures évasiv
 1 Crypt Rats|VIS
 1 Crystal Vein|MIR
 1 Death Pit Offering|NMS
-1 Demonic Tutor|LEA
 1 Derelor|FEM
 1 Diabolic Intent|PLS
 1 Dragon Engine|ATQ
 1 Duress|USG
 1 Earthblighter|LGN
 1 Expunge|USG
-1 Flooded Strand|ONS
 1 Foul Imp|STH
 1 Fountain of Youth|DRK
 1 Hell's Caretaker|LEG
@@ -51,6 +50,8 @@ Comment=Niveau 2 - Évasion noire anti-vert — forestwalk et créatures évasiv
 1 Persecute|USG
 1 Pestilence|LEA
 1 Phyrexian Grimoire|TMP
+1 Phyrexian Tower|USG
+1 Reanimate|TMP
 1 Ring of Ma'rûf|ARN
 1 Sands of Time|VIS
 1 Serrated Arrows|HML
@@ -69,6 +70,5 @@ Comment=Niveau 2 - Évasion noire anti-vert — forestwalk et créatures évasiv
 1 Walking Dead|LEG
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
 32 Swamp|4ED

@@ -11,14 +11,11 @@ Comment=Niveau 4 - Ramp mono-vert — beaucoup de Forêts, mana explosif vers de
 1 Basalt Monolith|LEA
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Crop Rotation|ULG
 1 Crystal Vein|MIR
 1 Cursed Scroll|TMP
-1 Desert|ARN
-1 Deserted Temple|ODY
 1 Disrupting Scepter|LEA
 1 Earthcraft|TMP
 1 Elvish Lyrist|USG
@@ -26,7 +23,6 @@ Comment=Niveau 4 - Ramp mono-vert — beaucoup de Forêts, mana explosif vers de
 1 Exploration|USG
 1 Fastbond|LEA
 1 Fierce Empath|SCG
-1 Flooded Strand|ONS
 1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
@@ -39,13 +35,11 @@ Comment=Niveau 4 - Ramp mono-vert — beaucoup de Forêts, mana explosif vers de
 1 Helm of Obedience|ALL
 1 Hermit Druid|STH
 1 Hickory Woodlot|MMQ
-1 High Market|MMQ
 1 Icy Manipulator|LEA
 1 Jeweled Amulet|ICE
 1 Juntu Stakes|INV
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Millikin|ODY
@@ -56,13 +50,10 @@ Comment=Niveau 4 - Ramp mono-vert — beaucoup de Forêts, mana explosif vers de
 1 Nature's Lore|ICE
 1 Nevinyrral's Disk|LEA
 1 Oath of Druids|EXO
-1 Polluted Delta|ONS
 1 Priest of Titania|USG
 1 Quirion Ranger|VIS
 1 Rancor|ULG
-1 Reflecting Pool|TMP
 1 Sapphire Medallion|TMP
-1 Scorched Ruins|WTH
 1 Scroll Rack|TMP
 1 Skyshroud Ranger|TMP
 1 Sol Ring|LEA
@@ -74,25 +65,20 @@ Comment=Niveau 4 - Ramp mono-vert — beaucoup de Forêts, mana explosif vers de
 1 Sylvan Safekeeper|JUD
 1 Tangle Wire|NMS
 1 Tarnished Citadel|ODY
-1 Temple of the False God|SCG
 1 Thran Dynamo|UDS
 1 Tormod's Crypt|DRK
 1 Tranquil Thicket|ONS
 1 Tranquility|LEA
 1 Treetop Village|ULG
 1 Urza's Bauble|ICE
-1 Urza's Mine|ATQ
 1 Verduran Enchantress|LEA
 1 Wall of Roots|MIR
 1 Wild Growth|LEA
-1 Winding Canyons|WTH
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wirewood Lodge|ONS
 1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
-1 Yavimaya Hollow|UDS
 1 Zuran Orb|ICE
-8 Forest|4ED
+22 Forest|4ED

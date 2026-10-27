@@ -6,6 +6,7 @@ Comment=Niveau 2 - Fog Bant — prévention globale de dégâts de combat, avec 
 [Main]
 1 Abolish|PCY
 1 Academy Rector|UDS
+1 Adarkar Wastes|ICE
 1 Akroma, Angel of Wrath|LGN
 1 Armor Sliver|TMP
 1 Auratog|TMP
@@ -27,7 +28,6 @@ Comment=Niveau 2 - Fog Bant — prévention globale de dégâts de combat, avec 
 1 Fecundity|USG
 1 Forbid|EXO
 1 Force Spike|LEG
-1 Frantic Search|ULG
 1 Fyndhorn Elves|ICE
 1 Gerrard's Wisdom|WTH
 1 Grand Coliseum|ONS
@@ -56,6 +56,7 @@ Comment=Niveau 2 - Fog Bant — prévention globale de dégâts de combat, avec 
 1 Restock|INV
 1 Rhystic Study|PCY
 1 Rune of Protection: Green|USG
+1 Sanctum Guardian|USG
 1 Savannah|LEA
 1 Scapegoat|STH
 1 Serrated Arrows|HML
@@ -75,6 +76,6 @@ Comment=Niveau 2 - Fog Bant — prévention globale de dégâts de combat, avec 
 1 Windswept Heath|ONS
 1 Worldly Tutor|MIR
 1 Zuran Orb|ICE
-9 Forest|4ED
+8 Forest|4ED
 9 Island|4ED
 10 Plains|4ED

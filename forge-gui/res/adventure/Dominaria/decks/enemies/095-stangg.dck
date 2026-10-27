@@ -6,14 +6,12 @@ Comment=Niveau 2 - Valeur à deux corps — Stangg et Twin, synergies ETB et sac
 [Main]
 1 Aggravated Assault|ONS
 1 Arc Lightning|USG
-1 Birds of Paradise|LEA
 1 Bloodstained Mire|ONS
 1 Boiling Seas|POR
 1 Brass Man|ARN
 1 Browbeat|JUD
 1 Canopy Spider|TMP
 1 Canyon Wildcat|TMP
-1 Chain Lightning|LEG
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Clockwork Beast|LEA
@@ -24,6 +22,7 @@ Comment=Niveau 2 - Valeur à deux corps — Stangg et Twin, synergies ETB et sac
 1 Elephant Ambush|ODY
 1 Elephant Resurgence|PCY
 1 Elvish Ranger|ALL
+1 Elvish Scrapper|ONS
 1 Elvish Spirit Guide|ALL
 1 Elvish Vanguard|ONS
 1 Exploration|USG
@@ -32,6 +31,7 @@ Comment=Niveau 2 - Valeur à deux corps — Stangg et Twin, synergies ETB et sac
 1 Flowstone Mauler|STH
 1 Foratog|MIR
 1 Fyndhorn Elves|ICE
+1 Gaea's Cradle|USG
 1 Goblin War Drums|FEM
 1 Grapeshot Catapult|ATQ
 1 Hull Breach|PLS
@@ -39,6 +39,7 @@ Comment=Niveau 2 - Valeur à deux corps — Stangg et Twin, synergies ETB et sac
 1 Hunter Sliver|LGN
 1 Hurricane|LEA
 1 Joven|HML
+1 Krosan Wayfarer|JUD
 1 Lightning Bolt|LEA
 1 Llanowar Elves|LEA
 1 Mishra's Factory|ATQ
@@ -62,6 +63,8 @@ Comment=Niveau 2 - Valeur à deux corps — Stangg et Twin, synergies ETB et sac
 1 Tahngarth, Talruum Hero|PLS
 1 Taiga|LEA
 1 Timberwatch Elf|LGN
+1 Tranquil Thicket|ONS
+1 Treetop Village|ULG
 1 Uktabi Orangutan|VIS
 1 Viashino Cutthroat|ULG
 1 Wall of Ice|LEA
@@ -72,5 +75,5 @@ Comment=Niveau 2 - Valeur à deux corps — Stangg et Twin, synergies ETB et sac
 1 Worldly Tutor|MIR
 1 Yavimaya Ants|ALL
 1 Yavimaya Elder|UDS
-15 Forest|4ED
-16 Mountain|4ED
+17 Forest|4ED
+11 Mountain|4ED

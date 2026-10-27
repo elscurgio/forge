@@ -6,47 +6,46 @@ Comment=Niveau 4 - Prison asymétrique — chaque upkeep coûte une permanente �
 [Main]
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
+1 Barren Moor|ONS
 1 Basalt Monolith|LEA
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
-1 Bottle Gnomes|TMP
-1 Brass Herald|APC
-1 Brass Man|ARN
+1 Bone Shredder|ULG
 1 Cabal Coffers|TOR
+1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
+1 Cabal Therapy|JUD
 1 Carrion Feeder|SCG
 1 Chainer's Edict|TOR
+1 Chromatic Sphere|INV
 1 City of Brass|ARN
 1 City of Traitors|EXO
-1 Copper Tablet|LEA
 1 Crypt Rats|VIS
-1 Crystal Vein|MIR
 1 Dark Ritual|LEA
 1 Demonic Tutor|LEA
 1 Diabolic Intent|PLS
 1 Duress|USG
-1 Dust Bowl|MMQ
 1 Ebon Stronghold|FEM
 1 Ensnaring Bridge|STH
 1 Entomb|ODY
-1 Flooded Strand|ONS
-1 Grapeshot Catapult|ATQ
 1 Grim Monolith|ULG
+1 Icy Manipulator|LEA
 1 Imperial Seal|PTK
 1 Innocent Blood|ODY
 1 Insidious Dreams|TOR
-1 Jayemdae Tome|LEA
+1 Jester's Cap|ICE
 1 Jeweled Amulet|ICE
+1 Lake of the Dead|ALL
 1 Living Death|TMP
 1 Lotus Petal|TMP
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
+1 Manakin|TMP
 1 Massacre|NMS
-1 Maze of Ith|DRK
+1 Masticore|UDS
 1 Mesmeric Fiend|TOR
+1 Millikin|ODY
 1 Mind Rot|POR
-1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Jet|LEA
 1 Nantuko Shade|TOR
@@ -55,15 +54,14 @@ Comment=Niveau 4 - Prison asymétrique — chaque upkeep coûte une permanente �
 1 Peat Bog|MMQ
 1 Pestilence|LEA
 1 Phyrexian Altar|INV
+1 Phyrexian Devourer|ALL
+1 Phyrexian Negator|UDS
 1 Phyrexian Tower|USG
 1 Phyrexian Walker|VIS
-1 Planar Portal|INV
 1 Polluted Delta|ONS
 1 Rain of Filth|USG
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
-1 Rod of Ruin|LEA
-1 Serrated Biskelion|WTH
+1 Sadistic Hypnotist|ODY
 1 Smokestack|USG
 1 Snuff Out|MMQ
 1 Sol Ring|LEA
@@ -71,22 +69,16 @@ Comment=Niveau 4 - Prison asymétrique — chaque upkeep coûte une permanente �
 1 Tainted Pact|ODY
 1 Tangle Wire|NMS
 1 Tendrils of Agony|SCG
-1 Terminal Moraine|PLS
 1 Terror|LEA
 1 The Tabernacle at Pendrell Vale|LEG
 1 Thran Dynamo|UDS
+1 Triskelion|ATQ
 1 Undiscovered Paradise|VIS
 1 Unearth|ULG
 1 Urza's Bauble|ICE
-1 Urza's Filter|INV
-1 Urza's Incubator|UDS
-1 Urza's Mine|ATQ
 1 Vampiric Tutor|VIS
-1 Volrath's Stronghold|STH
-1 Voltaic Key|USG
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-14 Swamp|4ED
+22 Swamp|4ED

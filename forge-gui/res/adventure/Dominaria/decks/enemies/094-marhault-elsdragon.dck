@@ -8,7 +8,6 @@ Comment=Niveau 3 - Rampage et gros corps — Elfes et fatties verts-rouges.
 1 Ball Lightning|DRK
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Chain Lightning|LEG
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Crop Rotation|ULG
@@ -25,6 +24,7 @@ Comment=Niveau 3 - Rampage et gros corps — Elfes et fatties verts-rouges.
 1 Flame Rift|NMS
 1 Flametongue Kavu|PLS
 1 Fyndhorn Elves|ICE
+1 Gaea's Cradle|USG
 1 Gaea's Touch|DRK
 1 Ghitu Encampment|ULG
 1 Grim Lavamancer|TOR
@@ -32,10 +32,10 @@ Comment=Niveau 3 - Rampage et gros corps — Elfes et fatties verts-rouges.
 1 Jet Medallion|TMP
 1 Karplusan Forest|ICE
 1 Kird Ape|ARN
+1 Krosan Wayfarer|JUD
 1 Lightning Bolt|LEA
 1 Llanowar Elves|LEA
 1 Llanowar Sentinel|WTH
-1 Lotus Vale|WTH
 1 Mana Vault|LEA
 1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
@@ -50,7 +50,6 @@ Comment=Niveau 3 - Rampage et gros corps — Elfes et fatties verts-rouges.
 1 Pyrokinesis|ALL
 1 Rampant Growth|MIR
 1 Rathi Dragon|TMP
-1 Reflecting Pool|TMP
 1 Regrowth|LEA
 1 Rhystic Lightning|PCY
 1 Rofellos, Llanowar Emissary|UDS
@@ -65,6 +64,8 @@ Comment=Niveau 3 - Rampage et gros corps — Elfes et fatties verts-rouges.
 1 Taiga|LEA
 1 Tangle Wire|NMS
 1 Thunderbolt|WTH
+1 Tranquil Thicket|ONS
+1 Treetop Village|ULG
 1 Verduran Enchantress|LEA
 1 Wall of Roots|MIR
 1 Wild Growth|LEA
@@ -74,7 +75,6 @@ Comment=Niveau 3 - Rampage et gros corps — Elfes et fatties verts-rouges.
 1 Worldgorger Dragon|JUD
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
-1 Yavimaya Hollow|UDS
 1 Zuran Orb|ICE
 12 Forest|4ED
 15 Mountain|4ED

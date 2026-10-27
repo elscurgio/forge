@@ -11,12 +11,12 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 1 Aven Cloudchaser|ODY
 1 Aven Soulgazer|ONS
 1 Balance|LEA
+1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
 1 Brass Herald|APC
 1 Brass-Talon Chimera|VIS
 1 Caltrops|UDS
 1 Capashen Knight|UDS
-1 Cataclysm|EXO
 1 Chimeric Sphere|WTH
 1 Chimeric Staff|USG
 1 Cho-Manno, Revolutionary|MMQ
@@ -31,6 +31,7 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 1 Daru Warchief|SCG
 1 Defiant Falcon|NMS
 1 Divine Offering|LEG
+1 Enlightened Tutor|MIR
 1 Exalted Angel|ONS
 1 Exile|ALL
 1 Flooded Strand|ONS
@@ -51,7 +52,6 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 1 Parallax Wave|NMS
 1 Pianna, Nomad Captain|ODY
 1 Planar Portal|INV
-1 Polluted Delta|ONS
 1 Rashida Scalebane|MIR
 1 Redeem|USG
 1 Ring of Gix|ULG
@@ -63,7 +63,6 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 1 Serrated Arrows|HML
 1 Serrated Biskelion|WTH
 1 Soltari Trooper|TMP
-1 Swords to Plowshares|LEA
 1 Transmogrifying Licid|EXO
 1 Urza's Bauble|ICE
 1 Voice of Law|USG
@@ -73,4 +72,4 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 1 Wing Shards|SCG
 1 Winter Orb|LEA
 1 Zuran Orb|ICE
-30 Plains|4ED
+31 Plains|4ED

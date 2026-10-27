@@ -7,6 +7,7 @@ Comment=Niveau 3 - Group hug — donner des avantages aux adversaires pour mieux
 1 Absorb|INV
 1 Adarkar Wastes|ICE
 1 Akroma, Angel of Wrath|LGN
+1 Ancestral Recall|LEA
 1 Arcane Denial|ALL
 1 Balance|LEA
 1 Birds of Paradise|LEA
@@ -23,14 +24,13 @@ Comment=Niveau 3 - Group hug — donner des avantages aux adversaires pour mieux
 1 Counterspell|LEA
 1 Crystal Vein|MIR
 1 Daze|NMS
-1 Dust Bowl|MMQ
 1 Eladamri's Call|PLS
 1 Elvish Spirit Guide|ALL
-1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
 1 Exploration|USG
 1 Fact or Fiction|INV
+1 Faerie Conclave|ULG
 1 Force Spike|LEG
 1 Fyndhorn Elves|ICE
 1 Grapeshot Catapult|ATQ
@@ -38,6 +38,7 @@ Comment=Niveau 3 - Group hug — donner des avantages aux adversaires pour mieux
 1 Helm of Awakening|VIS
 1 Jandor's Saddlebags|ARN
 1 Llanowar Elves|LEA
+1 Lonely Sandbar|ONS
 1 Mana Chains|WTH
 1 Mana Drain|LEG
 1 Mana Leak|STH
@@ -68,8 +69,6 @@ Comment=Niveau 3 - Group hug — donner des avantages aux adversaires pour mieux
 1 Tropical Island|LEA
 1 Tundra|LEA
 1 Urza's Bauble|ICE
-1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Verduran Enchantress|LEA
 1 Vodalian Illusionist|WTH
 1 Voltaic Key|USG
@@ -81,6 +80,6 @@ Comment=Niveau 3 - Group hug — donner des avantages aux adversaires pour mieux
 1 Worldly Tutor|MIR
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-7 Forest|4ED
-7 Island|4ED
-8 Plains|4ED
+5 Forest|4ED
+13 Island|4ED
+5 Plains|4ED

@@ -11,6 +11,7 @@ Comment=Niveau 2 - Blanc de petites créatures — créatures blanches protégé
 1 Aven Soulgazer|ONS
 1 Battering Ram|ATQ
 1 Benevolent Bodyguard|JUD
+1 Black Lotus|LEA
 1 Blessed Reversal|POR
 1 Brass-Talon Chimera|VIS
 1 Capashen Standard|UDS
@@ -25,7 +26,6 @@ Comment=Niveau 2 - Blanc de petites créatures — créatures blanches protégé
 1 Daru Warchief|SCG
 1 Death or Glory|INV
 1 Divine Offering|LEG
-1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
 1 Feldon's Cane|ATQ
@@ -70,5 +70,4 @@ Comment=Niveau 2 - Blanc de petites créatures — créatures blanches protégé
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
-32 Plains|4ED
+33 Plains|4ED

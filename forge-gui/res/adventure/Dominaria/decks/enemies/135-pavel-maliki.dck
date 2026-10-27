@@ -8,15 +8,16 @@ Comment=Niveau 3 - Aggro noir-rouge — gros corps efficaces avec pump BR, burn 
 1 Arc Lightning|USG
 1 Badlands|LEA
 1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
+1 Black Lotus|LEA
 1 Boiling Seas|POR
 1 Chain Lightning|LEG
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Crypt Rats|VIS
-1 Crystal Vein|MIR
-1 Demonic Tutor|LEA
 1 Duress|USG
+1 Dwarven Ruins|FEM
 1 Earthquake|LEA
+1 Entomb|ODY
 1 Fire Covenant|ICE
 1 Fire Diamond|MIR
 1 Fireball|LEA
@@ -31,36 +32,30 @@ Comment=Niveau 3 - Aggro noir-rouge — gros corps efficaces avec pump BR, burn 
 1 Goblin War Drums|FEM
 1 Goblin Welder|ULG
 1 Heat Stroke|WTH
-1 High Market|MMQ
 1 Imperial Seal|PTK
-1 Insurrection|ONS
 1 Jeweled Amulet|ICE
 1 Keldon Firebombers|PCY
 1 Keldon Warlord|LEA
 1 Lightning Bolt|LEA
-1 Lightning Dragon|USG
 1 Mana Vault|LEA
-1 Mishra's Factory|ATQ
 1 Mogg Maniac|STH
 1 Mox Diamond|STH
 1 Mox Jet|LEA
 1 Necropotence|ICE
 1 Peat Bog|MMQ
-1 Petrified Field|ODY
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
 1 Pox|ICE
 1 Pyroblast|ICE
 1 Pyrokinesis|ALL
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
 1 Rhystic Lightning|PCY
 1 Sapphire Medallion|TMP
-1 Scorched Ruins|WTH
 1 Seal of Fire|NMS
 1 Shock|STH
 1 Slice and Dice|ONS
 1 Sneak Attack|USG
+1 Sol Ring|LEA
 1 Spellshock|EXO
 1 Static Orb|TMP
 1 Sulfurous Springs|ICE
@@ -80,5 +75,5 @@ Comment=Niveau 3 - Aggro noir-rouge — gros corps efficaces avec pump BR, burn 
 1 Yawgmoth's Will|USG
 1 Zombie Cannibal|ODY
 1 Zuran Orb|ICE
-11 Mountain|4ED
-12 Swamp|4ED
+21 Mountain|4ED
+7 Swamp|4ED

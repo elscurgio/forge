@@ -74,6 +74,35 @@ public class DominariaDecksTest extends AITest {
         assertTrue(problems.isEmpty(), problems.size() + " problems:\n" + String.join("\n", problems));
     }
 
+    /** Every enemy plays an existing plane deck, and beating it always gives that deck's commander. */
+    @Test
+    public void enemiesPlayPlaneDecksAndGiveTheirCommander() {
+        final String plane = ForgeConstants.ADVENTURE_DIR + "Dominaria/";
+        JsonArray enemies = JsonParser.parseString(FileUtil.readFileToString(plane + "world/enemies.json")).getAsJsonArray();
+        List<String> problems = new ArrayList<>();
+        for (JsonElement el : enemies) {
+            JsonObject enemy = el.getAsJsonObject();
+            String name = enemy.get("name").getAsString();
+            if (enemy.has("copyPlayerDeck") && enemy.get("copyPlayerDeck").getAsBoolean())
+                continue;
+            String path = enemy.getAsJsonArray("deck").get(0).getAsString();
+            if (!path.startsWith("decks/enemies/") || !new File(plane + path).exists()) {
+                problems.add(name + ": deck " + path);
+                continue;
+            }
+            String commander = DeckSerializer.fromFile(new File(plane + path)).get(DeckSection.Commander).get(0).getName();
+            boolean givesCommander = false;
+            for (JsonElement r : enemy.getAsJsonArray("rewards")) {
+                JsonObject reward = r.getAsJsonObject();
+                givesCommander |= "card".equals(reward.get("type").getAsString()) && reward.has("cardName")
+                        && commander.equals(reward.get("cardName").getAsString()) && !reward.has("probability");
+            }
+            if (!givesCommander)
+                problems.add(name + ": no guaranteed " + commander + " reward");
+        }
+        assertTrue(problems.isEmpty(), problems.size() + " problems:\n" + String.join("\n", problems));
+    }
+
     private static Set<String> names(JsonArray array) {
         Set<String> out = new HashSet<>();
         for (JsonElement e : array)

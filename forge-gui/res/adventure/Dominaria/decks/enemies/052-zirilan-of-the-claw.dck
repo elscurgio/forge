@@ -4,37 +4,35 @@ Comment=Niveau 3 - Dragons — tutor de Dragons pour des attaques surprises ; tr
 [Commander]
 1 Zirilan of the Claw|MIR
 [Main]
-1 Anarchy|ICE
 1 Ancient Tomb|TMP
 1 Arc Lightning|USG
 1 Archaeological Dig|INV
+1 Barbarian Ring|ODY
 1 Barbed Sliver|TMP
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
-1 Burning Wish|JUD
 1 Chain Lightning|LEG
 1 City of Brass|ARN
-1 City of Shadows|DRK
 1 City of Traitors|EXO
 1 Copper Tablet|LEA
-1 Crystal Vein|MIR
 1 Dragon Mage|SCG
-1 Dragon Mask|VIS
 1 Dragon Tyrant|SCG
 1 Dragon Whelp|LEA
 1 Dragonspeaker Shaman|SCG
 1 Dwarven Miner|MIR
 1 Dwarven Ruins|FEM
-1 Dwarven Trader|HML
 1 Earthquake|LEA
 1 Flame Rift|NMS
 1 Flametongue Kavu|PLS
-1 Flooded Strand|ONS
 1 Ghitu Fire|INV
 1 Goblin Bombardment|TMP
+1 Goblin Chirurgeon|FEM
 1 Goblin Hero|DRK
 1 Goblin Offensive|USG
 1 Goblin Recruiter|VIS
+1 Goblin Ringleader|APC
+1 Goblin Sledder|ONS
+1 Goblin Warchief|SCG
 1 Goblin Welder|ULG
 1 Grim Lavamancer|TOR
 1 Incinerate|ICE
@@ -53,19 +51,17 @@ Comment=Niveau 3 - Dragons — tutor de Dragons pour des attaques surprises ; tr
 1 Mox Ruby|LEA
 1 Nalathni Dragon|DRC94
 1 Overmaster|TOR
-1 Polluted Delta|ONS
 1 Pyroblast|ICE
+1 Pyrokinesis|ALL
 1 Rathi Dragon|TMP
-1 Reflecting Pool|TMP
 1 Rhystic Lightning|PCY
 1 Sandstone Needle|MMQ
 1 Sapphire Medallion|TMP
 1 Seal of Fire|NMS
 1 Shivan Dragon|LEA
-1 Shivan Raptor|USG
 1 Skirk Drill Sergeant|LGN
+1 Skirk Prospector|ONS
 1 Sol Ring|LEA
-1 Sorrow's Path|DRK
 1 Tangle Wire|NMS
 1 Thran Dynamo|UDS
 1 Two-Headed Dragon|MMQ
@@ -75,11 +71,10 @@ Comment=Niveau 3 - Dragons — tutor de Dragons pour des attaques surprises ; tr
 1 Viashino Heretic|ULG
 1 Viashino Sandstalker|VIS
 1 Volcanic Dragon|MIR
-1 Volcanic Geyser|MIR
 1 Volcanic Hammer|POR
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Wooded Foothills|ONS
 1 Worldgorger Dragon|JUD
 1 Zuran Orb|ICE
-21 Mountain|4ED
+26 Mountain|4ED

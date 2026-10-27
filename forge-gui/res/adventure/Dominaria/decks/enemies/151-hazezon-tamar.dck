@@ -10,7 +10,6 @@ Comment=Niveau 3 - Jetons Naya — beaucoup de terres pour de gros paquets de Sa
 1 Auramancer|ODY
 1 Benevolent Bodyguard|JUD
 1 Birds of Paradise|LEA
-1 Black Lotus|LEA
 1 Brushland|ICE
 1 Chain Lightning|LEG
 1 City of Brass|ARN
@@ -21,22 +20,22 @@ Comment=Niveau 3 - Jetons Naya — beaucoup de terres pour de gros paquets de Sa
 1 Earthquake|LEA
 1 Enlightened Tutor|MIR
 1 Exalted Angel|ONS
-1 Fertile Ground|USG
 1 Fog|LEA
 1 Freewind Falcon|VIS
 1 Fyndhorn Elves|ICE
+1 Gaea's Cradle|USG
 1 Glory|JUD
 1 Goblin Bombardment|TMP
 1 Goblin Vandal|WTH
 1 Grand Coliseum|ONS
 1 Grim Lavamancer|TOR
 1 Heedless One|ONS
-1 High Market|MMQ
 1 Humility|TMP
 1 Incinerate|ICE
 1 Karplusan Forest|ICE
-1 Keldon Necropolis|INV
+1 Keldon Arsonist|PCY
 1 Krosan Groundshaker|ONS
+1 Krosan Wayfarer|JUD
 1 Land Tax|LEG
 1 Lightning Bolt|LEA
 1 Llanowar Behemoth|WTH
@@ -70,7 +69,9 @@ Comment=Niveau 3 - Jetons Naya — beaucoup de terres pour de gros paquets de Sa
 1 Thornscape Master|INV
 1 Timberwatch Elf|LGN
 1 Tithe|VIS
+1 Tranquil Thicket|ONS
 1 Tranquility|LEA
+1 Treetop Village|ULG
 1 Verduran Enchantress|LEA
 1 Wall of Wood|LEA
 1 Wellwisher|ONS
@@ -81,6 +82,6 @@ Comment=Niveau 3 - Jetons Naya — beaucoup de terres pour de gros paquets de Sa
 1 Wirewood Savage|ONS
 1 Worldly Tutor|MIR
 1 Yavimaya Granger|ULG
-7 Forest|4ED
-7 Mountain|4ED
+8 Forest|4ED
+5 Mountain|4ED
 8 Plains|4ED

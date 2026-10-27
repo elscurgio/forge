@@ -6,9 +6,13 @@ Comment=Niveau 3 - Voltron noir de sorts — chaque sort noir (le vôtre et ceux
 [Main]
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
+1 Barren Moor|ONS
+1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
 1 Bone Shredder|ULG
 1 Breeding Pit|FEM
+1 Cabal Coffers|TOR
+1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
 1 Celestial Prism|LEA
 1 Chainer's Edict|TOR
@@ -23,7 +27,6 @@ Comment=Niveau 3 - Voltron noir de sorts — chaque sort noir (le vôtre et ceux
 1 Culling the Weak|EXO
 1 Cursed Totem|MIR
 1 Death Pit Offering|NMS
-1 Demonic Tutor|LEA
 1 Diabolic Intent|PLS
 1 Duress|USG
 1 Ebon Stronghold|FEM
@@ -31,7 +34,6 @@ Comment=Niveau 3 - Voltron noir de sorts — chaque sort noir (le vôtre et ceux
 1 Ensnaring Bridge|STH
 1 Entomb|ODY
 1 Entrails Feaster|ONS
-1 Flooded Strand|ONS
 1 Helm of Awakening|VIS
 1 Horn of Greed|STH
 1 Ihsan's Shade|HML
@@ -53,7 +55,7 @@ Comment=Niveau 3 - Voltron noir de sorts — chaque sort noir (le vôtre et ceux
 1 Polluted Delta|ONS
 1 Rain of Filth|USG
 1 Rancid Earth|TOR
-1 Reflecting Pool|TMP
+1 Reanimate|TMP
 1 Sapphire Medallion|TMP
 1 Serrated Biskelion|WTH
 1 Snuff Out|MMQ
@@ -70,13 +72,10 @@ Comment=Niveau 3 - Voltron noir de sorts — chaque sort noir (le vôtre et ceux
 1 Tsabo's Web|INV
 1 Unearth|ULG
 1 Unholy Strength|LEA
-1 Urza's Armor|USG
 1 Urza's Bauble|ICE
 1 Urza's Engine|ALL
 1 Urza's Incubator|UDS
-1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-24 Swamp|4ED
+25 Swamp|4ED

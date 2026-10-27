@@ -7,14 +7,17 @@ Comment=Niveau 4 - Démons et finishers noirs — ramp noir vers des Démons et 
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
 1 Ankh of Mishra|LEA
+1 Barren Moor|ONS
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
+1 Bone Shredder|ULG
+1 Cabal Coffers|TOR
 1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
-1 Cathodion|USG
+1 Cabal Therapy|JUD
 1 Chainer's Edict|TOR
+1 Chromatic Sphere|INV
 1 City of Brass|ARN
-1 City of Traitors|EXO
 1 Contagion|ALL
 1 Crypt Rats|VIS
 1 Crystal Vein|MIR
@@ -27,19 +30,15 @@ Comment=Niveau 4 - Démons et finishers noirs — ramp noir vers des Démons et 
 1 Desolation|VIS
 1 Diabolic Intent|PLS
 1 Duress|USG
-1 Dust Bowl|MMQ
 1 Ebon Stronghold|FEM
 1 Ebony Charm|MIR
 1 Entomb|ODY
-1 Evincar's Justice|TMP
-1 Flooded Strand|ONS
 1 Forsaken City|PLS
-1 Fountain of Youth|DRK
 1 Grim Monolith|ULG
-1 High Market|MMQ
+1 Helm of Obedience|ALL
 1 Hymn to Tourach|FEM
 1 Imperial Seal|PTK
-1 Jade Monolith|LEA
+1 Jester's Cap|ICE
 1 Jeweled Amulet|ICE
 1 Lake of the Dead|ALL
 1 Living Death|TMP
@@ -48,27 +47,23 @@ Comment=Niveau 4 - Démons et finishers noirs — ramp noir vers des Démons et 
 1 Mana Vault|LEA
 1 Maze of Ith|DRK
 1 Millikin|ODY
+1 Mind Stone|WTH
 1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Jet|LEA
 1 Nantuko Shade|TOR
-1 Nausea|EXO
 1 Necropotence|ICE
 1 Nevinyrral's Disk|LEA
 1 Pestilence|LEA
+1 Phyrexian Colossus|USG
 1 Phyrexian Furnace|WTH
-1 Phyrexian Grimoire|TMP
 1 Phyrexian Tower|USG
-1 Pit Spawn|EXO
 1 Polluted Delta|ONS
-1 Quicksand|VIS
 1 Rain of Filth|USG
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
 1 Sapphire Medallion|TMP
 1 Snuff Out|MMQ
 1 Sol Ring|LEA
-1 Sorrow's Path|DRK
 1 Sphere of Resistance|EXO
 1 Star Compass|PLS
 1 Tainted Pact|ODY
@@ -77,16 +72,12 @@ Comment=Niveau 4 - Démons et finishers noirs — ramp noir vers des Démons et 
 1 Terror|LEA
 1 Thran Dynamo|UDS
 1 Tormod's Crypt|DRK
-1 Tower of the Magistrate|MMQ
 1 Unearth|ULG
-1 Urza's Armor|USG
+1 Unmask|MMQ
 1 Urza's Bauble|ICE
-1 Urza's Tower|ATQ
 1 Vampiric Tutor|VIS
-1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Withered Wretch|LGN
-1 Wooded Foothills|ONS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-14 Swamp|4ED
+23 Swamp|4ED

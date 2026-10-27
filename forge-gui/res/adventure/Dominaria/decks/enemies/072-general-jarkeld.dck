@@ -8,6 +8,7 @@ Comment=Niveau 2 - Combat et tricks — manipulation des bloqueurs, petites cré
 1 Akroma, Angel of Wrath|LGN
 1 Aladdin's Ring|ARN
 1 Angel of Mercy|PO2
+1 Balance|LEA
 1 Benevolent Bodyguard|JUD
 1 Blessed Reversal|POR
 1 Bloodstained Mire|ONS
@@ -23,7 +24,6 @@ Comment=Niveau 2 - Combat et tricks — manipulation des bloqueurs, petites cré
 1 Crystal Vein|MIR
 1 Daru Cavalier|ONS
 1 Daru Mender|LGN
-1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
 1 Festival of Trokin|PO2
@@ -51,7 +51,6 @@ Comment=Niveau 2 - Combat et tricks — manipulation des bloqueurs, petites cré
 1 Rally|ICE
 1 Rally the Troops|PO2
 1 Ramosian Captain|MMQ
-1 Reflecting Pool|TMP
 1 Reprisal|ALL
 1 Reya Dawnbringer|INV
 1 Serra Angel|LEA
@@ -71,4 +70,4 @@ Comment=Niveau 2 - Combat et tricks — manipulation des bloqueurs, petites cré
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Zuran Orb|ICE
-32 Plains|4ED
+33 Plains|4ED

@@ -7,24 +7,18 @@ Comment=Niveau 4 - Volants — Anges et Oiseaux, anthem sur les volants.
 1 Akroma's Vengeance|ONS
 1 Akroma, Angel of Wrath|LGN
 1 Ancient Tomb|TMP
-1 Angel of Mercy|PO2
-1 Angelic Page|USG
-1 Angelic Protector|TMP
 1 Ankh of Mishra|LEA
-1 Arena|PHPR
 1 Aura of Silence|WTH
 1 Balance|LEA
 1 Benevolent Bodyguard|JUD
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Cataclysm|EXO
 1 Cho-Manno's Blessing|MMQ
 1 City of Brass|ARN
 1 City of Traitors|EXO
+1 Cloudchaser Eagle|TMP
 1 Crystal Vein|MIR
 1 Cursed Scroll|TMP
-1 Daru Encampment|ONS
-1 Desert|ARN
 1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
@@ -34,16 +28,15 @@ Comment=Niveau 4 - Volants — Anges et Oiseaux, anthem sur les volants.
 1 Forsaken City|PLS
 1 Grim Monolith|ULG
 1 Helm of Obedience|ALL
-1 High Market|MMQ
 1 Humility|TMP
 1 Jeweled Amulet|ICE
 1 Karmic Guide|ULG
-1 Kor Haven|NMS
 1 Lashknife|NMS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Mask of Law and Grace|UDS
+1 Masticore|UDS
 1 Meekstone|LEA
 1 Mind Stone|WTH
 1 Mishra's Factory|ATQ
@@ -53,13 +46,9 @@ Comment=Niveau 4 - Volants — Anges et Oiseaux, anthem sur les volants.
 1 Orim's Chant|PLS
 1 Pacifism|MIR
 1 Parallax Wave|NMS
-1 Petrified Field|ODY
 1 Phyrexian Furnace|WTH
-1 Polluted Delta|ONS
 1 Powder Keg|UDS
-1 Quicksand|VIS
 1 Ravages of War|PTK
-1 Reflecting Pool|TMP
 1 Remote Farm|MMQ
 1 Renewed Faith|ONS
 1 Reverent Mantra|MMQ
@@ -70,25 +59,21 @@ Comment=Niveau 4 - Volants — Anges et Oiseaux, anthem sur les volants.
 1 Shaman en-Kor|STH
 1 Sol Ring|LEA
 1 Soltari Priest|TMP
-1 Sorrow's Path|DRK
+1 Soul Warden|EXO
 1 Sphere of Resistance|EXO
 1 Star Compass|PLS
 1 Story Circle|MMQ
 1 Swords to Plowshares|LEA
 1 Tangle Wire|NMS
-1 Temple of the False God|SCG
-1 Terminal Moraine|PLS
 1 Thran Dynamo|UDS
 1 Tithe|VIS
 1 Tormod's Crypt|DRK
-1 Tower of the Magistrate|MMQ
 1 Tsabo's Web|INV
 1 Urza's Bauble|ICE
 1 Weathered Wayfarer|ONS
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-12 Plains|4ED
+27 Plains|4ED

@@ -5,6 +5,7 @@ Comment=Niveau 2 - Go-wide d'assaut — nombreuses petites créatures qui attaqu
 1 Márton Stromgald|ICE
 [Main]
 1 Arc Lightning|USG
+1 Barbarian Ring|ODY
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
 1 Boil|TMP
@@ -23,7 +24,6 @@ Comment=Niveau 2 - Go-wide d'assaut — nombreuses petites créatures qui attaqu
 1 Earthquake|LEA
 1 Feldon's Cane|ATQ
 1 Flashfires|LEA
-1 Flooded Strand|ONS
 1 Flowstone Giant|TMP
 1 Flowstone Salamander|TMP
 1 Forsaken City|PLS
@@ -52,7 +52,7 @@ Comment=Niveau 2 - Go-wide d'assaut — nombreuses petites créatures qui attaqu
 1 Mogg Flunkies|STH
 1 Overload|INV
 1 Patchwork Gnomes|TMP
-1 Pyroblast|ICE
+1 Pyrokinesis|ALL
 1 Sapphire Medallion|TMP
 1 Serrated Biskelion|WTH
 1 Siege-Gang Commander|SCG

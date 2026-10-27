@@ -4,12 +4,15 @@ Comment=Niveau 4 - Saprolings et Dragons — Dragon avec tokens verts et blanc-r
 [Commander]
 1 Rith, the Awakener|INV
 [Main]
+1 Akroma, Angel of Wrath|LGN
+1 An-Havva Township|HML
 1 Ancient Tomb|TMP
 1 Arc Lightning|USG
 1 Archaeological Dig|INV
 1 Balance|LEA
-1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Battlefield Forge|APC
+1 Benevolent Bodyguard|JUD
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
 1 Blood Moon|DRK
@@ -18,19 +21,18 @@ Comment=Niveau 4 - Saprolings et Dragons — Dragon avec tokens verts et blanc-r
 1 Chain Lightning|LEG
 1 City of Brass|ARN
 1 City of Traitors|EXO
-1 Crystal Vein|MIR
-1 Dust Bowl|MMQ
+1 Dwarven Ruins|FEM
 1 Earthcraft|TMP
 1 Earthquake|LEA
+1 Eladamri's Call|PLS
 1 Elvish Spirit Guide|ALL
+1 Enlightened Tutor|MIR
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
 1 Fastbond|LEA
 1 Fire Diamond|MIR
 1 Fireball|LEA
-1 Fireblast|VIS
 1 Flame Rift|NMS
-1 Flametongue Kavu|PLS
 1 Flooded Strand|ONS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
@@ -40,19 +42,14 @@ Comment=Niveau 4 - Saprolings et Dragons — Dragon avec tokens verts et blanc-r
 1 Goblin Vandal|WTH
 1 Goblin Warchief|SCG
 1 Grim Monolith|ULG
-1 High Market|MMQ
 1 Humility|TMP
-1 Imperial Recruiter|PTK
 1 Karplusan Forest|ICE
-1 Keldon Necropolis|INV
-1 Lava Dart|JUD
 1 Library of Alexandria|ARN
 1 Lightning Bolt|LEA
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
-1 Mishra's Factory|ATQ
 1 Mogg Raider|TMP
 1 Mother of Runes|ULG
 1 Mox Diamond|STH
@@ -61,14 +58,13 @@ Comment=Niveau 4 - Saprolings et Dragons — Dragon avec tokens verts et blanc-r
 1 Mox Ruby|LEA
 1 Natural Order|VIS
 1 Naturalize|ONS
+1 Oath of Druids|EXO
 1 Parallax Wave|NMS
 1 Pattern of Rebirth|UDS
 1 Plateau|LEA
-1 Polluted Delta|ONS
 1 Price of Progress|EXO
 1 Pyrokinesis|ALL
 1 Rathi Dragon|TMP
-1 Reflecting Pool|TMP
 1 Remote Farm|MMQ
 1 Savannah|LEA
 1 Seal of Fire|NMS
@@ -81,20 +77,19 @@ Comment=Niveau 4 - Saprolings et Dragons — Dragon avec tokens verts et blanc-r
 1 Survival of the Fittest|EXO
 1 Swords to Plowshares|LEA
 1 Taiga|LEA
-1 Thunderbolt|WTH
 1 Tranquil Thicket|ONS
 1 Tranquility|LEA
 1 Treetop Village|ULG
-1 Urza's Mine|ATQ
 1 Verdant Force|TMP
-1 Volcanic Hammer|POR
 1 Wild Growth|LEA
 1 Wildfire|PO2
 1 Windswept Heath|ONS
+1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldgorger Dragon|JUD
 1 Worldly Tutor|MIR
+1 Yavimaya Elder|UDS
 1 Zuran Orb|ICE
 2 Forest|4ED
-3 Mountain|4ED
-3 Plains|4ED
+6 Mountain|4ED
+5 Plains|4ED

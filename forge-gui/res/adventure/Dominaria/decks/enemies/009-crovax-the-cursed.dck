@@ -6,11 +6,15 @@ Comment=Niveau 4 - Aristocrates vampires — sacrifier des créatures pour faire
 [Main]
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
+1 Barren Moor|ONS
 1 Black Lotus|LEA
 1 Bloodstained Mire|ONS
+1 Bone Shredder|ULG
 1 Buried Alive|WTH
+1 Cabal Coffers|TOR
 1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
+1 Cabal Therapy|JUD
 1 Chainer's Edict|TOR
 1 City of Brass|ARN
 1 City of Traitors|EXO
@@ -18,7 +22,6 @@ Comment=Niveau 4 - Aristocrates vampires — sacrifier des créatures pour faire
 1 Crypt Rats|VIS
 1 Crystal Vein|MIR
 1 Dark Ritual|LEA
-1 Dauthi Marauder|TMP
 1 Defense Grid|ULG
 1 Demonic Consultation|ICE
 1 Demonic Tutor|LEA
@@ -26,16 +29,13 @@ Comment=Niveau 4 - Aristocrates vampires — sacrifier des créatures pour faire
 1 Duress|USG
 1 Ebon Stronghold|FEM
 1 Entomb|ODY
-1 Flooded Strand|ONS
 1 Grim Monolith|ULG
 1 Helm of Obedience|ALL
 1 Howling Mine|LEA
 1 Hymn to Tourach|FEM
 1 Imperial Seal|PTK
-1 Infest|ONS
 1 Innocent Blood|ODY
 1 Jeweled Amulet|ICE
-1 Krovikan Vampire|ICE
 1 Lake of the Dead|ALL
 1 Living Death|TMP
 1 Lotus Petal|TMP
@@ -43,30 +43,29 @@ Comment=Niveau 4 - Aristocrates vampires — sacrifier des créatures pour faire
 1 Mana Vault|LEA
 1 Manakin|TMP
 1 Mind Rot|POR
+1 Mind Stone|WTH
 1 Mishra's Factory|ATQ
 1 Mox Diamond|STH
 1 Mox Jet|LEA
 1 Nantuko Shade|TOR
 1 Necropotence|ICE
-1 Order of the Ebon Hand|FEM
 1 Pestilence|LEA
 1 Phyrexian Colossus|USG
 1 Phyrexian Devourer|ALL
+1 Phyrexian Negator|UDS
 1 Phyrexian Plaguelord|ULG
 1 Phyrexian Processor|USG
 1 Phyrexian Tower|USG
+1 Phyrexian Walker|VIS
 1 Polluted Delta|ONS
 1 Rain of Filth|USG
 1 Rancid Earth|TOR
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
-1 Rishadan Port|MMQ
+1 Sadistic Hypnotist|ODY
 1 Sapphire Medallion|TMP
 1 Sengir Vampire|LEA
 1 Snuff Out|MMQ
 1 Sol Ring|LEA
-1 Spinning Darkness|WTH
-1 Stalking Stones|TMP
 1 Tainted Pact|ODY
 1 Tangle Wire|NMS
 1 Tarnished Citadel|ODY
@@ -76,14 +75,9 @@ Comment=Niveau 4 - Aristocrates vampires — sacrifier des créatures pour faire
 1 Tormod's Crypt|DRK
 1 Unearth|ULG
 1 Urza's Bauble|ICE
-1 Urza's Tower|ATQ
-1 Vampire Bats|LEG
 1 Vampiric Tutor|VIS
 1 Vicious Hunger|NMS
-1 Winding Canyons|WTH
-1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-17 Swamp|4ED
+23 Swamp|4ED

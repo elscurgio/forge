@@ -30,11 +30,13 @@ Comment=Niveau 2 - Artefacts et enchantements récursifs — contrôle blanc-ble
 1 Disenchant|LEA
 1 Enlightened Tutor|MIR
 1 Exile|ALL
+1 Faerie Conclave|ULG
 1 Force Spike|LEG
 1 Horn of Deafening|LEG
 1 Intuition|TMP
 1 Island Fish Jasconius|ARN
 1 Lead-Belly Chimera|VIS
+1 Lonely Sandbar|ONS
 1 Mana Leak|STH
 1 Memory Lapse|HML
 1 Merchant Ship|ARN
@@ -64,11 +66,9 @@ Comment=Niveau 2 - Artefacts et enchantements récursifs — contrôle blanc-ble
 1 Tundra|LEA
 1 Urza's Armor|USG
 1 Urza's Bauble|ICE
-1 Urza's Mine|ATQ
 1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Vodalian Mystic|APC
 1 Winter Orb|LEA
 1 Wrath of God|LEA
-16 Island|4ED
-17 Plains|4ED
+18 Island|4ED
+15 Plains|4ED

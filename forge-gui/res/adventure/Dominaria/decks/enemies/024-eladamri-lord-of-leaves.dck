@@ -12,7 +12,6 @@ Comment=Niveau 3 - Elfes — tribal Elfes avec forestwalk et shroud pour tout le
 1 Constant Mists|STH
 1 Crop Rotation|ULG
 1 Crystal Vein|MIR
-1 Desert|ARN
 1 Earthcraft|TMP
 1 Elephant Resurgence|PCY
 1 Elvish Hunter|FEM
@@ -32,11 +31,9 @@ Comment=Niveau 3 - Elfes — tribal Elfes avec forestwalk et shroud pour tout le
 1 Krosan Reclamation|JUD
 1 Krosan Vorine|LGN
 1 Krosan Warchief|SCG
-1 Llanowar Behemoth|WTH
 1 Llanowar Elves|LEA
 1 Llanowar Sentinel|WTH
 1 Lotus Petal|TMP
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Mishra's Factory|ATQ
@@ -51,7 +48,7 @@ Comment=Niveau 3 - Elfes — tribal Elfes avec forestwalk et shroud pour tout le
 1 Rainbow Vale|FEM
 1 Rampant Growth|MIR
 1 Rancor|ULG
-1 Reflecting Pool|TMP
+1 Regrowth|LEA
 1 Rofellos, Llanowar Emissary|UDS
 1 Sapphire Medallion|TMP
 1 Saproling Burst|NMS
@@ -64,7 +61,9 @@ Comment=Niveau 3 - Elfes — tribal Elfes avec forestwalk et shroud pour tout le
 1 Tangle Wire|NMS
 1 Thran Dynamo|UDS
 1 Timberwatch Elf|LGN
+1 Tranquil Thicket|ONS
 1 Tranquility|LEA
+1 Treetop Village|ULG
 1 Urza's Bauble|ICE
 1 Verduran Enchantress|LEA
 1 Wall of Roots|MIR
@@ -78,4 +77,4 @@ Comment=Niveau 3 - Elfes — tribal Elfes avec forestwalk et shroud pour tout le
 1 Yavimaya Elder|UDS
 1 Yavimaya Granger|ULG
 1 Zuran Orb|ICE
-25 Forest|4ED
+26 Forest|4ED

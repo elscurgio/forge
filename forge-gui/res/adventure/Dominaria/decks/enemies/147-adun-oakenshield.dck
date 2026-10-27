@@ -9,32 +9,34 @@ Comment=Niveau 2 - Récursion Jund — Adun rachète les créatures mortes, avec
 1 Autumn Willow|HML
 1 Badlands|LEA
 1 Baron Sengir|HML
+1 Barrow Ghoul|WTH
 1 Bayou|LEA
 1 Birds of Paradise|LEA
 1 Bottomless Pit|STH
+1 Cabal Coffers|TOR
 1 Caltrops|UDS
-1 Chain Lightning|LEG
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Crypt Creeper|ODY
-1 Crystal Vein|MIR
 1 Death Pit Offering|NMS
 1 Demonic Tutor|LEA
 1 Diabolic Tutor|ODY
 1 Dragon Whelp|LEA
 1 Duress|USG
+1 Ebon Stronghold|FEM
 1 Festering Goblin|ONS
 1 Fyndhorn Elves|ICE
 1 Heart Sliver|TMP
 1 Hull Breach|PLS
-1 Incinerate|ICE
 1 Insurrection|ONS
 1 Jade Statue|LEA
 1 Karplusan Forest|ICE
+1 Lake of the Dead|ALL
 1 Lava Zombie|PLS
 1 Lightning Bolt|LEA
 1 Llanowar Druid|WTH
 1 Llanowar Elves|LEA
+1 Llanowar Wastes|APC
 1 Mishra's Factory|ATQ
 1 Noxious Ghoul|LGN
 1 Oppression|USG
@@ -43,8 +45,10 @@ Comment=Niveau 2 - Récursion Jund — Adun rachète les créatures mortes, avec
 1 Phyrexian Broodlings|ULG
 1 Phyrexian Ghoul|USG
 1 Phyrexian Monitor|UDS
+1 Phyrexian Tower|USG
 1 Plague Spitter|INV
 1 Pyrokinesis|ALL
+1 Rotting Giant|ODY
 1 Scathe Zombies|LEA
 1 Sengir Autocrat|HML
 1 Shivan Zombie|INV
@@ -53,6 +57,7 @@ Comment=Niveau 2 - Récursion Jund — Adun rachète les créatures mortes, avec
 1 Storage Matrix|UDS
 1 Stronghold Assassin|STH
 1 Su-Chi|ATQ
+1 Sulfurous Springs|ICE
 1 Survival of the Fittest|EXO
 1 Taiga|LEA
 1 Tainted Pact|ODY
@@ -73,6 +78,6 @@ Comment=Niveau 2 - Récursion Jund — Adun rachète les créatures mortes, avec
 1 Zombie Master|LEA
 1 Zombie Scavengers|WTH
 1 Zombie Trailblazer|TOR
-10 Forest|4ED
-10 Mountain|4ED
+8 Forest|4ED
+7 Mountain|4ED
 10 Swamp|4ED

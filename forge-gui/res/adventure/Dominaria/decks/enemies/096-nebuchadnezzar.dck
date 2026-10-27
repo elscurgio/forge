@@ -10,9 +10,9 @@ Comment=Niveau 2 - Disruption bleue-noire — nommer des cartes, contrôle et d�
 1 Balthor the Defiled|JUD
 1 Battering Ram|ATQ
 1 Brainstorm|ICE
+1 Cabal Interrogator|SCG
 1 Cephalid Snitch|TOR
 1 Cephalid Vandal|TOR
-1 Chainer's Edict|TOR
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Coat of Arms|EXO
@@ -50,6 +50,7 @@ Comment=Niveau 2 - Disruption bleue-noire — nommer des cartes, contrôle et d�
 1 Phage the Untouchable|LGN
 1 Phyrexian Devourer|ALL
 1 Phyrexian Dreadnought|MIR
+1 Phyrexian Tower|USG
 1 Predict|ODY
 1 Rag Man|DRK
 1 Rhystic Study|PCY
@@ -67,5 +68,5 @@ Comment=Niveau 2 - Disruption bleue-noire — nommer des cartes, contrôle et d�
 1 Vodalian Zombie|INV
 1 Voltaic Key|USG
 1 Weakness|LEA
-18 Island|4ED
+17 Island|4ED
 18 Swamp|4ED

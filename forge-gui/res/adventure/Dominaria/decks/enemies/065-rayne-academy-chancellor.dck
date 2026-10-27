@@ -6,6 +6,7 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 [Main]
 1 Aether Burst|ODY
 1 Aether Tide|EXO
+1 Ancestral Recall|LEA
 1 Apprentice Wizard|DRK
 1 Battering Ram|ATQ
 1 Bottle of Suleiman|ARN
@@ -28,7 +29,6 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 1 Enervate|ICE
 1 Fact or Fiction|INV
 1 Flooded Strand|ONS
-1 Force Spike|LEG
 1 Giant Octopus|POR
 1 Hakim, Loreweaver|MIR
 1 Intuition|TMP
@@ -37,6 +37,7 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 1 Jester's Mask|ICE
 1 Juggernaut|LEA
 1 Lead-Belly Chimera|VIS
+1 Lonely Sandbar|ONS
 1 Mana Leak|STH
 1 Memory Lapse|HML
 1 Millstone|ATQ
@@ -49,7 +50,6 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 1 Phyrexian Vault|MIR
 1 Polluted Delta|ONS
 1 Power Sink|LEA
-1 Reflecting Pool|TMP
 1 Reins of Power|STH
 1 Rhystic Study|PCY
 1 Sea Monster|TMP

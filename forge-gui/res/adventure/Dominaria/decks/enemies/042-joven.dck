@@ -8,7 +8,9 @@ Comment=Niveau 2 - Contrôle rouge anti-artefacts — destruction d'artefacts et
 1 Aggravated Assault|ONS
 1 Arc Lightning|USG
 1 Ball Lightning|DRK
+1 Barbarian Ring|ODY
 1 Basalt Monolith|LEA
+1 Black Lotus|LEA
 1 Black Vise|LEA
 1 Boil|TMP
 1 Bottle Gnomes|TMP
@@ -23,6 +25,7 @@ Comment=Niveau 2 - Contrôle rouge anti-artefacts — destruction d'artefacts et
 1 Crystal Vein|MIR
 1 Dragon Blood|USG
 1 Dragon Mask|VIS
+1 Dwarven Ruins|FEM
 1 Fervor|WTH
 1 Fire Diamond|MIR
 1 Fireball|LEA
@@ -44,7 +47,6 @@ Comment=Niveau 2 - Contrôle rouge anti-artefacts — destruction d'artefacts et
 1 Keldon Vandals|UDS
 1 Latulla, Keldon Overseer|PCY
 1 Life Chisel|LEG
-1 Lightning Bolt|LEA
 1 Metalworker|UDS
 1 Mishra's Factory|ATQ
 1 Mogg Jailer|PLS
@@ -67,9 +69,6 @@ Comment=Niveau 2 - Contrôle rouge anti-artefacts — destruction d'artefacts et
 1 Tormod's Crypt|DRK
 1 Urza's Bauble|ICE
 1 Urza's Incubator|UDS
-1 Urza's Mine|ATQ
-1 Urza's Power Plant|ATQ
-1 Urza's Tower|ATQ
 1 Wildfire|PO2
 1 Windswept Heath|ONS
-31 Mountain|4ED
+32 Mountain|4ED

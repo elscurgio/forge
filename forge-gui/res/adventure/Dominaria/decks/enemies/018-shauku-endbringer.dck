@@ -5,16 +5,18 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Shauku, Endbringer|MIR
 [Main]
 1 Animate Dead|LEA
+1 Barren Moor|ONS
 1 Basalt Monolith|LEA
 1 Black Lotus|LEA
 1 Black Vise|LEA
 1 Bloodstained Mire|ONS
+1 Cabal Coffers|TOR
+1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
 1 Cathodion|USG
 1 Chainer's Edict|TOR
 1 Chimeric Idol|PCY
 1 City of Brass|ARN
-1 City of Shadows|DRK
 1 City of Traitors|EXO
 1 Clay Statue|ATQ
 1 Clockwork Avian|ATQ
@@ -28,17 +30,16 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Diabolic Edict|TMP
 1 Diabolic Intent|PLS
 1 Duress|USG
+1 Ebon Stronghold|FEM
+1 Entomb|ODY
 1 Expunge|USG
 1 Faceless Butcher|TOR
 1 Fallen Askari|VIS
-1 Flooded Strand|ONS
 1 Forced March|MMQ
 1 Fountain of Youth|DRK
 1 Gemstone Mine|WTH
 1 Gravedigger|POR
-1 Grim Tutor|S99
 1 Helm of Chatzuk|LEA
-1 High Market|MMQ
 1 Horn of Deafening|LEG
 1 Imperial Seal|PTK
 1 Iron Maiden|ULG
@@ -58,11 +59,9 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Phyrexian War Beast|ALL
 1 Polluted Delta|ONS
 1 Reanimate|TMP
-1 Reflecting Pool|TMP
 1 Ring of Ma'rûf|ARN
 1 Sapphire Medallion|TMP
 1 Snuff Out|MMQ
-1 Stalking Stones|TMP
 1 Tainted Pact|ODY
 1 Tangle Wire|NMS
 1 Tendrils of Agony|SCG
@@ -75,11 +74,9 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Unearth|ULG
 1 Urza's Bauble|ICE
 1 Urza's Blueprints|ULG
-1 Urza's Tower|ATQ
 1 Vampiric Tutor|VIS
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-21 Swamp|4ED
+24 Swamp|4ED

@@ -12,14 +12,15 @@ Comment=Niveau 3 - Soldats et anti-Dragons — Soldats, removal et hate anti-Dra
 1 Angelic Page|USG
 1 Angelic Protector|TMP
 1 Atalya, Samite Master|INV
+1 Balance|LEA
 1 Benevolent Bodyguard|JUD
 1 Black Lotus|LEA
-1 Bloodstained Mire|ONS
 1 Cataclysm|EXO
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Congregate|USG
 1 Crystal Vein|MIR
+1 Enlightened Tutor|MIR
 1 Ensnaring Bridge|STH
 1 Eternal Dragon|SCG
 1 Exalted Angel|ONS
@@ -33,10 +34,8 @@ Comment=Niveau 3 - Soldats et anti-Dragons — Soldats, removal et hate anti-Dra
 1 Jeweled Amulet|ICE
 1 Kjeldoran Guard|ICE
 1 Kjeldoran Outpost|ALL
-1 Kor Haven|NMS
 1 Life Chisel|LEG
 1 Lotus Petal|TMP
-1 Lotus Vale|WTH
 1 Mana Vault|LEA
 1 Marble Diamond|MIR
 1 Mask of Law and Grace|UDS
@@ -46,6 +45,7 @@ Comment=Niveau 3 - Soldats et anti-Dragons — Soldats, removal et hate anti-Dra
 1 Mishra's Factory|ATQ
 1 Mobilization|ONS
 1 Mother of Runes|ULG
+1 Mox Diamond|STH
 1 Mox Pearl|LEA
 1 Nomad Stadium|ODY
 1 Null Rod|WTH
@@ -53,27 +53,21 @@ Comment=Niveau 3 - Soldats et anti-Dragons — Soldats, removal et hate anti-Dra
 1 Orim's Chant|PLS
 1 Orim, Samite Healer|TMP
 1 Parallax Wave|NMS
-1 Polluted Delta|ONS
 1 Ramosian Sergeant|MMQ
-1 Reflecting Pool|TMP
 1 Renewed Faith|ONS
 1 Rout|INV
 1 Sacred Nectar|POR
 1 Samite Healer|LEA
 1 Sapphire Medallion|TMP
-1 Scorched Ruins|WTH
 1 Serra Advocate|UDS
 1 Serra Angel|LEA
 1 Serra Zealot|USG
 1 Serra's Embrace|USG
 1 Serra's Sanctum|USG
 1 Serrated Arrows|HML
-1 Serrated Biskelion|WTH
 1 Standing Troops|EXO
 1 Static Orb|TMP
-1 Swords to Plowshares|LEA
 1 Tangle Wire|NMS
-1 Test of Endurance|JUD
 1 Thran Dynamo|UDS
 1 Tithe|VIS
 1 Urza's Bauble|ICE
@@ -81,6 +75,5 @@ Comment=Niveau 3 - Soldats et anti-Dragons — Soldats, removal et hate anti-Dra
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 1 Winter Orb|LEA
-1 Wooded Foothills|ONS
 1 Zuran Orb|ICE
-20 Plains|4ED
+27 Plains|4ED

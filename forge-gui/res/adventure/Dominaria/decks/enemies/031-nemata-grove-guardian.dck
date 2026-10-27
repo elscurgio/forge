@@ -7,8 +7,7 @@ Comment=Niveau 3 - Saprolings et tokens — fabriquer des Saprolings et les sacr
 1 Aluren|TMP
 1 Ancient Tomb|TMP
 1 Argothian Enchantress|USG
-1 Birds of Paradise|LEA
-1 Bloodstained Mire|ONS
+1 Black Lotus|LEA
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Collective Unconscious|MMQ
@@ -22,7 +21,7 @@ Comment=Niveau 3 - Saprolings et tokens — fabriquer des Saprolings et les sacr
 1 Elvish Vanguard|ONS
 1 Elvish Warrior|ONS
 1 Exploration|USG
-1 Flooded Strand|ONS
+1 Fastbond|LEA
 1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Blessing|WTH
@@ -34,7 +33,6 @@ Comment=Niveau 3 - Saprolings et tokens — fabriquer des Saprolings et les sacr
 1 Krosan Wayfarer|JUD
 1 Ley Druid|LEA
 1 Llanowar Elves|LEA
-1 Lotus Vale|WTH
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Mishra's Factory|ATQ
@@ -44,19 +42,14 @@ Comment=Niveau 3 - Saprolings et tokens — fabriquer des Saprolings et les sacr
 1 Natural Order|VIS
 1 Pattern of Rebirth|UDS
 1 Penumbra Bobcat|APC
-1 Polluted Delta|ONS
-1 Quicksand|VIS
 1 Quirion Elves|MIR
 1 Rancor|ULG
 1 Ravenous Baloth|ONS
-1 Reflecting Pool|TMP
 1 River Boa|VIS
 1 Sapphire Medallion|TMP
-1 Saproling Cluster|NMS
 1 Sol Ring|LEA
 1 Spike Colony|STH
 1 Spitting Spider|PCY
-1 Squirrel Mob|ODY
 1 Squirrel Nest|ODY
 1 Squirrel Wrangler|PCY
 1 Survival of the Fittest|EXO
@@ -65,6 +58,8 @@ Comment=Niveau 3 - Saprolings et tokens — fabriquer des Saprolings et les sacr
 1 Tangle Wire|NMS
 1 Tarnished Citadel|ODY
 1 Thran Dynamo|UDS
+1 Three Visits|PTK
+1 Tranquil Thicket|ONS
 1 Treetop Village|ULG
 1 Uktabi Orangutan|VIS
 1 Urza's Bauble|ICE
@@ -74,7 +69,6 @@ Comment=Niveau 3 - Saprolings et tokens — fabriquer des Saprolings et les sacr
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Wirewood Guardian|SCG
-1 Wirewood Lodge|ONS
 1 Wirewood Pride|ONS
 1 Wirewood Symbiote|SCG
 1 Wood Elves|POR
@@ -83,4 +77,4 @@ Comment=Niveau 3 - Saprolings et tokens — fabriquer des Saprolings et les sacr
 1 Yavimaya Elder|UDS
 1 Yavimaya Granger|ULG
 1 Zuran Orb|ICE
-20 Forest|4ED
+26 Forest|4ED

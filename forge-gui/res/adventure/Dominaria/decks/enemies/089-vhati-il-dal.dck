@@ -5,7 +5,6 @@ Comment=Niveau 2 - Contrôle noir-vert utilitaire — neutraliser les gros attaq
 1 Vhati il-Dal|TMP
 [Main]
 1 Ambition's Cost|PTK
-1 Animate Dead|LEA
 1 Basking Rootwalla|TOR
 1 Bayou|LEA
 1 Birds of Paradise|LEA
@@ -24,6 +23,7 @@ Comment=Niveau 2 - Contrôle noir-vert utilitaire — neutraliser les gros attaq
 1 Diabolic Edict|TMP
 1 Diabolic Intent|PLS
 1 Duress|USG
+1 Ebon Stronghold|FEM
 1 Elvish Farmer|FEM
 1 Evincar's Justice|TMP
 1 Feast of the Unicorn|HML
@@ -32,6 +32,7 @@ Comment=Niveau 2 - Contrôle noir-vert utilitaire — neutraliser les gros attaq
 1 Fyndhorn Elves|ICE
 1 Gaea's Blessing|WTH
 1 Gallowbraid|WTH
+1 Gempalm Strider|LGN
 1 Grim Tutor|S99
 1 Heart Warden|UDS
 1 Infernal Contract|MIR
@@ -54,6 +55,7 @@ Comment=Niveau 2 - Contrôle noir-vert utilitaire — neutraliser les gros attaq
 1 Persecute|USG
 1 Pestilence|LEA
 1 Phyrexian Battleflies|INV
+1 Phyrexian Tower|USG
 1 Survival of the Fittest|EXO
 1 Sylvan Safekeeper|JUD
 1 Tainted Pact|ODY
@@ -71,5 +73,5 @@ Comment=Niveau 2 - Contrôle noir-vert utilitaire — neutraliser les gros attaq
 1 Windswept Heath|ONS
 1 Wirewood Channeler|LGN
 1 Worldly Tutor|MIR
-16 Forest|4ED
+14 Forest|4ED
 16 Swamp|4ED
