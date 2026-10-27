@@ -1,0 +1,68 @@
+[metadata]
+Name=Lady Caleria
+Comment=Niveau 1 - Défense vert-blanc — Caleria punit les attaquants et les bloqueurs, avec Archers (27 dans le pool) et créatures défensives.
+[Commander]
+1 Lady Caleria|LEG
+[Main]
+1 Abolish|PCY
+1 Angelic Protector|TMP
+1 Asmira, Holy Avenger|MIR
+1 Auramancer|ODY
+1 Aven Cloudchaser|ODY
+1 Aven Soulgazer|ONS
+1 Benalish Infantry|WTH
+1 Birchlore Rangers|ONS
+1 Bottle of Suleiman|ARN
+1 Brass-Talon Chimera|VIS
+1 Cho-Arrim Bruiser|MMQ
+1 Cho-Manno, Revolutionary|MMQ
+1 Clockwork Avian|ATQ
+1 Collective Unconscious|MMQ
+1 Crossbow Infantry|MMQ
+1 Daru Cavalier|ONS
+1 Defiant Vanguard|NMS
+1 Duskrider Falcon|WTH
+1 Elvish Champion|INV
+1 Elvish Farmer|FEM
+1 Elvish Guidance|ONS
+1 Elvish Soultiller|LGN
+1 Exile|ALL
+1 Glory|JUD
+1 Heedless One|ONS
+1 Icatian Infantry|FEM
+1 Icatian Javelineers|FEM
+1 Icatian Skirmishers|FEM
+1 Kjeldoran Escort|ALL
+1 Kjeldoran Home Guard|ALL
+1 Kjeldoran Knight|ICE
+1 Kjeldoran Phalanx|ICE
+1 Kjeldoran Skycaptain|ICE
+1 Kjeldoran Skyknight|ICE
+1 Knights of Thorn|DRK
+1 Lhurgoyf|ICE
+1 Lord Magnus|LEG
+1 Opal Gargoyle|USG
+1 Pearled Unicorn|LEA
+1 Phyrexian Grimoire|TMP
+1 Pikemen|DRK
+1 Ramosian Captain|MMQ
+1 Samite Healer|LEA
+1 Second Thoughts|ODY
+1 Serra Zealot|USG
+1 Soltari Foot Soldier|TMP
+1 Soltari Lancer|TMP
+1 Soltari Visionary|EXO
+1 Spike Rogue|EXO
+1 Su-Chi|ATQ
+1 Talon Sliver|TMP
+1 Urza's Engine|ALL
+1 Veteran Cavalier|S99
+1 Voice of All|PLS
+1 Wall of Glare|UDS
+1 Wall of Hope|LGN
+1 Wall of Resistance|MIR
+1 Wall of Swords|LEA
+1 Wild Griffin|PO2
+1 Wirewood Hivemaster|LGN
+19 Forest|4ED
+20 Plains|4ED

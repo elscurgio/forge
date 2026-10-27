@@ -1,0 +1,86 @@
+[metadata]
+Name=Phelddagrif
+Comment=Niveau 3 - Group hug — donner des avantages aux adversaires pour mieux contrôler la table.
+[Commander]
+1 Phelddagrif|ALL
+[Main]
+1 Absorb|INV
+1 Adarkar Wastes|ICE
+1 Akroma, Angel of Wrath|LGN
+1 Arcane Denial|ALL
+1 Balance|LEA
+1 Birds of Paradise|LEA
+1 Bloodstained Mire|ONS
+1 Brainstorm|ICE
+1 Brass Herald|APC
+1 Circle of Protection: Red|LEA
+1 City of Brass|ARN
+1 City of Traitors|EXO
+1 Clone|LEA
+1 Cloud of Faeries|ULG
+1 Concentrate|ODY
+1 Control Magic|LEA
+1 Counterspell|LEA
+1 Crystal Vein|MIR
+1 Daze|NMS
+1 Dust Bowl|MMQ
+1 Eladamri's Call|PLS
+1 Elvish Spirit Guide|ALL
+1 Enlightened Tutor|MIR
+1 Eternal Dragon|SCG
+1 Exalted Angel|ONS
+1 Exploration|USG
+1 Fact or Fiction|INV
+1 Force Spike|LEG
+1 Fyndhorn Elves|ICE
+1 Grapeshot Catapult|ATQ
+1 Grasslands|MIR
+1 Helm of Awakening|VIS
+1 Jandor's Saddlebags|ARN
+1 Llanowar Elves|LEA
+1 Mana Chains|WTH
+1 Mana Drain|LEG
+1 Mana Leak|STH
+1 Memory Lapse|HML
+1 Miscalculation|ULG
+1 Mishra's Factory|ATQ
+1 Mishra's War Machine|ATQ
+1 Morphling|USG
+1 Mother of Runes|ULG
+1 Mystical Tutor|MIR
+1 Orim's Chant|PLS
+1 Parallax Wave|NMS
+1 Peek|ODY
+1 Predict|ODY
+1 Rhystic Study|PCY
+1 Savannah|LEA
+1 Serra's Sanctum|USG
+1 Sol Ring|LEA
+1 Static Orb|TMP
+1 Stifle|SCG
+1 Survival of the Fittest|EXO
+1 Swords to Plowshares|LEA
+1 Sylvan Library|LEG
+1 Temporal Manipulation|PO2
+1 Tetravus|ATQ
+1 Tithe|VIS
+1 Treetop Village|ULG
+1 Tropical Island|LEA
+1 Tundra|LEA
+1 Urza's Bauble|ICE
+1 Urza's Power Plant|ATQ
+1 Urza's Tower|ATQ
+1 Verduran Enchantress|LEA
+1 Vodalian Illusionist|WTH
+1 Voltaic Key|USG
+1 Wash Out|INV
+1 Wild Growth|LEA
+1 Windswept Heath|ONS
+1 Wing Shards|SCG
+1 Winter Orb|LEA
+1 Worldly Tutor|MIR
+1 Wrath of God|LEA
+1 Zuran Orb|ICE
+7 Forest|4ED
+7 Island|4ED
+8 Plains|4ED

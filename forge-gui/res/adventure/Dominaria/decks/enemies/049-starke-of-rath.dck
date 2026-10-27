@@ -1,0 +1,73 @@
+[metadata]
+Name=Starke of Rath
+Comment=Niveau 2 - Politique rouge — détruire une permanente puis donner Starke à l'adversaire, avec échanges de contrôle.
+[Commander]
+1 Starke of Rath|TMP
+[Main]
+1 Arc Lightning|USG
+1 Ball Lightning|DRK
+1 Black Vise|LEA
+1 Blistering Firecat|ONS
+1 Bloodstained Mire|ONS
+1 Caltrops|UDS
+1 Chain Lightning|LEG
+1 City of Brass|ARN
+1 City of Traitors|EXO
+1 Clay Statue|ATQ
+1 Clockwork Beast|LEA
+1 Colossus of Sardia|ATQ
+1 Crystal Vein|MIR
+1 Detonate|ATQ
+1 Earthquake|LEA
+1 Falter|USG
+1 Fire Diamond|MIR
+1 Fireball|LEA
+1 Fireblast|VIS
+1 Firebolt|ODY
+1 Fissure|DRK
+1 Flame Jet|UDS
+1 Flame Rift|NMS
+1 Flametongue Kavu|PLS
+1 Fountain of Youth|DRK
+1 Goblin Bombardment|TMP
+1 Goblin Flotilla|FEM
+1 Goblin Grenadiers|WTH
+1 Goblin Mutant|ICE
+1 Grapeshot Catapult|ATQ
+1 Hivis of the Scale|MIR
+1 Horn of Deafening|LEG
+1 Iron Maiden|ULG
+1 Jade Statue|LEA
+1 Jayemdae Tome|LEA
+1 Jeweled Amulet|ICE
+1 Keldon Vandals|UDS
+1 Life Chisel|LEG
+1 Lightning Bolt|LEA
+1 Lightning Dragon|USG
+1 Mirror Universe|LEG
+1 Mishra's Factory|ATQ
+1 Mogg Conscripts|TMP
+1 Mogg Flunkies|STH
+1 Márton Stromgald|ICE
+1 Phyrexian Hulk|TMP
+1 Phyrexian Portal|ALL
+1 Pyroblast|ICE
+1 Relentless Assault|VIS
+1 Rhystic Lightning|PCY
+1 Ring of Gix|ULG
+1 Ring of Ma'rûf|ARN
+1 Seal of Fire|NMS
+1 Serrated Arrows|HML
+1 Shatter|LEA
+1 Shock|STH
+1 Spellshock|EXO
+1 Su-Chi|ATQ
+1 Thran Golem|UDS
+1 Thran Lens|ULG
+1 Thran Turbine|USG
+1 Thunderbolt|WTH
+1 Wildfire|PO2
+1 Windswept Heath|ONS
+1 Winter Orb|LEA
+1 Zuran Orb|ICE
+33 Mountain|4ED

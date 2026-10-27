@@ -1,0 +1,74 @@
+[metadata]
+Name=Hanna, Ship's Navigator
+Comment=Niveau 2 - Artefacts et enchantements récursifs — contrôle blanc-bleu avec valeur de récupération.
+[Commander]
+1 Hanna, Ship's Navigator|INV
+[Main]
+1 Abolish|PCY
+1 Akroma, Angel of Wrath|LGN
+1 Aladdin's Ring|ARN
+1 Arcane Denial|ALL
+1 Aura of Silence|WTH
+1 Azure Drake|LEG
+1 Basalt Monolith|LEA
+1 Battering Ram|ATQ
+1 Braingeyser|LEA
+1 Brainstorm|ICE
+1 Brass Herald|APC
+1 Brass Secretary|UDS
+1 Cephalid Aristocrat|TOR
+1 Chimeric Idol|PCY
+1 Chimeric Sphere|WTH
+1 Chimeric Staff|USG
+1 Circle of Protection: White|LEA
+1 City of Traitors|EXO
+1 Coat of Arms|EXO
+1 Control Magic|LEA
+1 Copper Tablet|LEA
+1 Counterspell|LEA
+1 Daze|NMS
+1 Disenchant|LEA
+1 Enlightened Tutor|MIR
+1 Exile|ALL
+1 Force Spike|LEG
+1 Horn of Deafening|LEG
+1 Intuition|TMP
+1 Island Fish Jasconius|ARN
+1 Lead-Belly Chimera|VIS
+1 Mana Leak|STH
+1 Memory Lapse|HML
+1 Merchant Ship|ARN
+1 Metalworker|UDS
+1 Mishra's Factory|ATQ
+1 Mistform Shrieker|ONS
+1 Moat|LEG
+1 Mobilization|ONS
+1 Mother of Runes|ULG
+1 Parallax Wave|NMS
+1 Predict|ODY
+1 Reprisal|ALL
+1 Rhystic Study|PCY
+1 Riptide Replicator|ONS
+1 Rushing River|PLS
+1 Scapegoat|STH
+1 Serra Angel|LEA
+1 Stern Proctor|USG
+1 Su-Chi|ATQ
+1 Swords to Plowshares|LEA
+1 Tawnos's Wand|ATQ
+1 Tetravus|ATQ
+1 Thieving Magpie|UDS
+1 Thran Dynamo|UDS
+1 Tormod's Crypt|DRK
+1 Transmute Artifact|ATQ
+1 Tundra|LEA
+1 Urza's Armor|USG
+1 Urza's Bauble|ICE
+1 Urza's Mine|ATQ
+1 Urza's Power Plant|ATQ
+1 Urza's Tower|ATQ
+1 Vodalian Mystic|APC
+1 Winter Orb|LEA
+1 Wrath of God|LEA
+16 Island|4ED
+17 Plains|4ED

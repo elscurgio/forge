@@ -1,0 +1,93 @@
+[metadata]
+Name=Empress Galina
+Comment=Niveau 4 - Contrôle de légendaires — vol de permanentes légendaires, adapté au format Commander.
+[Commander]
+1 Empress Galina|INV
+[Main]
+1 Accumulated Knowledge|NMS
+1 Ancestral Recall|LEA
+1 Ancient Tomb|TMP
+1 Back to Basics|USG
+1 Black Lotus|LEA
+1 Bloodstained Mire|ONS
+1 Brainstorm|ICE
+1 Cephalid Coliseum|ODY
+1 City of Brass|ARN
+1 City of Shadows|DRK
+1 City of Traitors|EXO
+1 Cloud of Faeries|ULG
+1 Complicate|ONS
+1 Concentrate|ODY
+1 Control Magic|LEA
+1 Counterspell|LEA
+1 Crystal Vein|MIR
+1 Daze|NMS
+1 Disrupting Scepter|LEA
+1 Dragon Engine|ATQ
+1 Enchantment Alteration|LEG
+1 Evasive Action|APC
+1 Exhaustion|POR
+1 Fact or Fiction|INV
+1 Flooded Strand|ONS
+1 Force Spike|LEG
+1 Force of Will|ALL
+1 Frantic Search|ULG
+1 Gilded Drake|USG
+1 Grim Monolith|ULG
+1 Helm of Obedience|ALL
+1 Intuition|TMP
+1 Jet Medallion|TMP
+1 Jeweled Amulet|ICE
+1 Lonely Sandbar|ONS
+1 Lotus Petal|TMP
+1 Mana Crypt|PHPR
+1 Mana Drain|LEG
+1 Mana Leak|STH
+1 Mana Vault|LEA
+1 Meekstone|LEA
+1 Memory Lapse|HML
+1 Mind Stone|WTH
+1 Miscalculation|ULG
+1 Misdirection|MMQ
+1 Mishra's Factory|ATQ
+1 Morphling|USG
+1 Mox Diamond|STH
+1 Mox Sapphire|LEA
+1 Mystical Tutor|MIR
+1 Nevinyrral's Disk|LEA
+1 Peek|ODY
+1 Phyrexian Colossus|USG
+1 Polluted Delta|ONS
+1 Predict|ODY
+1 Rath's Edge|NMS
+1 Reflecting Pool|TMP
+1 Remote Isle|USG
+1 Rhystic Study|PCY
+1 Riptide Laboratory|ONS
+1 Rootwater Thief|NMS
+1 Sapphire Medallion|TMP
+1 Saprazzan Skerry|MMQ
+1 Scorched Ruins|WTH
+1 Sheltered Valley|ALL
+1 Sol Ring|LEA
+1 Sorrow's Path|DRK
+1 Stifle|SCG
+1 Tangle Wire|NMS
+1 Tarnished Citadel|ODY
+1 Temporal Manipulation|PO2
+1 Thawing Glaciers|ALL
+1 Tidal Control|ALL
+1 Time Walk|LEA
+1 Time Warp|TMP
+1 Timetwister|LEA
+1 Tinker|ULG
+1 Treachery|UDS
+1 Triskelion|ATQ
+1 Undiscovered Paradise|VIS
+1 Urza's Bauble|ICE
+1 Windswept Heath|ONS
+1 Winter Orb|LEA
+1 Wooded Foothills|ONS
+1 Worn Powerstone|USG
+1 Zuran Orb|ICE
+13 Island|4ED
