@@ -183,7 +183,7 @@
   </object>
   <object id="150" template="../../../../common/maps/obj/door_down.tx" x="203.333" y="301" width="42.6667" height="16">
    <properties>
-    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_1.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/magetower/Mirror_Gallery_1.tmx"/>
     <property name="teleportObjectId" value="70"/>
    </properties>
   </object>

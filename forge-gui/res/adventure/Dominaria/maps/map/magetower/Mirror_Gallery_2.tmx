@@ -41,32 +41,32 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/entry_up.tx" x="357" y="768" width="38" height="16">
    <properties>
-    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_1.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/magetower/Mirror_Gallery_1.tmx"/>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/entry_down.tx" x="362.833" y="205.583" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_C3.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/magetower/Mirror_Gallery_C3.tmx"/>
    </properties>
   </object>
   <object id="105" template="../../../../common/maps/obj/entry_down.tx" x="89.25" y="395" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_Eldrazi.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/magetower/Mirror_Gallery_Eldrazi.tmx"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/entry_down.tx" x="634.5" y="396.5" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_Ur-Dragon.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/magetower/Mirror_Gallery_Ur-Dragon.tmx"/>
    </properties>
   </object>
   <object id="110" template="../../../../common/maps/obj/entry_down.tx" x="634" y="620" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_C2.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/magetower/Mirror_Gallery_C2.tmx"/>
    </properties>
   </object>
   <object id="112" template="../../../../common/maps/obj/entry_down.tx" x="88.75" y="620.5" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_C1.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/magetower/Mirror_Gallery_C1.tmx"/>
    </properties>
   </object>
   <object id="114" template="../../../../common/maps/obj/enemy.tx" gid="11419" x="368.874" y="488.152">

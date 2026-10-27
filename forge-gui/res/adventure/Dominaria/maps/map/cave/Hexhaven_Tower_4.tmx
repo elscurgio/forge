@@ -48,7 +48,7 @@
   <object id="62" template="../../../../common/maps/obj/entry_up.tx" x="288.612" y="80.5153"/>
   <object id="63" template="../../../../common/maps/obj/door_left.tx" x="176.5" y="49">
    <properties>
-    <property name="teleport" value="maps/map/cave/Hexhaven_Tower_3.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/cave/Hexhaven_Tower_3.tmx"/>
     <property name="teleportObjectId" value="58"/>
    </properties>
   </object>

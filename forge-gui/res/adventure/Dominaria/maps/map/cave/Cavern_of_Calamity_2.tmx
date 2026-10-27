@@ -133,7 +133,7 @@
   </object>
   <object id="90" template="../../../../common/maps/obj/entry_up.tx" x="327.5" y="479.5" width="130" height="8">
    <properties>
-    <property name="teleport" value="maps/map/cave/Cavern_of_Calamity_1.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/cave/Cavern_of_Calamity_1.tmx"/>
     <property name="teleportObjectId" value="81"/>
    </properties>
   </object>

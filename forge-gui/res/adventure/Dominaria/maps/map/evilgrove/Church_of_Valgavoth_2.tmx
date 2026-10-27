@@ -49,7 +49,7 @@
   </object>
   <object id="86" template="../../../../common/maps/obj/entry_up.tx" x="208.316" y="175.684">
    <properties>
-    <property name="teleport" value="maps/map/evilgrove/Church_of_Valgavoth_1.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/evilgrove/Church_of_Valgavoth_1.tmx"/>
    </properties>
   </object>
   <object id="94" template="../../../../common/maps/obj/enemy.tx" x="207.333" y="241.727">

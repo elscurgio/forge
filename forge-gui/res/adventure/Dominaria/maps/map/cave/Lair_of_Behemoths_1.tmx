@@ -52,7 +52,7 @@
   </object>
   <object id="59" template="../../../../common/maps/obj/door_down.tx" x="336.5" y="16.5">
    <properties>
-    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_2.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/cave/Lair_of_Behemoths_2.tmx"/>
     <property name="teleportObjectId" value="60"/>
    </properties>
   </object>

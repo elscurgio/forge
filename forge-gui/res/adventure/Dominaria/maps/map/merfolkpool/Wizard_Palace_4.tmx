@@ -40,7 +40,7 @@
   <object id="38" template="../../../../common/maps/obj/entry_up.tx" x="203.885" y="244.979" width="24.0285" height="25.6343">
    <properties>
     <property name="direction" value="up"/>
-    <property name="teleport" value="maps/map/merfolkpool/Wizard_Palace_3.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/merfolkpool/Wizard_Palace_3.tmx"/>
    </properties>
   </object>
   <object id="73" template="../../../../common/maps/obj/enemy.tx" x="211.712" y="91.281">

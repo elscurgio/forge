@@ -35,7 +35,7 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/door_right.tx" x="0.350854" y="145.147">
    <properties>
-    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_2.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/cave/Lair_of_Behemoths_2.tmx"/>
     <property name="teleportObjectId" value="62"/>
    </properties>
   </object>

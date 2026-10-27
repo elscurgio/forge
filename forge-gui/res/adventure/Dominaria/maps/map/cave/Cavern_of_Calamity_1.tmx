@@ -159,7 +159,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="81" template="../../../../common/maps/obj/door_down.tx" x="310.624" y="10.9492" width="132.771" height="9.28954" rotation="0.284412">
    <properties>
     <property name="direction" value="down"/>
-    <property name="teleport" value="maps/map/cave/Cavern_of_Calamity_2.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/cave/Cavern_of_Calamity_2.tmx"/>
     <property name="teleportObjectId" value="90"/>
    </properties>
   </object>

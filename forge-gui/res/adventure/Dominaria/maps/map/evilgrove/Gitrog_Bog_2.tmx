@@ -89,7 +89,7 @@
   <object id="170" template="../../../../common/maps/obj/door_down.tx" x="112.057" y="895.107" width="34.2466" height="35.0741" rotation="0.284412">
    <properties>
     <property name="direction" value="down"/>
-    <property name="teleport" value="maps/map/evilgrove/Gitrog_Bog_1.tmx"/>
+    <property name="teleport" value="../Dominaria/maps/map/evilgrove/Gitrog_Bog_1.tmx"/>
    </properties>
   </object>
   <object id="182" template="../../../../common/maps/obj/enemy.tx" x="248.038" y="148.747" width="16" height="17.6724">
