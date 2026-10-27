@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Hungry Lynx&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -35,36 +35,57 @@
   <object id="48" template="../../obj/treasure.tx" x="205.955" y="173.576">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Cat Collector&quot;,
-  &quot;editions&quot;: [ &quot;FDN&quot;]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Attended Healer&quot;,
-  &quot;editions&quot;: [ &quot;ZNR&quot;]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Feline Sovereign&quot;,
-  &quot;editions&quot;: [ &quot;M21&quot;]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Prideful Parent&quot;,
-  &quot;editions&quot;: [ &quot;FDN&quot;]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Felidar Retreat&quot;,
-  &quot;editions&quot;: [ &quot;FDN&quot;]
-}]</property>
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="52" template="../../../../common/maps/obj/gold.tx" x="224.729" y="172.02"/>
@@ -75,7 +96,7 @@
   <object id="62" template="../../../../common/maps/obj/manashards.tx" x="180.828" y="172.879"/>
   <object id="63" template="../../../../common/maps/obj/enemy.tx" x="207.406" y="144.404">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Trusty Machete|ZEN&quot;, &quot;Leonin Den-Guard|MRD&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kemba"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -83,7 +104,7 @@
   </object>
   <object id="64" template="../../../../common/maps/obj/enemy.tx" x="215.728" y="49.7504">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Ajani's Mantra&quot;, &quot;Oath of Ajani&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Ajani"/>
     <property name="pursueRange" type="int" value="0"/>
    </properties>
@@ -106,7 +127,7 @@
   </object>
   <object id="67" template="../../../../common/maps/obj/enemy.tx" x="16.2703" y="150.419">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Pack Leader&quot;, &quot;Animal Sanctuary&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Rin and Seri"/>
     <property name="fleeRange" value="30"/>
     <property name="pursueRange" type="int" value="30"/>
@@ -153,12 +174,34 @@
   </object>
   <object id="78" template="../../../../common/maps/obj/scroll.tx" x="408.5" y="67.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;King of the Pride&quot;, &quot;editions&quot;: [ &quot;MH1&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="79" template="../../../../common/maps/obj/scroll.tx" x="41.5" y="64.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Claws Out&quot;, &quot;editions&quot;: [ &quot;FDN&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="80" template="../../../../common/maps/obj/collision.tx" x="174.19" y="221.833" width="19.2869" height="49.6667"/>

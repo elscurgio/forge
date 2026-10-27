@@ -48,7 +48,11 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Skywise Teachings|DTK&quot;, &quot;Breezekeeper|VIS&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Breezekeeper|VIS&quot;
+  ]
+}"/>
     <property name="enemy" value="Inniaz"/>
     <property name="speedModifier" type="float" value="10"/>
     <property name="threatRange" type="int" value="60"/>
@@ -66,7 +70,13 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Chance Encounter|MH2&quot;, &quot;Fickle Efreet|PCY&quot;, &quot;Impulsive Manuvers|ODY&quot;, &quot;Goblin Kites|FEM&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Chance Encounter|ODY&quot;,
+    &quot;Fickle Efreet|PCY&quot;,
+    &quot;Goblin Kites|FEM&quot;
+  ]
+}"/>
     <property name="enemy" value="Yusri"/>
     <property name="threatRange" type="int" value="0"/>
     <property name="waypoints" value=""/>
@@ -103,11 +113,15 @@
   </object>
   <object id="64" template="../../obj/treasure.tx" x="86.5605" y="162.377">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;rarity&quot;: [&quot;mythic rare&quot;],
-  &quot;count&quot;: 3,
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;count&quot;: 3
+  }
+]</property>
    </properties>
   </object>
   <object id="68" template="../../../../common/maps/obj/manashards.tx" x="35.5433" y="119.967">
@@ -153,15 +167,26 @@
   <object id="77" template="../../../../common/maps/obj/gold.tx" x="10.6667" y="241.333"/>
   <object id="78" template="../../../../common/maps/obj/scroll.tx" x="10.3636" y="223.636">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, 
-&quot;cardName&quot;: &quot;Chance Encounter&quot;, 
-&quot;editions&quot;: [ &quot;MH2&quot; ],
-&quot;count&quot;: 1 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Chance Encounter&quot;,
+    &quot;count&quot;: 1
+  }
+]</property>
    </properties>
   </object>
   <object id="79" template="../../../../common/maps/obj/scroll.tx" x="88" y="92.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ring of Three Wishes&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="80" template="../../../../common/maps/obj/collision.tx" x="349.039" y="97.346" width="33.7749" height="29.75"/>

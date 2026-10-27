@@ -48,8 +48,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Jungle Shrine&quot;, &quot;Waystone's Guidance|YTDM&quot;, &quot;Roar of Resistance&quot;, &quot;Bioengineered Future&quot;, &quot;Team Pennant&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Gahiji"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -96,7 +95,7 @@
   </object>
   <object id="65" template="../../../../../common/maps/obj/entry_down.tx" x="352" y="542.75" width="48" height="29">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/main_story/castles/blue_castle_f1.tmx"/>
+    <property name="teleport" value="maps/map/main_story/castles/blue_castle_f1.tmx"/>
    </properties>
   </object>
   <object id="66" template="../../../../../common/maps/obj/enemy.tx" x="83.3333" y="603">
@@ -109,8 +108,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Altar of the Goyf|MH2&quot;, &quot;Urborg Lhurgoyf|DMU&quot;, &quot;Savage Lands|CMM&quot;, &quot;Trailblazer's Boots|ZEN&quot;, &quot;Seal of Primordium|MM3&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Disa"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -127,8 +125,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Ancestral Katana|NEO&quot;, &quot;Nomad Outpost|CMM&quot;, &quot;Experimental Synthesizer|NEO&quot;, &quot;Peerless Samurai|NEO&quot;, &quot;Waystone's Guidance|YTDM&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Isshin"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -145,8 +142,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Sandsteppe Citadel&quot;, &quot;Priest of Fell Rites&quot;, &quot;Insidious Roots&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Karador"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -163,8 +159,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Sunlit Marsh&quot;, &quot;Wooded Ridgeline&quot;, &quot;Cindervines&quot;, &quot;Hidden Stockpile&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Tymna and Tana"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -173,20 +168,28 @@
   </object>
   <object id="88" template="../../../../../common/maps/obj/treasure.tx" x="431" y="466">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="89" template="../../../../../common/maps/obj/treasure.tx" x="313" y="466">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="90" template="../../../../../common/maps/obj/dialog.tx" x="332.151" y="715.571" width="85.697" height="20.858" visible="1">
@@ -234,8 +237,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Altar of the Goyf|MH2&quot;, &quot;Urborg Lhurgoyf|DMU&quot;, &quot;Savage Lands|CMM&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Disa"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -252,8 +254,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Jungle Shrine&quot;, &quot;Waystone's Guidance|YTDM&quot;, &quot;Bioengineered Future&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Gahiji"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -270,8 +271,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Command Tower&quot;, &quot;Cindervines&quot;, &quot;Hidden Stockpile&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Tymna and Tana"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -288,8 +288,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Sandsteppe Citadel&quot;, &quot;Priest of Fell Rites&quot;, &quot;Hunting Grounds&quot;, &quot;Insidious Roots&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Hunting Grounds&quot;
+  ]
+}</property>
     <property name="enemy" value="Karador"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -306,8 +309,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Nomad Outpost|CMM&quot;, &quot;Experimental Synthesizer|NEO&quot;, &quot;Peerless Samurai|NEO&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Isshin"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

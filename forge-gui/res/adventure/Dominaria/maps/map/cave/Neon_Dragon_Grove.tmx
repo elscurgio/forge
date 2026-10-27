@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;The dragon-kami reborn&quot;, &quot;The Modern Age&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -66,25 +66,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="90" template="../../../../common/maps/obj/collision.tx" x="-16" y="-16" width="512" height="16"/>
@@ -99,7 +102,7 @@
   </object>
   <object id="95" template="../../../../common/maps/obj/enemy.tx" x="237.586" y="144.178">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Enormous Energy Blade|NEO&quot;, &quot;Weaver of Harmony|NEO&quot;, &quot;Era of Enlightenment|NEO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Go-Shintai"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -115,7 +118,15 @@
   </object>
   <object id="102" template="../../../../common/maps/obj/scroll.tx" x="373" y="50">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Eater of Virtue&quot;, &quot;editions&quot;: [ &quot;neo&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="103" template="../../../../common/maps/obj/dialog.tx" x="177.333" y="306.25" width="80" height="15.5" visible="1">
@@ -133,42 +144,57 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="104" template="../../../../common/maps/obj/scroll.tx" x="32.667" y="187.167">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Secluded Courtyard&quot;, &quot;editions&quot;: [ &quot;neo&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="105" template="../../../../common/maps/obj/booster.tx" x="456" y="279.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="106" template="../../obj/treasure.tx" x="87.5" y="392.5">
    <properties>
-    <property name="reward">[{
-    &quot;editions&quot;: [ &quot;NEC&quot; ],
+    <property name="reward">[
+  {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-}]</property>
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/collision.tx" x="160.667" y="240.283" width="32.6667" height="156.1"/>
@@ -199,7 +225,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="136" template="../../../../common/maps/obj/collision.tx" x="288.167" y="248.908" width="16.9997" height="27.5166"/>
   <object id="137" template="../../../../common/maps/obj/enemy.tx" x="237.715" y="143.138">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Enormous Energy Blade|NEO&quot;, &quot;Era of Enlightenment|NEO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Go-Shintai"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

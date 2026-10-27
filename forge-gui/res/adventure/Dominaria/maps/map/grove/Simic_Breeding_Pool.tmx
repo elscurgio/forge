@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Clinging Anemones&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -64,7 +64,7 @@
   <object id="60" template="../../../../common/maps/obj/waypoint.tx" x="195.713" y="150.47"/>
   <object id="61" template="../../../../common/maps/obj/enemy.tx" x="247.943" y="65.8219">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Novijen, Heart of Progress&quot;, &quot;Simic Ascendancy&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Prime Speaker Zegana"/>
     <property name="speedModifier" type="float" value="20"/>
     <property name="threatRange" type="int" value="10"/>
@@ -97,31 +97,43 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;DIS&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DIS&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DIS&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -129,43 +141,79 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;DIS&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DIS&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DIS&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
   </object>
   <object id="69" template="../../../../common/maps/obj/scroll.tx" x="342.5" y="61">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Simic Charm&quot;, &quot;editions&quot;: [ &quot;GTC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="70" template="../../../../common/maps/obj/scroll.tx" x="106.5" y="60">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Simic Growth Chamber&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="71" template="../../../../common/maps/obj/dialog.tx" x="238.5" y="93.625" width="36" height="16" visible="1">
@@ -205,7 +253,19 @@
   <object id="83" template="../../../../common/maps/obj/collision.tx" x="304.956" y="161.583" width="13.088" height="11.3333"/>
   <object id="84" template="../../../../common/maps/obj/scroll.tx" x="275.5" y="53.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Breeding Pool&quot;, &quot;editions&quot;: [ &quot;DIS&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

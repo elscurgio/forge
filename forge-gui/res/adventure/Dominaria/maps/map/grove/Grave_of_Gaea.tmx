@@ -32,42 +32,120 @@
   <object id="71" template="../../../../common/maps/obj/enemy.tx" x="304.49" y="112.991">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Look at what remains of a once abundant and sacred shrine to Gaea. Something must be done to revitalize the land.'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;I have gathered the prayerbooks for your ritual.&quot;,
-                    &quot;text&quot;: &quot;'Thanks to you, Gaea is saved! The whole world thanks you.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-		      {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Necklace of Flourishing&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Gwenna, Eyes of Gaea&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Gaea's Will&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Gaea's Revenge&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Gaea's Anthem&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Gaea's Touch&quot;}              
-                      ] } ]
-                    ,
-					&quot;condition&quot;: [{&quot;item&quot;: &quot;Prayerbook of Fertility&quot;}, {&quot;item&quot;: &quot;Prayerbook of Fortunes&quot;}, {&quot;item&quot;: &quot;Prayerbook of Ire&quot;}, {&quot;item&quot;: &quot;Prayerbook of Return&quot;}, {&quot;item&quot;: &quot;Prayerbook of Vigor&quot;}],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;What can I do to help?&quot;,
-					&quot;text&quot;: &quot;'Gaea, the worldsoul, is dying. This place that was once a spring of life has run dry. She can be revived, but it will take power only the gods possess to do it.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;So you want me to kill gods then?&quot;,
-					&quot;text&quot;: &quot;'Exactly. In each biome of this world is a tower of worship. Kill the head god of each tower, and show me their prayerbooks. With all five, I can restore life to Gaea, and give some of her flourishing power to you.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;A tall order, but I'll do my best.&quot; } ]
-					 }]
-				},
-                {
-					&quot;name&quot;: &quot;Feels like this is a lost cause.&quot;,
-					&quot;text&quot;: &quot;'Perhaps. But I will be here if you regain hope.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Look at what remains of a once abundant and sacred shrine to Gaea. Something must be done to revitalize the land.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;I have gathered the prayerbooks for your ritual.&quot;,
+        &quot;text&quot;: &quot;&#x27;Thanks to you, Gaea is saved! The whole world thanks you.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;count&quot;: 1,
+                &quot;cardName&quot;: &quot;Gaea&#x27;s Touch&quot;
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;item&quot;: &quot;Prayerbook of Fertility&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Prayerbook of Fortunes&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Prayerbook of Ire&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Prayerbook of Return&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Prayerbook of Vigor&quot;
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;What can I do to help?&quot;,
+        &quot;text&quot;: &quot;&#x27;Gaea, the worldsoul, is dying. This place that was once a spring of life has run dry. She can be revived, but it will take power only the gods possess to do it.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;So you want me to kill gods then?&quot;,
+            &quot;text&quot;: &quot;&#x27;Exactly. In each biome of this world is a tower of worship. Kill the head god of each tower, and show me their prayerbooks. With all five, I can restore life to Gaea, and give some of her flourishing power to you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;A tall order, but I&#x27;ll do my best.&quot;
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Feels like this is a lost cause.&quot;,
+        &quot;text&quot;: &quot;&#x27;Perhaps. But I will be here if you regain hope.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Gwenna"/>
    </properties>

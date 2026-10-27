@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Voldaren Estate&quot;, &quot;Voldaren Bloodcaster&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -36,7 +36,7 @@
  <objectgroup id="4" name="Objects">
   <object id="65" template="../../../../common/maps/obj/door_down.tx" x="816.832" y="303.333">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/evilgrove/Castle_Voldaren_2.tmx"/>
+    <property name="teleport" value="maps/map/evilgrove/Castle_Voldaren_2.tmx"/>
     <property name="teleportObjectId" value="67"/>
    </properties>
   </object>
@@ -72,7 +72,7 @@
   </object>
   <object id="110" template="../../../../common/maps/obj/enemy.tx" x="416" y="304">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;bride's gown|VOW&quot;, &quot;wedding invitation|VOW&quot;, &quot;Call the bloodline|SOI&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Olivia"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -82,57 +82,74 @@
   </object>
   <object id="111" template="../../../../common/maps/obj/scroll.tx" x="816.667" y="514">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Wedding Ring&quot;, &quot;editions&quot;: [ &quot;VOC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="116" template="../../../../common/maps/obj/booster.tx" x="582" y="96.6667">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;VOW&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;VOW&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;VOW&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="117" template="../../../../common/maps/obj/booster.tx" x="789.334" y="155.333">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="118" template="../../../../common/maps/obj/enemy.tx" x="415" y="512.333">
@@ -189,7 +206,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   <object id="138" template="../../../../common/maps/obj/collision.tx" x="544.088" y="164.044" width="46.3242" height="11.9116"/>
   <object id="139" template="../../../../common/maps/obj/enemy.tx" x="416.667" y="305">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Olivia's Bloodsworn|SOI&quot;, &quot;bride's gown|VOW&quot;, &quot;wedding invitation|VOW&quot;, &quot;Call the bloodline|SOI&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Olivia"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>

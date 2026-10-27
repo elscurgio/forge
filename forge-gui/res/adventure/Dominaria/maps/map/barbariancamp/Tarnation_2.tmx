@@ -4,7 +4,7 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;At Knifepoint&quot;, &quot;Generous Plunderer&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -44,7 +44,7 @@
  <objectgroup id="12" name="Objects" opacity="0.9" offsetx="3.15789" offsety="7.89474">
   <object id="114" template="../../../../common/maps/obj/entry_up.tx" x="300.842" y="317.718" width="48" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/barbariancamp/Tarnation_1.tmx"/>
+    <property name="teleport" value="maps/map/barbariancamp/Tarnation_1.tmx"/>
     <property name="teleportObjectId" value="108"/>
    </properties>
   </object>
@@ -59,25 +59,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="162" template="../../../../common/maps/obj/enemy.tx" x="179.289" y="106.725">
@@ -89,7 +92,11 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Diamond Valley|ARN&quot;, &quot;Hellspur Posse Boss|OTJ&quot;, &quot;Brimstone Roundup|OTJ&quot;, &quot;Boom Box|OTJ&quot;, &quot;Bandit's Haul|OTJ&quot;, &quot;Lavaspur Boots|OTJ&quot;, &quot;Key to the Vault|OTJ&quot;  ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Diamond Valley|ARN&quot;
+  ]
+}"/>
     <property name="enemy" value="Akul"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -107,25 +114,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="170" template="../../../../common/maps/obj/gold.tx" x="214.842" y="51.6053"/>
@@ -139,11 +149,11 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;editions&quot;: [ &quot;BIG&quot; ],
-    &quot;rarity&quot;: [ &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="176" template="../../obj/treasure.tx" x="99.3421" y="78.2719">
@@ -152,11 +162,11 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;editions&quot;: [ &quot;BIG&quot; ],
-    &quot;rarity&quot;: [ &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="177" template="../../obj/treasure.tx" x="135.115" y="77.378">
@@ -165,17 +175,19 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;editions&quot;: [ &quot;OTP&quot; ],
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;OTP&quot; ],
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="178" template="../../../../common/maps/obj/dialog.tx" x="282.259" y="248.522" width="101.167" height="19.1667" visible="1">
@@ -211,7 +223,11 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Diamond Valley|ARN&quot;, &quot;Brimstone Roundup|OTJ&quot;, &quot;Boom Box|OTJ&quot;, &quot;Bandit's Haul|OTJ&quot;, &quot;Lavaspur Boots|OTJ&quot;, &quot;Key to the Vault|OTJ&quot;  ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Diamond Valley|ARN&quot;
+  ]
+}"/>
     <property name="enemy" value="Akul"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

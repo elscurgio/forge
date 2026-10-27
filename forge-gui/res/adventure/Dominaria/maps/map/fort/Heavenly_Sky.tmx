@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Luminarch Ascension&quot;, &quot;Youthful Valkyrie|FDN|[303]&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -55,13 +55,18 @@
     <property name="reward">[
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;cardTypes&quot;: [&quot;Creature&quot;],
-    &quot;subTypes&quot;: [&quot;Angel&quot;],
-    &quot;rarity&quot;:[ &quot;rare&quot;, &quot;mythic rare&quot;],
+    &quot;cardTypes&quot;: [
+      &quot;Creature&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Angel&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
     &quot;count&quot;: 3
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="52" template="../../../../common/maps/obj/gold.tx" x="68.8333" y="63.6667"/>
@@ -110,7 +115,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;luxior, giada's gift|SNC&quot;, &quot;Bishop of wings|M20&quot;, &quot;Seraph sanctuary|AVR&quot;, &quot;answered prayers|MH1&quot;, &quot;angelic chorus|bbd&quot;, &quot;angelic renewal|uma&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Giada"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -150,13 +155,18 @@ I'm sure you think I'll be easy since I look young. But I think you'll find my p
     <property name="reward">[
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;cardTypes&quot;: [&quot;Creature&quot;],
-    &quot;subTypes&quot;: [&quot;Angel&quot;],
-    &quot;rarity&quot;:[ &quot;rare&quot;, &quot;mythic rare&quot;],
+    &quot;cardTypes&quot;: [
+      &quot;Creature&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Angel&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
     &quot;count&quot;: 3
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="69" template="../../../../common/maps/obj/manashards.tx" x="50" y="65.75"/>
@@ -165,13 +175,18 @@ I'm sure you think I'll be easy since I look young. But I think you'll find my p
     <property name="reward">[
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;cardTypes&quot;: [&quot;Creature&quot;],
-    &quot;subTypes&quot;: [&quot;Angel&quot;],
-    &quot;rarity&quot;:[ &quot;rare&quot;, &quot;mythic rare&quot;],
+    &quot;cardTypes&quot;: [
+      &quot;Creature&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Angel&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
     &quot;count&quot;: 3
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="71" template="../../../../common/maps/obj/collision.tx" x="287.968" y="135.355" width="30.7315" height="37.0206"/>
@@ -192,7 +207,7 @@ I'm sure you think I'll be easy since I look young. But I think you'll find my p
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;luxior, giada's gift|SNC&quot;, &quot;Seraph sanctuary|AVR&quot;, &quot;angelic chorus|bbd&quot;, &quot;angelic renewal|uma&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Giada"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

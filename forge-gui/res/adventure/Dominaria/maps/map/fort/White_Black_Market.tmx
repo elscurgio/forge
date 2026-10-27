@@ -98,19 +98,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two powerful tutors to find what you need. Recruiter of the Guard gets small but powerful creatures. Arena Rector cheats out any planeswalker.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two powerful tutors to find what you need. Recruiter of the Guard gets small but powerful creatures. Arena Rector cheats out any planeswalker.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Recruiter of the Guard. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Recruiter of the Guard&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;
+                ]
+              }
             ]
           }
         ]
@@ -118,22 +129,40 @@
       {
         &quot;name&quot;: &quot;I want the Recruiter of the Guard. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Arena Rector. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Arena Rector&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;
+                ]
+              }
             ]
           }
         ]
@@ -141,16 +170,27 @@
       {
         &quot;name&quot;: &quot;I want the Arena Rector. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -160,19 +200,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two cheap and powerful sources of card advantage. Esper Sentinel taxes noncreature spells or you draw, and Land Tax grabs three lands whenever you're behind on lands.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two cheap and powerful sources of card advantage. Esper Sentinel taxes noncreature spells or you draw, and Land Tax grabs three lands whenever you&#x27;re behind on lands.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Esper Sentinel. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Esper Sentinel&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;
+                ]
+              }
             ]
           }
         ]
@@ -180,22 +231,35 @@
       {
         &quot;name&quot;: &quot;I want the Esper Sentinel. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Land Tax. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Land Tax&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardName&quot;: &quot;Land Tax&quot;,
+                &quot;count&quot;: 1
+              }
             ]
           }
         ]
@@ -203,16 +267,27 @@
       {
         &quot;name&quot;: &quot;I want the Land Tax. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -222,19 +297,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two powerful spells to wreak mass havoc or avoid it for free. Farewell exiles almost anything or everything. Flawless Maneuver provides indestructibility for free.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two powerful spells to wreak mass havoc or avoid it for free. Farewell exiles almost anything or everything. Flawless Maneuver provides indestructibility for free.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Farewell. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Farewell&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;
+                ]
+              }
             ]
           }
         ]
@@ -242,22 +328,40 @@
       {
         &quot;name&quot;: &quot;I want the Farewell. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Flawless Maneuver. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Flawless Maneuver&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;
+                ]
+              }
             ]
           }
         ]
@@ -265,16 +369,27 @@
       {
         &quot;name&quot;: &quot;I want the Flawless Maneuver. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>

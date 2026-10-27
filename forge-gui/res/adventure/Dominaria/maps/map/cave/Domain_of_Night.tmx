@@ -4,7 +4,9 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Volatile Rift&quot;, &quot;Chromatic Lantern&quot; ], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Chromatic Lantern&quot; ]}}"/>
+  <property name="dungeonEffect" value="{
+  &quot;opponent&quot;: {}
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -52,7 +54,7 @@ Your manasight stone glows, sensing the power of the legend here.&quot;,
   </object>
   <object id="88" template="../../../../common/maps/obj/enemy.tx" x="214.667" y="129.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Glister Bairn&quot;, &quot;Path of Ancestry&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Providence of Night"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -62,57 +64,177 @@ Your manasight stone glows, sensing the power of the legend here.&quot;,
   </object>
   <object id="90" template="../../../../common/maps/obj/scroll.tx" x="14.6667" y="254.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Godhead of Awe&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="91" template="../../../../common/maps/obj/scroll.tx" x="108.667" y="191.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Oversoul of Dusk&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="92" template="../../../../common/maps/obj/scroll.tx" x="14.6667" y="76.6667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ghastlord of Fugue&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="93" template="../../../../common/maps/obj/scroll.tx" x="112" y="63.3333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Deus of Calamity&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="94" template="../../../../common/maps/obj/scroll.tx" x="191.333" y="62.6667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Demigod of Revenge&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="95" template="../../../../common/maps/obj/scroll.tx" x="320" y="78.6667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Deity of Scars&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="96" template="../../../../common/maps/obj/scroll.tx" x="398" y="94.6667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Divinity of Pride&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="97" template="../../../../common/maps/obj/scroll.tx" x="432" y="190.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Dominus of Fealty&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="98" template="../../../../common/maps/obj/scroll.tx" x="320.667" y="191.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Nobilis of War&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="99" template="../../../../common/maps/obj/scroll.tx" x="284.667" y="254">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Overbeing of Myth&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="100" template="../../../../common/maps/obj/enemy.tx" x="216.667" y="132.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Mischievous Sneakling&quot;, &quot;Path of Ancestry&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Providence of Night"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

@@ -20,7 +20,6 @@ Comment=Niveau 5 - Dragons — Elder Dragon rouge-vert-blanc avec ramp et piéti
 1 Brushland|ICE
 1 Cataclysm|EXO
 1 Chain Lightning|LEG
-1 Channel|LEA
 1 City of Brass|ARN
 1 Crop Rotation|ULG
 1 Dwarven Ruins|FEM
@@ -34,7 +33,6 @@ Comment=Niveau 5 - Dragons — Elder Dragon rouge-vert-blanc avec ramp et piéti
 1 Exploration|USG
 1 Fastbond|LEA
 1 Flooded Strand|ONS
-1 Food Chain|MMQ
 1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
@@ -49,7 +47,6 @@ Comment=Niveau 5 - Dragons — Elder Dragon rouge-vert-blanc avec ramp et piéti
 1 Karplusan Forest|ICE
 1 Library of Alexandria|ARN
 1 Lightning Bolt|LEA
-1 Lion's Eye Diamond|MIR
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
@@ -84,13 +81,17 @@ Comment=Niveau 5 - Dragons — Elder Dragon rouge-vert-blanc avec ramp et piéti
 1 Sylvan Safekeeper|JUD
 1 Taiga|LEA
 1 The Tabernacle at Pendrell Vale|LEG
+1 Timberland Ruins|ODY
 1 Time Vault|LEA
 1 Tranquil Thicket|ONS
 1 Treetop Village|ULG
 1 Wasteland|TMP
 1 Wild Growth|LEA
 1 Windswept Heath|ONS
+1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
-2 Forest|4ED
+1 Yavimaya Elder|UDS
+1 Zuran Orb|ICE
+1 Forest|4ED
 9 Plains|4ED

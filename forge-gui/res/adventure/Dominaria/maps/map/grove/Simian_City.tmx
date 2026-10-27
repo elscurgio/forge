@@ -47,7 +47,10 @@
   </object>
   <object id="62" template="../../../../common/maps/obj/enemy.tx" x="193.197" y="93.5">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Wily Bandar|KLC&quot;, &quot;Treetop Village|J22&quot;]
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Treetop Village|ULG&quot;
+  ]
 }</property>
     <property name="enemy" value="Kogla"/>
     <property name="speedModifier" type="float" value="40"/>
@@ -75,26 +78,35 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;editions&quot;: [ &quot;J22&quot; ],
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;editions&quot;: [ &quot;J22&quot; ],
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;J22&quot; ],
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
    </properties>
   </object>
@@ -147,26 +159,35 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;editions&quot;: [ &quot;J22&quot; ],
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;editions&quot;: [ &quot;J22&quot; ],
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;J22&quot; ],
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
  </objectgroup>

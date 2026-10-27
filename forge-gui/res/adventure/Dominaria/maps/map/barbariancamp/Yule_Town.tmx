@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Rites of Flourishing&quot;, &quot;Abominable Treefolk&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -127,7 +127,12 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Arcum's Sleigh|ICE&quot;, &quot;Tinder Wall|ICE&quot;, &quot;Jack-in-the-Mox|UGL&quot;, &quot;Jolly Gerbils|BLB&quot;, &quot;Rimefur Reindeer|WOE&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Arcum&#x27;s Sleigh|ICE&quot;,
+    &quot;Tinder Wall|ICE&quot;
+  ]
+}"/>
     <property name="enemy" value="Santa"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -137,12 +142,17 @@
   </object>
   <object id="64" template="../../obj/treasure.tx" x="367" y="113">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 3,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;superTypes&quot;: [ &quot;Snow&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Snow&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -184,7 +194,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Gingerbrute|ELD&quot;, &quot;Gingerbread Cabin|ELD&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Brenard"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -279,12 +289,17 @@
   </object>
   <object id="104" template="../../obj/treasure.tx" x="191.25" y="112.25">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 3,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;superTypes&quot;: [ &quot;Snow&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Snow&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -296,12 +311,17 @@
   <object id="108" template="../../obj/treasure.tx" x="301" y="47">
    <properties>
     <property name="inactive" type="bool" value="true"/>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 3,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;superTypes&quot;: [ &quot;Snow&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Snow&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -309,148 +329,224 @@
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="110" template="../../obj/treasure.tx" x="24.5" y="42">
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="111" template="../../obj/treasure.tx" x="385.5" y="350">
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="112" template="../../obj/treasure.tx" x="433.909" y="376.318">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH1&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="115" template="../../../../common/maps/obj/collision.tx" x="335.09" y="93.7494" width="31.8983" height="51.2443"/>
@@ -464,60 +560,141 @@
   <object id="124" template="../../../../common/maps/obj/enemy.tx" x="52" y="360.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Come, child. Have you ever wanted to ruin Christmas forever?'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;Christmas is cancelled.&quot;,
-					&quot;text&quot;: &quot;'Fantastic! Now on to more worthy uses of my time.' With that, he vanishes in a cloud of foul-smelling smoke.&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Heartless Hidetsugu&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Hidetsugu, Devouring Chaos&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Hidetsugu Consumes All&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Hidetsugu's Second Rite&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardTypes&quot;: [&quot;Sorcery&quot;], &quot;colors&quot;: [ &quot;red&quot;], &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ], &quot;count&quot;: 5 }
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 8
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Always hated the holiday.&quot;,
-					&quot;text&quot;: &quot;'Excellent. I am Hidetsugu. I have been called many things over the years - heartless, the devouring chaos... but these frivilous snow-folk insist on calling me a Grinch and a Scrooge! I cannot abide such foolish titles. And while I'd love nothing more to burn them all alive inside their precious town, their ice magic is an infuriatingly effective counter to my fire. So I ask this: kill them all, and be rewarded.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;Absolutely not!&quot;,
-					&quot;text&quot;: &quot;'A shame, truly. Well, I have waited here in the cold long enough.' 
-
-With that, he vanishes in a cloud of smoke. Almost immediately after, another being appears in a puff of cinnamon, a tiny elf (or perhaps gnome?) wearing a suit of green velvet in a little red hat.
-
-'You've gotten rid of that Grinch for good! Have some presents for being such a nice person, {var=player_name}!'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardTypes&quot;: [&quot;Artifact&quot;], &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ], &quot;count&quot;: 4 }       
-                      ]
-                    } ],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't have time for this.&quot;,
-					&quot;text&quot;: &quot;'Leave then, while you still can.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Come, child. Have you ever wanted to ruin Christmas forever?&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;Christmas is cancelled.&quot;,
+        &quot;text&quot;: &quot;&#x27;Fantastic! Now on to more worthy uses of my time.&#x27; With that, he vanishes in a cloud of foul-smelling smoke.&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;,
+                  &quot;red&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;,
+                  &quot;red&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardTypes&quot;: [
+                  &quot;Sorcery&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 5
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 8
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Always hated the holiday.&quot;,
+        &quot;text&quot;: &quot;&#x27;Excellent. I am Hidetsugu. I have been called many things over the years - heartless, the devouring chaos... but these frivilous snow-folk insist on calling me a Grinch and a Scrooge! I cannot abide such foolish titles. And while I&#x27;d love nothing more to burn them all alive inside their precious town, their ice magic is an infuriatingly effective counter to my fire. So I ask this: kill them all, and be rewarded.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Absolutely not!&quot;,
+        &quot;text&quot;: &quot;&#x27;A shame, truly. Well, I have waited here in the cold long enough.&#x27; \r\n\r\nWith that, he vanishes in a cloud of smoke. Almost immediately after, another being appears in a puff of cinnamon, a tiny elf (or perhaps gnome?) wearing a suit of green velvet in a little red hat.\r\n\r\n&#x27;You&#x27;ve gotten rid of that Grinch for good! Have some presents for being such a nice person, {var=player_name}!&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardTypes&quot;: [
+                  &quot;Artifact&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 4
+              }
+            ]
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t have time for this.&quot;,
+        &quot;text&quot;: &quot;&#x27;Leave then, while you still can.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Hidetsugu"/>
     <property name="threatRange" type="int" value="0"/>
@@ -533,7 +710,12 @@ With that, he vanishes in a cloud of smoke. Almost immediately after, another be
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Arcum's Sleigh|ICE&quot;, &quot;Tinder Wall|ICE&quot;, &quot;Jack-in-the-Mox|UGL&quot;, &quot;Rimefur Reindeer|WOE&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Arcum&#x27;s Sleigh|ICE&quot;,
+    &quot;Tinder Wall|ICE&quot;
+  ]
+}"/>
     <property name="enemy" value="Santa"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

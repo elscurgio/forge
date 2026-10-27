@@ -71,46 +71,122 @@
   <object id="104" template="../../../../common/maps/obj/enemy.tx" x="191.5" y="148.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'No! Don't come closer! Don't touch me! But... since you're here... I have a quest for you - revenge on the gods that cursed me.'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The guilds are broken.&quot;,
-                    &quot;text&quot;: &quot;'HELL YEAH! LET'S PARTYYYYYYY!!!!!!!'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-		      {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Token of Gold&quot;},
-		      {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 10000},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;King Macar, the Gold-Cursed&quot;}           
-                      ] } ]
-                    ,
-					&quot;condition&quot;: [{&quot;item&quot;: &quot;Cloudcrest Cloak&quot;}, {&quot;item&quot;: &quot;Lantern-Lit Cloak&quot;}, {&quot;item&quot;: &quot;Pinecrest Cloak&quot;}, {&quot;item&quot;: &quot;Tranquil Cloak&quot;}, {&quot;item&quot;: &quot;Waterveil Cloak&quot;}, {&quot;item&quot;: &quot;Amnesiac Prayerbook&quot;}, {&quot;item&quot;: &quot;Ephemeral Prayerbook&quot;}, {&quot;item&quot;: &quot;Nascent Prayerbook&quot;}, {&quot;item&quot;: &quot;Malign Prayerbook&quot;}, {&quot;item&quot;: &quot;Volatile Prayerbook&quot;}],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Revenge, eh?&quot;,
-					&quot;text&quot;: &quot;'The gods of my home plane of Theros came together cursed me. Everything I touch turns to gold. EVERYTHING. But if you killed them all...'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;You'd be free of the curse?&quot;,
-					&quot;text&quot;: &quot;'That's the hope. There are two temples of Nyx here in the wastes. Kill all ten gods within and show me the cloaks and prayerbooks they once had and I'll give you more gold than you'll know what to do with - plus one piece of specially enchanted gold.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;Deicide, here we come.&quot; } ]
-					 }]
-				},
-                {
-					&quot;name&quot;: &quot;I don't mess with gods.&quot;,
-					&quot;text&quot;: &quot;'Leave me to my misery then...'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;No! Don&#x27;t come closer! Don&#x27;t touch me! But... since you&#x27;re here... I have a quest for you - revenge on the gods that cursed me.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The guilds are broken.&quot;,
+        &quot;text&quot;: &quot;&#x27;HELL YEAH! LET&#x27;S PARTYYYYYYY!!!!!!!&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 10000
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;item&quot;: &quot;Cloudcrest Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Lantern-Lit Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Pinecrest Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Tranquil Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Waterveil Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Amnesiac Prayerbook&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Ephemeral Prayerbook&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Nascent Prayerbook&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Malign Prayerbook&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Volatile Prayerbook&quot;
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Revenge, eh?&quot;,
+        &quot;text&quot;: &quot;&#x27;The gods of my home plane of Theros came together cursed me. Everything I touch turns to gold. EVERYTHING. But if you killed them all...&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;You&#x27;d be free of the curse?&quot;,
+            &quot;text&quot;: &quot;&#x27;That&#x27;s the hope. There are two temples of Nyx here in the wastes. Kill all ten gods within and show me the cloaks and prayerbooks they once had and I&#x27;ll give you more gold than you&#x27;ll know what to do with - plus one piece of specially enchanted gold.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Deicide, here we come.&quot;
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t mess with gods.&quot;,
+        &quot;text&quot;: &quot;&#x27;Leave me to my misery then...&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="King Macar"/>
    </properties>
   </object>
   <object id="106" template="../../../../common/maps/obj/scroll.tx" x="63.3333" y="253.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Gild&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/gold.tx" x="109.167" y="116.833">

@@ -7,6 +7,7 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 1 Anaba Ancestor|HML
 1 Animate Dead|LEA
 1 Badlands|LEA
+1 Balduvian Horde|ALL
 1 Ball Lightning|DRK
 1 Barbarian Ring|ODY
 1 Barrow Ghoul|WTH
@@ -34,6 +35,7 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 1 Fountain of Youth|DRK
 1 Ghitu Slinger|ULG
 1 Goblin Glider|PO2
+1 Grave Robbers|DRK
 1 Ihsan's Shade|HML
 1 Keldon Champion|UDS
 1 Keldon Vandals|UDS
@@ -47,15 +49,14 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 1 Necrologia|EXO
 1 No Mercy|ULG
 1 Noxious Ghoul|LGN
-1 Overmaster|TOR
 1 Persecute|USG
 1 Phyrexian Rager|APC
 1 Phyrexian Splicer|TMP
 1 Pillaging Horde|POR
 1 Pyrokinesis|ALL
 1 Rhystic Lightning|PCY
-1 Ring of Ma'rûf|ARN
 1 Rorix Bladewing|ONS
+1 Rotting Giant|ODY
 1 Seal of Fire|NMS
 1 Sengir Autocrat|HML
 1 Shatter|LEA
@@ -66,7 +67,6 @@ Comment=Niveau 2 - Drain noir-rouge — Géants et dégâts directs combinés au
 1 Spellshock|EXO
 1 Tahngarth, Talruum Hero|PLS
 1 Tainted Pact|ODY
-1 Tawnos's Coffin|ATQ
 1 Thunderbolt|WTH
 1 Undead Gladiator|ONS
 1 Unearth|ULG

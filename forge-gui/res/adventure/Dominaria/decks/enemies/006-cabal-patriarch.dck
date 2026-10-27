@@ -6,6 +6,7 @@ Comment=Niveau 3 - Aristocrates — sacrifice de créatures, removal -2/-2 rép�
 [Main]
 1 Animate Dead|LEA
 1 Barren Moor|ONS
+1 Barrow Ghoul|WTH
 1 Basalt Monolith|LEA
 1 Black Knight|LEA
 1 Bloodstained Mire|ONS
@@ -20,14 +21,12 @@ Comment=Niveau 3 - Aristocrates — sacrifice de créatures, removal -2/-2 rép�
 1 Crypt Rats|VIS
 1 Crystal Vein|MIR
 1 Demonic Consultation|ICE
+1 Demonic Tutor|LEA
 1 Derelor|FEM
 1 Diabolic Intent|PLS
 1 Doomed Necromancer|ONS
-1 Duress|USG
-1 Ebon Stronghold|FEM
 1 Entomb|ODY
 1 Festering Goblin|ONS
-1 Forced March|MMQ
 1 Foul Imp|STH
 1 Gravedigger|POR
 1 Greed|LEG
@@ -79,4 +78,4 @@ Comment=Niveau 3 - Aristocrates — sacrifice de créatures, removal -2/-2 rép�
 1 Zombie Scavengers|WTH
 1 Zombie Trailblazer|TOR
 1 Zuran Orb|ICE
-24 Swamp|4ED
+25 Swamp|4ED

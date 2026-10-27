@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Mimic Vat&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -55,15 +55,17 @@
   </object>
   <object id="55" template="../../obj/treasure.tx" x="185" y="161">
    <properties>
-    <property name="reward"> [
-     {
-        &quot;type&quot;: &quot;randomCard&quot;,
-        &quot;count&quot;: 2,
-        &quot;addMaxCount&quot;: 4,
-        &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-}
-]
-</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 2,
+    &quot;addMaxCount&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
  </objectgroup>

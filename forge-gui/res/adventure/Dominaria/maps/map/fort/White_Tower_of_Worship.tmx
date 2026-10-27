@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Dictate of Heliod&quot;, &quot;Daxos, blessed by the sun&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -42,25 +42,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;colors&quot;: [&quot;White&quot;],
+    &quot;colors&quot;: [
+      &quot;White&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;White&quot;],
+    &quot;colors&quot;: [
+      &quot;White&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;White&quot;],
+    &quot;colors&quot;: [
+      &quot;White&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="71" template="../../../../common/maps/obj/enemy.tx" x="142.666" y="176.667">
@@ -85,7 +97,7 @@
   </object>
   <object id="86" template="../../../../common/maps/obj/enemy.tx" x="197.666" y="87.6667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Vigor|JOU&quot;, &quot;Spear of Heliod|THS&quot;, &quot;Heliod's Emissary|THS&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Heliod"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -126,25 +138,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;colors&quot;: [&quot;White&quot;],
+    &quot;colors&quot;: [
+      &quot;White&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;White&quot;],
+    &quot;colors&quot;: [
+      &quot;White&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;White&quot;],
+    &quot;colors&quot;: [
+      &quot;White&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="139" template="../../../../common/maps/obj/dialog.tx" x="172.417" y="240.083" width="91.5" height="22.5" visible="1">
@@ -162,7 +186,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="140" template="../../../../common/maps/obj/enemy.tx" x="198.461" y="86.6203">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Vigor|JOU&quot;, &quot;Spear of Heliod|THS&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Heliod"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

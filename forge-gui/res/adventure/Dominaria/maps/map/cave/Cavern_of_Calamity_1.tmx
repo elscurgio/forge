@@ -4,7 +4,11 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Where Ancients Tread&quot;, &quot;Primal Rage&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Primal Rage&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -138,57 +142,108 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="80" template="../../../../common/maps/obj/scroll.tx" x="216.54" y="262.935">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Repel Calamity&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="81" template="../../../../common/maps/obj/door_down.tx" x="310.624" y="10.9492" width="132.771" height="9.28954" rotation="0.284412">
    <properties>
     <property name="direction" value="down"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Cavern_of_Calamity_2.tmx"/>
+    <property name="teleport" value="maps/map/cave/Cavern_of_Calamity_2.tmx"/>
     <property name="teleportObjectId" value="90"/>
    </properties>
   </object>
   <object id="82" template="../../../../common/maps/obj/enemy.tx" x="309.694" y="411.685">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;An otter crouches in the corner, wearing a robe and swirling with magic, clearly from bloomburrow. She whispers to you 'I could use some help.'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The beasts are dead.&quot;,
-					&quot;text&quot;: &quot;'Incredible job! This area will be a lot safer, that's for sure. It'd be lovely if you took our the beasts in the next chamber as well, but enjoy your reward.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Alania, Divergent Storm&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;cardTypes&quot;: [&quot;Instant&quot;, &quot;Sorcery&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-                        {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 5000}                
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 5
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;What do you need help with?&quot;,
-					&quot;text&quot;: &quot;'This cavern has somehow trapped a whole mess of calamity beasts. Its magically binding them, but the bindings are slipping. I'm struggling to maintain them, so ideally you can slay them for me. There's another chamber ahead, but those bindings are holding strong. Kill the five here, and I'll grant you a reward for your heroism.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't have time for this.&quot;,
-					&quot;text&quot;: &quot;She mutters to herself, frustrated as you leave.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;An otter crouches in the corner, wearing a robe and swirling with magic, clearly from bloomburrow. She whispers to you &#x27;I could use some help.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The beasts are dead.&quot;,
+        &quot;text&quot;: &quot;&#x27;Incredible job! This area will be a lot safer, that&#x27;s for sure. It&#x27;d be lovely if you took our the beasts in the next chamber as well, but enjoy your reward.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;,
+                  &quot;red&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;cardTypes&quot;: [
+                  &quot;Instant&quot;,
+                  &quot;Sorcery&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 4
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 5000
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 5
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;What do you need help with?&quot;,
+        &quot;text&quot;: &quot;&#x27;This cavern has somehow trapped a whole mess of calamity beasts. Its magically binding them, but the bindings are slipping. I&#x27;m struggling to maintain them, so ideally you can slay them for me. There&#x27;s another chamber ahead, but those bindings are holding strong. Kill the five here, and I&#x27;ll grant you a reward for your heroism.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t have time for this.&quot;,
+        &quot;text&quot;: &quot;She mutters to herself, frustrated as you leave.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Alania"/>
     <property name="speedModifier" type="float" value="0"/>

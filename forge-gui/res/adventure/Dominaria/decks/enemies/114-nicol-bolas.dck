@@ -24,6 +24,7 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon avec ramp trois couleur
 1 City of Brass|ARN
 1 Cloud of Faeries|ULG
 1 Counterspell|LEA
+1 Crosis's Catacombs|PLS
 1 Crypt Rats|VIS
 1 Dark Ritual|LEA
 1 Daze|NMS
@@ -49,7 +50,6 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon avec ramp trois couleur
 1 Lake of the Dead|ALL
 1 Library of Alexandria|ARN
 1 Lightning Bolt|LEA
-1 Lion's Eye Diamond|MIR
 1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
@@ -65,11 +65,11 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon avec ramp trois couleur
 1 Mox Ruby|LEA
 1 Mox Sapphire|LEA
 1 Mystical Tutor|MIR
+1 Pestilence|LEA
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
 1 Price of Progress|EXO
 1 Pyrokinesis|ALL
-1 Rain of Filth|USG
 1 Reanimate|TMP
 1 Rhystic Study|PCY
 1 Shivan Reef|APC
@@ -90,8 +90,9 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon avec ramp trois couleur
 1 Underground River|ICE
 1 Underground Sea|LEA
 1 Unearth|ULG
+1 Urza's Bauble|ICE
 1 Vampiric Tutor|VIS
 1 Volcanic Island|LEB
 1 Wooded Foothills|ONS
-4 Island|4ED
+3 Island|4ED
 6 Mountain|4ED

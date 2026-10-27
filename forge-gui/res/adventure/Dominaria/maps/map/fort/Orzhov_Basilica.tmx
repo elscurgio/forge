@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Orzhov Advokist&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -47,7 +47,7 @@
   <object id="52" template="../../../../common/maps/obj/gold.tx" x="161.496" y="193.356"/>
   <object id="57" template="../../../../common/maps/obj/enemy.tx" x="231.974" y="215.989">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Orzhova, the Church of Deals |GPT&quot;, &quot;Blind Obedience&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Teysa"/>
     <property name="speedModifier" type="float" value="20"/>
     <property name="threatRange" type="int" value="10"/>
@@ -79,28 +79,41 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;GPT&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;black&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;GPT&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;black&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;GPT&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;black&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -109,12 +122,36 @@
   </object>
   <object id="72" template="../../../../common/maps/obj/scroll.tx" x="302.667" y="353.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Orzhov Charm&quot;, &quot;editions&quot;: [ &quot;GTC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="73" template="../../../../common/maps/obj/scroll.tx" x="303.333" y="274">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Orzhov Basilica&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="74" template="../../../../common/maps/obj/dialog.tx" x="215.833" y="375.25" width="48.6667" height="15.5" visible="1">
@@ -132,28 +169,41 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;GPT&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;black&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;GPT&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;black&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;GPT&quot;, &quot;GTC&quot;, &quot;RNA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;black&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -183,7 +233,15 @@
   <object id="96" template="../../../../common/maps/obj/collision.tx" x="272.245" y="207.352" width="15.5099" height="16.5694"/>
   <object id="97" template="../../../../common/maps/obj/scroll.tx" x="232.333" y="199">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;godless shrine&quot;, &quot;editions&quot;: [ &quot;gpt&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

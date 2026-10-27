@@ -36,7 +36,7 @@
  <objectgroup id="4" name="Objects">
   <object id="65" template="../../../../common/maps/obj/door_down.tx" x="816.832" y="303.333">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/evilgrove/Castle_Sengir_2.tmx"/>
+    <property name="teleport" value="maps/map/evilgrove/Castle_Sengir_2.tmx"/>
     <property name="teleportObjectId" value="67"/>
    </properties>
   </object>
@@ -116,12 +116,17 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;black&quot; ],
-    &quot;subTypes&quot;: [ &quot;Vampire&quot;],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Vampire&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>

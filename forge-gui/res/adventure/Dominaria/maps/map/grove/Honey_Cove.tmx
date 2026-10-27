@@ -68,7 +68,10 @@
   <object id="52" template="../../../../common/maps/obj/gold.tx" x="78.783" y="69.25"/>
   <object id="57" template="../../../../common/maps/obj/enemy.tx" x="250.733" y="237.679">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Mother Bear&quot;, &quot;Bearscape|ODY&quot;]
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Bearscape|ODY&quot;
+  ]
 }</property>
     <property name="enemy" value="Goreclaw"/>
     <property name="speedModifier" type="float" value="5"/>
@@ -115,7 +118,10 @@
   <object id="102" template="../../../../common/maps/obj/enemy.tx" x="79.5" y="116">
    <properties>
     <property name="displayNameOverride" value=""/>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Runeclaw Bear&quot;, &quot;Bearscape|SLD&quot;]
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Bearscape|ODY&quot;
+  ]
 }</property>
     <property name="enemy" value="Kudo"/>
     <property name="threatRange" type="int" value="0"/>
@@ -150,7 +156,18 @@
   </object>
   <object id="107" template="../../../../common/maps/obj/scroll.tx" x="386" y="288">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Muraganda Petroglyphs&quot;, &quot;editions&quot;: [ &quot;FUT&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/collision.tx" x="355.998" y="264.208" width="25.5047" height="21.0833"/>

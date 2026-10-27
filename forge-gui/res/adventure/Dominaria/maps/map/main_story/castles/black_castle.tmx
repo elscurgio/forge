@@ -78,7 +78,7 @@
   </object>
   <object id="65" template="../../../../../common/maps/obj/entry_up.tx" x="355" y="543.5" width="44.5" height="52">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/main_story/castles/black_castle_f1.tmx"/>
+    <property name="teleport" value="maps/map/main_story/castles/black_castle_f1.tmx"/>
    </properties>
   </object>
   <object id="66" template="../../../../../common/maps/obj/enemy.tx" x="114.833" y="604">
@@ -91,8 +91,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Extravagant Replication&quot;, &quot;Double Vision&quot;, &quot;Mirror Gallery&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Riku"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -110,7 +109,11 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Urza Assembles the Titans&quot;, &quot;Fight or Flight&quot;, &quot;Pramikon, Sky Rampart&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Fight or Flight&quot;
+  ]
+}"/>
     <property name="enemy" value="Commodore Guff"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -128,8 +131,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Boon of the Spirit Realm&quot;, &quot;Destiny Spinner&quot;, &quot;Seaside Citadel&quot;, &quot;Helm of the Gods&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Amareth"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -147,8 +149,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Voice of Resurgence&quot;, &quot;Twinflame Travelers&quot;, &quot;Celestial Colonnade&quot;, &quot;Raging Ravine&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Omnath"/>
     <property name="pursueRange" type="int" value="10"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -166,8 +167,11 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Hardened Scales&quot;, &quot;Jungle Shrine&quot;, &quot;Creeping Trailblazer&quot;, &quot;Gorgon Flail&quot;, &quot;Afiya Grove&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Afiya Grove&quot;
+  ]
+}</property>
     <property name="enemy" value="Marath"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -177,20 +181,28 @@
   </object>
   <object id="88" template="../../../../../common/maps/obj/treasure.tx" x="314" y="473">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="90" template="../../../../../common/maps/obj/treasure.tx" x="424" y="473">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="91" template="../../../../../common/maps/obj/dialog.tx" x="335.151" y="714.238" width="85.697" height="20.858" visible="1">
@@ -238,8 +250,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Double Vision&quot;, &quot;Mirror Gallery&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Riku"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -257,8 +268,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Jungle Shrine&quot;, &quot;Creeping Trailblazer&quot;, &quot;Afiya Grove&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Afiya Grove&quot;
+  ]
+}</property>
     <property name="enemy" value="Marath"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -276,8 +290,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Voice of Resurgence&quot;, &quot;Celestial Colonnade&quot;, &quot;Raging Ravine&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Omnath"/>
     <property name="pursueRange" type="int" value="10"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -295,8 +308,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Destiny Spinner&quot;, &quot;Seaside Citadel&quot;, &quot;Helm of the Gods&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Amareth"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -314,7 +326,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Fight or Flight&quot;, &quot;Pramikon, Sky Rampart&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Fight or Flight&quot;
+  ]
+}"/>
     <property name="enemy" value="Commodore Guff"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Hard" type="bool" value="false"/>

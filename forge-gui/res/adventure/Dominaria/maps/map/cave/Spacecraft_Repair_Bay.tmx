@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Pinnacle Kill-ship&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -92,7 +92,7 @@
   </object>
   <object id="84" template="../../../../common/maps/obj/enemy.tx" x="391.804" y="154">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Thaumaton Torpedo|EOE&quot;, &quot;Survey Mechan|EOE&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Infinite Guideline Station"/>
     <property name="threatRange" type="int" value="0"/>
     <property name="waypoints" value=""/>
@@ -136,25 +136,27 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;EOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;EOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;EOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
    </properties>
@@ -162,11 +164,19 @@
   <object id="126" template="../../../../common/maps/obj/dialog.tx" x="302.833" y="521.583" width="16" height="16" rotation="0" visible="1">
    <properties>
     <property name="dialog">[
-{
-   &quot;text&quot;: &quot;The smell of absolutely delicious cooking drifts towards you from the kitchenette ahead. As you peek in on the chef, you're baffled. Is that a shrimp frying rice?&quot;
-   &quot;options&quot;: [{
-      &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
-}
+  {
+    &quot;text&quot;: &quot;The smell of absolutely delicious cooking drifts towards you from the kitchenette ahead. As you peek in on the chef, you&#x27;re baffled. Is that a shrimp frying rice?&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;(Continue)&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -174,25 +184,27 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;EOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;EOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;EOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
    </properties>
@@ -203,12 +215,14 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 4,
-    &quot;editions&quot;: [ &quot;EOE&quot;, &quot;EOC&quot;, &quot;YEOE&quot; ],
-    &quot;subTypes&quot;: [ &quot;Spacecraft&quot; ],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;subTypes&quot;: [
+      &quot;Spacecraft&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="131" template="../../../../common/maps/obj/enemy.tx" x="711" y="455">

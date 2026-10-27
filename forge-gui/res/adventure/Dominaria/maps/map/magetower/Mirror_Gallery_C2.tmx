@@ -40,102 +40,111 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/entry_up.tx" x="357" y="768" width="38" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_2.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_2.tmx"/>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/enemy.tx" x="268.74" y="210.928">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Angelic Shield&quot;, &quot;Temple of Enlightenment&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Ephara's Warden|THS&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Font of Vigor|JOU&quot;, &quot;The Birth of Meletis&quot;]}</property>
+  &quot;lifeModifier&quot;: 20,
+  &quot;startBattleWithCard&quot;: [
+    &quot;Angelic Shield&quot;
+  ]
+}</property>
     <property name="enemy" value="Ephara"/>
    </properties>
   </object>
   <object id="105" template="../../../../common/maps/obj/enemy.tx" x="607.082" y="371.095">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Seer's Vision&quot;, &quot;Temple of Deceit&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Font of Return|JOU&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Black Oak of Odunos|BNG&quot;, &quot;Returned Phalanx|THS&quot;]}</property>
+  &quot;lifeModifier&quot;: 20,
+  &quot;startBattleWithCard&quot;: [
+    &quot;Seer&#x27;s Vision&quot;
+  ]
+}</property>
     <property name="enemy" value="Phenax"/>
    </properties>
   </object>
   <object id="106" template="../../../../common/maps/obj/enemy.tx" x="616.56" y="590.023">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Rain of Gore&quot;, &quot;Temple of Malice&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Font of Ire|JOU&quot;, &quot;Font of Return|JOU&quot;, &quot;Slaughter-Priest of Mogis|THB&quot;, &quot;Soulreaper of Mogis|THB&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Mogis"/>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/enemy.tx" x="114.258" y="603.291">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Rhythm of the Wild&quot;, &quot;Temple of Abandon&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Reckless Reveler|BNG&quot;, &quot;Font of Fertility|JOU&quot;, &quot;Font of Ire|JOU&quot;, &quot;Eidolon of the Great Revel|JOU&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Xenagos"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/enemy.tx" x="135.109" y="373.939">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Anthem of Champions&quot;, &quot;Temple of Plenty&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Font of Vigor|JOU&quot;, &quot;Font of Fertility|JOU&quot;, &quot;Alseid of Life's Bounty&quot;, &quot;Dictate of Karametra|JOU&quot;, &quot;Dryad of the Ilysian Grove&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Karametra"/>
    </properties>
   </object>
   <object id="109" template="../../../../common/maps/obj/enemy.tx" x="461.131" y="207.137">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Outlaws' Merriment&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Favored of Iroas&quot;, &quot;Priest of Iroas&quot;, &quot;Armory of Iroas|JOU&quot;, &quot;Font of Ire|JOU&quot;, &quot;Font of Vigor|JOU&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Iroas"/>
    </properties>
   </object>
   <object id="110" template="../../../../common/maps/obj/enemy.tx" x="680.058" y="370.148">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Jungle Barrier&quot;, &quot;Temple of Mystery&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Font of Fertility|JOU&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Dictate of Kruphix|JOU&quot;, &quot;Prophet of Kruphix&quot;]}</property>
+  &quot;lifeModifier&quot;: 20,
+  &quot;startBattleWithCard&quot;: [
+    &quot;Jungle Barrier&quot;
+  ]
+}</property>
     <property name="enemy" value="Kruphix"/>
    </properties>
   </object>
   <object id="111" template="../../../../common/maps/obj/enemy.tx" x="677.215" y="590.023">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Temple of Silence&quot;, &quot;Hidden Stockpile&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Font of Return|JOU&quot;, &quot;Font of Vigor|JOU&quot;, &quot;Scholar of Atheros|THS&quot;, &quot;Grim Guardian|JOU&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Athreos"/>
    </properties>
   </object>
   <object id="112" template="../../../../common/maps/obj/enemy.tx" x="55.4985" y="600.448">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Cryptic Pursuit&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Font of Ire|JOU&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Stormcaller of Keranos|BNG&quot;, &quot;Storm God's Oracle|MH2&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Keranos"/>
    </properties>
   </object>
   <object id="113" template="../../../../common/maps/obj/enemy.tx" x="62.1327" y="372.991">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Binding the Old Gods&quot;, &quot;Altar of the Pantheon|THB&quot;, &quot;Urn of Godfire&quot;, &quot;Font of Fertility|JOU&quot;, &quot;Font of Return|JOU&quot;, &quot;Pharika's Chosen|JOU&quot;, &quot;Pharika's Spawn|THB&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Pharika"/>
    </properties>
   </object>
   <object id="114" template="../../../../common/maps/obj/enemy.tx" x="364.461" y="495.249">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Eternal of Harsh Truths|HOU&quot;, &quot;Mirage Mirror&quot;, &quot;Ipnu Rivulet|HOU&quot;, &quot;ifnir deadlands|HOU&quot;, &quot;accursed horde|HOU&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="The Scarab God"/>
    </properties>
   </object>
   <object id="115" template="../../../../common/maps/obj/enemy.tx" gid="2147495067" x="412.796" y="543.584">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Bolas's Citadel&quot;, &quot;Eternal of Harsh Truths|HOU&quot;, &quot;Mirage Mirror&quot;, &quot;Ipnu Rivulet|HOU&quot;, &quot;ramunap ruins|HOU&quot;, &quot;bloodwater entity|HOU&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="The Locust God"/>
     <property name="hidden" type="bool" value="false"/>
    </properties>
@@ -143,8 +152,8 @@
   <object id="116" template="../../../../common/maps/obj/enemy.tx" x="316.127" y="540.741">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Bolas's Citadel&quot;, &quot;Bolas's Citadel&quot;, &quot;Eternal of Harsh Truths|HOU&quot;, &quot;Mirage Mirror&quot;, &quot;ramunap ruins|HOU&quot;, &quot;ifnir deadlands|HOU&quot;, &quot;Moaning Wall|HOU&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="The Scorpion God"/>
     <property name="waypoints" value=""/>
    </properties>

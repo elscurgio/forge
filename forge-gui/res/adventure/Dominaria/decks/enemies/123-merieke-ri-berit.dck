@@ -34,6 +34,7 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 1 Giant Albatross|HML
 1 Grim Tutor|S99
 1 Jayemdae Tome|LEA
+1 Lu Xun, Scholar General|PTK
 1 Mana Chains|WTH
 1 Mana Leak|STH
 1 Master Healer|UDS
@@ -45,7 +46,6 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 1 Northern Paladin|LEA
 1 Parallax Wave|NMS
 1 Phyrexian Vault|MIR
-1 Predict|ODY
 1 Rasputin Dreamweaver|LEG
 1 Rayne, Academy Chancellor|UDS
 1 Rhystic Study|PCY
@@ -58,7 +58,6 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 1 Stupor|MIR
 1 Swords to Plowshares|LEA
 1 Tainted Pact|ODY
-1 Tawnos's Coffin|ATQ
 1 Thieving Magpie|UDS
 1 Tundra|LEA
 1 Twiddle|LEA
@@ -69,7 +68,8 @@ Comment=Niveau 2 - Vol de créatures — contrôle blanc-bleu-noir avec vol temp
 1 Unholy Strength|LEA
 1 Visara the Dreadful|ONS
 1 Wall of Nets|EXO
+1 Weathered Wayfarer|ONS
 1 Wrath of God|LEA
 12 Island|4ED
-11 Plains|4ED
-10 Swamp|4ED
+12 Plains|4ED
+9 Swamp|4ED

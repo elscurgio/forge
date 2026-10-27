@@ -50,43 +50,145 @@
   <object id="56" template="../../../../common/maps/obj/enemy.tx" x="205.236" y="150.409">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'The guilds need to burn! Smash the system! Tear down the buildings of the oppressors stone by stone!'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The guilds are broken.&quot;,
-                    &quot;text&quot;: &quot;'HELL YEAH! LET'S PARTYYYYYYY!!!!!!!'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-		      {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Gate Smasher&quot;},
-		      {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Riot Helm&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Wilderness Reclamation&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Renounce the Guilds&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Enemy of the Guildpact&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Rhythm of the Wild&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;End-Raze Forerunners&quot;}              
-                      ] } ]
-                    ,
-					&quot;condition&quot;: [{&quot;item&quot;: &quot;Cloak of Orzhova&quot;}, {&quot;item&quot;: &quot;Cloak of Prahv&quot;}, {&quot;item&quot;: &quot;Cloak of Svogthos&quot;}, {&quot;item&quot;: &quot;Mantle of Dusk&quot;}, {&quot;item&quot;: &quot;Novijen Cloak&quot;}, {&quot;item&quot;: &quot;Rix Maadi Cloak&quot;}, {&quot;item&quot;: &quot;Skargg Cloak&quot;}, {&quot;item&quot;: &quot;Sunhome Cloak&quot;}, {&quot;item&quot;: &quot;Vitu-Ghazi Cloak&quot;}, {&quot;item&quot;: &quot;Nivix Vest&quot;}],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Hell yeah!&quot;,
-					&quot;text&quot;: &quot;'They said obey and you’ll be happy. They said you’ll be safe. But we’re not safe. We’re not happy. And we will not obey. No peace accord will save Ravnica. You don’t build on rot. You burn it down and start again!'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;So we're smashing the guilds then?&quot;,
-					&quot;text&quot;: &quot;'Hell yeah we are! Kill all ten guild leaders and show me their bloodied cloaks as proof of victory and I'll give you my best stuff as a reward.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;Time to start smashing.&quot; } ]
-					 }]
-				},
-                {
-					&quot;name&quot;: &quot;Yeah sounds a bit too intense for me.&quot;,
-					&quot;text&quot;: &quot;'Go back to licking boots, guildie scum!'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;The guilds need to burn! Smash the system! Tear down the buildings of the oppressors stone by stone!&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The guilds are broken.&quot;,
+        &quot;text&quot;: &quot;&#x27;HELL YEAH! LET&#x27;S PARTYYYYYYY!!!!!!!&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;common&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;,
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;item&quot;: &quot;Cloak of Orzhova&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Cloak of Prahv&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Cloak of Svogthos&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Mantle of Dusk&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Novijen Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Rix Maadi Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Skargg Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Sunhome Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Vitu-Ghazi Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Nivix Vest&quot;
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Hell yeah!&quot;,
+        &quot;text&quot;: &quot;&#x27;They said obey and you’ll be happy. They said you’ll be safe. But we’re not safe. We’re not happy. And we will not obey. No peace accord will save Ravnica. You don’t build on rot. You burn it down and start again!&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;So we&#x27;re smashing the guilds then?&quot;,
+            &quot;text&quot;: &quot;&#x27;Hell yeah we are! Kill all ten guild leaders and show me their bloodied cloaks as proof of victory and I&#x27;ll give you my best stuff as a reward.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Time to start smashing.&quot;
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Yeah sounds a bit too intense for me.&quot;,
+        &quot;text&quot;: &quot;&#x27;Go back to licking boots, guildie scum!&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Domri Rade"/>
    </properties>
@@ -111,17 +213,53 @@
   </object>
   <object id="91" template="../../../../common/maps/obj/scroll.tx" x="130" y="113.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Domri, Anarch of Bolas&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="92" template="../../../../common/maps/obj/scroll.tx" x="230.667" y="146.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Domri Rade&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="93" template="../../../../common/maps/obj/scroll.tx" x="278.833" y="146">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Domri, Chaos Bringer&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

@@ -4,7 +4,12 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Mox Emerald|LEA&quot;, &quot;Emerald Collector&quot;, &quot;Emerald Medallion|TMP&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mox Emerald|LEA&quot;,
+    &quot;Emerald Medallion|TMP&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -34,7 +39,7 @@
   </object>
   <object id="64" template="../../../../common/maps/obj/enemy.tx" x="230.621" y="123.08">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Unnatural Growth|INR&quot;, &quot;Lurking Predators|m10&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kaysa"/>
     <property name="fleeRange" value="30"/>
     <property name="pursueRange" type="int" value="30"/>
@@ -67,12 +72,24 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
   </object>
   <object id="90" template="../../../../common/maps/obj/scroll.tx" x="373.371" y="111.583">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Emerald Collector&quot;, &quot;editions&quot;: [ &quot;YOTJ&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="91" template="../../../../common/maps/obj/enemy.tx" x="230.108" y="120.696">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Lurking Predators|m10&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kaysa"/>
     <property name="fleeRange" value="30"/>
     <property name="pursueRange" type="int" value="30"/>

@@ -6,6 +6,7 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 [Main]
 1 Akroma's Vengeance|ONS
 1 Akroma, Angel of Wrath|LGN
+1 Alaborn Musketeer|PO2
 1 Amulet of Kroog|ATQ
 1 Auramancer|ODY
 1 Aven Cloudchaser|ODY
@@ -36,6 +37,7 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 1 Exile|ALL
 1 Flooded Strand|ONS
 1 General Jarkeld|ICE
+1 Gustcloak Savior|ONS
 1 Healing Salve|LEA
 1 Junk Diver|UDS
 1 Karn, Silver Golem|USG
@@ -53,9 +55,7 @@ Comment=Niveau 2 - Archers anti-vampires — créatures blanches avec portée, h
 1 Pianna, Nomad Captain|ODY
 1 Planar Portal|INV
 1 Rashida Scalebane|MIR
-1 Redeem|USG
 1 Ring of Gix|ULG
-1 Ring of Ma'rûf|ARN
 1 Royal Trooper|S99
 1 Rune of Protection: Green|USG
 1 Savannah Lions|LEA

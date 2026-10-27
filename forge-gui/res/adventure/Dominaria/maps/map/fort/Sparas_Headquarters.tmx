@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Spara's Headquarters&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -41,7 +41,7 @@
   </object>
   <object id="72" template="../../../../common/maps/obj/enemy.tx" x="207.984" y="116.131">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Brokers Initiate|SNC&quot;, &quot;Brokers Ascendancy|SNC&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Falco Spara"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -74,82 +74,169 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;green&quot;, &quot;white&quot; ],
-    &quot;rarity&quot;: [ &quot;common&quot; ]
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;green&quot;, &quot;white&quot; ],
-    &quot;rarity&quot;: [ &quot;uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="109" template="../../../../common/maps/obj/scroll.tx" x="208.333" y="74">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Spara's Headquarters&quot;, &quot;editions&quot;: [ &quot;snc&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="110" template="../../../../common/maps/obj/scroll.tx" x="257.75" y="73.75">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;seaside citadel&quot;, &quot;editions&quot;: [ &quot;ncc&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="111" name="switch" type="dialog" gid="4426" x="159.334" y="37" width="16" height="16">
    <properties>
     <property name="dialog">[
-  { 
-    &quot;text&quot;:&quot;A big switch is embedded into the wall.&quot;, 
-    &quot;options&quot;:[ 
-	{ 
-		&quot;text&quot;:&quot;You hear some loud sounds from the center.&quot;,
-		&quot;action&quot;:[{&quot;deleteMapObject&quot;:-1},{&quot;advanceMapFlag&quot;:&quot;gate&quot;}],
-		&quot;name&quot;:&quot;Flip the switch&quot; 
-			&quot;options&quot;:[{
-			&quot;condition&quot;:[{&quot;getMapFlag&quot;:{&quot;key&quot;:&quot;gate&quot;,&quot;op&quot;:&quot;&gt;=&quot;,&quot;val&quot;:2}}],
-			&quot;action&quot;:[{&quot;deleteMapObject&quot;:114}, {&quot;deleteMapObject&quot;:120}],
-			&quot;name&quot;:&quot;Continue&quot; }]
-	},
-	{ &quot;name&quot;:&quot;Leave&quot; } 	
-	] 
-	} 
-	
+  {
+    &quot;text&quot;: &quot;A big switch is embedded into the wall.&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;text&quot;: &quot;You hear some loud sounds from the center.&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;advanceMapFlag&quot;: &quot;gate&quot;
+          }
+        ],
+        &quot;name&quot;: &quot;Flip the switch&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;condition&quot;: [
+              {
+                &quot;getMapFlag&quot;: {
+                  &quot;key&quot;: &quot;gate&quot;,
+                  &quot;op&quot;: &quot;&gt;=&quot;,
+                  &quot;val&quot;: 2
+                }
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: 114
+              },
+              {
+                &quot;deleteMapObject&quot;: 120
+              }
+            ],
+            &quot;name&quot;: &quot;Continue&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Leave&quot;
+      }
+    ]
+  }
 ]</property>
    </properties>
   </object>
   <object id="112" name="switch" type="dialog" gid="4426" x="253" y="36.6666" width="16" height="16">
    <properties>
     <property name="dialog">[
-  { 
-    &quot;text&quot;:&quot;A big switch is embedded into the wall.&quot;, 
-    &quot;options&quot;:[ 
-	{ 
-		&quot;text&quot;:&quot;You hear some loud sounds from the center.&quot;,
-		&quot;action&quot;:[{&quot;deleteMapObject&quot;:-1},{&quot;advanceMapFlag&quot;:&quot;gate&quot;}],
-		&quot;name&quot;:&quot;Flip the switch&quot; 
-			&quot;options&quot;:[{
-			&quot;condition&quot;:[{&quot;getMapFlag&quot;:{&quot;key&quot;:&quot;gate&quot;,&quot;op&quot;:&quot;&gt;=&quot;,&quot;val&quot;:2}}],
-			&quot;action&quot;:[{&quot;deleteMapObject&quot;:114}, {&quot;deleteMapObject&quot;:120}],
-			&quot;name&quot;:&quot;Continue&quot; }]
-	},
-	{ &quot;name&quot;:&quot;Leave&quot; } 	
-	] 
-	} 
-	
+  {
+    &quot;text&quot;: &quot;A big switch is embedded into the wall.&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;text&quot;: &quot;You hear some loud sounds from the center.&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;advanceMapFlag&quot;: &quot;gate&quot;
+          }
+        ],
+        &quot;name&quot;: &quot;Flip the switch&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;condition&quot;: [
+              {
+                &quot;getMapFlag&quot;: {
+                  &quot;key&quot;: &quot;gate&quot;,
+                  &quot;op&quot;: &quot;&gt;=&quot;,
+                  &quot;val&quot;: 2
+                }
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: 114
+              },
+              {
+                &quot;deleteMapObject&quot;: 120
+              }
+            ],
+            &quot;name&quot;: &quot;Continue&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Leave&quot;
+      }
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -205,35 +292,57 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;green&quot;, &quot;white&quot; ],
-    &quot;rarity&quot;: [ &quot;common&quot; ]
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;green&quot;, &quot;white&quot; ],
-    &quot;rarity&quot;: [ &quot;uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="123" template="../../../../common/maps/obj/gold.tx" x="286" y="141.333"/>
   <object id="124" template="../../../../common/maps/obj/scroll.tx" x="165.667" y="73.3333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;brokers charm&quot;, &quot;editions&quot;: [ &quot;snc&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

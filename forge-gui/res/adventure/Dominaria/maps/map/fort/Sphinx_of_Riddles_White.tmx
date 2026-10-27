@@ -44,8 +44,7 @@
   </object>
   <object id="204" template="../../../../common/maps/obj/enemy.tx" x="208.842" y="118.105">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Mask of Riddles&quot;, &quot;Riddlekeeper&quot;, &quot;Riddleform&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Medomai"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -54,122 +53,264 @@
   <object id="207" template="../../../../common/maps/obj/dialog.tx" x="134.842" y="156.833" width="169.5" height="14.5455" visible="1">
    <properties>
     <property name="dialog">[
-    {
-    &quot;text&quot;: &quot;You find yourself on a lone platform in a vast starry void. An ancient sphinx sits before you.
-
-'Answer my riddle and be rewarded. Fail it and face my fangs. I will allow you to choose your subject.'&quot;,
+  {
+    &quot;text&quot;: &quot;You find yourself on a lone platform in a vast starry void. An ancient sphinx sits before you.\r\n\r\n&#x27;Answer my riddle and be rewarded. Fail it and face my fangs. I will allow you to choose your subject.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;Ancient Lore&quot;,
-        &quot;text&quot;: &quot;'Which of the following artifacts was NOT part of The Legacy which the Weatherlight sought?'&quot;,
+        &quot;text&quot;: &quot;&#x27;Which of the following artifacts was NOT part of The Legacy which the Weatherlight sought?&#x27;&quot;,
         &quot;options&quot;: [
           {
             &quot;name&quot;: &quot;Touchstone&quot;,
-            &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-            &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-            &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
           },
           {
             &quot;name&quot;: &quot;Juju Bubble&quot;,
-            &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-            &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-            &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-          },
-          {
-            &quot;name&quot;: &quot;Squee's Toy&quot;,
-            &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-            &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-            &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-          },
-          {
-            &quot;name&quot;: &quot;Arcum's Whistle&quot;,
-            &quot;text&quot;: &quot;'Correct. Take this reward for your cleverness and be on your way, lest you test my patience.'&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
             &quot;action&quot;: [
-              {&quot;deleteMapObject&quot;:-1}, 
-              {&quot;grantRewards&quot;: [
-                  { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;White&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-                  {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1000},
-                  {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 20}                
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Squee&#x27;s Toy&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Arcum&#x27;s Whistle&quot;,
+            &quot;text&quot;: &quot;&#x27;Correct. Take this reward for your cleverness and be on your way, lest you test my patience.&#x27;&quot;,
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              },
+              {
+                &quot;grantRewards&quot;: [
+                  {
+                    &quot;type&quot;: &quot;randomCard&quot;,
+                    &quot;colors&quot;: [
+                      &quot;White&quot;
+                    ],
+                    &quot;rarity&quot;: [
+                      &quot;Rare&quot;,
+                      &quot;rare&quot;
+                    ],
+                    &quot;count&quot;: 4
+                  },
+                  {
+                    &quot;type&quot;: &quot;gold&quot;,
+                    &quot;count&quot;: 1000
+                  },
+                  {
+                    &quot;type&quot;: &quot;shards&quot;,
+                    &quot;count&quot;: 20
+                  }
                 ]
               }
             ],
-            &quot;options&quot;: [{&quot;name&quot;: &quot;(Continue)&quot;}]
-          }]
-},
-{
-  &quot;name&quot;: &quot;Planar Lore&quot;,
-  &quot;text&quot;: &quot;'Which of the following guild leaders of Ravnica is NOT a Parun (a founder of their guild)?'&quot;,
-  &quot;options&quot;: [
-    {
-      &quot;name&quot;: &quot;Lazav&quot;,
-      &quot;text&quot;: &quot;'Correct. Take this reward for your cleverness and be on your way, lest you test my patience.'&quot;,
-      &quot;action&quot;: [
-        {&quot;deleteMapObject&quot;:-1}, 
-        {&quot;grantRewards&quot;: [
-            { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;White&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-            {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1000},
-            {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 20}                
-          ]
-        }
-      ],
-      &quot;options&quot;: [{&quot;name&quot;: &quot;(Continue)&quot;}]
-    },
-    {
-      &quot;name&quot;: &quot;Razia&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Niv-Mizzet&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Rakdos&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    }]
-},
-{
-  &quot;name&quot;: &quot;Knowledge of Planeswalkers&quot;,
-  &quot;text&quot;: &quot;'Which of the following planeswalkers did NOT die during the events of the War of the Spark?'&quot;,
-  &quot;options&quot;: [
-    {
-      &quot;name&quot;: &quot;Gideon Jura&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Dack Fayden&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Domri Rade&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Nicol Bolas&quot;,
-      &quot;text&quot;: &quot;'Correct. Take this reward for your cleverness and be on your way, lest you test my patience.'&quot;,
-      &quot;action&quot;: [
-        {&quot;deleteMapObject&quot;:-1}, 
-        {&quot;grantRewards&quot;: [
-            { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;White&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-            {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1000},
-            {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 20}                
-          ]
-        }
-      ],
-      &quot;options&quot;: [{&quot;name&quot;: &quot;(Continue)&quot;}]
-    }]
-}
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Planar Lore&quot;,
+        &quot;text&quot;: &quot;&#x27;Which of the following guild leaders of Ravnica is NOT a Parun (a founder of their guild)?&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;Lazav&quot;,
+            &quot;text&quot;: &quot;&#x27;Correct. Take this reward for your cleverness and be on your way, lest you test my patience.&#x27;&quot;,
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              },
+              {
+                &quot;grantRewards&quot;: [
+                  {
+                    &quot;type&quot;: &quot;randomCard&quot;,
+                    &quot;colors&quot;: [
+                      &quot;White&quot;
+                    ],
+                    &quot;rarity&quot;: [
+                      &quot;Rare&quot;,
+                      &quot;rare&quot;
+                    ],
+                    &quot;count&quot;: 4
+                  },
+                  {
+                    &quot;type&quot;: &quot;gold&quot;,
+                    &quot;count&quot;: 1000
+                  },
+                  {
+                    &quot;type&quot;: &quot;shards&quot;,
+                    &quot;count&quot;: 20
+                  }
+                ]
+              }
+            ],
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Razia&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Niv-Mizzet&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Rakdos&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Knowledge of Planeswalkers&quot;,
+        &quot;text&quot;: &quot;&#x27;Which of the following planeswalkers did NOT die during the events of the War of the Spark?&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;Gideon Jura&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Dack Fayden&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Domri Rade&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Nicol Bolas&quot;,
+            &quot;text&quot;: &quot;&#x27;Correct. Take this reward for your cleverness and be on your way, lest you test my patience.&#x27;&quot;,
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              },
+              {
+                &quot;grantRewards&quot;: [
+                  {
+                    &quot;type&quot;: &quot;randomCard&quot;,
+                    &quot;colors&quot;: [
+                      &quot;White&quot;
+                    ],
+                    &quot;rarity&quot;: [
+                      &quot;Rare&quot;,
+                      &quot;rare&quot;
+                    ],
+                    &quot;count&quot;: 4
+                  },
+                  {
+                    &quot;type&quot;: &quot;gold&quot;,
+                    &quot;count&quot;: 1000
+                  },
+                  {
+                    &quot;type&quot;: &quot;shards&quot;,
+                    &quot;count&quot;: 20
+                  }
+                ]
+              }
+            ],
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 ]</property>

@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Infernal Vessel&quot;, &quot;Tempting Contract&quot;, &quot;Infernal Idol&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -43,60 +43,182 @@
   <object id="85" template="../../../../common/maps/obj/dialog.tx" x="212.583" y="335.25" width="54" height="22.5" visible="1">
    <properties>
     <property name="dialog">[
-    {
-       &quot;text&quot;: &quot;A quartet of demons stand in the corners of this opulent but largely empty room. The demons greet you with an eerie cheerfulness.
-
-'Welcome, {var=player_name}! We've been expecting you!' One of the demons says with a smile.
-
-'We have an offer for you. 20,000 gold. One hundred mana shards. Two dozen rare spells. TWO FORBIDDEN spells. And two unique pieces of magical equipment! A fortune fit for someone as powerful and magnificent as you, {var=player_name}!'&quot;,
-       &quot;options&quot;: [
-        {
-        &quot;name&quot;: &quot;I don't deal with demons. Not interested.&quot;,
-        &quot;text&quot;: &quot;'A shame, truly. Well, there are other ways to get your soul - more violent ones.'&quot;,
+  {
+    &quot;text&quot;: &quot;A quartet of demons stand in the corners of this opulent but largely empty room. The demons greet you with an eerie cheerfulness.\r\n\r\n&#x27;Welcome, {var=player_name}! We&#x27;ve been expecting you!&#x27; One of the demons says with a smile.\r\n\r\n&#x27;We have an offer for you. 20,000 gold. One hundred mana shards. Two dozen rare spells. TWO FORBIDDEN spells. And two unique pieces of magical equipment! A fortune fit for someone as powerful and magnificent as you, {var=player_name}!&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;I don&#x27;t deal with demons. Not interested.&quot;,
+        &quot;text&quot;: &quot;&#x27;A shame, truly. Well, there are other ways to get your soul - more violent ones.&#x27;&quot;,
         &quot;options&quot;: [
-          {&quot;name&quot;: &quot;(Continue)&quot;}],
-           &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}, {&quot;deleteMapObject&quot;:124}]
-        },
-        {
-          &quot;name&quot;: &quot;And what would this cost me?&quot;,
-          &quot;text&quot;: &quot;'Well, we would each need just the tiniest sliver of your soul. But in exchange, such riches! So many spells and pieces of magical equipment! Think of the power, {var=player_name}! Be honest with yourself, you've been carving a bloody path across this land, what's a few more nicks upon your scarred soul?'&quot;,
-          &quot;options&quot;: [
-            {&quot;name&quot;: &quot;Not worth a piece of my soul.&quot;,
-             &quot;text&quot;: &quot;'A shame, truly. Well, there are other ways to get your soul - more violent ones.'&quot;,
-             &quot;options&quot;: [
-                    {&quot;name&quot;: &quot;(Continue)&quot;}],
-                    &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}, {&quot;deleteMapObject&quot;:124}]},
-              {&quot;name&quot;: &quot;Sounds like we have a deal.&quot;,
-              &quot;text&quot;: &quot;'Excellent! You won't regret this, {var=player_name}! No refunds.' And with that, the demons all vanish, leaving their promised treasure behind. You shudder, feeling like your soul got several papercuts.&quot;,
-              &quot;options&quot;: [
-                {&quot;name&quot;: &quot;(Continue)&quot;,
-                &quot;action&quot;: [
-                    {&quot;grantRewards&quot;: [
-                  {&quot;type&quot;: &quot;life&quot;, &quot;count&quot;: -4},
-                  {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 20000},
-                  {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 100},
-                  {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Scroll of Griselbrand&quot;},
-                  {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Amulet of Agony&quot;},
-                  {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Demonic Tutor&quot;, &quot;editions&quot;: [&quot;VMA&quot;]},
-                                    {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Contract from Below&quot;, &quot;editions&quot;: [&quot;LEA&quot;]},
-                  {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Griselbrand&quot;,&quot;sourceDeck&quot;: &quot;decks/rewards/Select_SLs.dck&quot;},
-                  {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Kothophed, Soul Hoarder&quot;,&quot;sourceDeck&quot;: &quot;decks/rewards/Select_SLs.dck&quot;},
-                  {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Demonlord Belzenlok&quot;,&quot;sourceDeck&quot;: &quot;decks/rewards/Select_SLs.dck&quot;},
-                  {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Razaketh, the Foulblooded&quot;,&quot;sourceDeck&quot;: &quot;decks/rewards/Select_SLs.dck&quot;},
-                  {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 8, &quot;subTypes&quot;: [&quot;Demon&quot;], &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ] },
-                  {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 12, &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ] }
-                  ]},
-                {&quot;deleteMapObject&quot;:103},
-                {&quot;deleteMapObject&quot;:86},
-                {&quot;deleteMapObject&quot;:87},
-                {&quot;deleteMapObject&quot;:90},
-                {&quot;deleteMapObject&quot;:91},
-                {&quot;deleteMapObject&quot;:-1}
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ],
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;deleteMapObject&quot;: 124
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;And what would this cost me?&quot;,
+        &quot;text&quot;: &quot;&#x27;Well, we would each need just the tiniest sliver of your soul. But in exchange, such riches! So many spells and pieces of magical equipment! Think of the power, {var=player_name}! Be honest with yourself, you&#x27;ve been carving a bloody path across this land, what&#x27;s a few more nicks upon your scarred soul?&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;Not worth a piece of my soul.&quot;,
+            &quot;text&quot;: &quot;&#x27;A shame, truly. Well, there are other ways to get your soul - more violent ones.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              },
+              {
+                &quot;deleteMapObject&quot;: 124
+              }
             ]
-                }]
-                }]
-                }]
-                }]</property>
+          },
+          {
+            &quot;name&quot;: &quot;Sounds like we have a deal.&quot;,
+            &quot;text&quot;: &quot;&#x27;Excellent! You won&#x27;t regret this, {var=player_name}! No refunds.&#x27; And with that, the demons all vanish, leaving their promised treasure behind. You shudder, feeling like your soul got several papercuts.&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;,
+                &quot;action&quot;: [
+                  {
+                    &quot;grantRewards&quot;: [
+                      {
+                        &quot;type&quot;: &quot;life&quot;,
+                        &quot;count&quot;: -4
+                      },
+                      {
+                        &quot;type&quot;: &quot;gold&quot;,
+                        &quot;count&quot;: 20000
+                      },
+                      {
+                        &quot;type&quot;: &quot;shards&quot;,
+                        &quot;count&quot;: 100
+                      },
+                      {
+                        &quot;type&quot;: &quot;gold&quot;,
+                        &quot;count&quot;: 200
+                      },
+                      {
+                        &quot;type&quot;: &quot;gold&quot;,
+                        &quot;count&quot;: 200
+                      },
+                      {
+                        &quot;type&quot;: &quot;card&quot;,
+                        &quot;count&quot;: 1,
+                        &quot;cardName&quot;: &quot;Demonic Tutor&quot;
+                      },
+                      {
+                        &quot;type&quot;: &quot;randomCard&quot;,
+                        &quot;count&quot;: 1,
+                        &quot;editions&quot;: [
+                          &quot;LEA&quot;
+                        ],
+                        &quot;rarity&quot;: [
+                          &quot;rare&quot;
+                        ],
+                        &quot;colors&quot;: [
+                          &quot;black&quot;
+                        ]
+                      },
+                      {
+                        &quot;type&quot;: &quot;randomCard&quot;,
+                        &quot;count&quot;: 1,
+                        &quot;rarity&quot;: [
+                          &quot;rare&quot;
+                        ],
+                        &quot;colors&quot;: [
+                          &quot;black&quot;
+                        ]
+                      },
+                      {
+                        &quot;type&quot;: &quot;randomCard&quot;,
+                        &quot;count&quot;: 1,
+                        &quot;rarity&quot;: [
+                          &quot;rare&quot;
+                        ],
+                        &quot;colors&quot;: [
+                          &quot;black&quot;
+                        ]
+                      },
+                      {
+                        &quot;type&quot;: &quot;randomCard&quot;,
+                        &quot;count&quot;: 1,
+                        &quot;rarity&quot;: [
+                          &quot;rare&quot;
+                        ],
+                        &quot;colors&quot;: [
+                          &quot;black&quot;
+                        ]
+                      },
+                      {
+                        &quot;type&quot;: &quot;randomCard&quot;,
+                        &quot;count&quot;: 1,
+                        &quot;rarity&quot;: [
+                          &quot;rare&quot;
+                        ],
+                        &quot;colors&quot;: [
+                          &quot;black&quot;
+                        ]
+                      },
+                      {
+                        &quot;type&quot;: &quot;card&quot;,
+                        &quot;count&quot;: 8,
+                        &quot;subTypes&quot;: [
+                          &quot;Demon&quot;
+                        ],
+                        &quot;rarity&quot;: [
+                          &quot;Rare&quot;,
+                          &quot;rare&quot;
+                        ]
+                      },
+                      {
+                        &quot;type&quot;: &quot;card&quot;,
+                        &quot;count&quot;: 12,
+                        &quot;rarity&quot;: [
+                          &quot;Rare&quot;,
+                          &quot;rare&quot;
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    &quot;deleteMapObject&quot;: 103
+                  },
+                  {
+                    &quot;deleteMapObject&quot;: 86
+                  },
+                  {
+                    &quot;deleteMapObject&quot;: 87
+                  },
+                  {
+                    &quot;deleteMapObject&quot;: 90
+                  },
+                  {
+                    &quot;deleteMapObject&quot;: 91
+                  },
+                  {
+                    &quot;deleteMapObject&quot;: -1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="86" template="../../../../common/maps/obj/enemy.tx" x="150.5" y="185">
@@ -130,7 +252,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="90" template="../../../../common/maps/obj/enemy.tx" x="311.75" y="185.25">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Scroll of griselbrand|AVR&quot;, &quot;Mask of Griselbrand|mid&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Griselbrand"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -149,7 +271,11 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="92" template="../../../../common/maps/obj/enemy.tx" x="231" y="125.833">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Oath of Liliana&quot;, &quot;Liliana's Elite&quot;, &quot;Swamp|DOM&quot;, &quot;Liliana's Caress&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Swamp|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Liliana"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -183,22 +309,66 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="115" template="../../../../common/maps/obj/scroll.tx" x="250" y="205">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Demonic Pact&quot;, &quot;editions&quot;: [&quot;FDN&quot;], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="117" template="../../../../common/maps/obj/scroll.tx" x="207.333" y="205">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Liliana's Contract&quot;, &quot;sourceDeck&quot;: &quot;decks/rewards/Select_SLs.dck&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="121" template="../../../../common/maps/obj/scroll.tx" x="105.5" y="220">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Shadowborn Apostle&quot;, &quot;editions&quot;: [&quot;M14&quot;], &quot;count&quot;: 16 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 16,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="122" template="../../../../common/maps/obj/scroll.tx" x="354.5" y="220">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Shadowborn Apostle&quot;, &quot;editions&quot;: [&quot;M14&quot;], &quot;count&quot;: 16 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 16,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="124" template="../../../../common/maps/obj/dialog.tx" x="227.917" y="223.417" width="19.1667" height="19.1667" visible="1">
@@ -215,7 +385,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="125" template="../../../../common/maps/obj/collision.tx" x="228.774" y="196.378" width="16.1192" height="19.0318"/>
   <object id="126" template="../../../../common/maps/obj/enemy.tx" x="312.667" y="186.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Scroll of griselbrand|AVR&quot;, &quot;Mask of Griselbrand|mid&quot;, &quot;Hound of griselbrand|AVR&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Griselbrand"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -226,7 +396,11 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="127" template="../../../../common/maps/obj/enemy.tx" x="232.121" y="124.97">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Oath of Liliana&quot;, &quot;Swamp|DOM&quot;, &quot;Liliana's Caress&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Swamp|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Liliana"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

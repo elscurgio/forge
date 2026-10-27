@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Dragonbroods' Relic&quot;, &quot;Maelstrom Nexus&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -78,7 +78,7 @@
   </object>
   <object id="65" template="../../../../common/maps/obj/entry_down.tx" x="355.146" y="486.5" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Prison_of_the_Ur-Dragon_f1.tmx"/>
+    <property name="teleport" value="maps/map/cave/Prison_of_the_Ur-Dragon_f1.tmx"/>
    </properties>
   </object>
   <object id="67" template="../../../../common/maps/obj/enemy.tx" x="642.667" y="603.666">
@@ -92,7 +92,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Tome of the Guildpact&quot;, &quot;Glass of the Guildpact&quot;, &quot;Hero of Precinct One&quot;, &quot;Jenson Carthalion, Druid Exile&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jared"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -109,7 +109,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Ancient Ziggurat&quot;, &quot;Rupture Spire&quot;, &quot;Exotic Orchard&quot;, &quot;Relic of Progenitus&quot;, &quot;Wall of Denial&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Progenitus"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -126,7 +126,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Dragonweave Tapestry&quot;, &quot;Dragonstorm Globe&quot;, &quot;Mox Jasper&quot;, &quot;Dragonfire Blade&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Scion of the Ur-Dragon"/>
     <property name="pursueRange" type="int" value="30"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -144,7 +144,14 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Disrupting Scepter|LEB&quot;, &quot;Chaos Orb|LEB&quot;, &quot;Sol Ring|LEB&quot;, &quot;Living Wall|LEB&quot;, &quot;Juggernaut|LEB&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Disrupting Scepter|LEB&quot;,
+    &quot;Sol Ring|LEB&quot;,
+    &quot;Living Wall|LEB&quot;,
+    &quot;Juggernaut|LEB&quot;
+  ]
+}"/>
     <property name="enemy" value="Garth"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -161,7 +168,11 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Exploration&quot;, &quot;Path of Discovery&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Exploration&quot;
+  ]
+}"/>
     <property name="enemy" value="Golos"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -183,11 +194,15 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
   </object>
   <object id="86" template="../../../../common/maps/obj/treasure.tx" x="312.165" y="474.874">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="88" template="../../../../common/maps/obj/gate.tx" x="367.542" y="736.167" width="17.2083" height="16.875">
@@ -208,47 +223,67 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
   </object>
   <object id="89" template="../../../../common/maps/obj/treasure.tx" x="311.333" y="515.333">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="93" template="../../../../common/maps/obj/treasure.tx" x="427.083" y="474.87">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="94" template="../../../../common/maps/obj/treasure.tx" x="426.251" y="515.33">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="95" template="../../../../common/maps/obj/treasure.tx" x="426.25" y="544.67">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="96" template="../../../../common/maps/obj/treasure.tx" x="311.33" y="544.667">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="99" template="../../../../common/maps/obj/dialog.tx" x="26.1515" y="659.404" width="85.697" height="23.1913" visible="1">
@@ -321,7 +356,7 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Glass of the Guildpact&quot;, &quot;Hero of Precinct One&quot;, &quot;Jenson Carthalion, Druid Exile&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jared"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -338,7 +373,7 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Ancient Ziggurat&quot;, &quot;Rupture Spire&quot;, &quot;Relic of Progenitus&quot;, &quot;Wall of Denial&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Progenitus"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -355,7 +390,7 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Dragonstorm Globe&quot;, &quot;Mox Jasper&quot;, &quot;Dragonfire Blade&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Scion of the Ur-Dragon"/>
     <property name="pursueRange" type="int" value="30"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -373,7 +408,7 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Path of Discovery&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Golos"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -390,7 +425,13 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Disrupting Scepter|LEB&quot;, &quot;Chaos Orb|LEB&quot;, &quot;Sol Ring|LEB&quot;, &quot;Living Wall|LEB&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Disrupting Scepter|LEB&quot;,
+    &quot;Sol Ring|LEB&quot;,
+    &quot;Living Wall|LEB&quot;
+  ]
+}"/>
     <property name="enemy" value="Garth"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

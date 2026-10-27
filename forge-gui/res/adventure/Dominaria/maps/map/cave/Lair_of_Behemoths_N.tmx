@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Titans' Nest&quot;, &quot;Evolutionary Escalation&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -41,22 +41,27 @@
   <object id="55" template="../../obj/treasure.tx" x="338.129" y="81.4079">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [&quot;Uncommon&quot;]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 2,
-  &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 2,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
   <object id="61" template="../../../../common/maps/obj/enemy.tx" x="190.862" y="79.688">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Savai Sabertooth|IKO&quot;, &quot;Savai Triome|IKO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Snapdax"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -67,7 +72,7 @@
   <object id="81" template="../../../../common/maps/obj/manashards.tx" x="221.551" y="47.0319"/>
   <object id="82" template="../../../../common/maps/obj/door_up.tx" x="184.968" y="274.732" width="47.1758" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Lair_of_Behemoths_2.tmx"/>
+    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_2.tmx"/>
     <property name="teleportObjectId" value="59"/>
    </properties>
   </object>
@@ -84,7 +89,7 @@
   </object>
   <object id="84" template="../../../../common/maps/obj/enemy.tx" x="291.395" y="84.9899">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Glimmerbell|IKO&quot;, &quot;Ketria Triome|IKO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Illuna"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -92,7 +97,7 @@
   </object>
   <object id="85" template="../../../../common/maps/obj/enemy.tx" x="70.477" y="109.716">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Zagoth Mamba|IKO&quot;, &quot;Zagoth Triome|IKO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Brokkos"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -100,7 +105,7 @@
   </object>
   <object id="86" template="../../../../common/maps/obj/enemy.tx" x="119.391" y="162.392">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Frenzied Raptor|IKO&quot;, &quot;Raugrin Triome|IKO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Vadrok"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -108,7 +113,7 @@
   </object>
   <object id="87" template="../../../../common/maps/obj/enemy.tx" x="243.019" y="153.792">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Essence Symbiote|IKO&quot;, &quot;Indatha Triome|IKO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Nethroi"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -119,16 +124,21 @@
   <object id="93" template="../../obj/treasure.tx" x="48.439" y="84.9899">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [&quot;Uncommon&quot;]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 2,
-  &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 2,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>

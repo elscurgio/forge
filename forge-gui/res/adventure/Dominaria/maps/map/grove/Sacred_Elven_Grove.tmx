@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Leaf-Crowned Visionary&quot;, &quot;Serpent's Soul-Jar&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -53,7 +53,7 @@ Shooting you a look of rage, the fiery planeswalker decides to comply, and as qu
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sword of the Animist|ORI&quot;, &quot;Retreat to Kazandu&quot;, &quot;Lost in the Woods&quot;, &quot;Oran-Rief, the Vastwood|ZEN&quot;, &quot;Bonds of Mortality|OGW&quot;, &quot;Joraga Treespeaker|ROE&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Nissa"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -100,18 +100,27 @@ Shooting you a look of rage, the fiery planeswalker decides to comply, and as qu
   <object id="63" template="../../obj/treasure.tx" x="394.333" y="251.667">
    <properties>
     <property name="reward">[
-	{
-		&quot;type&quot;: &quot;card&quot;,
-		&quot;count&quot;: 5,
-		&quot;rarity&quot;: [&quot;Uncommon&quot;],
-		&quot;subTypes&quot;: [ &quot;Elf&quot; ]
-	},
-	{
-		&quot;type&quot;: &quot;card&quot;,
-		&quot;count&quot;: 3,
-		&quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;],
-		&quot;subTypes&quot;: [ &quot;Elf&quot; ]
-	}
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 5,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Elf&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Elf&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -152,18 +161,27 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   <object id="81" template="../../obj/treasure.tx" x="196.5" y="68.5">
    <properties>
     <property name="reward">[
-	{
-		&quot;type&quot;: &quot;card&quot;,
-		&quot;count&quot;: 5,
-		&quot;rarity&quot;: [&quot;Uncommon&quot;],
-		&quot;subTypes&quot;: [ &quot;Elf&quot; ]
-	},
-	{
-		&quot;type&quot;: &quot;card&quot;,
-		&quot;count&quot;: 3,
-		&quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;],
-		&quot;subTypes&quot;: [ &quot;Elf&quot; ]
-	}
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 5,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Elf&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Elf&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -183,7 +201,7 @@ Shooting you a look of rage, the fiery planeswalker decides to comply, and as qu
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sword of the Animist|ORI&quot;, &quot;Retreat to Kazandu&quot;, &quot;Lost in the Woods&quot;, &quot;Bonds of Mortality|OGW&quot;, &quot;Joraga Treespeaker|ROE&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Nissa"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

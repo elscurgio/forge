@@ -76,7 +76,7 @@
   </object>
   <object id="59" template="../../obj/enemy.tx" x="228" y="174.5">
    <properties>
-    <property name="enemy" value="Goblin "/>
+    <property name="enemy" value="Goblin"/>
     <property name="threatRange" type="int" value="30"/>
    </properties>
   </object>
@@ -91,25 +91,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MM2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MM2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MM2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="68" template="../../obj/waypoint.tx" x="257.5" y="40.5" width="16" height="14"/>

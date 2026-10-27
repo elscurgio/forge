@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Hexhaven Dueling Arena&quot;, &quot;Repurposed Enforcer&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -45,7 +45,7 @@
  <objectgroup id="4" name="Objects">
   <object id="55" template="../../../../common/maps/obj/door_left.tx" x="176.5" y="241">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Hexhaven_Tower_2.tmx"/>
+    <property name="teleport" value="maps/map/cave/Hexhaven_Tower_2.tmx"/>
     <property name="teleportObjectId" value="58"/>
    </properties>
   </object>
@@ -82,81 +82,172 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="65" template="../../obj/treasure.tx" x="259.5" y="238.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Fatehold Charm&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Fatehold Annex&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Prudent Fateseer&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Theorix Charm&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Theorix Annex&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Paradox Shaper&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Vigorbloom Charm&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Vigorbloom Annex&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Vigorbloom Vanguard&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Konstrari Charm&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Konstrari Annex&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Woodwork Prodigy&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Stingerquill Charm&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Stingerquill Annex&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Stingerquill Voxmancer&quot;
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>

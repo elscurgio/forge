@@ -40,12 +40,17 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/entry_up.tx" x="357" y="768" width="38" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_2.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_2.tmx"/>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/enemy.tx" x="368" y="540">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sol Ring|LEA&quot;, &quot;Black Lotus|LEA&quot;, &quot;Faerie Dragon&quot;, &quot;Goblin Polka Band&quot;, &quot;Prismatic Dragon&quot;, &quot;Necropolis of Azar&quot;, &quot;Power Struggle&quot;, &quot;Pandora's Box&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Sol Ring|LEA&quot;,
+    &quot;Black Lotus|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Arzakon"/>
     <property name="speedModifier" type="float" value="0"/>
    </properties>
@@ -58,26 +63,36 @@
   </object>
   <object id="106" template="../../../../common/maps/obj/enemy.tx" x="640" y="388">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Henge of Ramos|MMQ&quot;, &quot;Mercadian Atlas&quot;, &quot;Ramosian Greatsword|MOM&quot;, &quot;The Mana Rig|DMC&quot;, &quot;Henge Guardian|DDG&quot;, &quot;Dragon Engine|DMR&quot;, &quot;Fallaji Wayfarer|DMC&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge of Ramos|MMQ&quot;,
+    &quot;Mercadian Atlas&quot;,
+    &quot;Henge Guardian|MMQ&quot;,
+    &quot;Dragon Engine|ATQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Ramos"/>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/enemy.tx" x="635" y="607">
    <properties>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Obelisk of Alara|CON&quot;, &quot;Armillary Sphere&quot;, &quot;Kaleidostone|CON&quot;, &quot;Manaforce Mace|CON&quot;, &quot;Maelstrom Nexus|ARB&quot;, &quot;Exotic Orchard|CON&quot; 
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Child of Alara"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/enemy.tx" x="102" y="391">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sliver Hive|M15&quot;, &quot;Sliver Construct&quot;, &quot;Path of Ancestry|CMM&quot;, &quot;Descendants' Path|LCC&quot;, &quot;First Sliver's Chosen|MH1&quot;, &quot;Birthing Boughs|MH1&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The First Sliver"/>
    </properties>
   </object>
   <object id="109" template="../../../../common/maps/obj/enemy.tx" x="98" y="611">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Underworld Dreams|THB&quot;, &quot;Shadowspear&quot;, &quot;Soulguide Lantern|THB&quot;, &quot;Temple of Abandon|THB&quot;, &quot;Traveler's Amulet|THB&quot;, &quot;Mirror Shield|THB&quot;, &quot;Warden of the Chained|THB&quot;, &quot;Furious Rise|THB&quot;, &quot;The Binding of the Titans|THB&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Underworld Dreams|LEG&quot;
+  ]
+}"/>
     <property name="enemy" value="Klothys"/>
    </properties>
   </object>

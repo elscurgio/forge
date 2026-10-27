@@ -4,6 +4,7 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 [Commander]
 1 Ur-Drago|LEG
 [Main]
+1 Accumulated Knowledge|NMS
 1 Ancestral Recall|LEA
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
@@ -18,17 +19,19 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 City of Brass|ARN
 1 City of Traitors|EXO
 1 Cloud of Faeries|ULG
+1 Complicate|ONS
 1 Counterspell|LEA
 1 Crystal Vein|MIR
 1 Cursed Totem|MIR
 1 Dark Ritual|LEA
 1 Daze|NMS
-1 Demonic Consultation|ICE
 1 Demonic Tutor|LEA
 1 Diabolic Edict|TMP
+1 Diabolic Intent|PLS
 1 Duress|USG
 1 Ebon Stronghold|FEM
 1 Entomb|ODY
+1 Evasive Action|APC
 1 Fact or Fiction|INV
 1 Faerie Conclave|ULG
 1 Force Spike|LEG
@@ -36,7 +39,6 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Forsaken City|PLS
 1 Frantic Search|ULG
 1 Grim Monolith|ULG
-1 Grim Tutor|S99
 1 Grindstone|TMP
 1 Imperial Seal|PTK
 1 Intuition|TMP
@@ -49,6 +51,7 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Memory Lapse|HML
 1 Millikin|ODY
 1 Miscalculation|ULG
+1 Morphling|USG
 1 Mox Diamond|STH
 1 Mox Jet|LEA
 1 Mox Sapphire|LEA
@@ -56,11 +59,8 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Pestilence|LEA
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
-1 Predict|ODY
-1 Rain of Filth|USG
 1 Reanimate|TMP
 1 Rhystic Study|PCY
-1 Sadistic Hypnotist|ODY
 1 Scroll Rack|TMP
 1 Sol Ring|LEA
 1 Static Orb|TMP
@@ -81,5 +81,5 @@ Comment=Niveau 4 - Bleu-noir défensif — première frappe et hate anti-swampwa
 1 Windswept Heath|ONS
 1 Winter Orb|LEA
 1 Yawgmoth's Will|USG
-15 Island|4ED
-7 Swamp|4ED
+14 Island|4ED
+8 Swamp|4ED

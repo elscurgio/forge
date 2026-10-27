@@ -20,6 +20,7 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Dwarven Trader|HML
 1 Dwarven Weaponsmith|ATQ
 1 Earthquake|LEA
+1 Fire Bowman|PTK
 1 Fire Diamond|MIR
 1 Fireball|LEA
 1 Fireblast|VIS
@@ -31,6 +32,7 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Flowstone Giant|TMP
 1 Flowstone Hellion|STH
 1 Goblin Bombardment|TMP
+1 Goblin Firestarter|PO2
 1 Goblin Offensive|USG
 1 Goblin Patrol|USG
 1 Goblin Welder|ULG
@@ -41,7 +43,6 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Keldon Firebombers|PCY
 1 Keldon Vandals|UDS
 1 Lotus Petal|TMP
-1 Mana Clash|DRK
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Mind Stone|WTH
@@ -50,7 +51,6 @@ Comment=Niveau 3 - Burn à X — dégâts à X, Spellshapers, défausse comme re
 1 Mogg Maniac|STH
 1 Mox Diamond|STH
 1 Mox Ruby|LEA
-1 Overmaster|TOR
 1 Pyroblast|ICE
 1 Pyrokinesis|ALL
 1 Ravaged Highlands|ODY

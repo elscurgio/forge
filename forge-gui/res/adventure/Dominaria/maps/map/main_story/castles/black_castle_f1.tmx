@@ -46,7 +46,11 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Command Tower&quot;, &quot;Exotic Orchard&quot;, &quot;Ink-Treader Nephilim&quot;, &quot;Guardians of Meletis&quot;, &quot;Powerstone Minefield&quot;, &quot;Fisher's Talent&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Powerstone Minefield&quot;
+  ]
+}"/>
     <property name="enemy" value="Kynaios and Tiro"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -70,42 +74,66 @@
   </object>
   <object id="61" template="../../../../../common/maps/obj/treasure.tx" x="263" y="172">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;green&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="62" template="../../../../../common/maps/obj/treasure.tx" x="233" y="172">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;red&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="63" template="../../../../../common/maps/obj/treasure.tx" x="200.5" y="172">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;blue&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="64" template="../../../../../common/maps/obj/treasure.tx" x="170.5" y="172">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;white&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="65" template="../../../../../common/maps/obj/enemy.tx" x="210.143" y="271.709">
@@ -117,7 +145,11 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Command Tower&quot;, &quot;Ink-Treader Nephilim&quot;, &quot;Guardians of Meletis&quot;, &quot;Powerstone Minefield&quot;, &quot;Fisher's Talent&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Powerstone Minefield&quot;
+  ]
+}"/>
     <property name="enemy" value="Kynaios and Tiro"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Hard" type="bool" value="false"/>

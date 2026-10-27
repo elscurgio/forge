@@ -4,7 +4,11 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Nut Collector&quot;, &quot;Squirrel Sanctuary&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Nut Collector&quot;
+  ]
+}"/>
   <property name="spriteLayer" type="bool" value="true"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
@@ -41,12 +45,18 @@
   </object>
   <object id="48" template="../../obj/treasure.tx" x="447.956" y="56.4352">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;colors&quot;: [ &quot;green&quot; ],
-  &quot;rarity&quot;: [ &quot;mythic rare&quot;]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="55" template="../../../../common/maps/obj/enemy.tx" x="430.769" y="128.183">
@@ -74,7 +84,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Oakhollow Village|BLB&quot;,&quot;Mudflat Village|BLB&quot;, &quot;Sword of the Squeak|BLC&quot;, &quot;Squirrel Sovereign|MH2&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Chatterfang"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -92,7 +102,7 @@
   </object>
   <object id="69" template="../../../../common/maps/obj/enemy.tx" x="78.5" y="364.75">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Scarecrow Guide&quot;, &quot;Scythe of the Wretched|MRD&quot;, &quot;Raking Canopy|SHM&quot;, &quot;Springjack Pasture|EVE&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Reaper King"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -110,25 +120,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;SHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="121" template="../../../../common/maps/obj/collision.tx" x="-16" y="-16" width="16" height="416"/>
@@ -139,50 +152,56 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="130" template="../../../../common/maps/obj/booster.tx" x="13" y="379.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;EVE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;EVE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;EVE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="131" template="../../../../common/maps/obj/waypoint.tx" x="484.167" y="128.333"/>
@@ -228,67 +247,106 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="140" template="../../../../common/maps/obj/scroll.tx" x="143" y="257">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Liberated Livestock&quot;, &quot;editions&quot;: [ &quot;WOC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="141" template="../../../../common/maps/obj/scroll.tx" x="244.5" y="302">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Chicken Egg&quot;, &quot;editions&quot;: [ &quot;UGL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="142" template="../../../../common/maps/obj/scroll.tx" x="506.5" y="127.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Vigorous Farming&quot;, &quot;editions&quot;: [ &quot;YBLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="145" template="../../../../common/maps/obj/booster.tx" x="395.5" y="48">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="146" template="../../../../common/maps/obj/booster.tx" x="496.5" y="322">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="147" template="../../../../common/maps/obj/dialog.tx" type="dialog" gid="11530" x="271.5" y="86" width="16" height="16" visible="1">
@@ -306,12 +364,31 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="149" template="../../../../common/maps/obj/scroll.tx" x="468" y="360.25">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Treat Trolley&quot;, &quot;editions&quot;: [ &quot;OM1&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="150" template="../../../../common/maps/obj/scroll.tx" x="462.5" y="321">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Stocking the Pantry&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="151" template="../../../../common/maps/obj/waypoint.tx" x="363" y="334.5"/>
@@ -348,30 +425,33 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MH2&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="163" template="../../../../common/maps/obj/enemy.tx" x="81.2472" y="364.517">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Scarecrow Guide&quot;, &quot;Scythe of the Wretched|MRD&quot;, &quot;Raking Canopy|SHM&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Reaper King"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -388,7 +468,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Oakhollow Village|BLB&quot;, &quot;Mudflat Village|BLB&quot;, &quot;Sword of the Squeak|BLC&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Chatterfang"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

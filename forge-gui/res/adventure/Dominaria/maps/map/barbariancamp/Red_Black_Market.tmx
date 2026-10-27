@@ -98,19 +98,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two spells that provide huge surges of mana for sale. Dockside Extortionist nets you heaps of treasure, and Jeska's Will gives you a powerful mana surge AND cards.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two spells that provide huge surges of mana for sale. Dockside Extortionist nets you heaps of treasure, and Jeska&#x27;s Will gives you a powerful mana surge AND cards.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Dockside Extortionist. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Dockside Extortionist&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;
+                ]
+              }
             ]
           }
         ]
@@ -118,39 +129,68 @@
       {
         &quot;name&quot;: &quot;I want the Dockside Extortionist. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
-        &quot;name&quot;: &quot;I want the Jeska's Will. (Spend 20,0000 gold)&quot;,
+        &quot;name&quot;: &quot;I want the Jeska&#x27;s Will. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Jeska's Will&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;
+                ]
+              }
             ]
           }
         ]
       },
       {
-        &quot;name&quot;: &quot;I want the Jeska's Will. (Spend 20,0000 gold)&quot;,
+        &quot;name&quot;: &quot;I want the Jeska&#x27;s Will. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -222,19 +262,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two powerful spells for sale, one to avoid harm and one to cause it. Deflecting Swat freely turns your opponent's lethal magic on them. Twinflame tyrant is a fierce dragon that doubles your damage.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two powerful spells for sale, one to avoid harm and one to cause it. Deflecting Swat freely turns your opponent&#x27;s lethal magic on them. Twinflame tyrant is a fierce dragon that doubles your damage.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Deflecting Swat. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Deflecting Swat&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;
+                ]
+              }
             ]
           }
         ]
@@ -242,22 +293,40 @@
       {
         &quot;name&quot;: &quot;I want the Deflecting Swat. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Twinflame Tyrant. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Twinflame Tyrant&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;
+                ]
+              }
             ]
           }
         ]
@@ -265,16 +334,27 @@
       {
         &quot;name&quot;: &quot;I want the Twinflame Tyrant. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>

@@ -44,8 +44,7 @@
   </object>
   <object id="204" template="../../../../common/maps/obj/enemy.tx" x="208.842" y="118.105">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Mask of Riddles&quot;, &quot;Riddlekeeper&quot;, &quot;Riddleform&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Yennett"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -54,122 +53,264 @@
   <object id="207" template="../../../../common/maps/obj/dialog.tx" x="134.842" y="156.833" width="169.5" height="14.5455" visible="1">
    <properties>
     <property name="dialog">[
-    {
-    &quot;text&quot;: &quot;You find yourself on a lone platform in a vast starry void. A three-eyed sphinx sits before you.
-
-'Answer my riddle and be rewarded. Fail it and face my fangs. I will allow you to choose your subject.'&quot;,
+  {
+    &quot;text&quot;: &quot;You find yourself on a lone platform in a vast starry void. A three-eyed sphinx sits before you.\r\n\r\n&#x27;Answer my riddle and be rewarded. Fail it and face my fangs. I will allow you to choose your subject.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;Ancient Lore&quot;,
-        &quot;text&quot;: &quot;'Which of these species did not overthrow one of the Sarpadian Empires during the pre-Ice Age era?'&quot;,
+        &quot;text&quot;: &quot;&#x27;Which of these species did not overthrow one of the Sarpadian Empires during the pre-Ice Age era?&#x27;&quot;,
         &quot;options&quot;: [
           {
             &quot;name&quot;: &quot;Homarids&quot;,
-            &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-            &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-            &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
           },
           {
             &quot;name&quot;: &quot;Thallids&quot;,
-            &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-            &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-            &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
           },
           {
             &quot;name&quot;: &quot;Dwarves&quot;,
-            &quot;text&quot;: &quot;'Correct. Take this reward for your cleverness and be on your way, lest you test my patience.'&quot;,
+            &quot;text&quot;: &quot;&#x27;Correct. Take this reward for your cleverness and be on your way, lest you test my patience.&#x27;&quot;,
             &quot;action&quot;: [
-              {&quot;deleteMapObject&quot;:-1}, 
-              {&quot;grantRewards&quot;: [
-                  { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Black&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-                  {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1000},
-                  {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 20}                
+              {
+                &quot;deleteMapObject&quot;: -1
+              },
+              {
+                &quot;grantRewards&quot;: [
+                  {
+                    &quot;type&quot;: &quot;randomCard&quot;,
+                    &quot;colors&quot;: [
+                      &quot;Black&quot;
+                    ],
+                    &quot;rarity&quot;: [
+                      &quot;Rare&quot;,
+                      &quot;rare&quot;
+                    ],
+                    &quot;count&quot;: 4
+                  },
+                  {
+                    &quot;type&quot;: &quot;gold&quot;,
+                    &quot;count&quot;: 1000
+                  },
+                  {
+                    &quot;type&quot;: &quot;shards&quot;,
+                    &quot;count&quot;: 20
+                  }
                 ]
               }
             ],
-            &quot;options&quot;: [{&quot;name&quot;: &quot;(Continue)&quot;}]
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;
+              }
+            ]
           },
           {
             &quot;name&quot;: &quot;Thrulls&quot;,
-            &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-            &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-            &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-          }]
-},
-{
-  &quot;name&quot;: &quot;Planar Lore&quot;,
-  &quot;text&quot;: &quot;'Which of the following locations is NOT found on the plane of Innistrad?'&quot;,
-  &quot;options&quot;: [
-    {
-      &quot;name&quot;: &quot;Drunau&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Selhoff&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Koskun Falls&quot;,
-      &quot;text&quot;: &quot;'Correct. Take this reward for your cleverness and be on your way, lest you test my patience.'&quot;,
-      &quot;action&quot;: [
-        {&quot;deleteMapObject&quot;:-1}, 
-        {&quot;grantRewards&quot;: [
-            { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Black&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-            {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1000},
-            {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 20}                
-          ]
-        }
-      ],
-      &quot;options&quot;: [{&quot;name&quot;: &quot;(Continue)&quot;}]
-    },
-    {
-      &quot;name&quot;: &quot;Ashmouth&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    }]
-},
-{
-  &quot;name&quot;: &quot;Knowledge of Planeswalkers&quot;,
-  &quot;text&quot;: &quot;'Which of these demons was among the four to make a contract with Liliana? '&quot;,
-  &quot;options&quot;: [
-    {
-      &quot;name&quot;: &quot;Kothophed&quot;,
-      &quot;text&quot;: &quot;'Correct. Take this reward for your cleverness and be on your way, lest you test my patience.'&quot;,
-      &quot;action&quot;: [
-        {&quot;deleteMapObject&quot;:-1}, 
-        {&quot;grantRewards&quot;: [
-            { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Black&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-            {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1000},
-            {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 20}                
-          ]
-        }
-      ],
-      &quot;options&quot;: [{&quot;name&quot;: &quot;(Continue)&quot;}]
-    },
-    {
-      &quot;name&quot;: &quot;Nefarox&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Taborax&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    },
-    {
-      &quot;name&quot;: &quot;Vilis&quot;,
-      &quot;text&quot;: &quot;'Wrong. Now, foolish one, leave this place or I shall devour you.'&quot;,
-      &quot;options&quot;: [{&quot;name&quot;: &quot;Oops&quot;}],
-      &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]
-    }]
-}
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Planar Lore&quot;,
+        &quot;text&quot;: &quot;&#x27;Which of the following locations is NOT found on the plane of Innistrad?&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;Drunau&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Selhoff&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Koskun Falls&quot;,
+            &quot;text&quot;: &quot;&#x27;Correct. Take this reward for your cleverness and be on your way, lest you test my patience.&#x27;&quot;,
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              },
+              {
+                &quot;grantRewards&quot;: [
+                  {
+                    &quot;type&quot;: &quot;randomCard&quot;,
+                    &quot;colors&quot;: [
+                      &quot;Black&quot;
+                    ],
+                    &quot;rarity&quot;: [
+                      &quot;Rare&quot;,
+                      &quot;rare&quot;
+                    ],
+                    &quot;count&quot;: 4
+                  },
+                  {
+                    &quot;type&quot;: &quot;gold&quot;,
+                    &quot;count&quot;: 1000
+                  },
+                  {
+                    &quot;type&quot;: &quot;shards&quot;,
+                    &quot;count&quot;: 20
+                  }
+                ]
+              }
+            ],
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Ashmouth&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Knowledge of Planeswalkers&quot;,
+        &quot;text&quot;: &quot;&#x27;Which of these demons was among the four to make a contract with Liliana? &#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;Kothophed&quot;,
+            &quot;text&quot;: &quot;&#x27;Correct. Take this reward for your cleverness and be on your way, lest you test my patience.&#x27;&quot;,
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              },
+              {
+                &quot;grantRewards&quot;: [
+                  {
+                    &quot;type&quot;: &quot;randomCard&quot;,
+                    &quot;colors&quot;: [
+                      &quot;Black&quot;
+                    ],
+                    &quot;rarity&quot;: [
+                      &quot;Rare&quot;,
+                      &quot;rare&quot;
+                    ],
+                    &quot;count&quot;: 4
+                  },
+                  {
+                    &quot;type&quot;: &quot;gold&quot;,
+                    &quot;count&quot;: 1000
+                  },
+                  {
+                    &quot;type&quot;: &quot;shards&quot;,
+                    &quot;count&quot;: 20
+                  }
+                ]
+              }
+            ],
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Nefarox&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Taborax&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          },
+          {
+            &quot;name&quot;: &quot;Vilis&quot;,
+            &quot;text&quot;: &quot;&#x27;Wrong. Now, foolish one, leave this place or I shall devour you.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;Oops&quot;
+              }
+            ],
+            &quot;action&quot;: [
+              {
+                &quot;deleteMapObject&quot;: -1
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 ]</property>

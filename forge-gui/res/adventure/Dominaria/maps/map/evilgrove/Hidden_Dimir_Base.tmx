@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Drift of Phantasms&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -62,7 +62,7 @@
   <object id="100" template="../../../../common/maps/obj/enemy.tx" x="376.255" y="44.3877">
    <properties>
     <property name="displayNameOverride" value=""/>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Duskmantle, House of Shadow|RAV&quot;, &quot;Dimir Doppelganger&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Lazav"/>
     <property name="hidden" type="bool" value="true"/>
     <property name="speedModifier" type="float" value="0"/>
@@ -102,31 +102,43 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -134,31 +146,43 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -176,12 +200,36 @@
   </object>
   <object id="153" template="../../../../common/maps/obj/scroll.tx" x="36.6667" y="164.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Dimir Aqueduct&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="154" template="../../../../common/maps/obj/scroll.tx" x="669.333" y="167.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Dimir Charm&quot;, &quot;editions&quot;: [ &quot;GTC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="155" template="../../../../common/maps/obj/dialog.tx" x="416.417" y="405.75" width="19.1667" height="19.1667" visible="1">
@@ -248,7 +296,19 @@
   </object>
   <object id="185" template="../../../../common/maps/obj/scroll.tx" x="372.939" y="22.0303">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Watery Grave&quot;, &quot;editions&quot;: [ &quot;RAV&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="186" template="../../../../common/maps/obj/manashards.tx" x="440.667" y="154"/>

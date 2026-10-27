@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Eldrazi Temple&quot;, &quot;Matter Reshaper&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -31,7 +31,7 @@
  <objectgroup id="4" name="Objects">
   <object id="50" template="../../../../common/maps/obj/enemy.tx" x="240.561" y="404.87" width="64" height="64">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Eye of Ugin|WWK&quot;, &quot;Emrakul's Influence|EMN&quot;, &quot;Emrakul's Messenger|MH3&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Emrakul"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -41,19 +41,21 @@
   </object>
   <object id="70" template="../../../../common/maps/obj/door_up.tx" x="224.667" y="936.667" width="82.6666" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Eldrazi_Prison_0.tmx"/>
+    <property name="teleport" value="maps/map/cave/Eldrazi_Prison_0.tmx"/>
     <property name="teleportObjectId" value="81"/>
    </properties>
   </object>
   <object id="71" template="../../../../common/maps/obj/treasure.tx" x="263" y="290.091">
    <properties>
-    <property name="reward">[{
-        &quot;type&quot;: &quot;card&quot;,
-        &quot;count&quot;: 6,
-        &quot;rarity&quot;: [&quot;mythic rare&quot;]
- }
-]
-</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 6,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="72" template="../../../../common/maps/obj/dialog.tx" x="207.334" y="596.583" width="109.333" height="16.8333" visible="1">
@@ -69,7 +71,7 @@
   </object>
   <object id="73" template="../../../../common/maps/obj/enemy.tx" x="242.923" y="404.848" width="64" height="64">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sanctum of Ugin&quot;, &quot;Emrakul's Influence|EMN&quot;, &quot;Emrakul's Messenger|MH3&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Emrakul"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

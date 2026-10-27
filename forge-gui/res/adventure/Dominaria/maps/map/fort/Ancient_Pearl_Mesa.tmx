@@ -4,7 +4,12 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Mox Pearl|LEA&quot;, &quot;Pearl Medallion|TMP&quot;, &quot;Pearl Collector&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mox Pearl|LEA&quot;,
+    &quot;Pearl Medallion|TMP&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -44,7 +49,7 @@
   <object id="59" template="../../../../common/maps/obj/collision.tx" x="-16" y="-16" width="512" height="16"/>
   <object id="75" template="../../../../common/maps/obj/enemy.tx" x="225.688" y="82.1724">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;True Conviction&quot;, &quot;Martyr's Bond&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="General Jarkeld"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -52,7 +57,19 @@
   </object>
   <object id="78" template="../../../../common/maps/obj/scroll.tx" x="205.5" y="161">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Pearl Collector&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="79" template="../../../../common/maps/obj/dialog.tx" x="170" y="224.75" width="89.5" height="15.5" visible="1">
@@ -75,7 +92,7 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
   </object>
   <object id="81" template="../../../../common/maps/obj/enemy.tx" x="226.778" y="80.7964">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;True Conviction&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="General Jarkeld"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

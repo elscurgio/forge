@@ -36,7 +36,10 @@
   </object>
   <object id="64" template="../../../../common/maps/obj/enemy.tx" x="179.121" y="131.33">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Almighty Brushwagg&quot;, &quot;Brushwagg&quot;, &quot;Ornery Tumblewagg&quot;, &quot;Temperamental Oozewagg&quot;]
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Brushwagg&quot;
+  ]
 }</property>
     <property name="enemy" value="Kurbis"/>
     <property name="speedModifier" type="float" value="20"/>

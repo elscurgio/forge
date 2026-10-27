@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Chief of the Foundry&quot;, &quot;Ghirapur Orrery&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -103,25 +103,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;DFT&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DFT&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DFT&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="75" template="../../../../common/maps/obj/enemy.tx" x="600.667" y="295.333">
@@ -182,7 +185,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sky Skiff&quot;, &quot;Planar Bridge|MPS&quot;, &quot;Ornithopter of Paradise|CMM&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Rashmi"/>
     <property name="threatRange" type="int" value="0"/>
     <property name="waypoints" value=""/>
@@ -223,50 +226,56 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;AER&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;AER&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;AER&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="114" template="../../../../common/maps/obj/booster.tx" x="428.333" y="119">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KLD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KLD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KLD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="115" template="../../../../common/maps/obj/manashards.tx" x="105" y="308.667"/>
@@ -320,25 +329,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KLD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KLD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KLD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -376,45 +388,94 @@
   <object id="136" template="../../../../common/maps/obj/enemy.tx" x="445.333" y="474.667">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'You have the look of a mercenary, or at least one would would find a lucrative offer of such work enticing. Am I correct in my assessment?'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;I've finally gotten rid of everyone.&quot;,
-					&quot;text&quot;: &quot;'Everything seems to be in order. Good day.' With that, he teleports away.&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Dovin Baan&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Dovin, Grand Arbiter&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Emergency Powers&quot;, &quot;count&quot;: 1 },
-                        {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 6000}                
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 11
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Correct enough. What's the work?&quot;,
-					&quot;text&quot;: &quot;'Quite simply, I have need of this factory, and I find it infested with would-be artificers and their ilk. I need them all eliminated. My scans indicate eleven in need of removal for my ambitions to be fulfilled. I am offering 6000 gold. Do exceptionally and there may be an additional bonus as well.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't have time for this.&quot;,
-					&quot;text&quot;: &quot;'Very well. I will be here for some time.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;You have the look of a mercenary, or at least one would would find a lucrative offer of such work enticing. Am I correct in my assessment?&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;I&#x27;ve finally gotten rid of everyone.&quot;,
+        &quot;text&quot;: &quot;&#x27;Everything seems to be in order. Good day.&#x27; With that, he teleports away.&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;,
+                  &quot;blue&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;,
+                  &quot;blue&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;,
+                  &quot;blue&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 6000
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 11
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Correct enough. What&#x27;s the work?&quot;,
+        &quot;text&quot;: &quot;&#x27;Quite simply, I have need of this factory, and I find it infested with would-be artificers and their ilk. I need them all eliminated. My scans indicate eleven in need of removal for my ambitions to be fulfilled. I am offering 6000 gold. Do exceptionally and there may be an additional bonus as well.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t have time for this.&quot;,
+        &quot;text&quot;: &quot;&#x27;Very well. I will be here for some time.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Dovin"/>
     <property name="threatRange" type="int" value="0"/>
@@ -423,64 +484,103 @@
   </object>
   <object id="137" template="../../../../common/maps/obj/scroll.tx" x="743" y="108">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Aetherworks Marvel&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="138" template="../../../../common/maps/obj/scroll.tx" x="27" y="102">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Gonti's Aether Heart&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="139" template="../../../../common/maps/obj/scroll.tx" x="751.833" y="515.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Aether Hub&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="140" template="../../obj/treasure.tx" x="394.591" y="97">
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Electrostatic Pummeler&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Multiform Wonder&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Aethersphere Harvester&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Aetherflux Conduit&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Aetheric Amplifier&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Dynavolt Tower&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Decoction Module&quot;
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Fabrication Module&quot;
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>

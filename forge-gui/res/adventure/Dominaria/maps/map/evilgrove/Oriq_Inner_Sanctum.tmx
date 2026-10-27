@@ -41,50 +41,124 @@
   </object>
   <object id="106" template="../../../../common/maps/obj/scroll.tx" x="128.281" y="177.838">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Tempted by the Oriq&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/scroll.tx" x="287.724" y="178.376">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Oriq Loremage&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/enemy.tx" x="207.464" y="73.8763">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'You are bold, to approach me here. I have need of agents to execture a vendetta. Serve me, and you will be generously rewarded'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The dragons are dead.&quot;,
-                    &quot;text&quot;: &quot;'Excellent. Strixhaven's demise is assured!'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-		      {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Graduation Cap&quot;},
-                        {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 50},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Extus, Oriq Overlord&quot;}            
-                      ] } ]
-                    ,
-					&quot;condition&quot;: [{&quot;item&quot;: &quot;Explorer's Cloak&quot;}, {&quot;item&quot;: &quot;Librarian's Robes&quot;}, {&quot;item&quot;: &quot;Oracle's Robes&quot;}, {&quot;item&quot;: &quot;Witch's Cloak&quot;}, {&quot;item&quot;: &quot;Student's Robes&quot;}],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Who do you need dead?&quot;,
-					&quot;text&quot;: &quot;'Straight to the point. Excellent. Kill the five founder dragons of the Strixhaven colleges. One resides in each biome. Show me the items they carried and receive your reward.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;You mentioned a reward?&quot;,
-					&quot;text&quot;: &quot;'I have a unique item taken from a fallen Strixhaven dean, and a great many mana shards to offer.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;I'll consider it.&quot; } ]
-					 }]
-				},
-                {
-					&quot;name&quot;: &quot;No thanks, creep.&quot;,
-					&quot;text&quot;: &quot;'Stay out of my way.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;You are bold, to approach me here. I have need of agents to execture a vendetta. Serve me, and you will be generously rewarded&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The dragons are dead.&quot;,
+        &quot;text&quot;: &quot;&#x27;Excellent. Strixhaven&#x27;s demise is assured!&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              },
+              {
+                &quot;type&quot;: &quot;shards&quot;,
+                &quot;count&quot;: 50
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;,
+                  &quot;black&quot;,
+                  &quot;red&quot;
+                ]
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;item&quot;: &quot;Explorer&#x27;s Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Librarian&#x27;s Robes&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Oracle&#x27;s Robes&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Witch&#x27;s Cloak&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Student&#x27;s Robes&quot;
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Who do you need dead?&quot;,
+        &quot;text&quot;: &quot;&#x27;Straight to the point. Excellent. Kill the five founder dragons of the Strixhaven colleges. One resides in each biome. Show me the items they carried and receive your reward.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;You mentioned a reward?&quot;,
+            &quot;text&quot;: &quot;&#x27;I have a unique item taken from a fallen Strixhaven dean, and a great many mana shards to offer.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;I&#x27;ll consider it.&quot;
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;No thanks, creep.&quot;,
+        &quot;text&quot;: &quot;&#x27;Stay out of my way.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Extus"/>
    </properties>

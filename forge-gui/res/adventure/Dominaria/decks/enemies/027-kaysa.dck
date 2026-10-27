@@ -4,6 +4,7 @@ Comment=Niveau 2 - Go-wide vert — beaucoup de créatures vertes bénéficiant 
 [Commander]
 1 Kaysa|ALL
 [Main]
+1 Ambush Commander|SCG
 1 Argothian Enchantress|USG
 1 Birds of Paradise|LEA
 1 Caltrops|UDS
@@ -12,7 +13,6 @@ Comment=Niveau 2 - Go-wide vert — beaucoup de créatures vertes bénéficiant 
 1 Clay Statue|ATQ
 1 Clockwork Beast|LEA
 1 Crystal Vein|MIR
-1 Early Harvest|MIR
 1 Earthcraft|TMP
 1 Ebony Horse|ARN
 1 Elder Druid|ICE
@@ -21,6 +21,7 @@ Comment=Niveau 2 - Go-wide vert — beaucoup de créatures vertes bénéficiant 
 1 Elvish Farmer|FEM
 1 Elvish Guidance|ONS
 1 Elvish Lookout|UDS
+1 Elvish Pioneer|ONS
 1 Exploration|USG
 1 Flooded Strand|ONS
 1 Forsaken City|PLS
@@ -38,13 +39,13 @@ Comment=Niveau 2 - Go-wide vert — beaucoup de créatures vertes bénéficiant 
 1 Karn, Silver Golem|USG
 1 King Cheetah|VIS
 1 Krosan Restorer|TOR
+1 Ley Druid|LEA
 1 Llanowar Elves|LEA
 1 Llanowar Sentinel|WTH
 1 Millstone|ATQ
 1 Mishra's Factory|ATQ
 1 Molimo, Maro-Sorcerer|INV
 1 Nantuko Tracer|JUD
-1 New Frontiers|ODY
 1 Null Rod|WTH
 1 Phyrexian War Beast|ALL
 1 Plow Under|UDS
@@ -60,7 +61,6 @@ Comment=Niveau 2 - Go-wide vert — beaucoup de créatures vertes bénéficiant 
 1 Survival of the Fittest|EXO
 1 Sylvan Safekeeper|JUD
 1 Tangle Wire|NMS
-1 Tawnos's Coffin|ATQ
 1 Thelonite Druid|FEM
 1 Thran Golem|UDS
 1 Tin-Wing Chimera|VIS

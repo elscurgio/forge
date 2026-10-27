@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Scuttletide&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -35,99 +35,188 @@
   </object>
   <object id="50" template="../../../../common/maps/obj/enemy.tx" x="208.103" y="88.0577">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Hedron Crab&quot;, &quot;Ruin Crab&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Homer"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="59" template="../../../../common/maps/obj/scroll.tx" x="36.7088" y="106.735">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Hedron Crab&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="60" template="../../../../common/maps/obj/scroll.tx" x="371.755" y="157.907">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ruin Crab&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="61" template="../../obj/treasure.tx" x="151.982" y="47.482">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Crabomination&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Uchuulon&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Sigiled Starfish&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Sinister Starfish&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Sharktocrab&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Purple-Crystal Crab&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Iceberg Cancrix&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;King Crab&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Shore Keeper&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Hard Evidence&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Scuttling Sentinel&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Scuttletide&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;King Crab&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Shore Keeper&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Crystacean&quot;
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;King Crab&quot;
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;King Crab&quot;
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>

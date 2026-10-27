@@ -60,7 +60,7 @@
   </object>
   <object id="67" template="../../../../common/maps/obj/enemy.tx" x="407.529" y="62.7573">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Zhalfirin Void&quot;, &quot;Teferi's Sentinel|DOM&quot;, &quot;Oath of Teferi|DOM&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Teferi"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -82,7 +82,14 @@
   </object>
   <object id="99" template="../../../../common/maps/obj/enemy.tx" x="80.229" y="513.876" width="15.5419" height="16.9162">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Forest|FDN|[280]&quot;, &quot;Plains|FDN|[272]&quot;, &quot;Angelic Wall|PO2|[10]&quot;, &quot;Briar Patch&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Forest|LEA&quot;,
+    &quot;Plains|LEA&quot;,
+    &quot;Angelic Wall|PO2|[10]&quot;,
+    &quot;Briar Patch&quot;
+  ]
+}"/>
     <property name="enemy" value="Asmira"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -94,42 +101,55 @@
   <object id="103" template="../../obj/treasure.tx" x="51.3333" y="540.667">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Wonder&quot;,
-  &quot;editions&quot;: [ &quot;JUD&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Aven Mindcensor&quot;,
-  &quot;editions&quot;: [ &quot;TSR&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Dark Ritual&quot;,
-  &quot;editions&quot;: [ &quot;MMQ&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Hammer Mage&quot;,
-  &quot;editions&quot;: [ &quot;MMQ&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Enchantress's Presence&quot;,
-  &quot;editions&quot;: [ &quot;ONS&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Hair-Strung Koto&quot;,
-  &quot;editions&quot;: [ &quot;CHK&quot; ]
-}
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Wonder&quot;,
+    &quot;editions&quot;: [
+      &quot;JUD&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Dark Ritual&quot;,
+    &quot;editions&quot;: [
+      &quot;MMQ&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Hammer Mage&quot;,
+    &quot;editions&quot;: [
+      &quot;MMQ&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Enchantress&#x27;s Presence&quot;,
+    &quot;editions&quot;: [
+      &quot;ONS&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -153,25 +173,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;M21&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M21&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M21&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="119" template="../../../../common/maps/obj/collision.tx" x="577" y="-14.3335" width="16" height="684.667"/>
@@ -183,25 +206,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;M21&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M21&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M21&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="129" template="../../../../common/maps/obj/dialog.tx" x="175.013" y="591.583" width="108.64" height="15.5" visible="1">
@@ -232,24 +258,37 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="131" template="../../obj/treasure.tx" x="362.409" y="66.0456">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 2,
-  &quot;cardTypes&quot;: [&quot;Planeswalker&quot;],
-  &quot;subTypes&quot;: [&quot;Teferi&quot;]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Teferi's Protection&quot;,
-  &quot;editions&quot;: [ &quot;J18&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Teferi's Ageless Insight&quot;,
-  &quot;editions&quot;: [ &quot;M21&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 2,
+    &quot;cardTypes&quot;: [
+      &quot;Planeswalker&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Teferi&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -264,7 +303,13 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="140" template="../../../../common/maps/obj/collision.tx" x="432.185" y="41.9375" width="16.1297" height="21.625"/>
   <object id="141" template="../../../../common/maps/obj/enemy.tx" x="80.7291" y="513.292" width="15.5419" height="16.9162">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Forest|FDN|[280]&quot;, &quot;Plains|FDN|[272]&quot;, &quot;Angelic Wall|PO2|[10]&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Forest|LEA&quot;,
+    &quot;Plains|LEA&quot;,
+    &quot;Angelic Wall|PO2|[10]&quot;
+  ]
+}"/>
     <property name="enemy" value="Asmira"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -274,7 +319,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="142" template="../../../../common/maps/obj/enemy.tx" x="408.5" y="61.25">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Teferi's Sentinel|DOM&quot;, &quot;Oath of Teferi|DOM&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Teferi"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

@@ -60,13 +60,23 @@
   <object id="100" template="../../../../common/maps/obj/gold.tx" x="490.515" y="364.699"/>
   <object id="115" template="../../obj/treasure.tx" x="304.583" y="67.25">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 5,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;white&quot;, &quot;blue&quot;, &quot;black&quot;, &quot;red&quot;, &quot;green&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 5,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;,
+      &quot;black&quot;,
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="120" template="../../../../common/maps/obj/enemy.tx" x="304.166" y="130.5">
@@ -78,7 +88,12 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Ramosian Greatsword|MOM&quot;, &quot;The Mana Rig|DMC&quot;, &quot;Henge Guardian|DDG&quot;, &quot;Dragon Engine|DMR&quot;, &quot;Fallaji Wayfarer|DMC&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge Guardian|MMQ&quot;,
+    &quot;Dragon Engine|ATQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Ramos"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -120,7 +135,12 @@
   <object id="140" template="../../../../common/maps/obj/collision.tx" x="308.333" y="158.617" width="26" height="34.5236"/>
   <object id="141" template="../../../../common/maps/obj/enemy.tx" x="384.667" y="281.334">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Corroding Dragonstorm|TDM&quot;, &quot;Skull of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Skull of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Teneb"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -132,7 +152,12 @@
   </object>
   <object id="142" template="../../../../common/maps/obj/enemy.tx" x="259.667" y="274.5">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Breaching Dragonstorm|TDM&quot;, &quot;Heart of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Heart of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Numot"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -142,7 +167,12 @@
   </object>
   <object id="143" template="../../../../common/maps/obj/enemy.tx" x="369.167" y="178.833">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Encroaching Dragonstorm|TDM&quot;, &quot;Horn of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Horn of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Vorosh"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -152,7 +182,12 @@
   </object>
   <object id="144" template="../../../../common/maps/obj/enemy.tx" x="257.5" y="185.167">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Roiling Dragonstorm|TDM&quot;, &quot;Eye of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Eye of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Intet"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -162,7 +197,12 @@
   </object>
   <object id="145" template="../../../../common/maps/obj/enemy.tx" x="318.5" y="281">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Teeming Dragonstorm|TDM&quot;, &quot;Tooth of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Tooth of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Oros"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -185,80 +225,144 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="147" template="../../obj/treasure.tx" x="317.583" y="49.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;white&quot;, &quot;blue&quot;, &quot;green&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot;, &quot;green&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;black&quot;, &quot;red&quot;, &quot;white&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;white&quot;, &quot;blue&quot;, &quot;red&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;blue&quot;, &quot;red&quot;, &quot;green&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;,
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;,
+      &quot;red&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="148" template="../../obj/treasure.tx" x="288.917" y="48">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;white&quot;, &quot;blue&quot;, &quot;black&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;blue&quot;, &quot;black&quot;, &quot;red&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;black&quot;, &quot;red&quot;, &quot;green&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;white&quot;, &quot;blue&quot;, &quot;green&quot; ]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;colorType&quot;: &quot;MultiColor&quot;,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;],
-  &quot;colors&quot;: [ &quot;white&quot;, &quot;red&quot;, &quot;green&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;colorType&quot;: &quot;MultiColor&quot;,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="149" template="../../../../common/maps/obj/collision.tx" x="277.667" y="290.284" width="24" height="56.0994"/>
@@ -284,7 +388,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   <object id="169" template="../../../../common/maps/obj/collision.tx" x="242.875" y="34.0753" width="44.75" height="10.8494"/>
   <object id="170" template="../../../../common/maps/obj/enemy.tx" x="384.25" y="280.417">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Corroding Dragonstorm|TDM&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Teneb"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -294,7 +402,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="171" template="../../../../common/maps/obj/enemy.tx" x="260.167" y="275.583">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Breaching Dragonstorm|TDM&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Numot"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -304,7 +416,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="172" template="../../../../common/maps/obj/enemy.tx" x="318.333" y="284.75">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Teeming Dragonstorm|TDM&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Oros"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -314,7 +430,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="173" template="../../../../common/maps/obj/enemy.tx" x="372.833" y="178.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Encroaching Dragonstorm|TDM&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Vorosh"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -324,7 +444,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="174" template="../../../../common/maps/obj/enemy.tx" x="257.5" y="183.167">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Roiling Dragonstorm|TDM&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Intet"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -341,7 +465,12 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Ramosian Greatsword|MOM&quot;, &quot;The Mana Rig|DMC&quot;, &quot;Henge Guardian|DDG&quot;, &quot;Dragon Engine|DMR&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge Guardian|MMQ&quot;,
+    &quot;Dragon Engine|ATQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Ramos"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

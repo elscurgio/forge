@@ -6,6 +6,7 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 [Main]
 1 Ancient Tomb|TMP
 1 Animate Dead|LEA
+1 Archaeological Dig|INV
 1 Barren Moor|ONS
 1 Basalt Monolith|LEA
 1 Black Lotus|LEA
@@ -35,7 +36,6 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Imperial Seal|PTK
 1 Jeweled Amulet|ICE
 1 Lake of the Dead|ALL
-1 Lion's Eye Diamond|MIR
 1 Living Death|TMP
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
@@ -55,9 +55,10 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Phyrexian Colossus|USG
 1 Phyrexian Devourer|ALL
 1 Phyrexian Negator|UDS
+1 Phyrexian Plaguelord|ULG
 1 Phyrexian Tower|USG
+1 Phyrexian Walker|VIS
 1 Polluted Delta|ONS
-1 Rain of Filth|USG
 1 Rancid Earth|TOR
 1 Reanimate|TMP
 1 Recurring Nightmare|EXO
@@ -82,4 +83,4 @@ Comment=Niveau 5 - Défausse et synergie cimetière — défausser des créature
 1 Yawgmoth's Bargain|UDS
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-21 Swamp|4ED
+20 Swamp|4ED

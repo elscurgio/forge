@@ -41,38 +41,37 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/entry_up.tx" x="357" y="768" width="38" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_1.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_1.tmx"/>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/entry_down.tx" x="362.833" y="205.583" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_C3.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_C3.tmx"/>
    </properties>
   </object>
   <object id="105" template="../../../../common/maps/obj/entry_down.tx" x="89.25" y="395" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_Eldrazi.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_Eldrazi.tmx"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/entry_down.tx" x="634.5" y="396.5" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_Ur-Dragon.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_Ur-Dragon.tmx"/>
    </properties>
   </object>
   <object id="110" template="../../../../common/maps/obj/entry_down.tx" x="634" y="620" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_C2.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_C2.tmx"/>
    </properties>
   </object>
   <object id="112" template="../../../../common/maps/obj/entry_down.tx" x="88.75" y="620.5" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_C1.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_C1.tmx"/>
    </properties>
   </object>
   <object id="114" template="../../../../common/maps/obj/enemy.tx" gid="11419" x="368.874" y="488.152">
    <properties>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Oboro, Palace in the Clouds&quot;, &quot;Minamo, School at Water's Edge&quot;, &quot;Patron of the Moon&quot;, &quot;Mirror Shield&quot;, &quot;Mirror Box&quot;, &quot;Leyline of Singularity&quot;, &quot;Mirrorworks&quot;, &quot;The Magic Mirror&quot;, &quot;Mirage Mirror&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Meloku"/>
    </properties>
   </object>
@@ -91,16 +90,15 @@
   </object>
   <object id="118" template="../../../../common/maps/obj/enemy.tx" gid="11419" x="314" y="540">
    <properties>
-    <property name="effect">{ 
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Mimic Vat&quot;, &quot;Mirage Mirror&quot;, &quot;Cryptoplasm&quot;, &quot;Extravagent Replication&quot;, &quot;Identity Thief&quot;, &quot;Firdoch Core&quot;]
+    <property name="effect">{
+  &quot;lifeModifier&quot;: 20
 }</property>
     <property name="enemy" value="Grand Nemesis"/>
    </properties>
   </object>
   <object id="120" template="../../../../common/maps/obj/enemy.tx" gid="11419" x="417.333" y="540">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Command Tower|CM1&quot;, &quot;Command Beacon|C15&quot;, &quot;Plaza of Heroes|DMU&quot;, &quot;Helm of the Host|DOM&quot;, &quot;Platinum Angel|MRD&quot;, &quot;Jodah's Codex|DMU&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jodah"/>
    </properties>
   </object>

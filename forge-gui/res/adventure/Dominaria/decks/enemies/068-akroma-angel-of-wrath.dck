@@ -4,6 +4,7 @@ Comment=Niveau 5 - Anges — tribal Anges (41 dans le pool) avec vol et finisher
 [Commander]
 1 Akroma, Angel of Wrath|LGN
 [Main]
+1 Abandoned Outpost|ODY
 1 Abeyance|WTH
 1 Academy Rector|UDS
 1 Akroma's Vengeance|ONS
@@ -40,7 +41,6 @@ Comment=Niveau 5 - Anges — tribal Anges (41 dans le pool) avec vol et finisher
 1 Humility|TMP
 1 Jeweled Amulet|ICE
 1 Karmic Guide|ULG
-1 Lion's Eye Diamond|MIR
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Prism|MIR
@@ -62,6 +62,7 @@ Comment=Niveau 5 - Anges — tribal Anges (41 dans le pool) avec vol et finisher
 1 Serra's Sanctum|USG
 1 Sol Ring|LEA
 1 Soltari Priest|TMP
+1 Soul Warden|EXO
 1 Spirit Link|LEG
 1 Standard Bearer|APC
 1 Static Orb|TMP
@@ -79,4 +80,4 @@ Comment=Niveau 5 - Anges — tribal Anges (41 dans le pool) avec vol et finisher
 1 Wing Shards|SCG
 1 Winter Orb|LEA
 1 Zuran Orb|ICE
-24 Plains|4ED
+23 Plains|4ED

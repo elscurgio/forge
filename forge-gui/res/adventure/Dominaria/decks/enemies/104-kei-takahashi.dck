@@ -12,13 +12,10 @@ Comment=Niveau 2 - Soigneurs et protection — prévention de dégâts et contr�
 1 Battering Ram|ATQ
 1 Benevolent Bodyguard|JUD
 1 Birds of Paradise|LEA
-1 Bloodstained Mire|ONS
-1 Bottle of Suleiman|ARN
 1 Brass Man|ARN
 1 Chimeric Staff|USG
 1 City of Brass|ARN
 1 City of Traitors|EXO
-1 Crystal Vein|MIR
 1 Defiant Falcon|NMS
 1 Devout Witness|MMQ
 1 Duskrider Falcon|WTH
@@ -31,10 +28,10 @@ Comment=Niveau 2 - Soigneurs et protection — prévention de dégâts et contr�
 1 Fleetfoot Panther|PLS
 1 Flooded Strand|ONS
 1 Fyndhorn Elves|ICE
-1 Gaea's Liege|LEA
 1 Grapeshot Catapult|ATQ
 1 Holy Day|LEG
 1 Ivory Cup|LEA
+1 Kjeldoran Skycaptain|ICE
 1 Kormus Bell|LEA
 1 Llanowar Cavalry|INV
 1 Llanowar Elves|LEA
@@ -42,6 +39,7 @@ Comment=Niveau 2 - Soigneurs et protection — prévention de dégâts et contr�
 1 Mishra's Factory|ATQ
 1 Mother of Runes|ULG
 1 Mystic Enforcer|ODY
+1 Natural Order|VIS
 1 Orim's Chant|PLS
 1 Parallax Wave|NMS
 1 Phyrexian Dreadnought|MIR
@@ -73,4 +71,4 @@ Comment=Niveau 2 - Soigneurs et protection — prévention de dégâts et contr�
 1 Yavimaya Ants|ALL
 1 Zuran Orb|ICE
 10 Forest|4ED
-21 Plains|4ED
+23 Plains|4ED

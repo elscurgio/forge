@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Rundvelt Hordemaster&quot;, &quot;Boggart Shenanigans&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -94,19 +94,31 @@
   <object id="84" template="../../obj/treasure.tx" x="131.5" y="273">
    <properties>
     <property name="reward">[
-	{
-		&quot;type&quot;: &quot;randomCard&quot;,
-		&quot;colors&quot;: [ &quot;red&quot; ],
-		&quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-		&quot;count&quot;: 1
-	},
-	{
-		&quot;type&quot;: &quot;randomCard&quot;,
-		&quot;colors&quot;: [ &quot;red&quot; ],
-		&quot;subTypes&quot;: [ &quot;Goblin&quot; ],
-		&quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-		&quot;count&quot;: 2
-	}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;count&quot;: 1
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Goblin&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;count&quot;: 2
+  }
 ]</property>
    </properties>
   </object>
@@ -126,7 +138,11 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Torch Courier|GRN&quot;, &quot;Goblin Burrows|ONS&quot;, &quot;Goblinslide|KTK&quot;, &quot;Goblin Influx Array|YDMU&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Goblin Burrows|ONS&quot;
+  ]
+}"/>
     <property name="enemy" value="Krenko"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -148,10 +164,15 @@
   <object id="103" template="../../../../common/maps/obj/gold.tx" x="33" y="94.6667"/>
   <object id="104" template="../../../../common/maps/obj/scroll.tx" x="154" y="273">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, 
-&quot;cardName&quot;: &quot;Krark's Thumb&quot;, 
-&quot;editions&quot;: [ &quot;MRD&quot;] ,
-&quot;count&quot;: 1 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="105" template="../../../../common/maps/obj/scroll.tx" x="450.5" y="56.5">
@@ -191,38 +212,62 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   <object id="110" template="../../obj/treasure.tx" x="254.333" y="189.667">
    <properties>
     <property name="reward">[
-	{
-		&quot;type&quot;: &quot;randomCard&quot;,
-		&quot;colors&quot;: [ &quot;red&quot; ],
-		&quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-		&quot;count&quot;: 2
-	},
-	{
-		&quot;type&quot;: &quot;randomCard&quot;,
-		&quot;colors&quot;: [ &quot;red&quot; ],
-		&quot;subTypes&quot;: [ &quot;Goblin&quot; ],
-		&quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-		&quot;count&quot;: 2
-	}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;count&quot;: 2
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Goblin&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;count&quot;: 2
+  }
 ]</property>
    </properties>
   </object>
   <object id="111" template="../../obj/treasure.tx" x="67" y="82.3333">
    <properties>
     <property name="reward">[
-	{
-		&quot;type&quot;: &quot;randomCard&quot;,
-		&quot;colors&quot;: [ &quot;red&quot; ],
-		&quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-		&quot;count&quot;: 3
-	},
-	{
-		&quot;type&quot;: &quot;randomCard&quot;,
-		&quot;colors&quot;: [ &quot;red&quot; ],
-		&quot;subTypes&quot;: [ &quot;Goblin&quot; ],
-		&quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-		&quot;count&quot;: 3
-	}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;count&quot;: 3
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Goblin&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;count&quot;: 3
+  }
 ]</property>
    </properties>
   </object>
@@ -254,7 +299,11 @@ EXCEPT THE MEAT PIE LADY!&quot;,
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Torch Courier|GRN&quot;, &quot;Goblin Burrows|ONS&quot;, &quot;Goblinslide|KTK&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Goblin Burrows|ONS&quot;
+  ]
+}"/>
     <property name="enemy" value="Krenko"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

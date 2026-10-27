@@ -16,6 +16,7 @@ Comment=Niveau 1 - Démons et jetons — fabrique de Minor Demon avec sacrifice 
 1 Bottle of Suleiman|ARN
 1 Chainer, Dementia Master|TOR
 1 Clot Sliver|TMP
+1 Commander Greven il-Vec|TMP
 1 Crimson Kobolds|LEG
 1 Drain Life|LEA
 1 Flowstone Crusher|NMS
@@ -28,7 +29,6 @@ Comment=Niveau 1 - Démons et jetons — fabrique de Minor Demon avec sacrifice 
 1 Infest|ONS
 1 Ivory Cup|LEA
 1 Jalum Tome|ATQ
-1 Jandor's Ring|ARN
 1 Jeska, Warrior Adept|JUD
 1 Karn, Silver Golem|USG
 1 Keldon Arsonist|PCY
@@ -37,7 +37,6 @@ Comment=Niveau 1 - Démons et jetons — fabrique de Minor Demon avec sacrifice 
 1 Lava Zombie|PLS
 1 Mindwhip Sliver|TMP
 1 Mogg Bombers|STH
-1 Mogg Squad|TMP
 1 Mogg Toady|NMS
 1 No Mercy|ULG
 1 Oversold Cemetery|ONS
@@ -52,6 +51,7 @@ Comment=Niveau 1 - Démons et jetons — fabrique de Minor Demon avec sacrifice 
 1 Shivan Raptor|USG
 1 Skirk Alarmist|LGN
 1 Skittering Horror|UDS
+1 Soldevi Adnate|ALL
 1 Spinning Darkness|WTH
 1 Starke of Rath|TMP
 1 Stupor|MIR
@@ -64,5 +64,5 @@ Comment=Niveau 1 - Démons et jetons — fabrique de Minor Demon avec sacrifice 
 1 Xiahou Dun, the One-Eyed|PTK
 1 Zombie Cutthroat|SCG
 1 Zombie Trailblazer|TOR
-19 Mountain|4ED
-20 Swamp|4ED
+18 Mountain|4ED
+21 Swamp|4ED

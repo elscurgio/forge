@@ -64,7 +64,11 @@
   </object>
   <object id="272" template="../../../../common/maps/obj/enemy.tx" x="256.667" y="405.667">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Assemble the Legion|GTC&quot;, &quot;Mobilization|ONS&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mobilization|ONS&quot;
+  ]
+}"/>
     <property name="enemy" value="Torsten Von Ursus"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="40"/>
@@ -92,7 +96,19 @@
   </object>
   <object id="280" template="../../../../common/maps/obj/scroll.tx" x="254" y="349.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Legion Leadership&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

@@ -7,6 +7,7 @@ Comment=Niveau 2 - Contrôle anti-bleu — interdit les créatures bleues advers
 1 Aboshan, Cephalid Emperor|ODY
 1 Ancestral Recall|LEA
 1 Annex|ONS
+1 Aven Fogbringer|JUD
 1 Azure Drake|LEG
 1 Brainstorm|ICE
 1 Brass Herald|APC
@@ -15,6 +16,7 @@ Comment=Niveau 2 - Contrôle anti-bleu — interdit les créatures bleues advers
 1 Cephalid Aristocrat|TOR
 1 Cephalid Broker|ODY
 1 Cephalid Constable|JUD
+1 Cephalid Illusionist|TOR
 1 Cephalid Inkshrouder|JUD
 1 Cephalid Looter|ODY
 1 Cephalid Pathmage|LGN
@@ -42,7 +44,6 @@ Comment=Niveau 2 - Contrôle anti-bleu — interdit les créatures bleues advers
 1 Intuition|TMP
 1 Island Fish Jasconius|ARN
 1 Jalum Tome|ATQ
-1 Magical Hack|LEA
 1 Mana Leak|STH
 1 Manta Riders|TMP
 1 Memory Lapse|HML
@@ -52,14 +53,13 @@ Comment=Niveau 2 - Contrôle anti-bleu — interdit les créatures bleues advers
 1 Phyrexian Portal|ALL
 1 Phyrexian War Beast|ALL
 1 Piracy|PO2
-1 Predict|ODY
 1 Prodigal Sorcerer|LEA
-1 Reins of Power|STH
 1 Remote Isle|USG
 1 Rhystic Study|PCY
 1 Sage of Lat-Nam|ATQ
 1 Sea Monster|TMP
 1 Serrated Arrows|HML
+1 Sindbad|ARN
 1 Soldevi Sage|ALL
 1 Spell Blast|LEA
 1 Tangle Wire|NMS

@@ -4,7 +4,11 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Urza's Armor&quot;, &quot;Urza's Saga&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Urza&#x27;s Armor&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -68,7 +72,12 @@ With a hacking cough that stains his robes with blood, he disappears in a flash,
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Urza's Workshop|BRC&quot;, &quot;Urza's Bauble|ICE&quot;, &quot;Liberator, Urza's Battlethopter|BRO&quot;, &quot;Urza's Tome|DOM&quot;, &quot;Urza's Avenger|5ED&quot;  ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Urza&#x27;s Bauble|ICE&quot;,
+    &quot;Urza&#x27;s Avenger|5ED&quot;
+  ]
+}"/>
     <property name="enemy" value="Urza"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -92,25 +101,37 @@ With a hacking cough that stains his robes with blood, he disappears in a flash,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;UDS&quot; ],
+    &quot;editions&quot;: [
+      &quot;UDS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;UDS&quot; ],
+    &quot;editions&quot;: [
+      &quot;UDS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;UDS&quot; ],
+    &quot;editions&quot;: [
+      &quot;UDS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="70" template="../../../../common/maps/obj/gold.tx" x="88.7641" y="372.333">
@@ -138,30 +159,47 @@ With a hacking cough that stains his robes with blood, he disappears in a flash,
   <object id="99" template="../../../../common/maps/obj/manashards.tx" x="287.08" y="347.467"/>
   <object id="102" template="../../obj/treasure.tx" x="88.3333" y="352.333">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Kayla's Command&quot;,
-  &quot;editions&quot;: [ &quot;BRO&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Kayla's Reconstruction&quot;,
-  &quot;editions&quot;: [ &quot;BRO&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Kayla's Music Box&quot;,
-  &quot;editions&quot;: [ &quot;BRC&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Kayla's Kindling&quot;,
-  &quot;editions&quot;: [ &quot;YBRO&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
@@ -170,75 +208,102 @@ With a hacking cough that stains his robes with blood, he disappears in a flash,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ULG&quot; ],
+    &quot;editions&quot;: [
+      &quot;ULG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ULG&quot; ],
+    &quot;editions&quot;: [
+      &quot;ULG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ULG&quot; ],
+    &quot;editions&quot;: [
+      &quot;ULG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/booster.tx" x="234.333" y="270">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;USG&quot; ],
+    &quot;editions&quot;: [
+      &quot;USG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;USG&quot; ],
+    &quot;editions&quot;: [
+      &quot;USG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;USG&quot; ],
+    &quot;editions&quot;: [
+      &quot;USG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/booster.tx" x="253" y="270">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BRO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BRO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BRO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="109" template="../../../../common/maps/obj/manashards.tx" x="247.667" y="451"/>
@@ -270,102 +335,129 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="117" template="../../obj/treasure.tx" x="91" y="319.333">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Tawnos's Coffin&quot;,
-  &quot;editions&quot;: [ &quot;ME1&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Tawnos Endures&quot;,
-  &quot;editions&quot;: [ &quot;YBRO&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Tawnos&#x27;s Coffin&quot;
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
   <object id="118" template="../../obj/treasure.tx" x="276" y="270">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Tower&quot;,
-  &quot;editions&quot;: [ &quot;ATQ&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Power Plant&quot;,
-  &quot;editions&quot;: [ &quot;ATQ&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Mine&quot;,
-  &quot;editions&quot;: [ &quot;ATQ&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Cave&quot;,
-  &quot;editions&quot;: [ &quot;MH3&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Incubator&quot;,
-  &quot;editions&quot;: [ &quot;MH3&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Workshop&quot;,
-  &quot;editions&quot;: [ &quot;BRC&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Factory&quot;,
-  &quot;editions&quot;: [ &quot;TSR&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Bauble&quot;,
-  &quot;editions&quot;: [ &quot;ICE&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Ruinous Blast&quot;,
-  &quot;editions&quot;: [ &quot;CMM&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Command&quot;,
-  &quot;editions&quot;: [ &quot;BRO&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Filter&quot;,
-  &quot;editions&quot;: [ &quot;INV&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Saga&quot;,
-  &quot;editions&quot;: [ &quot;MH2&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Urza's Construction Drone&quot;,
-  &quot;editions&quot;: [ &quot;YBRO&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Urza&#x27;s Tower&quot;,
+    &quot;editions&quot;: [
+      &quot;ATQ&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Urza&#x27;s Power Plant&quot;,
+    &quot;editions&quot;: [
+      &quot;ATQ&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Urza&#x27;s Mine&quot;,
+    &quot;editions&quot;: [
+      &quot;ATQ&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Urza&#x27;s Incubator&quot;
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Urza&#x27;s Bauble&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Urza&#x27;s Filter&quot;,
+    &quot;editions&quot;: [
+      &quot;INV&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
@@ -385,18 +477,24 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="127" template="../../obj/treasure.tx" x="323.667" y="320.667">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Midnight Clock&quot;,
-  &quot;editions&quot;: [ &quot;ELD&quot; ]
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Clock of Omens&quot;,
-  &quot;editions&quot;: [ &quot;M13&quot; ]
-}
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
@@ -414,7 +512,11 @@ With a hacking cough that stains his robes with blood, he disappears in a flash,
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Urza's Workshop|BRC&quot;, &quot;Urza's Bauble|ICE&quot;, &quot;Liberator, Urza's Battlethopter|BRO&quot;, &quot;Urza's Tome|DOM&quot;  ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Urza&#x27;s Bauble|ICE&quot;
+  ]
+}"/>
     <property name="enemy" value="Urza"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="7" nextobjectid="53">
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Ascendant Spirit&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
   <property name="preventEscape" type="bool" value="false"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
@@ -32,7 +32,7 @@
  <objectgroup id="5" name="Objects">
   <object id="8" template="../../../../common/maps/obj/enemy.tx" x="296" y="246">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Mouth of Ronom|CSP&quot;, &quot;Avalanche Caller&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Heidar"/>
    </properties>
   </object>
@@ -90,37 +90,71 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="35" template="../../../../common/maps/obj/entry_up.tx" x="337.333" y="319.333" width="48" height="16">
@@ -132,235 +166,375 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="37" template="../../../../common/maps/obj/booster.tx" x="317.5" y="207">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="40" template="../../obj/treasure.tx" x="366.5" y="161.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="42" template="../../obj/treasure.tx" x="316" y="160.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="43" template="../../obj/treasure.tx" x="416.5" y="279.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CSP&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="46" template="../../obj/treasure.tx" x="61" y="85.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="47" template="../../obj/treasure.tx" x="272.5" y="106.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ICE&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;editions&quot;: [
+      &quot;ICE&quot;
+    ],
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="48" template="../../../../common/maps/obj/dialog.tx" x="254.728" y="213.377" width="48.3621" height="11.401" rotation="0">
@@ -380,7 +554,7 @@
   <object id="50" template="../../../../common/maps/obj/collision.tx" x="194.725" y="64.572" width="45.4592" height="15.7651"/>
   <object id="51" template="../../../../common/maps/obj/enemy.tx" x="340" y="141">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Priest of the Haunted Edge&quot;, &quot;Woodland Chasm&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jorn"/>
    </properties>
   </object>

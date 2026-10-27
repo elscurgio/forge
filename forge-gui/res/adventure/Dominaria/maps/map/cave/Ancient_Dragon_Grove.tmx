@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Jade Idol&quot;, &quot;Heartbeat of Spring&quot;, &quot;Tatsumasa, the Dragon's Fang&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -66,25 +66,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;SOK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SOK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SOK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="90" template="../../../../common/maps/obj/collision.tx" x="-16" y="-16" width="512" height="16"/>
@@ -99,7 +102,7 @@
   </object>
   <object id="95" template="../../../../common/maps/obj/enemy.tx" x="208.086" y="167.178">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;That Which Was Taken|SOK&quot;, &quot;Gods' Eye, Gate to the Reikai|BOK&quot;, &quot;petalmane baku|BOK&quot;, &quot;Long-Forgotten Gohei|chk&quot;, &quot;Elder Pine of Jukai|SOK&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="O-Kagachi"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -117,55 +120,69 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CHK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CHK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CHK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="101" template="../../../../common/maps/obj/booster.tx" x="455.284" y="279.425">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BOK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BOK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BOK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="102" template="../../../../common/maps/obj/scroll.tx" x="375.261" y="63.8153">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Long-Forgotten Gohei&quot;, &quot;editions&quot;: [ &quot;chk&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="103" template="../../../../common/maps/obj/dialog.tx" x="177.333" y="306.25" width="80" height="15.5" visible="1">
@@ -183,7 +200,15 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="106" template="../../../../common/maps/obj/scroll.tx" x="457.153" y="395.061">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Tatsumasa, the Dragon's Fang&quot;, &quot;editions&quot;: [ &quot;chk&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/collision.tx" x="242.667" y="240.95" width="28" height="158.767"/>
@@ -217,7 +242,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="139" template="../../../../common/maps/obj/collision.tx" x="-0.5" y="126.366" width="18" height="80.7671"/>
   <object id="140" template="../../../../common/maps/obj/enemy.tx" x="208.369" y="167.137">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;That Which Was Taken|SOK&quot;, &quot;petalmane baku|BOK&quot;, &quot;Long-Forgotten Gohei|chk&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="O-Kagachi"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

@@ -4,7 +4,7 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;The Hunter Maze&quot;, &quot;Blightwidow&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -51,28 +51,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;green&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;green&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;green&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="70" template="../../../../common/maps/obj/enemy.tx" x="322.667" y="453.667">
@@ -98,7 +107,7 @@
   </object>
   <object id="73" template="../../../../common/maps/obj/enemy.tx" x="215.667" y="99">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Shrine of Boundless Growth|NPH&quot;, &quot;Maze Skullbomb|ONE&quot;, &quot;Death-Hood Cobra|NPH&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Vorinclex"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -136,33 +145,42 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;green&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;green&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;green&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="78" template="../../../../common/maps/obj/enemy.tx" x="214.5" y="99.25">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Shrine of Boundless Growth|NPH&quot;, &quot;Maze Skullbomb|ONE&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Vorinclex"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

@@ -78,7 +78,7 @@
   </object>
   <object id="65" template="../../../../../common/maps/obj/entry_down.tx" x="353" y="543.5" width="46" height="21.5">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/main_story/castles/white_castle_f1.tmx"/>
+    <property name="teleport" value="maps/map/main_story/castles/white_castle_f1.tmx"/>
    </properties>
   </object>
   <object id="67" template="../../../../../common/maps/obj/enemy.tx" x="674.667" y="597.666">
@@ -92,7 +92,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Crumbling Necropolis&quot;, &quot;Arcane Melee&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jeleva"/>
     <property name="pursueRange" type="int" value="30"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -110,8 +110,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Opulent Palace&quot;, &quot;Reaper of the Wilds&quot;, &quot;Tam, Mindful First-Year&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Damia"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -128,8 +127,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Tangled Islet&quot;, &quot;Geothermal Bog&quot;, &quot;Fireglass Mentor&quot;, &quot;Biomancer's Familiar&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Thrasios and Vial Smasher"/>
     <property name="pursueRange" type="int" value="30"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -147,8 +145,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Savage Lands&quot;, &quot;Soul of Windgrace&quot;, &quot;Valakut Exploration&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Lord Windgrace"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -165,8 +162,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Frontier Bivouac&quot;, &quot;Hexing Squelcher|ECL&quot;, &quot;Rattleclaw Mystic&quot;, &quot;Aven Courier&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Animar"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -188,20 +184,28 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="86" template="../../../../../common/maps/obj/treasure.tx" x="312.165" y="474.874">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="87" template="../../../../../common/maps/obj/treasure.tx" x="422.165" y="474.874">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="88" template="../../../../../common/maps/obj/enemy.tx" x="491.955" y="323.576">
@@ -236,8 +240,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Savage Lands&quot;, &quot;Valakut Exploration&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Lord Windgrace"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -254,8 +257,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Frontier Bivouac&quot;, &quot;Hexing Squelcher|ECL&quot;, &quot;Aven Courier&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Animar"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -272,8 +274,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Command Tower&quot;, &quot;Fireglass Mentor&quot;, &quot;Biomancer's Familiar&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Thrasios and Vial Smasher"/>
     <property name="pursueRange" type="int" value="30"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -291,8 +292,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Opulent Palace&quot;, &quot;Tam, Mindful First-Year&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Damia"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -310,7 +310,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Crumbling Necropolis&quot;, &quot;Arcane Melee&quot;, &quot;Mirari&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mirari&quot;
+  ]
+}"/>
     <property name="enemy" value="Jeleva"/>
     <property name="pursueRange" type="int" value="30"/>
     <property name="spawn.Easy" type="bool" value="false"/>

@@ -63,7 +63,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Submerged Boneyard&quot;, &quot;Island|ICE&quot;, &quot;Island|ICE&quot;, &quot;Inexorable Tide&quot;, &quot;Skeleton Ship&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Island|ICE&quot; ]}
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Island|ICE&quot;,
+    &quot;Island|ICE&quot;,
+    &quot;Skeleton Ship&quot;
+  ],
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Island|ICE&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Skeleton Shipmate"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -76,25 +86,38 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;EXP&quot; ],
-    &quot;cardName&quot;: &quot;Sunken Ruins&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;MID&quot; ],
-    &quot;cardName&quot;: &quot;Shipwreck Marsh&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;M3C&quot; ],
-    &quot;cardName&quot;: &quot;Sunken Palace&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -121,12 +144,16 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
     &quot;count&quot;: 500
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Skeleton Crew&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -165,7 +192,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Submerged Boneyard&quot;, &quot;Island|ICE&quot;, &quot;Island|ICE&quot;, &quot;Inexorable Tide&quot;, &quot;Skeleton Ship&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Island|ICE&quot; ]}
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Island|ICE&quot;,
+    &quot;Island|ICE&quot;,
+    &quot;Skeleton Ship&quot;
+  ],
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Island|ICE&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Skeleton Shipmate"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -182,7 +219,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Submerged Boneyard&quot;, &quot;Island|ICE&quot;, &quot;Island|ICE&quot;, &quot;Inexorable Tide&quot;, &quot;Skeleton Ship&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Island|ICE&quot; ]}
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Island|ICE&quot;,
+    &quot;Island|ICE&quot;,
+    &quot;Skeleton Ship&quot;
+  ],
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Island|ICE&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Skeleton Shipmate"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -199,7 +246,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Submerged Boneyard&quot;, &quot;Island|ICE&quot;, &quot;Island|ICE&quot;, &quot;Inexorable Tide&quot;, &quot;Skeleton Ship&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Island|ICE&quot; ]}
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Island|ICE&quot;,
+    &quot;Island|ICE&quot;,
+    &quot;Skeleton Ship&quot;
+  ],
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Island|ICE&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Skeleton Shipmate"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -216,7 +273,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Submerged Boneyard&quot;, &quot;Island|ICE&quot;, &quot;Island|ICE&quot;, &quot;Inexorable Tide&quot;, &quot;Skeleton Ship&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Island|ICE&quot; ]}
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Island|ICE&quot;,
+    &quot;Island|ICE&quot;,
+    &quot;Skeleton Ship&quot;
+  ],
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Island|ICE&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Skeleton Shipmate"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -233,7 +300,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Submerged Boneyard&quot;, &quot;Island|ICE&quot;, &quot;Island|ICE&quot;, &quot;Inexorable Tide&quot;, &quot;Skeleton Ship&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Island|ICE&quot; ]}
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Island|ICE&quot;,
+    &quot;Island|ICE&quot;,
+    &quot;Skeleton Ship&quot;
+  ],
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Island|ICE&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Skeleton Shipmate"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -250,7 +327,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Submerged Boneyard&quot;, &quot;Island|ICE&quot;, &quot;Island|ICE&quot;, &quot;Inexorable Tide&quot;, &quot;Skeleton Ship&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Island|ICE&quot; ]}
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Island|ICE&quot;,
+    &quot;Island|ICE&quot;,
+    &quot;Skeleton Ship&quot;
+  ],
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Island|ICE&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Skeleton Shipmate"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -264,11 +351,14 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;subTypes&quot;: [ &quot;Sphinx&quot; ],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;subTypes&quot;: [
+      &quot;Sphinx&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -276,17 +366,17 @@ There is no obvious way to reach the ship, but the natural blue mana surging fro
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;XLN&quot; ],
-    &quot;cardName&quot;: &quot;Treasure Map&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;gold&quot;,
     &quot;count&quot;: 500
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>

@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Raiders' Karve&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -42,7 +42,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Invasion of the Giants|KHM&quot;, &quot;Giant's Amulet|KHM&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Aegar"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="80"/>
@@ -171,25 +171,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="88" template="../../../../common/maps/obj/manashards.tx" x="36.2637" y="298.405"/>
@@ -205,25 +208,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="93" template="../../../../common/maps/obj/manashards.tx" x="532" y="526.667"/>
@@ -281,154 +287,254 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="99" template="../../obj/treasure.tx" x="162.667" y="616">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="100" template="../../obj/treasure.tx" x="19.3333" y="434">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Plains&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Island&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Swamp&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Mountain&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KHM&quot; ],
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 4,
-    &quot;cardName&quot;: &quot;Snow-Covered Forest&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="101" template="../../../../common/maps/obj/enemy.tx" x="346.5" y="159.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Do you hear the Immerstrum calling? It calls for blood! For war!'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The snow runs red today.&quot;,
-					&quot;text&quot;: &quot;'Follow the song of your bloodlust, and may it lead you to many more victories!'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Kardur, Doomscourge&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Kardur's Vicious Return&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;editions&quot;: [&quot;KHM&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 8 }              
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 6
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Hell yeah!&quot;,
-					&quot;text&quot;: &quot;'Yes! The warstorm surges within your soul! It must be fed! Slay every last resident of this pathetic camp, pretenders to the legacy of Kaldheim all, and I shall teach you the true power of Kaldheim!'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;Can't say I hear it.&quot;,
-					&quot;text&quot;: &quot;'Begone, coward. My work is not fit for soft hands such as yours.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Do you hear the Immerstrum calling? It calls for blood! For war!&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The snow runs red today.&quot;,
+        &quot;text&quot;: &quot;&#x27;Follow the song of your bloodlust, and may it lead you to many more victories!&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;,
+                  &quot;red&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;,
+                  &quot;red&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 8
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 6
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Hell yeah!&quot;,
+        &quot;text&quot;: &quot;&#x27;Yes! The warstorm surges within your soul! It must be fed! Slay every last resident of this pathetic camp, pretenders to the legacy of Kaldheim all, and I shall teach you the true power of Kaldheim!&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Can&#x27;t say I hear it.&quot;,
+        &quot;text&quot;: &quot;&#x27;Begone, coward. My work is not fit for soft hands such as yours.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Kardur"/>
     <property name="threatRange" type="int" value="0"/>

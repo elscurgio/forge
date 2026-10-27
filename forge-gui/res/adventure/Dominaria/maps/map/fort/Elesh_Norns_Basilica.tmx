@@ -4,7 +4,7 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;The Fair Basilica&quot;, &quot;Orthodoxy Enforcer&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -64,7 +64,7 @@
   </object>
   <object id="79" template="../../../../common/maps/obj/enemy.tx" x="206.581" y="63.8917">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Shrine of Loyal legions|NPH&quot;, &quot;Basilica Skullbomb|ONE&quot;, &quot;Norn's Annex|NPH&quot;, &quot;Priests of Norn|MBS&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Elesh Norn"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -80,56 +80,74 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;white&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;white&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;white&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="83" template="../../../../common/maps/obj/booster.tx" x="312.018" y="39.7879">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;white&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;white&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;white&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="84" template="../../../../common/maps/obj/dialog.tx" x="175.851" y="238.707" width="80" height="15.5" visible="1">
@@ -160,7 +178,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="86" template="../../../../common/maps/obj/enemy.tx" x="206.628" y="64.2526">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Basilica Skullbomb|ONE&quot;, &quot;Priests of Norn|MBS&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Elesh Norn"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

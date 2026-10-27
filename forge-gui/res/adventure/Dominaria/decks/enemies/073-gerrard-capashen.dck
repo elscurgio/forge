@@ -40,7 +40,6 @@ Comment=Niveau 5 - Lifegain et contrôle blanc — gain de vie selon la main adv
 1 Jeweled Amulet|ICE
 1 Juntu Stakes|INV
 1 Library of Alexandria|ARN
-1 Lion's Eye Diamond|MIR
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
@@ -70,13 +69,15 @@ Comment=Niveau 5 - Lifegain et contrôle blanc — gain de vie selon la main adv
 1 Swords to Plowshares|LEA
 1 Tangle Wire|NMS
 1 Thran Dynamo|UDS
+1 Thran Quarry|USG
 1 Time Vault|LEA
 1 Tithe|VIS
 1 Triskelion|ATQ
 1 Urza's Bauble|ICE
+1 Weathered Wayfarer|ONS
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 1 Winter Orb|LEA
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-24 Plains|4ED
+23 Plains|4ED

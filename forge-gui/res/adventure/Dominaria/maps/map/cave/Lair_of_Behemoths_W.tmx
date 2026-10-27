@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Titans' Nest&quot;, &quot;Evolutionary Escalation&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -35,7 +35,7 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/door_left.tx" x="462.668" y="135.761">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Lair_of_Behemoths_2.tmx"/>
+    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_2.tmx"/>
     <property name="teleportObjectId" value="63"/>
    </properties>
   </object>
@@ -60,16 +60,21 @@
   <object id="69" template="../../obj/treasure.tx" x="314.508" y="64.0269">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 5,
-  &quot;rarity&quot;: [&quot;Uncommon&quot;]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 5,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
@@ -97,48 +102,63 @@
   <object id="73" template="../../obj/treasure.tx" x="283.333" y="225.819">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 5,
-  &quot;rarity&quot;: [&quot;Uncommon&quot;]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 5,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
   <object id="74" template="../../obj/treasure.tx" x="43.0638" y="215.068">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 5,
-  &quot;rarity&quot;: [&quot;Uncommon&quot;]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 5,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>
   <object id="75" template="../../obj/treasure.tx" x="35.5386" y="67.7895">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 5,
-  &quot;rarity&quot;: [&quot;Uncommon&quot;]
-},
-{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 1,
-  &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 5,
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>

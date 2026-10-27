@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Hexhaven Dueling Arena&quot;, &quot;Repurposed Enforcer&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -36,7 +36,7 @@
  <objectgroup id="4" name="Objects">
   <object id="57" template="../../../../common/maps/obj/enemy.tx" x="156.494" y="138.657">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Conundrum Sphinx&quot;, &quot;Living Library&quot;, &quot;Frozen Aether&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Ur-Sphinx"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -48,7 +48,7 @@
   <object id="62" template="../../../../common/maps/obj/entry_up.tx" x="288.612" y="80.5153"/>
   <object id="63" template="../../../../common/maps/obj/door_left.tx" x="176.5" y="49">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Hexhaven_Tower_3.tmx"/>
+    <property name="teleport" value="maps/map/cave/Hexhaven_Tower_3.tmx"/>
     <property name="teleportObjectId" value="58"/>
    </properties>
   </object>
@@ -63,17 +63,20 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;subTypes&quot;: [ &quot;Sphinx&quot; ],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;subTypes&quot;: [
+      &quot;Sphinx&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
   <object id="73" template="../../../../common/maps/obj/enemy.tx" x="157" y="141">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Conundrum Sphinx&quot;, &quot;Living Library&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Ur-Sphinx"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -86,12 +89,16 @@
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 40,
-    &quot;cardName&quot;: &quot;Sphinx's Approach&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>

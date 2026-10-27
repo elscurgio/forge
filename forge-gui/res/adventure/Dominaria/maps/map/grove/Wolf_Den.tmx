@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Howling Moon&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -58,28 +58,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="67" template="../../../../common/maps/obj/waypoint.tx" x="186.459" y="239.84"/>
@@ -102,8 +111,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Full Moon's Rise|ISD&quot;, &quot;Hermit of the Natterknolls&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Tovolar"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -150,8 +158,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Packsong Pup|VOW&quot;, &quot;Highspire Artisan&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Voja"/>
     <property name="speedModifier" type="float" value="20"/>
     <property name="threatRange" type="int" value="60"/>
@@ -180,28 +187,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot; ],
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="100" template="../../../../common/maps/obj/dialog.tx" x="295.75" y="408.477" width="79.333" height="9.8788" visible="1">
@@ -217,69 +233,153 @@
   </object>
   <object id="101" template="../../../../common/maps/obj/scroll.tx" x="134.667" y="411.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Howling Moon&quot;, &quot;editions&quot;: [ &quot;VOW&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="102" template="../../../../common/maps/obj/scroll.tx" x="533.333" y="25.3333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Immerwolf&quot;, &quot;editions&quot;: [ &quot;DKA&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="103" template="../../../../common/maps/obj/scroll.tx" x="566.667" y="154.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Full Moon's Rise&quot;, &quot;editions&quot;: [ &quot;ISD&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="105" template="../../../../common/maps/obj/scroll.tx" x="486" y="234">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Howl of the Night Pack&quot;, &quot;editions&quot;: [ &quot;M10&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="106" template="../../../../common/maps/obj/scroll.tx" x="151.333" y="74">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Howlpack Resurgence&quot;, &quot;editions&quot;: [ &quot;SOI&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="107" template="../../../../common/maps/obj/enemy.tx" x="280.5" y="388.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Pst! You there, {var=player_name}! Come here, quickly!'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The wolves have howled their last&quot;,
-					&quot;text&quot;: &quot;'Justice is served! Now let us enjoy the rewards of a job well done!'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Jacob Hauken, Inspector&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1000 }           
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 5
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Who are you and how do you know my name?&quot;,
-					&quot;text&quot;: &quot;'Why, I'm Jacob Hauken, Innistrad's best investigator! Knowing things is my business. I've tracked down the culprits for a series of brutal murders to this very den! The problem is the culprits are a pack of wolves and werewolves, and I'm not equipped to bring them to justice. So, if you take care of that part, I'll happily split the reward with you!'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;Not interested, weirdo.&quot;,
-					&quot;text&quot;: &quot;'Hmph. Some people.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Pst! You there, {var=player_name}! Come here, quickly!&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The wolves have howled their last&quot;,
+        &quot;text&quot;: &quot;&#x27;Justice is served! Now let us enjoy the rewards of a job well done!&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 1000
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 5
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Who are you and how do you know my name?&quot;,
+        &quot;text&quot;: &quot;&#x27;Why, I&#x27;m Jacob Hauken, Innistrad&#x27;s best investigator! Knowing things is my business. I&#x27;ve tracked down the culprits for a series of brutal murders to this very den! The problem is the culprits are a pack of wolves and werewolves, and I&#x27;m not equipped to bring them to justice. So, if you take care of that part, I&#x27;ll happily split the reward with you!&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Not interested, weirdo.&quot;,
+        &quot;text&quot;: &quot;&#x27;Hmph. Some people.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Jacob Hauken"/>
     <property name="speedModifier" type="float" value="0"/>

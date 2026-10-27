@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Strixhaven Stadium&quot;, &quot;Contested Game Ball&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -44,8 +44,7 @@
   </object>
   <object id="53" template="../../../../common/maps/obj/enemy.tx" x="518.417" y="282.666">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Acrobatic Cheerleader&quot;, &quot;Team Pennant&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Orysa"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -59,8 +58,7 @@
   </object>
   <object id="58" template="../../../../common/maps/obj/enemy.tx" x="374.834" y="299.666">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Joined Researchers&quot;, &quot;Zephyr Boots&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Aziza"/>
     <property name="speedModifier" type="float" value="20"/>
     <property name="threatRange" type="int" value="40"/>
@@ -69,8 +67,7 @@
   </object>
   <object id="60" template="../../../../common/maps/obj/enemy.tx" x="221.333" y="295.833">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Page, Loose Leaf&quot;, &quot;Mage Tower Referee&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Codie"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="int" value="20"/>
@@ -98,8 +95,7 @@
   </object>
   <object id="92" template="../../../../common/maps/obj/enemy.tx" x="373.876" y="523.833">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Leech Collector&quot;, &quot;Arrogant Poet&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Arnyn"/>
     <property name="speedModifier" type="float" value="20"/>
     <property name="threatRange" type="int" value="40"/>
@@ -197,22 +193,57 @@
   </object>
   <object id="128" template="../../../../common/maps/obj/scroll.tx" x="516.667" y="532.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Strixhaven Stadium&quot;, &quot;editions&quot;: [ &quot;STX&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="129" template="../../../../common/maps/obj/scroll.tx" x="51.3333" y="21.3333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Fabled Passage&quot;, &quot;editions&quot;: [ &quot;SOC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="130" template="../../../../common/maps/obj/scroll.tx" x="11.3333" y="202">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Command Tower&quot;, &quot;editions&quot;: [ &quot;SOC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="131" template="../../../../common/maps/obj/scroll.tx" x="500.667" y="122">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Joined Researchers&quot;, &quot;editions&quot;: [ &quot;SOS&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

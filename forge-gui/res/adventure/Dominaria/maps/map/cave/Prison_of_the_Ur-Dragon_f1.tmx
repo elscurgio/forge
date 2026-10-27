@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Dragonbroods' Relic&quot;, &quot;Maelstrom Nexus&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -52,7 +52,7 @@
 
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Scion of Draco&quot;, &quot;Opal Palace|C13&quot;, &quot;Maelstrom of the Spirit Dragon|TDM&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Ur-Dragon"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -78,52 +78,82 @@
   </object>
   <object id="86" template="../../../../common/maps/obj/treasure.tx" x="241.879" y="21.697">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 8,
-  &quot;rarity&quot;: [ &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;black&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 8,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="87" template="../../../../common/maps/obj/treasure.tx" x="299.402" y="22.9697">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 8,
-  &quot;rarity&quot;: [ &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;green&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 8,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="88" template="../../../../common/maps/obj/treasure.tx" x="271.583" y="22.0606">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 8,
-  &quot;rarity&quot;: [ &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;red&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 8,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="89" template="../../../../common/maps/obj/treasure.tx" x="175.75" y="21.1515">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 8,
-  &quot;rarity&quot;: [ &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;white&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 8,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="90" template="../../../../common/maps/obj/treasure.tx" x="208.424" y="20.6667">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 8,
-  &quot;rarity&quot;: [ &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;blue&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 8,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="91" template="../../../../common/maps/obj/enemy.tx" x="246.786" y="69.5671">
@@ -136,7 +166,7 @@
 
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Opal Palace|C13&quot;, &quot;Maelstrom of the Spirit Dragon|TDM&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Ur-Dragon"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

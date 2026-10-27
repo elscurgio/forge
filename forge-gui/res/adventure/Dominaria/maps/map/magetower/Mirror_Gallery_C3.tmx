@@ -40,7 +40,7 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/entry_up.tx" x="357" y="768" width="38" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_2.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_2.tmx"/>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/enemy.tx" x="124.042" y="616.328">
@@ -75,172 +75,264 @@
   </object>
   <object id="109" template="../../../../common/maps/obj/enemy.tx" x="646.358" y="578.807">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Icy Manipulator|LEA&quot;, &quot;Jayemdae Tome|LEA&quot;, &quot;nomad stadium|ody&quot;, &quot;true believer|ONS&quot;, &quot;divine sacrament|ody&quot;, &quot;seal of cleansing|nem&quot;, &quot;sword of the chosen|sth&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Icy Manipulator|LEA&quot;,
+    &quot;Jayemdae Tome|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Jareth"/>
    </properties>
   </object>
   <object id="110" template="../../../../common/maps/obj/enemy.tx" x="687.64" y="580.493">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Icy Manipulator|LEA&quot;, &quot;Jayemdae Tome|LEA&quot;, &quot;Cephalid Coliseum|ODY&quot;, &quot;jandor's saddlebags|7ed&quot;, &quot;ghosthelm courier|ONS&quot;, &quot;rhystic deluge|pcy&quot;, &quot;second chance|ULG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Icy Manipulator|LEA&quot;,
+    &quot;Jayemdae Tome|LEA&quot;,
+    &quot;Cephalid Coliseum|ODY&quot;
+  ]
+}"/>
     <property name="enemy" value="Arcanis"/>
    </properties>
   </object>
   <object id="111" template="../../../../common/maps/obj/enemy.tx" x="652.5" y="628">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Icy Manipulator|LEA&quot;, &quot;Jayemdae Tome|LEA&quot;, &quot;Cabal Pit|ODY&quot;, &quot;infernal medusa|LEG&quot;, &quot;no rest for the wicked|USG&quot;, &quot;bad moon|5ed&quot;, &quot;phyrexian splicer|tmp&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Icy Manipulator|LEA&quot;,
+    &quot;Jayemdae Tome|LEA&quot;,
+    &quot;Cabal Pit|ODY&quot;
+  ]
+}"/>
     <property name="enemy" value="Visara"/>
    </properties>
   </object>
   <object id="112" template="../../../../common/maps/obj/enemy.tx" x="608.5" y="623.5">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Icy Manipulator|LEA&quot;, &quot;Jayemdae Tome|LEA&quot;, &quot;Barbarian Ring|ODY&quot;, &quot;desert drake|POR&quot;, &quot;dragon roost|ONS&quot;, &quot;seal of fire|nem&quot;, &quot;dragon mask|VIS&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Icy Manipulator|LEA&quot;,
+    &quot;Jayemdae Tome|LEA&quot;,
+    &quot;Barbarian Ring|ODY&quot;
+  ]
+}"/>
     <property name="enemy" value="Rorix"/>
    </properties>
   </object>
   <object id="113" template="../../../../common/maps/obj/enemy.tx" x="604" y="578.5">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Icy Manipulator|LEA&quot;, &quot;Jayemdae Tome|LEA&quot;, &quot;Centaur garden|ODY&quot;, &quot;storm front|TMP&quot;, &quot;floral spuzzem|LEG&quot;, &quot;seal of strength|nem&quot;, &quot;triangle of war|VIS&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Icy Manipulator|LEA&quot;,
+    &quot;Jayemdae Tome|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Silvos"/>
    </properties>
   </object>
   <object id="114" template="../../../../common/maps/obj/enemy.tx" x="97.3333" y="336.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Henge of Ramos|MMQ&quot;, &quot;Mercadian Atlas&quot;, &quot;Teeming Dragonstorm|TDM&quot;, &quot;Tooth of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge of Ramos|MMQ&quot;,
+    &quot;Mercadian Atlas&quot;,
+    &quot;Tooth of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Oros"/>
    </properties>
   </object>
   <object id="115" template="../../../../common/maps/obj/enemy.tx" x="142.667" y="357.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Henge of Ramos|MMQ&quot;, &quot;Mercadian Atlas&quot;, &quot;Encroaching Dragonstorm|TDM&quot;, &quot;Horn of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge of Ramos|MMQ&quot;,
+    &quot;Mercadian Atlas&quot;,
+    &quot;Horn of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Vorosh"/>
    </properties>
   </object>
   <object id="116" template="../../../../common/maps/obj/enemy.tx" x="138.667" y="409.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Henge of Ramos|MMQ&quot;, &quot;Mercadian Atlas&quot;, &quot;Corroding Dragonstorm|TDM&quot;, &quot;Skull of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge of Ramos|MMQ&quot;,
+    &quot;Mercadian Atlas&quot;,
+    &quot;Skull of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Teneb"/>
    </properties>
   </object>
   <object id="117" template="../../../../common/maps/obj/enemy.tx" x="45.3333" y="397.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Henge of Ramos|MMQ&quot;, &quot;Mercadian Atlas&quot;, &quot;Breaching Dragonstorm|TDM&quot;, &quot;Heart of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge of Ramos|MMQ&quot;,
+    &quot;Mercadian Atlas&quot;,
+    &quot;Heart of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Numot"/>
    </properties>
   </object>
   <object id="118" template="../../../../common/maps/obj/enemy.tx" x="51.3333" y="352.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Henge of Ramos|MMQ&quot;, &quot;Mercadian Atlas&quot;, &quot;Roiling Dragonstorm|TDM&quot;, &quot;Eye of Ramos|MMQ&quot;, &quot;Henge Guardian|DDG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Henge of Ramos|MMQ&quot;,
+    &quot;Mercadian Atlas&quot;,
+    &quot;Eye of Ramos|MMQ&quot;,
+    &quot;Henge Guardian|MMQ&quot;
+  ]
+}"/>
     <property name="enemy" value="Intet"/>
    </properties>
   </object>
   <object id="119" template="../../../../common/maps/obj/enemy.tx" x="596" y="415.333">
    <properties>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Underworld Dreams|THB&quot;, &quot;Shadowspear&quot;, &quot;Mindwrack Harpy|THB&quot;, &quot;Ripples of Undeath|MH3&quot;, &quot;Siren Song Lyre|BNG&quot;, &quot;Field of Ruin|THB&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Underworld Dreams|LEG&quot;
+  ]
+}</property>
     <property name="enemy" value="Aphemia"/>
    </properties>
   </object>
   <object id="120" template="../../../../common/maps/obj/enemy.tx" x="646" y="416">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Underworld Dreams|THB&quot;, &quot;Shadowspear&quot;, &quot;Field of Ruin&quot;, &quot;Case of the Gorgon's Kiss&quot;, &quot;Keepsake Gorgon|THS&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Underworld Dreams|LEG&quot;
+  ]
+}"/>
     <property name="enemy" value="Hythonia"/>
    </properties>
   </object>
   <object id="121" template="../../../../common/maps/obj/enemy.tx" x="690.667" y="344">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Underworld Dreams|THB&quot;, &quot;Shadowspear&quot;, &quot;Temple of Triumph|THS&quot;, &quot;Torpor Orb&quot;, &quot;Opal Titan|USG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Underworld Dreams|LEG&quot;,
+    &quot;Opal Titan|USG&quot;
+  ]
+}"/>
     <property name="enemy" value="Phlage"/>
    </properties>
   </object>
   <object id="122" template="../../../../common/maps/obj/enemy.tx" x="643.333" y="344">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Underworld Dreams|THB&quot;, &quot;Shadowspear&quot;, &quot;Temple of Mystery|CP1&quot;, &quot;Torpor Orb&quot;, &quot;The First Iroan Games&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Underworld Dreams|LEG&quot;
+  ]
+}"/>
     <property name="enemy" value="Uro"/>
    </properties>
   </object>
   <object id="123" template="../../../../common/maps/obj/enemy.tx" x="596.667" y="345.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Underworld Dreams|THB&quot;, &quot;Shadowspear&quot;, &quot;Temple of Malice|BNG&quot;, &quot;The Triumph of Anax|THB&quot;, &quot;Torpor Orb&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Underworld Dreams|LEG&quot;
+  ]
+}"/>
     <property name="enemy" value="Kroxa"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="124" template="../../../../common/maps/obj/enemy.tx" x="366" y="472.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Obelisk of Alara|CON&quot;, &quot;Armillary Sphere&quot;, &quot;Seaside Citadel|ALA&quot;, &quot;Angel's Herald|ALA&quot;, &quot;Angelic Benediction|ALA&quot;, &quot;Dispeller's Capsule|ALA&quot;, &quot;Bant Sureblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Rafiq"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="125" template="../../../../common/maps/obj/enemy.tx" x="422.667" y="508" width="16" height="20">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Obelisk of Alara|CON&quot;, &quot;Armillary Sphere&quot;, &quot;Arcane Sanctum|ALA&quot;, &quot;Sphinx's Herald|ALA&quot;, &quot;Courier's Capsule|ALA&quot;, &quot;Etherwrought Page|ARB&quot;, &quot;Esper Stormblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sharuum"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="126" template="../../../../common/maps/obj/enemy.tx" x="402.667" y="569.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Obelisk of Alara|CON&quot;, &quot;Armillary Sphere&quot;, &quot;Crumbling Necropolis|ALA&quot;, &quot;Demon's Herald|ALA&quot;, &quot;Executioner's Capsule|ALA&quot;, &quot;Unscythe, Killer of Kings|ARB&quot;, &quot;Grixis Grimblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sedris"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="127" template="../../../../common/maps/obj/enemy.tx" x="326.667" y="569.333" width="16" height="20">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Obelisk of Alara|CON&quot;, &quot;Armillary Sphere&quot;, &quot;Savage Lands|ALA&quot;, &quot;Dragon's Herald|ALA&quot;, &quot;Where Ancients Tread|ALA&quot;, &quot;Jund Hackblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Karrthus"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="128" template="../../../../common/maps/obj/enemy.tx" x="311.333" y="499.333" width="16" height="20">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Obelisk of Alara|CON&quot;, &quot;Armillary Sphere&quot;, &quot;Jungle Shrine|ALA&quot;, &quot;Behemoth's Herald|ALA&quot;, &quot;Mayael's Aria|ARB&quot;, &quot;Behemoth Sledge&quot;, &quot;Naya Hushblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Uril"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="129" template="../../../../common/maps/obj/enemy.tx" x="212" y="184">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Bonder's Enclave|IKO&quot;, &quot;Crystalline Giant&quot;, &quot;Bonder's Ornament|C20&quot;, &quot;Aegis Turtle|IKO&quot;, &quot;Almighty Brushwagg|IKO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kinnan"/>
     <property name="waypoints" value=""/>
    </properties>
   </object>
   <object id="130" template="../../../../common/maps/obj/enemy.tx" x="212.667" y="232.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Bonder's Enclave|IKO&quot;, &quot;Crystalline Giant&quot;, &quot;Maned Serval|IKO&quot;, &quot;Weaponize the monsters|IKO&quot;, &quot;sanctuary lockdown|IKO&quot;, &quot;ferocity of the wilds|ELD&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Winota"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="131" template="../../../../common/maps/obj/enemy.tx" x="307.333" y="178.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Jade Idol&quot;, &quot;Tatsumasa, the Dragon's Fang&quot;, &quot;Heartbeat of Spring&quot;, &quot;That Which Was Taken|SOK&quot;, &quot;Gods' Eye, Gate to the Reikai|BOK&quot;, &quot;petalmane baku|BOK&quot;, &quot;Long-Forgotten Gohei|chk&quot;, &quot;Elder Pine of Jukai|SOK&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="O-Kagachi"/>
    </properties>
   </object>
   <object id="132" template="../../../../common/maps/obj/enemy.tx" x="419.333" y="178.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;The dragon-kami reborn|NEO&quot;, &quot;The Modern Age|NEO&quot;, &quot;Enormous Energy Blade|NEO&quot;, &quot;Weaver of Harmony|NEO&quot;, &quot;Era of Enlightenment|NEO&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Go-Shintai"/>
    </properties>
   </object>
   <object id="133" template="../../../../common/maps/obj/enemy.tx" x="367.333" y="178.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Ghost town|TMP&quot;, &quot;Ghostly Prison&quot;, &quot;Ghostfire Blade|KTK&quot;, &quot;Mastery of the Unseen|FRF&quot;, &quot;Secret Plans&quot;, &quot;Scroll of Fate|C19&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Omarthis"/>
    </properties>
   </object>
   <object id="134" template="../../../../common/maps/obj/enemy.tx" x="507.333" y="188.667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Where Ancients Tread|C13&quot;, &quot;Primal Rage&quot;, &quot;Sinister Monolith|BLB&quot;, &quot;Restless Cottage|WOE&quot;, &quot;Trail of Crumbs|ELD&quot;, &quot;Caustic caterpillar|ORI&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Primal Rage&quot;
+  ]
+}"/>
     <property name="enemy" value="Ygra"/>
    </properties>
   </object>
   <object id="135" template="../../../../common/maps/obj/enemy.tx" x="508" y="234">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Eladamri's Vineyard|SLD|[1692]&quot;, &quot;Questing Phelddagrif&quot;, &quot;Maskwood Nexus&quot;, &quot;Abundant Countryside|ECC&quot;, &quot;Runed Stalactite|LRW&quot;, &quot;Taurean Mauler&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Eladamri&#x27;s Vineyard|TMP&quot;,
+    &quot;Questing Phelddagrif&quot;
+  ]
+}"/>
     <property name="enemy" value="Morophon"/>
     <property name="waypoints" value=""/>
    </properties>

@@ -41,7 +41,7 @@
    ] }
 
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Command Tower|CM1&quot;, &quot;Command Beacon|C15&quot;, &quot;Plaza of Heroes|DMU&quot;, &quot;Helm of the Host|DOM&quot;, &quot;Platinum Angel|MRD&quot;, &quot;Jodah's Codex|DMU&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jodah"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -62,94 +62,99 @@
   <object id="144" template="../../../../common/maps/obj/dialog.tx" x="182.068" y="184.69" width="83.1977" height="10.1913" visible="1">
    <properties>
     <property name="dialog">[
-    {
-        &quot;text&quot;: &quot;The mysterious mage who you've seen many times before stands before you. He lowers his hood as he addresses you. 
-
-'Look familiar, {var=player_name}? This hall is what I modeled the library where you arrived after. It felt fitting to have new entrants to this world begin somewhere that was so similar to its exit. I imagine you have a lot of questions, like why I was helping you, and what I'm doing here.'&quot;,
+  {
+    &quot;text&quot;: &quot;The mysterious mage who you&#x27;ve seen many times before stands before you. He lowers his hood as he addresses you. \r\n\r\n&#x27;Look familiar, {var=player_name}? This hall is what I modeled the library where you arrived after. It felt fitting to have new entrants to this world begin somewhere that was so similar to its exit. I imagine you have a lot of questions, like why I was helping you, and what I&#x27;m doing here.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;So, care to explain?&quot;,
+        &quot;text&quot;: &quot;Well, I am Jodah the Unifier, the accidental architect of this realm of legends. It was a foolish idea, in truth - to weave a spell to bring about multiversal peace using the mana of an entire plane to fuel it. I thought my thousands of years of magical study would be enough to weave such a complex enchantment but alas, I&#x27;ve never been able to shake my hubris even after all these milennia.&quot;,
         &quot;options&quot;: [
           {
-                &quot;name&quot;: &quot;So, care to explain?&quot;,
-                &quot;text&quot;: &quot;Well, I am Jodah the Unifier, the accidental architect of this realm of legends. It was a foolish idea, in truth - to weave a spell to bring about multiversal peace using the mana of an entire plane to fuel it. I thought my thousands of years of magical study would be enough to weave such a complex enchantment but alas, I've never been able to shake my hubris even after all these milennia.&quot;,
+            &quot;name&quot;: &quot;(Continue)&quot;,
+            &quot;text&quot;: &quot;The spell I cast essentially had the opposite of its intended effect, driving all of time and space&#x27;s most powerful figures into violent madness. Its why you&#x27;ve met so many eager to fight to the death at a moment&#x27;s notice. I managed to trap all the affected legends here so that the consequences of my mistake would be confined to a single plane. That, at least, worked well.&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;(Continue)&quot;,
+                &quot;text&quot;: &quot;I knew I wouldn&#x27;t be able to contain the greatest of the legends I trapped here forever. So I decided to call on planeswalkers like you to try and rid this world of the beings most likely to be able to break free of this world. Hence why I hid the keys to this exit behind the task of slaying the most powerful legends.&quot;,
                 &quot;options&quot;: [
-                    {
+                  {
+                    &quot;name&quot;: &quot;(Continue)&quot;,
+                    &quot;text&quot;: &quot;The problem was, none were up to the task. I was simply leading more and more lambs to the slaughter. Until you, {var=player_name}. I decided to take a heavier hand with you, giving you both power and guidance, chiefly your ability to respawn after death, but also the various gifts I hid about the world for you to find.&quot;,
+                    &quot;options&quot;: [
+                      {
                         &quot;name&quot;: &quot;(Continue)&quot;,
-                        &quot;text&quot;: &quot;The spell I cast essentially had the opposite of its intended effect, driving all of time and space's most powerful figures into violent madness. Its why you've met so many eager to fight to the death at a moment's notice. I managed to trap all the affected legends here so that the consequences of my mistake would be confined to a single plane. That, at least, worked well.&quot;,
+                        &quot;text&quot;: &quot;There are a few final gifts here, the last of my rare spells. A small token of appreciation - you deserve far more, certainly, but its all I have left to give.&quot;,
                         &quot;options&quot;: [
-                            {
+                          {
+                            &quot;name&quot;: &quot;(Continue)&quot;,
+                            &quot;text&quot;: &quot;So now, only one last task remains before you can leave this accursed plane behind - killing me.&quot;,
+                            &quot;options&quot;: [
+                              {
                                 &quot;name&quot;: &quot;(Continue)&quot;,
-                                &quot;text&quot;: &quot;I knew I wouldn't be able to contain the greatest of the legends I trapped here forever. So I decided to call on planeswalkers like you to try and rid this world of the beings most likely to be able to break free of this world. Hence why I hid the keys to this exit behind the task of slaying the most powerful legends.&quot;,
+                                &quot;text&quot;: &quot;You see, I too am affected by the curse of violence I wrought. Being its architect, even if unwittingly, I am much more able to resist it than most, but still, it eats away at me, slowly but surely. There were others able to resist too but... most were slaughtered in the early days.&quot;,
                                 &quot;options&quot;: [
-                                    {
+                                  {
+                                    &quot;name&quot;: &quot;(Continue)&quot;,
+                                    &quot;text&quot;: &quot;In any case, aside from the danger I pose, I certainly deserve death for the pain and destruction I have wrought. Shandalar is a plane in ruins because of me, and who knows what chaos I&#x27;ve caused by whisking away so many hundreds of legendary heroes from their home planes?&quot;,
+                                    &quot;options&quot;: [
+                                      {
                                         &quot;name&quot;: &quot;(Continue)&quot;,
-                                        &quot;text&quot;: &quot;The problem was, none were up to the task. I was simply leading more and more lambs to the slaughter. Until you, {var=player_name}. I decided to take a heavier hand with you, giving you both power and guidance, chiefly your ability to respawn after death, but also the various gifts I hid about the world for you to find.&quot;,
+                                        &quot;text&quot;: &quot;I am afraid however that the nature of the curse prevents me from truly holding back. Well, I have actually been holding back the urge to crush you since you arrived, but I can feel my restraint finally slipping. But that&#x27;s just as well, because I&#x27;m confident you now possess the power to defeat me, once and for all.&quot;,
                                         &quot;options&quot;: [
-                                            {
-                                                &quot;name&quot;: &quot;(Continue)&quot;,
-                                                &quot;text&quot;: &quot;There are a few final gifts here, the last of my rare spells. A small token of appreciation - you deserve far more, certainly, but its all I have left to give.&quot;,
+                                          {
+                                            &quot;name&quot;: &quot;(Continue)&quot;,
+                                            &quot;text&quot;: &quot;So, {var=player_name}, slayer of legends, savior of what remains of Shandalar... shall we duel?&quot;,
+                                            &quot;options&quot;: [
+                                              {
+                                                &quot;name&quot;: &quot;It&#x27;s a duel.&quot;,
+                                                &quot;text&quot;: &quot;Good luck. I am rooting for you, though it may not seem like it. After all you&#x27;ve been through, you deserve to go home, and I certainly deserve the death you shall give to me.&quot;,
                                                 &quot;options&quot;: [
-                                                    {
-                                                        &quot;name&quot;: &quot;(Continue)&quot;,
-                                                        &quot;text&quot;: &quot;So now, only one last task remains before you can leave this accursed plane behind - killing me.&quot;,
-                                                        &quot;options&quot;: [
-                                                            {
-                                                                &quot;name&quot;: &quot;(Continue)&quot;,
-                                                                &quot;text&quot;: &quot;You see, I too am affected by the curse of violence I wrought. Being its architect, even if unwittingly, I am much more able to resist it than most, but still, it eats away at me, slowly but surely. There were others able to resist too but... most were slaughtered in the early days.&quot;,
-                                                                &quot;options&quot;: [
-                                                                    {
-                                                                        &quot;name&quot;: &quot;(Continue)&quot;,
-                                                                        &quot;text&quot;: &quot;In any case, aside from the danger I pose, I certainly deserve death for the pain and destruction I have wrought. Shandalar is a plane in ruins because of me, and who knows what chaos I've caused by whisking away so many hundreds of legendary heroes from their home planes?&quot;,
-                                                                        &quot;options&quot;: [
-                                                                            {
-                                                                                &quot;name&quot;: &quot;(Continue)&quot;,
-                                                                                &quot;text&quot;: &quot;I am afraid however that the nature of the curse prevents me from truly holding back. Well, I have actually been holding back the urge to crush you since you arrived, but I can feel my restraint finally slipping. But that's just as well, because I'm confident you now possess the power to defeat me, once and for all.&quot;,
-                                                                                &quot;options&quot;: [
-                                                                                    {
-                                                                                        &quot;name&quot;: &quot;(Continue)&quot;,
-                                                                                        &quot;text&quot;: &quot;So, {var=player_name}, slayer of legends, savior of what remains of Shandalar... shall we duel?&quot;
-                                                                                        &quot;options&quot;: [
-                                                                                            {
-                                                                                                &quot;name&quot;: &quot;It's a duel.&quot;,
-                                                                                                &quot;text&quot;: &quot;Good luck. I am rooting for you, though it may not seem like it. After all you've been through, you deserve to go home, and I certainly deserve the death you shall give to me.&quot;
-                                                                                                   &quot;options&quot;: [{
-      &quot;name&quot;: &quot;You ready yourself for the final battle&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
-                                                                                                       
-                                                                                                                                                                              }
-                                                                                                                    ]
-                                                            }
-                                                        ]
-                                                    }
+                                                  {
+                                                    &quot;name&quot;: &quot;You ready yourself for the final battle&quot;,
+                                                    &quot;action&quot;: [
+                                                      {
+                                                        &quot;deleteMapObject&quot;: -1
+                                                      }
+                                                    ]
+                                                  }
                                                 ]
-                                            }
+                                              }
+                                            ]
+                                          }
                                         ]
-                                    }
+                                      }
+                                    ]
+                                  }
                                 ]
-                            }
+                              }
+                            ]
+                          }
                         ]
-                    }
+                      }
+                    ]
+                  }
                 ]
-           }
-          ]
-        }
+              }
+            ]
+          }
+        ]
+      }
     ]
-}
-]
-}
-]
-}
-]
-        
-</property>
+  }
+]</property>
    </properties>
   </object>
   <object id="146" template="../../../../common/maps/obj/treasure.tx" x="192.25" y="224">
    <properties>
-    <property name="reward">[{
-        &quot;type&quot;: &quot;card&quot;
-        &quot;count&quot;: 20,
-        &quot;rarity&quot;: [&quot;rare&quot;, &quot;mythic rare&quot;]
- }
-]
-</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 20,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="148" template="../../../../common/maps/obj/dialog.tx" x="189.5" y="278.917" width="70.0001" height="10.5" rotation="0" visible="1">
@@ -165,18 +170,20 @@
   </object>
   <object id="149" template="../../../../common/maps/obj/treasure.tx" x="240.333" y="224">
    <properties>
-    <property name="reward">[{
-        &quot;type&quot;: &quot;card&quot;
-        &quot;count&quot;: 20,
-        &quot;rarity&quot;: [&quot;rare&quot;, &quot;mythic rare&quot;]
- }
-]
-</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 20,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="150" template="../../../../common/maps/obj/door_down.tx" x="203.333" y="301" width="42.6667" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_1.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_1.tmx"/>
     <property name="teleportObjectId" value="70"/>
    </properties>
   </object>
@@ -195,7 +202,7 @@
    ] }
 
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Command Tower|CM1&quot;, &quot;Plaza of Heroes|DMU&quot;, &quot;Platinum Angel|MRD&quot;, &quot;Jodah's Codex|DMU&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jodah"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

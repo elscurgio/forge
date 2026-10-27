@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Tome of the Infinite&quot;, &quot;Wizard Class|BLC&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -59,38 +59,50 @@
   <object id="75" template="../../../../common/maps/obj/gold.tx" x="110" y="461.667"/>
   <object id="76" template="../../obj/treasure.tx" x="209.834" y="299.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 3,
-  &quot;colors&quot;: [ &quot;blue&quot; ],
-  &quot;cardTypes&quot;: [ &quot;Instant&quot;, &quot;Sorcery&quot; ],
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot;]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 3,
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ],
+    &quot;cardTypes&quot;: [
+      &quot;Instant&quot;,
+      &quot;Sorcery&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="77" template="../../../../common/maps/obj/booster.tx" x="445.667" y="431.667">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;IKO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;IKO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;IKO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="83" template="../../../../common/maps/obj/waypoint.tx" x="353.667" y="556.667"/>
@@ -117,7 +129,7 @@
   <object id="118" template="../../../../common/maps/obj/entry_up.tx" x="307.084" y="196.833" width="58.6667" height="25.3333">
    <properties>
     <property name="direction" value="down"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/merfolkpool/Wizard_Palace_2.tmx"/>
+    <property name="teleport" value="maps/map/merfolkpool/Wizard_Palace_2.tmx"/>
     <property name="teleportObjectId" value="38"/>
    </properties>
   </object>
@@ -174,25 +186,47 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="136" template="../../../../common/maps/obj/scroll.tx" x="522.5" y="544">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, 
-&quot;cardName&quot;: &quot;Diviner's Wand&quot;, 
-&quot;editions&quot;: [ &quot;MOR&quot; ],
-&quot;count&quot;: 1 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="137" template="../../../../common/maps/obj/scroll.tx" x="18.5" y="519.5">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, 
-&quot;cardName&quot;: &quot;Umara Wizard&quot;,
-&quot;count&quot;: 1 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="138" template="../../../../common/maps/obj/scroll.tx" x="222.5" y="369">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, 
-&quot;cardName&quot;: &quot;Talrand's Invocation&quot;, 
-&quot;editions&quot;: [ &quot;M13&quot; ],
-&quot;count&quot;: 1 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="139" template="../../../../common/maps/obj/gold.tx" x="381.5" y="144.5">

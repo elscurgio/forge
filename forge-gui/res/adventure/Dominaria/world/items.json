@@ -1037,19 +1037,6 @@
     }
   },
   {
-    "name": "Cutthroat Skirt",
-    "description": "3/2 vampire, level up for deathtouch",
-    "equipmentSlot": "Boots",
-    "iconName": "CutthroatSkirt",
-    "cost": 5000,
-    "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Nirkana Cutthroat|ROE"
-      ]
-    }
-  },
-  {
     "name": "Utopia Anklet",
     "description": "0/2 taps for any color",
     "equipmentSlot": "Boots",
@@ -1058,17 +1045,6 @@
       "lifeModifier": -4,
       "startBattleWithCard": [
         "Utopia Tree|INV"
-      ]
-    }
-  },
-  {
-    "name": "Amulet of Agony",
-    "description": "Blood counters when you pay life. 4 blood, 1B: Kill a creature",
-    "equipmentSlot": "Neck",
-    "iconName": "AmuletofAgony",
-    "effect": {
-      "startBattleWithCard": [
-        "Font of Agonies|RNA"
       ]
     }
   },
@@ -1086,18 +1062,6 @@
     }
   },
   {
-    "name": "Cloudseeder Shoes",
-    "description": "1/1 faerie with flying, U, T, discard to make 1/1 flying faeries that only block fliers",
-    "equipmentSlot": "Boots",
-    "iconName": "CloudseederShoes",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Cloudseeder|TSR"
-      ]
-    }
-  },
-  {
     "name": "Courier's Boots",
     "description": "1/1 goblin, sac to give haste",
     "equipmentSlot": "Boots",
@@ -1105,46 +1069,7 @@
     "effect": {
       "opponent": {
         "lifeModifier": -3
-      },
-      "startBattleWithCard": [
-        "Torch Courier|GRN"
-      ]
-    }
-  },
-  {
-    "name": "Jolly Boots",
-    "description": "2/3 that draws you a card when you give a gift.",
-    "equipmentSlot": "Boots",
-    "iconName": "JollyBoots",
-    "effect": {
-      "startBattleWithCard": [
-        "Jolly Gerbils|BLB"
-      ],
-      "opponent": {
-        "lifeModifier": 5
       }
-    }
-  },
-  {
-    "name": "Symbiote Bondband",
-    "description": "2/2 that gives a +1/+1 counter to any creature that mutates and also 2 life",
-    "equipmentSlot": "Boots",
-    "iconName": "SymbioteBondband",
-    "effect": {
-      "startBattleWithCard": [
-        "Essence Symbiote|IKO"
-      ]
-    }
-  },
-  {
-    "name": "Imposter's Sliverband",
-    "description": "A 3/3 artifact sliver with no abilities",
-    "equipmentSlot": "Boots",
-    "iconName": "MistformSliverband",
-    "effect": {
-      "startBattleWithCard": [
-        "Venser's Sliver|TSP"
-      ]
     }
   },
   {
@@ -1153,22 +1078,7 @@
     "equipmentSlot": "Boots",
     "iconName": "MaestroLoafers",
     "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Maestros Initiate|SNC"
-      ]
-    }
-  },
-  {
-    "name": "Brimstone Boots",
-    "description": "2/2 shaman, level up to ping",
-    "equipmentSlot": "Boots",
-    "iconName": "BrimstoneBoots",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Brimstone Mage|ROE"
-      ]
+      "lifeModifier": -3
     }
   },
   {
@@ -1181,18 +1091,6 @@
       "lifeModifier": 6,
       "startBattleWithCard": [
         "Tonic Peddler|MMQ"
-      ]
-    }
-  },
-  {
-    "name": "Sky Skiff Turnkey",
-    "description": "2/3 flying vehicle with crew 1",
-    "equipmentSlot": "Boots",
-    "iconName": "SkySkiffTurnkey",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Sky Skiff"
       ]
     }
   },
@@ -1219,79 +1117,7 @@
     "effect": {
       "lifeModifier": 5,
       "startBattleWithCard": [
-        "Plague Witch|NEM"
-      ]
-    }
-  },
-  {
-    "name": "Petalmane Pants",
-    "description": "1/2 spirit, gets ki when spirit/arcane, 1 and remove X ki for X mana",
-    "equipmentSlot": "Boots",
-    "iconName": "PetalmanePants",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Petalmane Baku|BOK"
-      ]
-    }
-  },
-  {
-    "name": "Enduring Sliverband",
-    "description": "2/2 sliver; slivers gain 2, T: Get a +1/+1 counter at sorcery speed",
-    "equipmentSlot": "Boots",
-    "iconName": "EnduringSliverband",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Enduring Sliver|MH1"
-      ]
-    }
-  },
-  {
-    "name": "Jade Anklet",
-    "description": "Artifact that becomes a 4/4 until EOT when you cast a spirit or arcane",
-    "equipmentSlot": "Boots",
-    "iconName": "JadeAnklet",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Jade Idol|CHK"
-      ]
-    }
-  },
-  {
-    "name": "Coiled Anklet",
-    "description": "3/3 Serpent token",
-    "equipmentSlot": "Boots",
-    "iconName": "CoiledAnklet",
-    "effect": {
-      "startBattleWithCard": [
-        "komas_coil"
-      ]
-    }
-  },
-  {
-    "name": "Witch-Maw Anklet",
-    "description": "1/1 that gets two +1/+1 counters for each of your spells. Trample at 10+ power",
-    "equipmentSlot": "Boots",
-    "iconName": "Witch-MawAnklet",
-    "effect": {
-      "changeStartCards": -1,
-      "lifeModifier": -8,
-      "startBattleWithCard": [
-        "Witch-Maw Nephilim|GPT"
-      ]
-    }
-  },
-  {
-    "name": "Deathspore Shoes",
-    "description": "1/1 that builds spores, remove 3 for a saproling or sac a saproling for -1/-1",
-    "equipmentSlot": "Boots",
-    "iconName": "DeathsporeShoes",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Deathspore Thallid|TSP"
+        "Plague Witch|NMS"
       ]
     }
   },
@@ -1301,10 +1127,7 @@
     "equipmentSlot": "Boots",
     "iconName": "ObscuraShoes",
     "effect": {
-      "lifeModifier": -2,
-      "startBattleWithCard": [
-        "Obscura Initiate|SNC"
-      ]
+      "lifeModifier": -2
     }
   },
   {
@@ -1319,86 +1142,11 @@
     }
   },
   {
-    "name": "Steel Boots",
-    "description": "0/4 artifact wall with defender",
-    "equipmentSlot": "Boots",
-    "iconName": "SteelBoots",
-    "cost": 1000,
-    "effect": {
-      "startBattleWithCard": [
-        "Steel Wall|DDF"
-      ]
-    }
-  },
-  {
-    "name": "Mamba Bondband",
-    "description": "1/1 that gives -2/-2 on mutate",
-    "equipmentSlot": "Boots",
-    "iconName": "MambaBondband",
-    "effect": {
-      "startBattleWithCard": [
-        "Zagoth Mamba|IKO"
-      ]
-    }
-  },
-  {
     "name": "Cabaretti Kicks",
     "description": "1/2 raccoon, pay 2(R/W) for double strike",
     "equipmentSlot": "Boots",
     "iconName": "CabarettiKicks",
-    "effect": {
-      "startBattleWithCard": [
-        "Cabaretti Initiate|SNC"
-      ]
-    }
-  },
-  {
-    "name": "Sheldon's Shoes",
-    "description": "2/2 that dark confidants each player during your upkeep",
-    "equipmentSlot": "Boots",
-    "iconName": "Sheldon'sShoes",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Keen Duelist|SLD|[828]"
-      ]
-    }
-  },
-  {
-    "name": "Empyrial Greaves",
-    "description": "1/1 Human Cleric, pay 2W and triple sac for Empyrial Archangel",
-    "equipmentSlot": "Boots",
-    "iconName": "EmpyrialGreaves",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Angel's Herald|ALA"
-      ]
-    }
-  },
-  {
-    "name": "Gixian Graft",
-    "description": "3/1 phyrexian, when it dies, copy it into grave, unearth 1B",
-    "equipmentSlot": "Boots",
-    "iconName": "GixianGraft",
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Gixian Recycler|YBRO"
-      ]
-    }
-  },
-  {
-    "name": "Artificial Sliverband",
-    "description": "1/1 artifact, 1, T, discard to make a 1/1 metallic sliver",
-    "equipmentSlot": "Boots",
-    "iconName": "ArtificialSliverband",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Sliversmith|TSR"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Shoes of the Swarm",
@@ -1407,20 +1155,7 @@
     "iconName": "SinuousShoes",
     "effect": {
       "startBattleWithCard": [
-        "Swarm of Rats|9ED"
-      ]
-    }
-  },
-  {
-    "name": "Caravaneer's Greaves",
-    "description": "1/1 knight, level up to get bigger",
-    "equipmentSlot": "Boots",
-    "iconName": "Caravaneer'sGreaves",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Caravan Escort|ROE"
+        "Swarm of Rats|PO2"
       ]
     }
   },
@@ -1430,46 +1165,7 @@
     "equipmentSlot": "Boots",
     "iconName": "JoragaBoots",
     "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Joraga Treespeaker|ROE"
-      ]
-    }
-  },
-  {
-    "name": "Hellkite Greaves",
-    "description": "1/1 Goblin Shaman, pay 2R and triple sac for Hellkite Overlord",
-    "equipmentSlot": "Boots",
-    "iconName": "HellkiteGreaves",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Dragon's Herald|ALA"
-      ]
-    }
-  },
-  {
-    "name": "Yore-Tiller Anklet",
-    "description": "2/2 that reanimates tapped and attacking on attack",
-    "equipmentSlot": "Boots",
-    "iconName": "Yore-TillerAnklet",
-    "effect": {
-      "changeStartCards": -1,
-      "lifeModifier": -8,
-      "startBattleWithCard": [
-        "Yore-Tiller Nephilim|GPT"
-      ]
-    }
-  },
-  {
-    "name": "Silvergill Tailband",
-    "description": "1/1 merfolk that taps to give -X/-0 where X is merfolk and faerie count",
-    "equipmentSlot": "Boots",
-    "iconName": "SilvergillTailband",
-    "effect": {
-      "startBattleWithCard": [
-        "Silvergill Douser|LRW"
-      ]
+      "lifeModifier": -6
     }
   },
   {
@@ -1477,139 +1173,14 @@
     "description": "2/2 lizard, pay 1(B/G) for deathtouch",
     "equipmentSlot": "Boots",
     "iconName": "RiveteerGreaves",
-    "effect": {
-      "startBattleWithCard": [
-        "Riveteers Initiate|SNC"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Valorous Greaves",
     "description": "2/2 knight, +1/+1 to your other knights",
     "equipmentSlot": "Boots",
     "iconName": "ValorousGreaves",
-    "effect": {
-      "startBattleWithCard": [
-        "Inspiring Veteran|ELD"
-      ]
-    }
-  },
-  {
-    "name": "Battle Cry Boots",
-    "description": "2/2, 1R: +1/+0 and haste to gobs; attack w/6+ power: gob token",
-    "equipmentSlot": "Boots",
-    "iconName": "BattleCryBoots",
-    "effect": {
-      "startBattleWithCard": [
-        "Battle Cry Goblin|J25"
-      ]
-    }
-  },
-  {
-    "name": "Deathspitter Skirt",
-    "description": "3/2 dinosaur, enrage 2 to opp",
-    "equipmentSlot": "Boots",
-    "iconName": "DeathspitterSkirt",
-    "effect": {
-      "startBattleWithCard": [
-        "Frilled Deathspitter|RIX"
-      ]
-    }
-  },
-  {
-    "name": "Lookout's Harness",
-    "description": "1/1 ally that can pay 4W to give your board +1/+1",
-    "equipmentSlot": "Boots",
-    "iconName": "Lookout'sHarness",
-    "effect": {
-      "lifeModifier": 5,
-      "startBattleWithCard": [
-        "Cliffside Lookout|BFZ"
-      ]
-    }
-  },
-  {
-    "name": "Bearhide Breeches",
-    "description": "2/2 bear, 3GG and exile from grave to make two 2/2s",
-    "equipmentSlot": "Boots",
-    "iconName": "BearhideBreeches",
-    "effect": {
-      "startBattleWithCard": [
-        "Mother Bear"
-      ]
-    }
-  },
-  {
-    "name": "Vindicator Greaves",
-    "description": "2/4 knight, 2W twice for 3/6 +1/+1 all, 3 more levels for 4/8 +2/+2 all",
-    "equipmentSlot": "Boots",
-    "iconName": "VindicatorGreaves",
-    "cost": 5000,
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Kabira Vindicator|ROE"
-      ]
-    }
-  },
-  {
-    "name": "Timebug Boots",
-    "description": "1/2 artifact, tap to add or remove a time counter from permanent or suspended card",
-    "equipmentSlot": "Boots",
-    "iconName": "TimebugBoots",
-    "effect": {
-      "startBattleWithCard": [
-        "Jhoira's Timebug|TSR"
-      ]
-    }
-  },
-  {
-    "name": "Glimmerbell Bondband",
-    "description": "1/3 flyer that can pay 1U to untap itself",
-    "equipmentSlot": "Boots",
-    "iconName": "GlimmerbellBondband",
-    "effect": {
-      "startBattleWithCard": [
-        "Glimmerbell|IKO"
-      ]
-    }
-  },
-  {
-    "name": "Firefrightener Shoes",
-    "description": "1/1 goblin that can pay 1R, tap, and discard to give red fear",
-    "equipmentSlot": "Boots",
-    "iconName": "FirefrightenerShoes",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Firefright Mage|PLC"
-      ]
-    }
-  },
-  {
-    "name": "Despoiler's Boots",
-    "description": "5/5 eldrazi",
-    "equipmentSlot": "Boots",
-    "iconName": "Despoiler'sBoots",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Ulamog's Despoiler|BFZ"
-      ]
-    }
-  },
-  {
-    "name": "Sovereign Greaves",
-    "description": "1/1 artifact Wizard, pay 2U and triple sac for Sphinx Sovereign",
-    "equipmentSlot": "Boots",
-    "iconName": "SovereignGreaves",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Sphinx's Herald|ALA"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Bloodsworn Bite",
@@ -1617,10 +1188,7 @@
     "equipmentSlot": "Boots",
     "iconName": "BloodswornBite",
     "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Olivia's Bloodsworn|SOI"
-      ]
+      "lifeModifier": 3
     }
   },
   {
@@ -1632,18 +1200,6 @@
       "lifeModifier": 2,
       "startBattleWithCard": [
         "Victual Sliver|STH"
-      ]
-    }
-  },
-  {
-    "name": "Gingerboots",
-    "description": "1/1 artifact with haste, pay 1 to give semi-unblockable, pay 2 to eat food for 3 life",
-    "equipmentSlot": "Boots",
-    "iconName": "Gingerboots",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Gingerbrute|ELD"
       ]
     }
   },
@@ -1672,84 +1228,11 @@
     }
   },
   {
-    "name": "Murderer's Axe",
-    "description": "Equip - discard. Gives +2/+2.",
-    "equipmentSlot": "Right",
-    "iconName": "Murderer'sAxe",
-    "effect": {
-      "startBattleWithCard": [
-        "Murderer's Axe|SOI"
-      ]
-    }
-  },
-  {
-    "name": "Dune-Brood Anklet",
-    "description": "3/3 that gives a 1/1 for each land on attack",
-    "equipmentSlot": "Boots",
-    "iconName": "Dune-BroodAnklet",
-    "effect": {
-      "lifeModifier": -8,
-      "startBattleWithCard": [
-        "Dune-Brood Nephilim|GPT"
-      ]
-    }
-  },
-  {
     "name": "Brokers Boots",
     "description": "0/4 cat, pay 4(G/U) to make a 5/5 for a turn",
     "equipmentSlot": "Boots",
     "iconName": "BrokersBoots",
-    "effect": {
-      "startBattleWithCard": [
-        "Brokers Initiate|SNC"
-      ]
-    }
-  },
-  {
-    "name": "Beastbreaker Boots",
-    "description": "2/2 human, level up to get stronger",
-    "equipmentSlot": "Boots",
-    "iconName": "BeastbreakerBoots",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Beastbreaker of Bala Ged"
-      ]
-    }
-  },
-  {
-    "name": "Ghoulcaller Greaves",
-    "description": "3/3 zombie, deals 1 to you a turn",
-    "equipmentSlot": "Boots",
-    "iconName": "GhoulcallerGreaves",
-    "effect": {
-      "startBattleWithCard": [
-        "Graf Reaver"
-      ]
-    }
-  },
-  {
-    "name": "Princely Greaves",
-    "description": "1/1 Human Wizard, pay 2B and triple sac for Prince of Thralls",
-    "equipmentSlot": "Boots",
-    "iconName": "PrincelyGreaves",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Demon's Herald|ALA"
-      ]
-    }
-  },
-  {
-    "name": "Packsong Pants",
-    "description": "1/1 wolf, +1/+1 counter/turn if you have another wolf/werewolf, gain life when it dies",
-    "equipmentSlot": "Boots",
-    "iconName": "PacksongPants",
-    "effect": {
-      "startBattleWithCard": [
-        "Packsong Pup|VOW"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Acidic Sliverband",
@@ -1759,30 +1242,6 @@
     "effect": {
       "startBattleWithCard": [
         "Acidic Sliver|STH"
-      ]
-    }
-  },
-  {
-    "name": "Anklet of the End",
-    "description": "2/2 that gives other colorless +1/+1. Colorless spells w/ 7+ MV are 1 cheaper",
-    "equipmentSlot": "Boots",
-    "iconName": "AnkletoftheEnd",
-    "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "It That Heralds the End|MH3"
-      ]
-    }
-  },
-  {
-    "name": "Scarecrow Socks",
-    "description": "2/1 reach, filters mana once a turn",
-    "equipmentSlot": "Boots",
-    "iconName": "ScarecrowSocks",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Scarecrow Guide"
       ]
     }
   },
@@ -1799,30 +1258,6 @@
     }
   },
   {
-    "name": "Sabertooth Bondband",
-    "description": "3/1 cat",
-    "equipmentSlot": "Boots",
-    "iconName": "SabertoothBondband",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Savai Sabertooth|IKO"
-      ]
-    }
-  },
-  {
-    "name": "Bandar Boots",
-    "description": "1/1 Cat Monkey, pay 2G to make indestructible",
-    "equipmentSlot": "Boots",
-    "iconName": "BandarBoots",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Wily Bandar|KLD"
-      ]
-    }
-  },
-  {
     "name": "Trickster's Shoes",
     "description": "1/1 Human that can pay U, tap, and discard to tap or untap",
     "equipmentSlot": "Boots",
@@ -1831,19 +1266,7 @@
     "effect": {
       "lifeModifier": 4,
       "startBattleWithCard": [
-        "Trickster Mage|NEM"
-      ]
-    }
-  },
-  {
-    "name": "Godsire Greaves",
-    "description": "1/1 Elf Shaman, pay 2G and triple sac for Godsire",
-    "equipmentSlot": "Boots",
-    "iconName": "GodsireGreaves",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Behemoth's Herald|ALA"
+        "Trickster Mage|NMS"
       ]
     }
   },
@@ -1856,18 +1279,6 @@
       "lifeModifier": -2,
       "startBattleWithCard": [
         "Dragon Whelp|LEA"
-      ]
-    }
-  },
-  {
-    "name": "Cryptologist's Fins",
-    "description": "0/1 merfolk wizard. 1U: looter; twice more: T: draw.",
-    "equipmentSlot": "Boots",
-    "iconName": "Cryptologist'sFins",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Enclave Cryptologist|ROE"
       ]
     }
   },
@@ -1896,18 +1307,6 @@
     }
   },
   {
-    "name": "Cragflame",
-    "description": "Equip 2, +1/+1 vigilance, trample, and haste.",
-    "equipmentSlot": "Right",
-    "iconName": "Cragflame",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "cragflame"
-      ]
-    }
-  },
-  {
     "name": "Spore Skirt",
     "description": "0/1 flying wall, taps down for 4 turns on block.",
     "equipmentSlot": "Boots",
@@ -1932,66 +1331,6 @@
     }
   },
   {
-    "name": "Barrier Breeches",
-    "description": "0/6 flying wall.",
-    "equipmentSlot": "Boots",
-    "iconName": "BarrierBreeches",
-    "cost": 6000,
-    "effect": {
-      "startBattleWithCard": [
-        "Hover Barrier"
-      ]
-    }
-  },
-  {
-    "name": "Glint-Eye Anklet",
-    "description": "2/2 that draws equal to damage on hit. 1 and discard for +1/+1 until EOT.",
-    "equipmentSlot": "Boots",
-    "iconName": "Glint-EyeAnklet",
-    "effect": {
-      "changeStartCards": -2,
-      "startBattleWithCard": [
-        "Glint-Eye Nephilim|GPT"
-      ]
-    }
-  },
-  {
-    "name": "Ink-Treader Anklet",
-    "description": "3/3 that radiates all single target instants and sorceries",
-    "equipmentSlot": "Boots",
-    "iconName": "Ink-TreaderAnklet",
-    "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Ink-Treader Nephilim|GPT"
-      ]
-    }
-  },
-  {
-    "name": "Fblthp's Lost Socks",
-    "description": "2/5 hexproof",
-    "equipmentSlot": "Boots",
-    "iconName": "Fblthp'sLostSocks",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Humongulus"
-      ]
-    }
-  },
-  {
-    "name": "Raptor Bondband",
-    "description": "4/2 dinosaur",
-    "equipmentSlot": "Boots",
-    "iconName": "RaptorBondband",
-    "effect": {
-      "lifeModifier": -2,
-      "startBattleWithCard": [
-        "Frenzied Raptor|IKO"
-      ]
-    }
-  },
-  {
     "name": "Plated Sliverband",
     "description": "1/1 sliver; all slivers get +0/+1",
     "equipmentSlot": "Boots",
@@ -2000,19 +1339,6 @@
       "lifeModifier": 2,
       "startBattleWithCard": [
         "Plated Sliver|LGN"
-      ]
-    }
-  },
-  {
-    "name": "Greenseeker's Shoes",
-    "description": "1/1 elf that can pay G, tap, and discard to tutor a basic",
-    "equipmentSlot": "Boots",
-    "iconName": "Greenseeker'sShoes",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Greenseeker|TSR"
       ]
     }
   },
@@ -2034,34 +1360,7 @@
     "equipmentSlot": "Left",
     "iconName": "AbzanGauntlet",
     "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Abzan Monument|TDM"
-      ]
-    }
-  },
-  {
-    "name": "Basilica Skullbomb",
-    "description": "Pay 1 for a card or 2W for +2/+2 and flying and a card",
-    "equipmentSlot": "Left",
-    "iconName": "BasilicaSkullbomb",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Basilica Skullbomb|ONE"
-      ]
-    }
-  },
-  {
-    "name": "Fblthp's Lost Bauble",
-    "description": "Pay 2 and sac for a tapped basic to play. ",
-    "equipmentSlot": "Left",
-    "iconName": "Fblthp'sLostBauble",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Wayfarer's Bauble|PF26"
-      ]
+      "lifeModifier": 3
     }
   },
   {
@@ -2072,19 +1371,7 @@
     "cost": 5000,
     "effect": {
       "startBattleWithCard": [
-        "Seal of Fire|NEM"
-      ]
-    }
-  },
-  {
-    "name": "Golden Egg",
-    "description": "Filter mana or pay 2 for 3 life",
-    "equipmentSlot": "Left",
-    "iconName": "GoldenEgg",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Golden Egg|ELD"
+        "Seal of Fire|NMS"
       ]
     }
   },
@@ -2106,153 +1393,7 @@
     "equipmentSlot": "Left",
     "iconName": "MalignPrayerbook",
     "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Vessel of Malignity|SOI"
-      ]
-    }
-  },
-  {
-    "name": "Tome of Triumph",
-    "description": "Creature gets +X/+0 and trample =lore for 3 turns, then fight",
-    "equipmentSlot": "Left",
-    "iconName": "TomeofTriumph",
-    "effect": {
-      "startBattleWithCard": [
-        "The Triumph of Anax|THB"
-      ]
-    }
-  },
-  {
-    "name": "Mishra's Bauble",
-    "description": "Peek at deck, slow draw for free",
-    "equipmentSlot": "Left",
-    "iconName": "Mishra'sBauble",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Mishra's Bauble|CSP"
-      ]
-    }
-  },
-  {
-    "name": "Furnace Skullbomb",
-    "description": "Pay 1 for a card or 1R for 2 oil and draw",
-    "equipmentSlot": "Left",
-    "iconName": "FurnaceSkullbomb",
-    "effect": {
-      "opponent": {
-        "lifeModifier": -4
-      },
-      "startBattleWithCard": [
-        "Furnace Skullbomb|ONE"
-      ]
-    }
-  },
-  {
-    "name": "Map to the World Tree",
-    "description": "Pay 2WUBRG to gain 2, draw 2, deal 2, burn a creature 2, and make a 2/2 bear",
-    "equipmentSlot": "Left",
-    "iconName": "MaptotheWorldTree",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Path to the World Tree|KHM"
-      ]
-    }
-  },
-  {
-    "name": "Thaumaton Torpedo",
-    "description": "Pay 6 to destroy a nonland, or pay 3 if you attacked with a spacecraft",
-    "equipmentSlot": "Left",
-    "iconName": "ThaumatonTorpedo",
-    "effect": {
-      "startBattleWithCard": [
-        "Thaumaton Torpedo|EOE"
-      ]
-    }
-  },
-  {
-    "name": "Scroll of Griselbrand",
-    "description": "Pay 1 for a discard, also deal 3 if you have a demon",
-    "equipmentSlot": "Left",
-    "iconName": "ScrollofGriselbrand",
-    "effect": {
-      "startBattleWithCard": [
-        "Scroll of Griselbrand|AVR"
-      ]
-    }
-  },
-  {
-    "name": "Keys to the House",
-    "description": "Pay 1 for a basic to hand or 3 to lock or unlock a room",
-    "equipmentSlot": "Left",
-    "iconName": "KeystotheHouse",
-    "effect": {
-      "startBattleWithCard": [
-        "Keys to the House|DSK"
-      ]
-    }
-  },
-  {
-    "name": "Scroll of Avacyn",
-    "description": "Pay 1 for a draw, also gain 5 if you have an angel",
-    "equipmentSlot": "Left",
-    "iconName": "ScrollofAvacyn",
-    "effect": {
-      "startBattleWithCard": [
-        "Scroll of Avacyn|AVR"
-      ]
-    }
-  },
-  {
-    "name": "Necrogen Gauntlet",
-    "description": "Pay 1 for a card or B for a discard",
-    "equipmentSlot": "Left",
-    "iconName": "NecrogenGauntlet",
-    "cost": 1000,
-    "effect": {
-      "startBattleWithCard": [
-        "Necrogen Spellbomb|MRD"
-      ]
-    }
-  },
-  {
-    "name": "Aether Gauntlet",
-    "description": "Pay 1 for a card or U to bounce",
-    "equipmentSlot": "Left",
-    "iconName": "AetherGauntlet",
-    "cost": 1000,
-    "effect": {
-      "startBattleWithCard": [
-        "Aether Spellbomb|MRD"
-      ]
-    }
-  },
-  {
-    "name": "Poisoner's Glove",
-    "description": "Pay 1 for deathtouch",
-    "equipmentSlot": "Left",
-    "iconName": "Poisoner'sGlove",
-    "effect": {
-      "opponent": {
-        "lifeModifier": -2
-      },
-      "startBattleWithCard": [
-        "Vial of Poison|M14"
-      ]
-    }
-  },
-  {
-    "name": "Chimeric Coils",
-    "description": "Pay 1X for an X/X once",
-    "equipmentSlot": "Left",
-    "iconName": "ChimericCoils",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Chimeric Coils|5DN"
-      ]
+      "lifeModifier": -4
     }
   },
   {
@@ -2293,27 +1434,12 @@
     }
   },
   {
-    "name": "Pyrite Gauntlet",
-    "description": "Pay 1 for a card or R for 2 damage",
-    "equipmentSlot": "Left",
-    "iconName": "PyriteGauntlet",
-    "cost": 1000,
-    "effect": {
-      "startBattleWithCard": [
-        "Pyrite Spellbomb|MRD"
-      ]
-    }
-  },
-  {
     "name": "Temur Gauntlet",
     "description": "3GUR for a 5/5 elephant",
     "equipmentSlot": "Left",
     "iconName": "TemurGauntlet",
     "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Temur Monument|TDM"
-      ]
+      "lifeModifier": 3
     }
   },
   {
@@ -2324,19 +1450,7 @@
     "cost": 5000,
     "effect": {
       "startBattleWithCard": [
-        "Chromatic Sphere|MRD"
-      ]
-    }
-  },
-  {
-    "name": "Tome of the Builder",
-    "description": "Tutor a plains / 0/4 artifact wall / gain 2 life",
-    "equipmentSlot": "Left",
-    "iconName": "TomeoftheBuilder",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "The Birth of Meletis|THB"
+        "Chromatic Sphere|INV"
       ]
     }
   },
@@ -2345,48 +1459,7 @@
     "description": "Pay U to mill three and draw",
     "equipmentSlot": "Left",
     "iconName": "AmnesiacPrayerbook",
-    "effect": {
-      "startBattleWithCard": [
-        "Vessel of Paramnesia|SOI"
-      ]
-    }
-  },
-  {
-    "name": "Kaleidostone",
-    "description": "Filter 5 into WUBRG",
-    "equipmentSlot": "Left",
-    "iconName": "Kaleidostone",
-    "effect": {
-      "lifeModifier": 5,
-      "startBattleWithCard": [
-        "Kaleidostone|CON"
-      ]
-    }
-  },
-  {
-    "name": "Sunbeam Gauntlet",
-    "description": "Pay 1 for a card or W for 5 life",
-    "equipmentSlot": "Left",
-    "iconName": "SunbeamGauntlet",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Sunbeam Spellbomb|MRD"
-      ]
-    }
-  },
-  {
-    "name": "Tome of the Executioner",
-    "description": "Pay 1B and sacrifice to destroy a nonblack creature",
-    "equipmentSlot": "Left",
-    "iconName": "TomeofDoom",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Executioner's Capsule|ALA"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Sultai Gauntlet",
@@ -2394,22 +1467,7 @@
     "equipmentSlot": "Left",
     "iconName": "SultaiGauntlet",
     "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Sultai Monument|TDM"
-      ]
-    }
-  },
-  {
-    "name": "Maze Skullbomb",
-    "description": "Pay 1 for a card or 2G for +3/+3 and trample and a card",
-    "equipmentSlot": "Left",
-    "iconName": "MazeSkullbomb",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Maze Skullbomb|ONE"
-      ]
+      "lifeModifier": 3
     }
   },
   {
@@ -2418,10 +1476,7 @@
     "equipmentSlot": "Left",
     "iconName": "PrayerbookofVigor",
     "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Font of Vigor|JOU"
-      ]
+      "lifeModifier": 3
     }
   },
   {
@@ -2430,10 +1485,7 @@
     "equipmentSlot": "Left",
     "iconName": "MarduGauntlet",
     "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Mardu Monument|TDM"
-      ]
+      "lifeModifier": 3
     }
   },
   {
@@ -2442,22 +1494,7 @@
     "equipmentSlot": "Left",
     "iconName": "JeskaiGauntlet",
     "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Jeskai Monument|TDM"
-      ]
-    }
-  },
-  {
-    "name": "Surgical Skullbomb",
-    "description": "Pay 1 for a card or 2U to bounce and draw",
-    "equipmentSlot": "Left",
-    "iconName": "SurgicalSkullbomb",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Surgical Skullbomb|ONE"
-      ]
+      "lifeModifier": 3
     }
   },
   {
@@ -2476,23 +1513,7 @@
     "description": "Pay B, 1 life, mill one, discard one, sac: destroy a creature",
     "equipmentSlot": "Left",
     "iconName": "SinisterConcoction",
-    "effect": {
-      "startBattleWithCard": [
-        "Sinister Concoction|SOI"
-      ]
-    }
-  },
-  {
-    "name": "Tempting Apple",
-    "description": "Pay 2 and sac for 3 life or 3 life loss to opp",
-    "equipmentSlot": "Left",
-    "iconName": "TemptingApple",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Eriette's Tempting Apple|WOE"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Tome of Removal",
@@ -2503,7 +1524,7 @@
     "effect": {
       "lifeModifier": -4,
       "startBattleWithCard": [
-        "Seal of Removal|NEM"
+        "Seal of Removal|NMS"
       ]
     }
   },
@@ -2512,60 +1533,14 @@
     "description": "Pay 1G to look at the top four, take a permanent, mill the rest",
     "equipmentSlot": "Left",
     "iconName": "NascentPrayerbook",
-    "effect": {
-      "startBattleWithCard": [
-        "Vessel of Nascency|SOI"
-      ]
-    }
-  },
-  {
-    "name": "Little Black Book",
-    "description": "Pay 2 five times to destroy two creatures",
-    "equipmentSlot": "Left",
-    "iconName": "LittleBlackBook",
-    "effect": {
-      "opponent": {
-        "lifeModifier": -2
-      },
-      "startBattleWithCard": [
-        "Deadly Designs|CN2"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Prayerbook of Return",
     "description": "Pay 3B to return 3 dead creatures to hand",
     "equipmentSlot": "Left",
     "iconName": "PrayerbookofReturn",
-    "effect": {
-      "startBattleWithCard": [
-        "Font of Return|JOU"
-      ]
-    }
-  },
-  {
-    "name": "Soul-Guide Gauntlet",
-    "description": "Sac to exile a graveyard or 1 and sac to draw",
-    "equipmentSlot": "Left",
-    "iconName": "SoulguideGauntlet",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Soul-Guide Lantern|THB"
-      ]
-    }
-  },
-  {
-    "name": "Tome of Dispelling",
-    "description": "Pay 2W and sac to destroy an artifact or enchantment",
-    "equipmentSlot": "Left",
-    "iconName": "TomeofCleansing",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Dispeller's Capsule|ALA"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Prayerbook of Ire",
@@ -2575,35 +1550,7 @@
     "effect": {
       "opponent": {
         "lifeModifier": -3
-      },
-      "startBattleWithCard": [
-        "Font of Ire|JOU"
-      ]
-    }
-  },
-  {
-    "name": "Lifespark Gauntlet",
-    "description": "Pay 1 for a card or G to make a land a 3/3",
-    "equipmentSlot": "Left",
-    "iconName": "LifesparkGauntlet",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Lifespark Spellbomb|MRD"
-      ]
-    }
-  },
-  {
-    "name": "Tome of Binding",
-    "description": "Each player mills 3 / Exile 2 from graves, gain 1 per creature / return a creature or land",
-    "equipmentSlot": "Left",
-    "iconName": "TomeofBinding",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "The Binding of the Titans|THB"
-      ]
+      }
     }
   },
   {
@@ -2612,21 +1559,7 @@
     "equipmentSlot": "Left",
     "iconName": "VolatilePrayerbook",
     "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Vessel of Volatility|SOI"
-      ]
-    }
-  },
-  {
-    "name": "Amulet of Compleation",
-    "description": "Your phyrexians get +1/+1",
-    "equipmentSlot": "Neck",
-    "iconName": "AmuletofCompleation",
-    "effect": {
-      "startBattleWithCard": [
-        "Sculpted Perfection"
-      ]
+      "lifeModifier": -4
     }
   },
   {
@@ -2635,45 +1568,7 @@
     "equipmentSlot": "Left",
     "iconName": "PrayerbookofFortunes",
     "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Font of Fortunes|JOU"
-      ]
-    }
-  },
-  {
-    "name": "Wedding Invitation",
-    "description": "Sac for one time unblockable, lifelink if a vampire",
-    "equipmentSlot": "Left",
-    "iconName": "WeddingInvitation",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Wedding Invitation|VOW"
-      ]
-    }
-  },
-  {
-    "name": "Dross Skullbomb",
-    "description": "Pay 1 for a card or 2B to return a creature and draw",
-    "equipmentSlot": "Left",
-    "iconName": "DrossSkullbomb",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Dross Skullbomb|ONE"
-      ]
-    }
-  },
-  {
-    "name": "Mephitic Draught",
-    "description": "When this dies, draw 1 and lose 1",
-    "equipmentSlot": "Left",
-    "iconName": "MephiticDraught",
-    "effect": {
-      "startBattleWithCard": [
-        "Mephitic Draught|LCI"
-      ]
+      "lifeModifier": -4
     }
   },
   {
@@ -2684,7 +1579,7 @@
     "cost": 5000,
     "effect": {
       "startBattleWithCard": [
-        "Seal of Strength|NEM"
+        "Seal of Strength|NMS"
       ]
     }
   },
@@ -2693,125 +1588,14 @@
     "description": "Pay 2W for two 1/1 fliers",
     "equipmentSlot": "Left",
     "iconName": "EphemeralPrayerbook",
-    "effect": {
-      "startBattleWithCard": [
-        "Vessel of Ephemera|SOI"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Prayerbook of Fertility",
     "description": "Pay 1G for a tapped basic to play",
     "equipmentSlot": "Left",
     "iconName": "PrayerbookofFertility",
-    "effect": {
-      "startBattleWithCard": [
-        "Font of Fertility|JOU"
-      ]
-    }
-  },
-  {
-    "name": "Gourmand's Hat",
-    "description": "Your artifacts are food, 2G for a 3/3 on first life gain, 3G for +1/+1 to board on first lifegain",
-    "equipmentSlot": "Neck",
-    "iconName": "Gourmand'sHat",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Gourmand's Talent|BLC"
-      ]
-    }
-  },
-  {
-    "name": "Ooze Amulet",
-    "description": "1G: Remove X +1/+1 counters, make an X/X ooze",
-    "equipmentSlot": "Neck",
-    "iconName": "OozeAmulet",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Ooze Flux|GTC"
-      ]
-    }
-  },
-  {
-    "name": "Ajani's Amulet",
-    "description": "Gain 1 life at each of your upkeeps",
-    "equipmentSlot": "Neck",
-    "iconName": "Ajani'sAmulet",
-    "effect": {
-      "startBattleWithCard": [
-        "Ajani's Mantra"
-      ]
-    }
-  },
-  {
-    "name": "Pack Leader Pants",
-    "description": "2/2 dog, Other dogs get +1/+1 and attack safely",
-    "equipmentSlot": "Boots",
-    "iconName": "PackLeaderPants",
-    "effect": {
-      "startBattleWithCard": [
-        "Pack Leader"
-      ]
-    }
-  },
-  {
-    "name": "Team Pennant",
-    "description": "Equip 3 or Equip token 1. +1/+1, vigilance, and trample.",
-    "equipmentSlot": "Right",
-    "iconName": "TeamPennant",
-    "effect": {
-      "startBattleWithCard": [
-        "Team Pennant"
-      ]
-    }
-  },
-  {
-    "name": "Referee's Shoes",
-    "description": "2/1, gets a +1/+1 counter when you cast a multicolored spell.",
-    "equipmentSlot": "Boots",
-    "iconName": "Referee'sShoes",
-    "effect": {
-      "lifeModifier": -2,
-      "startBattleWithCard": [
-        "Mage Tower Referee"
-      ]
-    }
-  },
-  {
-    "name": "Girlfriend's Skirt",
-    "description": "2/2 lesbians w/ first strike. When opp. has more cards, prepare a date.",
-    "equipmentSlot": "Boots",
-    "iconName": "Girlfriend'sSkirt",
-    "effect": {
-      "lifeModifier": -2,
-      "startBattleWithCard": [
-        "Joined Researchers"
-      ]
-    }
-  },
-  {
-    "name": "Leech Breeches",
-    "description": "2/2. When you gain life 1st time, prepare: B: Opp loses 2 life.",
-    "equipmentSlot": "Boots",
-    "iconName": "LeechBreeches",
-    "effect": {
-      "startBattleWithCard": [
-        "Leech Collector"
-      ]
-    }
-  },
-  {
-    "name": "Chaos Wand",
-    "description": "4, T: Cast a random instant/sorcery from opp's deck.",
-    "equipmentSlot": "Right",
-    "iconName": "ChaosWand",
-    "effect": {
-      "startBattleWithCard": [
-        "Chaos Wand"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Bear Helm",
@@ -2821,31 +1605,7 @@
     "effect": {
       "lifeModifier": -4,
       "startBattleWithCard": [
-        "Bearscape|SLD|[1008]"
-      ]
-    }
-  },
-  {
-    "name": "Alesha's War Skirt",
-    "description": "3/2 transfem legend w/ first strike. On atk, pay B/W B/W to revive 2< power attacking.",
-    "equipmentSlot": "Boots",
-    "iconName": "Alesha'sWarSkirt",
-    "effect": {
-      "lifeModifier": -3,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Alesha, Who Smiles at Death"
-      ]
-    }
-  },
-  {
-    "name": "Acolyte's Anklet",
-    "description": "2/2 trans guy, pay 2 and discard to specialize into a variety of forms.",
-    "equipmentSlot": "Boots",
-    "iconName": "Acolyte'sAnklet",
-    "effect": {
-      "startBattleWithCard": [
-        "Klement, Novice Acolyte"
+        "Bearscape|ODY"
       ]
     }
   },
@@ -2859,18 +1619,6 @@
       "lifeModifier": -6,
       "startBattleWithCard": [
         "Compulsion|TOR"
-      ]
-    }
-  },
-  {
-    "name": "Breaching Stormcrown",
-    "description": "Bounce on dragon, 4R to discover 8",
-    "equipmentSlot": "Neck",
-    "iconName": "BreachingStormcrown",
-    "effect": {
-      "lifeModifier": 6,
-      "startBattleWithCard": [
-        "Breaching Dragonstorm|TDM"
       ]
     }
   },
@@ -2891,58 +1639,14 @@
     "description": "Your commander has: at your EOT, if a creature went to grave, make two tapped squirrels",
     "equipmentSlot": "Neck",
     "iconName": "AcornAmulet",
-    "effect": {
-      "startBattleWithCard": [
-        "Cloakwood Hermit"
-      ]
-    }
-  },
-  {
-    "name": "Amulet of Aeons Torn",
-    "description": "Draw two when you cast a 7+ MV colorless creature",
-    "equipmentSlot": "Neck",
-    "iconName": "AmuletofAeonsTorn",
-    "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Emrakul's Influence|EMN"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Mask of Valgavoth",
     "description": "You can cast off top of library by sacing a nonland",
     "equipmentSlot": "Neck",
     "iconName": "MaskofValgavoth",
-    "effect": {
-      "startBattleWithCard": [
-        "Into the Pit"
-      ]
-    }
-  },
-  {
-    "name": "Roiling Stormcrown",
-    "description": "Bounce on dragon, 1U to draw two discard one",
-    "equipmentSlot": "Neck",
-    "iconName": "RoilingStormcrown",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Roiling Dragonstorm|TDM"
-      ]
-    }
-  },
-  {
-    "name": "Amulet of Awakening",
-    "description": "Make a 0/1 spawn every turn",
-    "equipmentSlot": "Neck",
-    "iconName": "AmuletofAwakening",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Awakening Zone|ROE"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Amulet of Telepathy",
@@ -2956,29 +1660,6 @@
     }
   },
   {
-    "name": "Pinnacle Circlet",
-    "description": "Pay 100 mana to win the game",
-    "equipmentSlot": "Neck",
-    "iconName": "PinnacleCirclet",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Helix Pinnacle|EVE"
-      ]
-    }
-  },
-  {
-    "name": "Fblthp's Lost Hat",
-    "description": "Gain future sight if you find Fblthp.",
-    "equipmentSlot": "Neck",
-    "iconName": "Fblthp'sLostHat",
-    "effect": {
-      "startBattleWithCard": [
-        "Case of the Lost Witness"
-      ]
-    }
-  },
-  {
     "name": "Soothsayer's Hat",
     "description": "X: Rearrange top X of library. 3UU: Shuffle.",
     "equipmentSlot": "Neck",
@@ -2987,66 +1668,6 @@
       "lifeModifier": 3,
       "startBattleWithCard": [
         "Soothsaying"
-      ]
-    }
-  },
-  {
-    "name": "Bonder's Helm",
-    "description": "Pay 2 and sac a creature to shock for 2",
-    "equipmentSlot": "Neck",
-    "iconName": "Bonder'sHelm",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Weaponize the Monsters|IKO"
-      ]
-    }
-  },
-  {
-    "name": "Amulet of Annihilation",
-    "description": "Eldrazi tap for any color, gain 4 on 7+ MV creature cast",
-    "equipmentSlot": "Neck",
-    "iconName": "AmuletofAnnihilation",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Path of Annihilation|MH3"
-      ]
-    }
-  },
-  {
-    "name": "Artist's Beret",
-    "description": "Rummage on noncreature, 2R for noncreature cost -2, 2R for +2 noncombat damage",
-    "equipmentSlot": "Neck",
-    "iconName": "Artist'sBeret",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Artist's Talent|BLB"
-      ]
-    }
-  },
-  {
-    "name": "Corroding Stormcrown",
-    "description": "Bounce on dragon, 1B to drain 2 and suveil 2",
-    "equipmentSlot": "Neck",
-    "iconName": "CorrodingStormcrown",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Corroding Dragonstorm|TDM"
-      ]
-    }
-  },
-  {
-    "name": "Arguel's Amulet",
-    "description": "Pay 1B and 2 life to draw, flip at 5< life into strong land",
-    "equipmentSlot": "Neck",
-    "iconName": "Arguel'sAmulet",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Arguel's Blood Fast|XLN"
       ]
     }
   },
@@ -3105,30 +1726,6 @@
     }
   },
   {
-    "name": "Teeming Stormcrown",
-    "description": "Bounce on dragon, 3W for two 2/2 soldiers",
-    "equipmentSlot": "Neck",
-    "iconName": "TeemingStormcrown",
-    "effect": {
-      "lifeModifier": 6,
-      "startBattleWithCard": [
-        "Teeming Dragonstorm|TDM"
-      ]
-    }
-  },
-  {
-    "name": "Skywise Talisman",
-    "description": "Pay 1U when you play a noncreature for a 2/2 flying djinn",
-    "equipmentSlot": "Neck",
-    "iconName": "SkywiseTalisman",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Skywise Teachings|DTK"
-      ]
-    }
-  },
-  {
     "name": "Amulet of Mirth",
     "description": "Pay 3W for random lifegain",
     "equipmentSlot": "Neck",
@@ -3138,75 +1735,6 @@
       "lifeModifier": 6,
       "startBattleWithCard": [
         "Planeswalker's Mirth|PLS"
-      ]
-    }
-  },
-  {
-    "name": "Worn Coin",
-    "description": "Whenever blocks happen, flip. Win=blockers die, lose=attackers die",
-    "equipmentSlot": "Neck",
-    "iconName": "WornCoin",
-    "effect": {
-      "startBattleWithCard": [
-        "Tide of War"
-      ]
-    }
-  },
-  {
-    "name": "Morcant's Crown",
-    "description": "Surveil 1 in upkeep, 4GG, sac for X 2/2 elves = elves in GY as sorcery.",
-    "equipmentSlot": "Neck",
-    "iconName": "Morcant'sCrown",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Morcant's Eyes"
-      ]
-    }
-  },
-  {
-    "name": "Faerie Crown",
-    "description": "Opponent loses 1 life when you cast a spell during their turn.",
-    "equipmentSlot": "Neck",
-    "iconName": "FaerieCrown",
-    "effect": {
-      "startBattleWithCard": [
-        "Faerie Tauntings"
-      ]
-    }
-  },
-  {
-    "name": "Evershrike Anklet",
-    "description": "2/2 flyer, +2/+2 for each aura on it, can revive with an aura from hand.",
-    "equipmentSlot": "Boots",
-    "iconName": "EvershrikeAnklet",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Evershrike"
-      ]
-    }
-  },
-  {
-    "name": "Flamecaster Pants",
-    "description": "3/2 elemental with reach, burn opp 2 when you cast a MV 4+ spell.",
-    "equipmentSlot": "Boots",
-    "iconName": "FlamecasterPants",
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Enraged Flamecaster"
-      ]
-    }
-  },
-  {
-    "name": "Tarfire Helm",
-    "description": "At each end step, if you put a counter on a creature, burn opp 2.",
-    "equipmentSlot": "Neck",
-    "iconName": "TarfireHelm",
-    "effect": {
-      "startBattleWithCard": [
-        "Lasting Tarfire"
       ]
     }
   },
@@ -3246,30 +1774,6 @@
     }
   },
   {
-    "name": "Interplanar Armor",
-    "description": "Gain 1 life on PW cast. Taps for C or 1, T: Add two of dif. colors for PWs.",
-    "equipmentSlot": "Body",
-    "iconName": "InterplanarArmor",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Interplanar Beacon"
-      ]
-    }
-  },
-  {
-    "name": "Cloud Keeper Armor",
-    "description": "T, pay 2 life: Adds CC to spend only on legendary spells.",
-    "equipmentSlot": "Body",
-    "iconName": "CloudKeeperArmor",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Untaidake, the Cloud Keeper"
-      ]
-    }
-  },
-  {
     "name": "Amulet of Mischief",
     "description": "Pay 3U for random spell steal",
     "equipmentSlot": "Neck",
@@ -3296,66 +1800,6 @@
     }
   },
   {
-    "name": "Fortune Teller's Hat",
-    "description": "Peek at top, 3U to play top if you've cast a spell, 2U to make nonhand spells cost -2",
-    "equipmentSlot": "Neck",
-    "iconName": "FortuneTeller'sHat",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Fortune Teller's Talent|BLC"
-      ]
-    }
-  },
-  {
-    "name": "Crown of Winter",
-    "description": "Put a +1/+1 counter when you tap an opp's untapped creature",
-    "equipmentSlot": "Neck",
-    "iconName": "CrownofWinter",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Solitary Sanctuary|WOE"
-      ]
-    }
-  },
-  {
-    "name": "Scavenger's Bandana",
-    "description": "Food on death 1/turn, 1B for mill 2 on sac, 2B to sac 3 for revive with finality",
-    "equipmentSlot": "Neck",
-    "iconName": "Scavenger'sBandana",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Scavenger's Talent|BLB"
-      ]
-    }
-  },
-  {
-    "name": "Caretaker's Cap",
-    "description": "Draw on first token; W for populate, 3W for +2/+2 to tokens",
-    "equipmentSlot": "Neck",
-    "iconName": "Caretaker'sCap",
-    "effect": {
-      "changeStartCards": -2,
-      "startBattleWithCard": [
-        "Caretaker's Talent|BLB"
-      ]
-    }
-  },
-  {
-    "name": "Encroaching Stormcrown",
-    "description": "Bounce on dragon, 3G to ramp two basics out tapped",
-    "equipmentSlot": "Neck",
-    "iconName": "EncroachingStormcrown",
-    "effect": {
-      "lifeModifier": 6,
-      "startBattleWithCard": [
-        "Encroaching Dragonstorm|TDM"
-      ]
-    }
-  },
-  {
     "name": "Amulet of Favor",
     "description": "Pay 3G for random buff",
     "equipmentSlot": "Neck",
@@ -3374,58 +1818,7 @@
     "equipmentSlot": "Neck",
     "iconName": "OminousAmulet",
     "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Ominous Seas"
-      ]
-    }
-  },
-  {
-    "name": "Silverskin Gauntlet",
-    "description": "Equip 2, +1/+1 and become an artifact",
-    "equipmentSlot": "Right",
-    "iconName": "SilverskinGauntlet",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Silverskin Armor|MBS"
-      ]
-    }
-  },
-  {
-    "name": "Bladed Bracer",
-    "description": "Equip 2, +1/+1, vigilance if a human or angel",
-    "equipmentSlot": "Right",
-    "iconName": "BladedBracer",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Bladed Bracers|AVR"
-      ]
-    }
-  },
-  {
-    "name": "Echo Shield",
-    "description": "Equip 1, equipped can block an extra creature",
-    "equipmentSlot": "Right",
-    "iconName": "EchoShield",
-    "cost": 500,
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Echo Circlet|SOM"
-      ]
-    }
-  },
-  {
-    "name": "Sorcerer's Wand",
-    "description": "Equip 3, ping a player for 1 or 2 if a wizard",
-    "equipmentSlot": "Right",
-    "iconName": "Sorcerer'sWand",
-    "effect": {
-      "startBattleWithCard": [
-        "Sorcerer's Wand|DOM"
-      ]
+      "lifeModifier": -4
     }
   },
   {
@@ -3453,29 +1846,6 @@
     }
   },
   {
-    "name": "Runed Stalactite",
-    "description": "Equip 2, +1/+1 and changeling",
-    "equipmentSlot": "Right",
-    "iconName": "RunedStalactite",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Runed Stalactite|LRW"
-      ]
-    }
-  },
-  {
-    "name": "Sword of the Ur-Dragon",
-    "description": "Equip 4, costs 1 less per color of target, +2/+2 and hexproof from monocolor",
-    "equipmentSlot": "Right",
-    "iconName": "SwordoftheUr-Dragon",
-    "effect": {
-      "startBattleWithCard": [
-        "Dragonfire Blade|TDM"
-      ]
-    }
-  },
-  {
     "name": "Tawnos's Wand",
     "description": "Pay 2, creature with power 2 or less unblockable for a turn",
     "equipmentSlot": "Right",
@@ -3483,258 +1853,7 @@
     "effect": {
       "lifeModifier": 3,
       "startBattleWithCard": [
-        "Tawnos's Wand|ME4"
-      ]
-    }
-  },
-  {
-    "name": "Spy Kit",
-    "description": "Equip 2, +1/+1 and gain every name",
-    "equipmentSlot": "Right",
-    "iconName": "SpyKit",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Spy Kit|CN2"
-      ]
-    }
-  },
-  {
-    "name": "Shield of the Righteous",
-    "description": "Equip 2, +0/+2 and vigilance, stun on block",
-    "equipmentSlot": "Right",
-    "iconName": "ShieldoftheRighteous",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Shield of the Righteous|ARB"
-      ]
-    }
-  },
-  {
-    "name": "Short Sword",
-    "description": "Equip 1, +1/+1.",
-    "equipmentSlot": "Right",
-    "iconName": "ShortSword",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Short Sword|DOM"
-      ]
-    }
-  },
-  {
-    "name": "Steelclaw Lance",
-    "description": "Equip 3 or equip knight 1, +2/+2",
-    "equipmentSlot": "Right",
-    "iconName": "SteelclawLance",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Steelclaw Lance|ELD"
-      ]
-    }
-  },
-  {
-    "name": "Starforged Sword",
-    "description": "Equip 3, +3/+3 and lose flying",
-    "equipmentSlot": "Right",
-    "iconName": "StarforgedSword",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Starforged Sword|BLB"
-      ]
-    }
-  },
-  {
-    "name": "Kor Halberd",
-    "description": "Equip 1, +1/+1 and vigilance",
-    "equipmentSlot": "Right",
-    "iconName": "KorHalberd",
-    "effect": {
-      "startBattleWithCard": [
-        "Kor Halberd|MOM"
-      ]
-    }
-  },
-  {
-    "name": "Trusty Machete",
-    "description": "Equip 2, +2/+1",
-    "equipmentSlot": "Right",
-    "iconName": "TrustyMachete",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Trusty Machete|ZEN"
-      ]
-    }
-  },
-  {
-    "name": "Ceremonial Knife",
-    "description": "Equip 2, +1/+0 and blood on hit",
-    "equipmentSlot": "Right",
-    "iconName": "CeremonialKnife",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Ceremonial Knife|VOW"
-      ]
-    }
-  },
-  {
-    "name": "Blight Sickle",
-    "description": "Equip 2, +1/+0 and wither",
-    "equipmentSlot": "Right",
-    "iconName": "BlightSickle",
-    "cost": 1000,
-    "effect": {
-      "startBattleWithCard": [
-        "Blight Sickle|SHM"
-      ]
-    }
-  },
-  {
-    "name": "Goldvein Pick",
-    "description": "Equip 1, +1/+1 and Treasure on hit",
-    "equipmentSlot": "Right",
-    "iconName": "GoldveinPick",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Goldvein Pick|KHM"
-      ]
-    }
-  },
-  {
-    "name": "Enormous Energy Blade",
-    "description": "Equip 2, +4/+0 but tap on equip",
-    "equipmentSlot": "Right",
-    "iconName": "EnormousEnergyBlade",
-    "effect": {
-      "startBattleWithCard": [
-        "Enormous Energy Blade|NEO"
-      ]
-    }
-  },
-  {
-    "name": "Angelic Armaments",
-    "description": "Equip 4, +2/+2 and flying and become an angel",
-    "equipmentSlot": "Right",
-    "iconName": "AngelicArmaments",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Angelic Armaments|AVR"
-      ]
-    }
-  },
-  {
-    "name": "Brawler's Cestus",
-    "description": "Equip 4, +2/+2 and trample",
-    "equipmentSlot": "Right",
-    "iconName": "Brawler'sCestus",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Brawler's Plate|ORI"
-      ]
-    }
-  },
-  {
-    "name": "Shield of Kaldra",
-    "description": "Equip 4, gives and is indestructible",
-    "equipmentSlot": "Right",
-    "iconName": "ShieldofKaldra",
-    "effect": {
-      "startBattleWithCard": [
-        "Shield of Kaldra|DST"
-      ]
-    }
-  },
-  {
-    "name": "Jousting Lance",
-    "description": "Equip 3, +2/+0 and first strike on your turn",
-    "equipmentSlot": "Right",
-    "iconName": "JoustingLance",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Jousting Lance|DOM"
-      ]
-    }
-  },
-  {
-    "name": "Fblthp's Lost Fishing Pole",
-    "description": "Equip 2, creature can pay 1 and tap to then untap for a 1/1 fish",
-    "equipmentSlot": "Right",
-    "iconName": "Fblthp'sLostFishingPole",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Fishing Pole|FDN"
-      ]
-    }
-  },
-  {
-    "name": "Ramosian Greatsword",
-    "description": "Equip 2, +3/+1 and trample",
-    "equipmentSlot": "Right",
-    "iconName": "RamosianGreatsword",
-    "effect": {
-      "startBattleWithCard": [
-        "Ramosian Greatsword|MOM"
-      ]
-    }
-  },
-  {
-    "name": "Ring of Xathrid",
-    "description": "Equip 1, pay 2 to regenerate and a +1/+1 each upkeep if black",
-    "equipmentSlot": "Right",
-    "iconName": "RingofXathrid",
-    "cost": 5000,
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Ring of Xathrid|M13"
-      ]
-    }
-  },
-  {
-    "name": "Hoversail Glove",
-    "description": "Equip 2, flying",
-    "equipmentSlot": "Right",
-    "iconName": "HoversailGlove",
-    "cost": 1000,
-    "effect": {
-      "startBattleWithCard": [
-        "Neurok Hoversail|MRD"
-      ]
-    }
-  },
-  {
-    "name": "Petrified Head",
-    "description": "Equip 2, deathtouch",
-    "equipmentSlot": "Right",
-    "iconName": "PetrifiedHead",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Gorgon's Head|BNG"
-      ]
-    }
-  },
-  {
-    "name": "Bespoke Gauntlet",
-    "description": "Equip 2, +2/+0, auto-attaches if 2 nontoken permanents entered",
-    "equipmentSlot": "Right",
-    "iconName": "BespokeGauntlet",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Bespoke Battlegarb|WOE"
+        "Tawnos's Wand|ATQ"
       ]
     }
   },
@@ -3751,55 +1870,6 @@
     }
   },
   {
-    "name": "Ring of Thune",
-    "description": "Equip 1, vigilance and a +1/+1 each upkeep if white",
-    "equipmentSlot": "Right",
-    "iconName": "RingofThune",
-    "cost": 5000,
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Ring of Thune|M13"
-      ]
-    }
-  },
-  {
-    "name": "Ring of Valkas",
-    "description": "Equip 1, haste and a +1/+1 each upkeep if red",
-    "equipmentSlot": "Right",
-    "iconName": "RingofValkas",
-    "cost": 5000,
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Ring of Valkas|M13"
-      ]
-    }
-  },
-  {
-    "name": "Pirate Hat in Hand",
-    "description": "Equip 2 or Equip Pirate 1, +1/+1 and loot on attack",
-    "equipmentSlot": "Right",
-    "iconName": "PirateHatinHand",
-    "effect": {
-      "startBattleWithCard": [
-        "Pirate Hat|LCI"
-      ]
-    }
-  },
-  {
-    "name": "Witches' Eye",
-    "description": "Equip 1, equipped creature can pay 1 and tap to scry 1",
-    "equipmentSlot": "Right",
-    "iconName": "Witches'Eye",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Witches' Eye|THS"
-      ]
-    }
-  },
-  {
     "name": "Draconian Cylix",
     "description": "Pay 2, random discard, and tap to regenerate",
     "equipmentSlot": "Right",
@@ -3812,68 +1882,6 @@
     }
   },
   {
-    "name": "Adventuring Gear",
-    "description": "Equip 1, +2/+2 per landfall",
-    "equipmentSlot": "Right",
-    "iconName": "AdventuringGear",
-    "effect": {
-      "startBattleWithCard": [
-        "Adventuring Gear|ZEN"
-      ]
-    }
-  },
-  {
-    "name": "Ring of Kalonia",
-    "description": "Equip 1, trample and a +1/+1 each upkeep if green",
-    "equipmentSlot": "Right",
-    "iconName": "RingofKalonia",
-    "cost": 5000,
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Ring of Kalonia|M13"
-      ]
-    }
-  },
-  {
-    "name": "Ring of Evos Isle",
-    "description": "Equip 1, pay 2 for hexproof and a +1/+1 each upkeep if blue",
-    "equipmentSlot": "Right",
-    "iconName": "RingofEvosIsle",
-    "cost": 5000,
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Ring of Evos Isle|M13"
-      ]
-    }
-  },
-  {
-    "name": "Siren Song Lyre",
-    "description": "Equip 2, equipped creature can pay 2 to tap a creature",
-    "equipmentSlot": "Right",
-    "iconName": "SirenSongLyre",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Siren Song Lyre|BNG"
-      ]
-    }
-  },
-  {
-    "name": "Spidersilk Glove",
-    "description": "Equip 2, +0/+2 and reach",
-    "equipmentSlot": "Right",
-    "iconName": "SpidersilkGlove",
-    "cost": 500,
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Spidersilk Net|DTK"
-      ]
-    }
-  },
-  {
     "name": "Spidersilk Helm",
     "description": "Your creatures get +0/+1 and reach.",
     "equipmentSlot": "Neck",
@@ -3881,18 +1889,7 @@
     "effect": {
       "lifeModifier": -3,
       "startBattleWithCard": [
-        "Spidersilk Armor|DDG"
-      ]
-    }
-  },
-  {
-    "name": "Full Moon Necklace",
-    "description": "Wolves and Werewolves get +1/+1 and trample.",
-    "equipmentSlot": "Neck",
-    "iconName": "FullMoonNecklace",
-    "effect": {
-      "startBattleWithCard": [
-        "Howlpack Resurgence"
+        "Spidersilk Armor|MMQ"
       ]
     }
   },
@@ -3901,11 +1898,7 @@
     "description": "Equip 1, +1/+1 and haste",
     "equipmentSlot": "Right",
     "iconName": "StriderReins",
-    "effect": {
-      "startBattleWithCard": [
-        "Strider Harness|RIX"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Truth Butcher's Armor",
@@ -3928,30 +1921,6 @@
       "opponent": {
         "lifeModifier": -8
       }
-    }
-  },
-  {
-    "name": "Armor of Ramunap",
-    "description": "Taps for C or R for 1 life; 2RR, T, sac a desert to burn opp 2",
-    "equipmentSlot": "Body",
-    "iconName": "ArmorofRamunap",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Ramunap Ruins|HOU"
-      ]
-    }
-  },
-  {
-    "name": "Crucible Armor",
-    "description": "Taps for C or 1, T to store, remove storage later for any color for dragons/dragon abilities",
-    "equipmentSlot": "Body",
-    "iconName": "CrucibleArmor",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Crucible of the Spirit Dragon|FRF"
-      ]
     }
   },
   {
@@ -4003,18 +1972,6 @@
     }
   },
   {
-    "name": "Armor of Ifnir",
-    "description": "Taps for C or B for 1 life; 2BB, T, sac a desert for 2 -1/-1 counters at sorcery speed",
-    "equipmentSlot": "Body",
-    "iconName": "ArmorofIfnir",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Ifnir Deadlands|HOU"
-      ]
-    }
-  },
-  {
     "name": "Crystalline Armor",
     "description": "Taps for C or 5, T for WUBRG",
     "equipmentSlot": "Body",
@@ -4044,10 +2001,7 @@
     "equipmentSlot": "Body",
     "iconName": "Oracle'sRobes",
     "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Hall of Oracles|STX"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4057,23 +2011,7 @@
     "iconName": "NivixVest",
     "effect": {
       "lifeModifier": 4,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Nivix, Aerie of the Firemind|GPT"
-      ]
-    }
-  },
-  {
-    "name": "Rancher's Garb",
-    "description": "Taps for C or any color for a Mount, 3 and T to look at top and draw if a mount",
-    "equipmentSlot": "Body",
-    "iconName": "Rancher'sGarb",
-    "effect": {
-      "lifeModifier": 3,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Bucolic Ranch|OTJ"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4087,18 +2025,6 @@
     }
   },
   {
-    "name": "Armor of Ipnu",
-    "description": "Taps for C or U for 1 life; 1U, T, sac a desert to mill someone four",
-    "equipmentSlot": "Body",
-    "iconName": "ArmorofIpnu",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Ipnu Rivulet|HOU"
-      ]
-    }
-  },
-  {
     "name": "Heavy Armor",
     "description": "A massive life boost.",
     "equipmentSlot": "Body",
@@ -4106,29 +2032,6 @@
     "cost": 3000,
     "effect": {
       "lifeModifier": 15
-    }
-  },
-  {
-    "name": "Liliana's Veil",
-    "description": "At each end step, create a 2/2 zombie if you played a walker.",
-    "equipmentSlot": "Neck",
-    "iconName": "Liliana'sVeil",
-    "effect": {
-      "startBattleWithCard": [
-        "Oath of Liliana"
-      ]
-    }
-  },
-  {
-    "name": "Armor of the First",
-    "description": "Taps for C or any color for a Sliver, 5 and tap for a 1/1 sliver token if you control a sliver",
-    "equipmentSlot": "Body",
-    "iconName": "ArmoroftheFirst",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Sliver Hive|M15"
-      ]
     }
   },
   {
@@ -4150,10 +2053,7 @@
     "iconName": "Librarian'sRobes",
     "effect": {
       "lifeModifier": 2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "The Biblioplex|STX"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4162,48 +2062,7 @@
     "equipmentSlot": "Body",
     "iconName": "SanctuaryArmor",
     "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Animal Sanctuary|M21"
-      ]
-    }
-  },
-  {
-    "name": "Glacial Armor",
-    "description": "Taps for Snow or 4S, T, Sac for 4 damage to a creature",
-    "equipmentSlot": "Body",
-    "iconName": "GlacialArmor",
-    "effect": {
-      "lifeModifier": 4,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Mouth of Ronom|CSP"
-      ]
-    }
-  },
-  {
-    "name": "Nest Warden's Armor",
-    "description": "Taps for C or 1, T, to move a counter at sorcery speed",
-    "equipmentSlot": "Body",
-    "iconName": "NestWarden'sArmor",
-    "effect": {
-      "lifeModifier": 2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Nesting Grounds|C20"
-      ]
-    }
-  },
-  {
-    "name": "Fblthp's Lost Shirt",
-    "description": "Taps for C or 4, T to remove an attacker",
-    "equipmentSlot": "Body",
-    "iconName": "Fblthp'sLostShirt",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Mystifying Maze|M11"
-      ]
+      "lifeModifier": -5
     }
   },
   {
@@ -4212,10 +2071,7 @@
     "equipmentSlot": "Body",
     "iconName": "ArmorofUrami",
     "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Tomb of Urami|SOK"
-      ]
+      "lifeModifier": -6
     }
   },
   {
@@ -4229,19 +2085,6 @@
     }
   },
   {
-    "name": "Cloak of the Wastes",
-    "description": "Gives a colorless land, but -1 hand size",
-    "equipmentSlot": "Body",
-    "iconName": "CloakoftheWastes",
-    "cost": 3000,
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Wastes|OGW"
-      ]
-    }
-  },
-  {
     "name": "Meadow Outfit",
     "description": "Taps for W. -5 life, -1 hand size.",
     "equipmentSlot": "Body",
@@ -4251,7 +2094,7 @@
       "lifeModifier": -5,
       "changeStartCards": -1,
       "startBattleWithCard": [
-        "Drifting Meadow|DMR"
+        "Drifting Meadow|USG"
       ]
     }
   },
@@ -4265,7 +2108,7 @@
       "lifeModifier": -5,
       "changeStartCards": -1,
       "startBattleWithCard": [
-        "Remote Isle|DMR"
+        "Remote Isle|USG"
       ]
     }
   },
@@ -4279,7 +2122,7 @@
       "lifeModifier": -5,
       "changeStartCards": -1,
       "startBattleWithCard": [
-        "Polluted Mire|DMR"
+        "Polluted Mire|USG"
       ]
     }
   },
@@ -4293,7 +2136,7 @@
       "lifeModifier": -5,
       "changeStartCards": -1,
       "startBattleWithCard": [
-        "Smoldering Crater|DMR"
+        "Smoldering Crater|USG"
       ]
     }
   },
@@ -4307,67 +2150,7 @@
       "lifeModifier": -5,
       "changeStartCards": -1,
       "startBattleWithCard": [
-        "Slippery Karst|DMR"
-      ]
-    }
-  },
-  {
-    "name": "Token of Bounty",
-    "description": "Grants a token in a special slot with 2, T, sac: Gain 3 life.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofBounty",
-    "cost": 30000,
-    "effect": {
-      "startBattleWithCard": [
-        "c_a_food_sac"
-      ]
-    }
-  },
-  {
-    "name": "Token of Investigation",
-    "description": "Grants a token in a special slot with 2, sac: Draw a card.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofInvestigation",
-    "cost": 50000,
-    "effect": {
-      "startBattleWithCard": [
-        "c_a_clue_draw"
-      ]
-    }
-  },
-  {
-    "name": "Token of Blood",
-    "description": "Grants a token in a special slot with 1, T, sac: Discard, then draw.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofBlood",
-    "cost": 40000,
-    "effect": {
-      "startBattleWithCard": [
-        "c_a_blood_draw"
-      ]
-    }
-  },
-  {
-    "name": "Token of Violence",
-    "description": "Grants a token in a special slot with equip 1: 1, T, sac: ping for 2",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofViolence",
-    "cost": 40000,
-    "effect": {
-      "startBattleWithCard": [
-        "rock"
-      ]
-    }
-  },
-  {
-    "name": "Token of Exploration",
-    "description": "Grants a token in a special slot with 1, T, sac: Explore.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofExploration",
-    "cost": 40000,
-    "effect": {
-      "startBattleWithCard": [
-        "c_a_map_sac_explore"
+        "Slippery Karst|USG"
       ]
     }
   },
@@ -4387,19 +2170,6 @@
     }
   },
   {
-    "name": "Parun's Armor",
-    "description": "Taps for any color only for multicolor",
-    "equipmentSlot": "Body",
-    "iconName": "Parun'sArmor",
-    "effect": {
-      "changeStartCards": -1,
-      "lifeModifier": 5,
-      "startBattleWithCard": [
-        "Pillar of the Paruns|DIS"
-      ]
-    }
-  },
-  {
     "name": "Cephalid Armor",
     "description": "Adds U for 1 life or U, T, sac, draw 3 discard 3",
     "equipmentSlot": "Body",
@@ -4412,40 +2182,13 @@
     }
   },
   {
-    "name": "Opal Cloak",
-    "description": "Taps for C or 1, T add any color and give a +1/+1 to commander for each cast",
-    "equipmentSlot": "Body",
-    "iconName": "OpalCloak",
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Opal Palace|C13"
-      ]
-    }
-  },
-  {
-    "name": "Urza's Robe",
-    "description": "Taps for C for each urza's land if metalcraft",
-    "equipmentSlot": "Body",
-    "iconName": "Urza'sRobe",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Urza's Workshop"
-      ]
-    }
-  },
-  {
     "name": "Cloak of Prahv",
     "description": "Taps for C or 4WU, T to prevent all damage from one source",
     "equipmentSlot": "Body",
     "iconName": "CloakofPrahv",
     "effect": {
       "lifeModifier": 4,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Prahv, Spires of Order|DIS"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4455,10 +2198,7 @@
     "iconName": "CloakofSvogthos",
     "effect": {
       "lifeModifier": 4,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Svogthos, the Restless Tomb|RAV"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4468,10 +2208,7 @@
     "iconName": "Vitu-GhaziCloak",
     "effect": {
       "lifeModifier": 2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Vitu-Ghazi, the City-Tree|RAV"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4481,10 +2218,7 @@
     "iconName": "PinecrestCloak",
     "effect": {
       "changeStartCards": -1,
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Pinecrest Ridge|CHK"
-      ]
+      "lifeModifier": 4
     }
   },
   {
@@ -4493,10 +2227,7 @@
     "equipmentSlot": "Body",
     "iconName": "ReliquaryRobes",
     "effect": {
-      "lifeModifier": -7,
-      "startBattleWithCard": [
-        "Reliquary Tower|C14"
-      ]
+      "lifeModifier": -7
     }
   },
   {
@@ -4506,10 +2237,7 @@
     "iconName": "MantleofDusk",
     "effect": {
       "lifeModifier": 4,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Duskmantle, House of Shadow|RAV"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4519,10 +2247,7 @@
     "iconName": "CloakofOrzhova",
     "effect": {
       "lifeModifier": 4,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Orzhova, the Church of Deals|GPT"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4532,10 +2257,7 @@
     "iconName": "TranquilCloak",
     "effect": {
       "changeStartCards": -1,
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Tranquil Garden|CHK"
-      ]
+      "lifeModifier": 4
     }
   },
   {
@@ -4545,10 +2267,7 @@
     "iconName": "NovijenCloak",
     "effect": {
       "lifeModifier": 2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Novijen, Heart of Progress|DIS"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4557,10 +2276,7 @@
     "equipmentSlot": "Body",
     "iconName": "Explorer'sCloak",
     "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Access Tunnel|STX"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4569,10 +2285,7 @@
     "equipmentSlot": "Body",
     "iconName": "Witch'sCloak",
     "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Witch's Clinic|C21"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4582,22 +2295,7 @@
     "iconName": "CloudcrestCloak",
     "effect": {
       "changeStartCards": -1,
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Cloudcrest Lake|CHK"
-      ]
-    }
-  },
-  {
-    "name": "Seraphim Wings",
-    "description": "Taps for C, gain 1 when an angel enters",
-    "equipmentSlot": "Body",
-    "iconName": "SeraphimWings",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Seraph Sanctuary|AVR"
-      ]
+      "lifeModifier": 4
     }
   },
   {
@@ -4607,10 +2305,7 @@
     "iconName": "Lantern-LitCloak",
     "effect": {
       "changeStartCards": -1,
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Lantern-Lit Graveyard|CHK"
-      ]
+      "lifeModifier": 4
     }
   },
   {
@@ -4620,10 +2315,7 @@
     "iconName": "SunhomeCloak",
     "effect": {
       "lifeModifier": 2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Sunhome, Fortress of the Legion|RAV"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4632,21 +2324,7 @@
     "equipmentSlot": "Body",
     "iconName": "Student'sRobes",
     "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Study Hall|C21"
-      ]
-    }
-  },
-  {
-    "name": "Commander's Robes",
-    "description": "Taps for any color of your commander; no penalties",
-    "equipmentSlot": "Body",
-    "iconName": "Commander'sRobes",
-    "effect": {
-      "startBattleWithCard": [
-        "Command Tower|CM1"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4667,10 +2345,7 @@
     "iconName": "SkarggCloak",
     "effect": {
       "lifeModifier": 2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Skarrg, the Rage Pits|GPT"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4692,10 +2367,7 @@
     "iconName": "WaterveilCloak",
     "effect": {
       "changeStartCards": -1,
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Waterveil Cavern|CHK"
-      ]
+      "lifeModifier": 4
     }
   },
   {
@@ -4705,21 +2377,7 @@
     "iconName": "RixMaadiCloak",
     "effect": {
       "lifeModifier": 4,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Rix Maadi, Dungeon Palace|DIS"
-      ]
-    }
-  },
-  {
-    "name": "Scrapling Shoes",
-    "description": "A 1/1 Myr. Sac for a +1/+1 counter.",
-    "equipmentSlot": "Boots",
-    "iconName": "ScraplingShoes",
-    "effect": {
-      "startBattleWithCard": [
-        "Myr Scrapling|MH2"
-      ]
+      "changeStartCards": -1
     }
   },
   {
@@ -4729,22 +2387,7 @@
     "iconName": "InfernalArmor",
     "effect": {
       "changeStartCards": 4,
-      "opponent": {
-        "startBattleWithCard": [
-          "Tombstalker|TSR"
-        ]
-      }
-    }
-  },
-  {
-    "name": "Thunder Lasso",
-    "description": "Equip 2, +1/+1 and tap a creature on attack",
-    "equipmentSlot": "Right",
-    "iconName": "ThunderLasso",
-    "effect": {
-      "startBattleWithCard": [
-        "Thunder Lasso|OTJ"
-      ]
+      "opponent": {}
     }
   },
   {
@@ -4768,11 +2411,7 @@
     "cost": 1000,
     "effect": {
       "cardRewardBonus": 1,
-      "opponent": {
-        "startBattleWithCard": [
-          "Quaketusk Boar|BLB"
-        ]
-      }
+      "opponent": {}
     }
   },
   {
@@ -4785,7 +2424,7 @@
       "cardRewardBonus": 1,
       "opponent": {
         "startBattleWithCard": [
-          "Rhystic Study|WOT"
+          "Rhystic Study|PCY"
         ]
       }
     }
@@ -4798,11 +2437,7 @@
     "cost": 1000,
     "effect": {
       "cardRewardBonus": 1,
-      "opponent": {
-        "startBattleWithCard": [
-          "Swiftfoot Boots|BLC"
-        ]
-      }
+      "opponent": {}
     }
   },
   {
@@ -4813,11 +2448,7 @@
     "cost": 1000,
     "effect": {
       "cardRewardBonus": 1,
-      "opponent": {
-        "startBattleWithCard": [
-          "Buried Treasure|LCI"
-        ]
-      }
+      "opponent": {}
     }
   },
   {
@@ -4828,11 +2459,7 @@
     "cost": 5000,
     "effect": {
       "cardRewardBonus": 1,
-      "opponent": {
-        "startBattleWithCard": [
-          "Darksteel Ingot|CMM"
-        ]
-      }
+      "opponent": {}
     }
   },
   {
@@ -4843,12 +2470,7 @@
     "cost": 2000,
     "effect": {
       "cardRewardBonus": 2,
-      "opponent": {
-        "startBattleWithCard": [
-          "Aurora Champion|BBD",
-          "Sickle Dancer|BBD"
-        ]
-      }
+      "opponent": {}
     }
   },
   {
@@ -4859,12 +2481,7 @@
     "cost": 1000,
     "effect": {
       "cardRewardBonus": 1,
-      "opponent": {
-        "startBattleWithCard": [
-          "Champion's Helm|CMM",
-          "Sword of Vengeance|C14"
-        ]
-      }
+      "opponent": {}
     }
   },
   {
@@ -4875,11 +2492,7 @@
     "cost": 1000,
     "effect": {
       "cardRewardBonus": 1,
-      "opponent": {
-        "startBattleWithCard": [
-          "Command Tower|CMD"
-        ]
-      }
+      "opponent": {}
     }
   },
   {
@@ -4892,8 +2505,8 @@
       "cardRewardBonus": 2,
       "opponent": {
         "startBattleWithCard": [
-          "Phyrexian Arena|FDN",
-          "Exploration|DMR"
+          "Phyrexian Arena|APC",
+          "Exploration|USG"
         ]
       }
     }
@@ -4909,9 +2522,7 @@
       "opponent": {
         "startBattleWithCard": [
           "Champion Lancer|S99",
-          "Champion's Helm|CMM",
-          "Command Tower|CMD",
-          "Phyrexian Arena|FDN"
+          "Phyrexian Arena|APC"
         ]
       }
     }
@@ -4945,137 +2556,6 @@
     }
   },
   {
-    "name": "Mad Hat",
-    "description": "Randomly swap permanents each upkeep.",
-    "equipmentSlot": "Neck",
-    "iconName": "MadHat",
-    "effect": {
-      "startBattleWithCard": [
-        "Power Struggle"
-      ]
-    }
-  },
-  {
-    "name": "Faerie Anklet",
-    "description": "1/3 flier. Pay 1GG for a random effect.",
-    "equipmentSlot": "Boots",
-    "iconName": "FaerieAnklet",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Faerie Dragon"
-      ]
-    }
-  },
-  {
-    "name": "Fleshwright Chaps",
-    "description": "3/1 flying zombie, 1U and discard 2 to reanimate tapper",
-    "equipmentSlot": "Boots",
-    "iconName": "FleshwrightChaps",
-    "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Stitchwing Skaab|SOI"
-      ]
-    }
-  },
-  {
-    "name": "Thirsting Axe",
-    "description": "Equip 2, +4/+0 but die at EOT if it hasn't hit a creature",
-    "equipmentSlot": "Right",
-    "iconName": "ThirstingAxe",
-    "effect": {
-      "lifeModifier": 4,
-      "startBattleWithCard": [
-        "Thirsting Axe|EMN"
-      ]
-    }
-  },
-  {
-    "name": "Ghostfire Blade",
-    "description": "Equip 3 or 1 to colorless, +2/+2",
-    "equipmentSlot": "Right",
-    "iconName": "GhostfireBlade",
-    "effect": {
-      "startBattleWithCard": [
-        "Ghostfire Blade|FRF"
-      ]
-    }
-  },
-  {
-    "name": "Chitinous Club",
-    "description": "Equip 3, +2/+2 and menace",
-    "equipmentSlot": "Right",
-    "iconName": "ChitinousClub",
-    "cost": 1000,
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Chitinous Cloak|OGW"
-      ]
-    }
-  },
-  {
-    "name": "Dire Flail",
-    "description": "Equip 1, +2/+0, Craft with artifact for 3RR to upgrade.",
-    "equipmentSlot": "Right",
-    "iconName": "DireFlail",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Dire Flail|LCI"
-      ]
-    }
-  },
-  {
-    "name": "Poet's Quill",
-    "description": "Equip 1B, +1/+1 and lifelink.",
-    "equipmentSlot": "Right",
-    "iconName": "PoetsQuill",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Poet's Quill|STX"
-      ]
-    }
-  },
-  {
-    "name": "Giant's Bracer",
-    "description": "Equip 2, +0/+1 and hexproof while untapped.",
-    "equipmentSlot": "Right",
-    "iconName": "Giant'sBracer",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Giant's Amulet|KHM"
-      ]
-    }
-  },
-  {
-    "name": "Skyclave Maul",
-    "description": "Equip 2WW, +2/+2 flying and first strike",
-    "equipmentSlot": "Right",
-    "iconName": "SkyclaveMaul",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Maul of the Skyclaves|ZNR"
-      ]
-    }
-  },
-  {
-    "name": "Colossal Dreadmace",
-    "description": "Equip 3GG, +6/+6 and trample.",
-    "equipmentSlot": "Right",
-    "iconName": "ColossalDreadmace",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Colossal Dreadmask|MH3"
-      ]
-    }
-  },
-  {
     "name": "Jewel of Blessings",
     "description": "All your creatures gain vigilance.",
     "equipmentSlot": "Neck",
@@ -5084,42 +2564,6 @@
     "effect": {
       "startBattleWithCard": [
         "Serra's Blessing|WTH"
-      ]
-    }
-  },
-  {
-    "name": "Jewel of War",
-    "description": "Your attacking creatures get +1/+0.",
-    "equipmentSlot": "Neck",
-    "iconName": "MoxRuby",
-    "cost": 30000,
-    "effect": {
-      "startBattleWithCard": [
-        "Goblin Oriflamme|FDN"
-      ]
-    }
-  },
-  {
-    "name": "Jewel of Winds",
-    "description": "Your flying creatures get +1/+1.",
-    "equipmentSlot": "Neck",
-    "iconName": "MoxSapphire",
-    "cost": 30000,
-    "effect": {
-      "startBattleWithCard": [
-        "Favorable Winds|SCD"
-      ]
-    }
-  },
-  {
-    "name": "Ghoulish Jewel",
-    "description": "Once a turn when a nontoken dies make a 2/2 decayed zombie.",
-    "equipmentSlot": "Neck",
-    "iconName": "MoxJet",
-    "cost": 30000,
-    "effect": {
-      "startBattleWithCard": [
-        "Ghoulish Procession|INR"
       ]
     }
   },
@@ -5148,76 +2592,6 @@
     }
   },
   {
-    "name": "Cunning Mask",
-    "description": "You can bounce your blocked attackers.",
-    "equipmentSlot": "Neck",
-    "iconName": "CunningMask",
-    "cost": 9000,
-    "effect": {
-      "startBattleWithCard": [
-        "Cunning Evasion"
-      ]
-    }
-  },
-  {
-    "name": "Mighty Helm",
-    "description": "Your creatures with power 5+ get two +1/+1s on enter.",
-    "equipmentSlot": "Neck",
-    "iconName": "MightyHelm",
-    "cost": 9000,
-    "effect": {
-      "startBattleWithCard": [
-        "Mighty Emergence"
-      ]
-    }
-  },
-  {
-    "name": "Helm of the Fallen",
-    "description": "Each upkeep, if opp lost life last turn, put a +1/+1 counter.",
-    "equipmentSlot": "Neck",
-    "iconName": "HelmoftheFallen",
-    "cost": 9000,
-    "effect": {
-      "startBattleWithCard": [
-        "Feast on the Fallen"
-      ]
-    }
-  },
-  {
-    "name": "Helm of Battle",
-    "description": "During your combat, give a creature +2/+0.",
-    "equipmentSlot": "Neck",
-    "iconName": "HelmofBattle",
-    "cost": 9000,
-    "effect": {
-      "startBattleWithCard": [
-        "Battle Plan"
-      ]
-    }
-  },
-  {
-    "name": "Vampiric Amulet",
-    "description": "Your attacking creatures get first strike, vampires get a +1/+1 counters on hit.",
-    "equipmentSlot": "Neck",
-    "iconName": "VampiricAmulet",
-    "effect": {
-      "startBattleWithCard": [
-        "Stensia Masquerade"
-      ]
-    }
-  },
-  {
-    "name": "Massacre Helm",
-    "description": "When your creatures die, opp loses 1. When theirs die, you gain 1.",
-    "equipmentSlot": "Neck",
-    "iconName": "MassacreHelm",
-    "effect": {
-      "startBattleWithCard": [
-        "The Meathook Massacre"
-      ]
-    }
-  },
-  {
     "name": "Glorious Helm",
     "description": "Your creatures get +1/+1.",
     "equipmentSlot": "Neck",
@@ -5235,29 +2609,7 @@
     "iconName": "WarHelm",
     "effect": {
       "startBattleWithCard": [
-        "Goblin War Drums|A25"
-      ]
-    }
-  },
-  {
-    "name": "Helm of Contemplation",
-    "description": "When you cast a noncreature, pay 1 to tap and stun a creature.",
-    "equipmentSlot": "Neck",
-    "iconName": "HelmofContemplation",
-    "effect": {
-      "startBattleWithCard": [
-        "Quiet Contemplation"
-      ]
-    }
-  },
-  {
-    "name": "Helm of Myth",
-    "description": "Your commander recasts cost 1 less, draw when commander is zoned.",
-    "equipmentSlot": "Neck",
-    "iconName": "HelmofMyth",
-    "effect": {
-      "startBattleWithCard": [
-        "Myth Unbound"
+        "Goblin War Drums|FEM"
       ]
     }
   },
@@ -5266,47 +2618,7 @@
     "description": "Gives a 1/1 mercenary. When one of your outlaws dies, drain opp 1 life.",
     "equipmentSlot": "Neck",
     "iconName": "OutlawsHat",
-    "effect": {
-      "startBattleWithCard": [
-        "Rakish Crew|OTJ",
-        "r_1_1_mercenary_tappump"
-      ]
-    }
-  },
-  {
-    "name": "Manaforce Mace",
-    "description": "Equip 3. +X/+X equal to domain",
-    "equipmentSlot": "Right",
-    "iconName": "ManaforceMace",
-    "effect": {
-      "lifeModifier": 3,
-      "startBattleWithCard": [
-        "Manaforce Mace"
-      ]
-    }
-  },
-  {
-    "name": "Shadowspear",
-    "description": "Equip 2: +1/+1 trample and lifelink. Can also remove hexproof/indest.",
-    "equipmentSlot": "Right",
-    "iconName": "Shadowspear",
-    "effect": {
-      "startBattleWithCard": [
-        "Shadowspear"
-      ]
-    }
-  },
-  {
-    "name": "Heirloom Blade",
-    "description": "Equip 1, +3/+1, on death get a random card of same creature type.",
-    "equipmentSlot": "Right",
-    "iconName": "HeirloomBlade",
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Heirloom Blade|C17"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Hengestrider Boots",
@@ -5315,7 +2627,7 @@
     "iconName": "HengestriderBoots",
     "effect": {
       "startBattleWithCard": [
-        "Henge Guardian|DDG"
+        "Henge Guardian|MMQ"
       ]
     }
   },
@@ -5332,231 +2644,6 @@
     }
   },
   {
-    "name": "Winter Boots",
-    "description": "0/4, T, sac: -0/-X where X is snow lands",
-    "equipmentSlot": "Boots",
-    "iconName": "WinterBoots",
-    "effect": {
-      "startBattleWithCard": [
-        "Priest of the Haunted Edge"
-      ]
-    }
-  },
-  {
-    "name": "Token of Blades",
-    "description": "Grants a token in a special slot with Equip 2: +1/+1.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofBlades",
-    "cost": 50000,
-    "effect": {
-      "startBattleWithCard": [
-        "sword"
-      ]
-    }
-  },
-  {
-    "name": "Token of Decay",
-    "description": "Grants a 2/2 decayed zombie token in a special slot.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofDecay",
-    "cost": 40000,
-    "effect": {
-      "startBattleWithCard": [
-        "b_2_2_zombie_decayed"
-      ]
-    }
-  },
-  {
-    "name": "Token of Insight",
-    "description": "Grants a token in a special slot with 2, sac: Scry 1 then draw.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofInsight",
-    "cost": 70000,
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "c_e_shard_draw"
-      ]
-    }
-  },
-  {
-    "name": "Token of Shielding",
-    "description": "Grants a 0/3 defender wall token in a special slot.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofShielding",
-    "cost": 60000,
-    "effect": {
-      "startBattleWithCard": [
-        "w_0_3_wall_defender"
-      ]
-    }
-  },
-  {
-    "name": "Token of Landing",
-    "description": "Grants a token in a special slot with 2, T, sac: get a tapped basic.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofLanding",
-    "cost": 70000,
-    "effect": {
-      "lifeModifier": -3,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "c_a_lander_sac_search"
-      ]
-    }
-  },
-  {
-    "name": "Token of Spirit",
-    "description": "Grants a 1/1 colorless spirit token in a special slot.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofSpirit",
-    "cost": 50000,
-    "effect": {
-      "startBattleWithCard": [
-        "c_1_1_spirit"
-      ]
-    }
-  },
-  {
-    "name": "Token of Soaring Spirit",
-    "description": "Grants a 1/1 white/black spirit token with flying in a special slot.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofSoaringSpirit",
-    "cost": 75000,
-    "effect": {
-      "startBattleWithCard": [
-        "wb_1_1_spirit_flying"
-      ]
-    }
-  },
-  {
-    "name": "Gisa's Favorite Shovel",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Right",
-    "iconName": "GhostRune",
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Segovian Sandals",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Boots",
-    "iconName": "GhostRune",
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Darksteel Axe",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Right",
-    "iconName": "DarksteelAxe",
-    "cost": 1000,
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Pocket Thopter",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Boots",
-    "iconName": "GhostRune",
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Miser's Shoes",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Boots",
-    "iconName": "GhostRune",
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Sinuous Shoes",
-    "description": "This item has been discontinued. Please discard it.",
-    "equipmentSlot": "Boots",
-    "iconName": "SinuousShoes",
-    "effect": {
-      "startBattleWithCard": [
-        "Sinuous Vermin"
-      ]
-    }
-  },
-  {
-    "name": "Outpost Outfit",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "GhostRune",
-    "cost": 7500,
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Seafloor Shirt",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "GhostRune",
-    "cost": 7500,
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Bog Dweller Leather",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "GhostRune",
-    "cost": 7500,
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Highland Cloak",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "GhostRune",
-    "cost": 7500,
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Timberland Shawl",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "GhostRune",
-    "cost": 7500,
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
     "name": "Blazing Armor",
     "description": "This item has been discontinued.",
     "equipmentSlot": "Body",
@@ -5567,48 +2654,6 @@
       "opponent": {
         "lifeModifier": -8
       }
-    }
-  },
-  {
-    "name": "Plains Outfit",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "OutpostOutfit",
-    "cost": 7500,
-    "effect": {
-      "lifeModifier": -2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Island Shirt",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "SeafloorShirt",
-    "cost": 7500,
-    "effect": {
-      "lifeModifier": -2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Swamp Leather",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "BogDwellerLeather",
-    "cost": 7500,
-    "effect": {
-      "lifeModifier": -2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
     }
   },
   {
@@ -5632,58 +2677,6 @@
     "effect": {
       "changeStartCards": 2,
       "lifeModifier": -10
-    }
-  },
-  {
-    "name": "Spiked Ripsaw",
-    "description": "This item has been discontinued.",
-    "equipmentSlot": "Right",
-    "iconName": "SpikedRipsaw",
-    "cost": 5000,
-    "effect": {
-      "startBattleWithCard": [
-        "Spiked Ripsaw|VOW"
-      ]
-    }
-  },
-  {
-    "name": "Jewel of Aggression",
-    "description": "This item has been discontinued.",
-    "equipmentSlot": "Neck",
-    "iconName": "MoxJet",
-    "cost": 20000,
-    "effect": {
-      "startBattleWithCard": [
-        "Within Range|TDC"
-      ]
-    }
-  },
-  {
-    "name": "Mountain Cloak",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "HighlandCloak",
-    "cost": 7500,
-    "effect": {
-      "lifeModifier": -2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
-    }
-  },
-  {
-    "name": "Forest Shawl",
-    "description": "This item has been removed. Please discard it.",
-    "equipmentSlot": "Body",
-    "iconName": "TimberlandShawl",
-    "cost": 7500,
-    "effect": {
-      "lifeModifier": -2,
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Darksteel Relic"
-      ]
     }
   },
   {
@@ -5726,11 +2719,7 @@
     "equipmentSlot": "Special",
     "iconName": "CommandersSphere",
     "questItem": true,
-    "effect": {
-      "startBattleWithCard": [
-        "Commander's Sphere|C14"
-      ]
-    }
+    "effect": {}
   },
   {
     "name": "Armor of Wak-Wak",
@@ -5769,7 +2758,7 @@
     "effect": {
       "lifeModifier": 7,
       "startBattleWithCard": [
-        "Safe Haven|TSB"
+        "Safe Haven|DRK"
       ]
     }
   },
@@ -5969,62 +2958,6 @@
     }
   },
   {
-    "name": "Token of the Devil",
-    "description": "1/1 creature token that deals 1 to any target when it dies.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenoftheDevil",
-    "effect": {
-      "startBattleWithCard": [
-        "r_1_1_devil_burn"
-      ]
-    }
-  },
-  {
-    "name": "Token of Munitions",
-    "description": "Artifact token that deals 2 to any target when it leaves.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofMunitions",
-    "effect": {
-      "startBattleWithCard": [
-        "munitions"
-      ]
-    }
-  },
-  {
-    "name": "Token of Change",
-    "description": "Colorless 1/1 creature token that's every creature type.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofChange",
-    "effect": {
-      "startBattleWithCard": [
-        "c_1_1_shapeshifter_changeling"
-      ]
-    }
-  },
-  {
-    "name": "Token of Ninjutsu",
-    "description": "Blue 1/1 ninja creature token that can't be blocked.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofNinjutsu",
-    "effect": {
-      "startBattleWithCard": [
-        "u_1_1_ninja_unblockable"
-      ]
-    }
-  },
-  {
-    "name": "Token of Gold",
-    "description": "Artifact token that can be sacrificed for any color of mana.",
-    "equipmentSlot": "Token",
-    "iconName": "TokenofGold",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "c_a_gold_sac"
-      ]
-    }
-  },
-  {
     "name": "Didgeridoo",
     "description": "3: Put a minotaur from your hand onto the field. Repeatable.",
     "equipmentSlot": "Left",
@@ -6032,55 +2965,6 @@
     "effect": {
       "startBattleWithCard": [
         "Didgeridoo"
-      ]
-    }
-  },
-  {
-    "name": "Crab Hat",
-    "description": "1, Discard a card: Make a 0/3 crab. Delirium - Crabs get +1/+1.",
-    "equipmentSlot": "Neck",
-    "iconName": "CrabHat",
-    "effect": {
-      "startBattleWithCard": [
-        "Scuttletide"
-      ]
-    }
-  },
-  {
-    "name": "Vectis Boots",
-    "description": "4/3 artifact rogue creature with UB: Unblockable and -2/-0.",
-    "equipmentSlot": "Boots",
-    "iconName": "VectisBoots",
-    "cost": 9999,
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Vectis Agents"
-      ]
-    }
-  },
-  {
-    "name": "Bane Alley Boots",
-    "description": "0/3 rogue. T: Draw, then put a card into exile. UB, T: Draw back a card she exiled.",
-    "equipmentSlot": "Boots",
-    "iconName": "BaneAlleyBoots",
-    "cost": 24999,
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Bane Alley Broker"
-      ]
-    }
-  },
-  {
-    "name": "Swindler Shoes",
-    "description": "2/2 rogue. T: Bet 3 life double or nothing on a coin flip.",
-    "equipmentSlot": "Boots",
-    "iconName": "SwindlerShoes",
-    "cost": 4999,
-    "effect": {
-      "startBattleWithCard": [
-        "Tavern Swindler"
       ]
     }
   },
@@ -6095,88 +2979,6 @@
       "lifeModifier": -5,
       "startBattleWithCard": [
         "High Market|MMQ"
-      ]
-    }
-  },
-  {
-    "name": "Throwing Knife",
-    "description": "Equip 2. +2/+0 and you can sac the dagger on attack to ping for 2.",
-    "equipmentSlot": "Right",
-    "iconName": "ThrowingKnife",
-    "cost": 2999,
-    "effect": {
-      "startBattleWithCard": [
-        "Throwing Knife"
-      ]
-    }
-  },
-  {
-    "name": "Whispersteel Dagger",
-    "description": "Equip 3. +2/+0 and on hit, you can cast a creature from opp's GY with any mana.",
-    "equipmentSlot": "Right",
-    "iconName": "WhispersteelDagger",
-    "cost": 5999,
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Whispersteel Dagger"
-      ]
-    }
-  },
-  {
-    "name": "Thought Dissector",
-    "description": "X, T: Opp reveals X cards from deck. If they hit an artifact, steal it and sac this.",
-    "equipmentSlot": "Left",
-    "iconName": "ThoughtDissector",
-    "cost": 3999,
-    "effect": {
-      "startBattleWithCard": [
-        "Thought Dissector"
-      ]
-    }
-  },
-  {
-    "name": "Skulker's Hood",
-    "description": "Your creatures have skulk. 4W: Your creatures get +1/+1 this turn.",
-    "equipmentSlot": "Neck",
-    "iconName": "Skulker'sHood",
-    "cost": 29999,
-    "effect": {
-      "startBattleWithCard": [
-        "Behind the Scenes"
-      ]
-    }
-  },
-  {
-    "name": "Vexing Boots",
-    "description": "4/4 flier w/ cumulative upkeep: discard a card, but when it dies, draw=age.",
-    "equipmentSlot": "Boots",
-    "iconName": "VexingBoots",
-    "effect": {
-      "startBattleWithCard": [
-        "Vexing Sphinx"
-      ]
-    }
-  },
-  {
-    "name": "Sphinx Helm",
-    "description": "When you draw, mill opp two, and again if they match colors. 5U: Loot.",
-    "equipmentSlot": "Neck",
-    "iconName": "SphinxHelm",
-    "effect": {
-      "startBattleWithCard": [
-        "Sphinx's Tutelage"
-      ]
-    }
-  },
-  {
-    "name": "Veteran's Blade",
-    "description": "Equip 2. Auto-equips to soldiers. Gives +1/+1 for each of your attacking or blocking creatures.",
-    "equipmentSlot": "Right",
-    "iconName": "Veteran'sBlade",
-    "effect": {
-      "startBattleWithCard": [
-        "Veteran's Armaments"
       ]
     }
   },
@@ -6204,29 +3006,6 @@
     }
   },
   {
-    "name": "Blor's Bow",
-    "description": "Equip 1. Gives +1/+1, vigilance, and reach.",
-    "equipmentSlot": "Right",
-    "iconName": "Blor'sBow",
-    "effect": {
-      "startBattleWithCard": [
-        "Short Bow"
-      ]
-    }
-  },
-  {
-    "name": "Blor's Shield",
-    "description": "Equip 3. +2/+2, haste, can't be sacrificed, can give to opponent.",
-    "equipmentSlot": "Right",
-    "iconName": "Blor'sShield",
-    "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "Assault Suit|C14"
-      ]
-    }
-  },
-  {
     "name": "Brushwagg Boots",
     "description": "A silly-looking 3/2, -2/+2 when it blocks or becomes blocked.",
     "equipmentSlot": "Boots",
@@ -6238,41 +3017,6 @@
     }
   },
   {
-    "name": "Brute Shield",
-    "description": "Indestructible. 3: Becomes a 2/2 until EOT. Repeatable.",
-    "equipmentSlot": "Left",
-    "iconName": "BruteShield",
-    "effect": {
-      "startBattleWithCard": [
-        "Darksteel Brute"
-      ]
-    }
-  },
-  {
-    "name": "Sneakling Shoes",
-    "description": "A 2/2 that's every creature type.",
-    "equipmentSlot": "Boots",
-    "iconName": "SneaklingShoes",
-    "effect": {
-      "lifeModifier": 2,
-      "startBattleWithCard": [
-        "Mischievous Sneakling"
-      ]
-    }
-  },
-  {
-    "name": "Necklace of Flourishing",
-    "description": "Both players draw an extra card and can play another land each turn.",
-    "equipmentSlot": "Neck",
-    "iconName": "NecklaceofFlourishing",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Rites of Flourishing|FUT"
-      ]
-    }
-  },
-  {
     "name": "Scoria Anklet",
     "description": "A 7/7, but you have to win a flip each upkeep or it bounces, costs 4R to replay.",
     "equipmentSlot": "Boots",
@@ -6280,18 +3024,6 @@
     "effect": {
       "startBattleWithCard": [
         "Scoria Wurm"
-      ]
-    }
-  },
-  {
-    "name": "Armor of Sands",
-    "description": "T: Add C. 2, T: Exile one of your creatures. 4, T, sac: Bring them all back.",
-    "equipmentSlot": "Body",
-    "iconName": "ArmorofSands",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Endless Sands|HOU"
       ]
     }
   },
@@ -6320,52 +3052,6 @@
     }
   },
   {
-    "name": "Forebear's Blade",
-    "description": "Equip 3. +3/+0, vigilance, and trample. When equipped dies, move to another creature.",
-    "equipmentSlot": "Right",
-    "iconName": "Forebear'sBlade",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Forebear's Blade"
-      ]
-    }
-  },
-  {
-    "name": "Mostly Kitten-Proof Pants",
-    "description": "An extremely cute 3/3 flying cat dragon token.",
-    "equipmentSlot": "Boots",
-    "iconName": "MostlyKitten-ProofPants",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "brg_3_3_cat_dragon_flying"
-      ]
-    }
-  },
-  {
-    "name": "Hero's Heirloom",
-    "description": "Equip 2. +2/+1. If legendary, gives trample and haste.",
-    "equipmentSlot": "Right",
-    "iconName": "Hero'sHeirloom",
-    "effect": {
-      "startBattleWithCard": [
-        "Hero's Heirloom"
-      ]
-    }
-  },
-  {
-    "name": "Graduation Cap",
-    "description": "When you cast an instant/sorcery that targets a creature, put a +1/+1 counter.",
-    "equipmentSlot": "Neck",
-    "iconName": "GraduationCap",
-    "effect": {
-      "startBattleWithCard": [
-        "Graduation Day"
-      ]
-    }
-  },
-  {
     "name": "Soltari Skirt",
     "description": "A 1/1 soldier with shadow (can't block/be blocked except for shadow).",
     "equipmentSlot": "Boots",
@@ -6373,40 +3059,6 @@
     "effect": {
       "startBattleWithCard": [
         "Soltari Foot Soldier"
-      ]
-    }
-  },
-  {
-    "name": "Gate Smasher",
-    "description": "Equip 3, only to toughness 4+. +3/+0 and trample.",
-    "equipmentSlot": "Right",
-    "iconName": "GateSmasher",
-    "effect": {
-      "startBattleWithCard": [
-        "Gate Smasher"
-      ]
-    }
-  },
-  {
-    "name": "Riot Helm",
-    "description": "During your turn, your creatures get +1/+0 and trample.",
-    "equipmentSlot": "Neck",
-    "iconName": "RiotHelm",
-    "effect": {
-      "startBattleWithCard": [
-        "Street Riot"
-      ]
-    }
-  },
-  {
-    "name": "Scroll of the Masters",
-    "description": "When you cast a noncreature, get lore. 3, T: Give +X/+X=lore until EOT.",
-    "equipmentSlot": "Right",
-    "iconName": "ScrolloftheMasters",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Scroll of the Masters"
       ]
     }
   },
@@ -6422,133 +3074,193 @@
     }
   },
   {
-    "name": "Mind Sculptor Necklace",
-    "description": "When you activate a loyalty ability that takes 2+ loyalty, draw.",
-    "equipmentSlot": "Neck",
-    "iconName": "MindSculptorNecklace",
+    "name": "Gold Shield",
+    "equipmentSlot": "Right",
+    "iconName": "GoldShield",
+    "cost": 13000,
     "effect": {
-      "lifeModifier": -10,
-      "startBattleWithCard": [
-        "Way of the Mind Sculptor"
+      "lifeModifier": 3
+    }
+  },
+  {
+    "name": "Landscape Sketchbook",
+    "description": "A leather bound notebook containing sketches of various landscapes across Shandalar",
+    "iconName": "LandscapeSketchbook",
+    "questItem": true,
+    "usableInPoi": true,
+    "dialogOnUse": {
+      "loctext": "adv.item_landscape_sketchbook.n0.text",
+      "text": "You found this sketchbook at the dig site.",
+      "options": [
+        {
+          "locname": "adv.item_landscape_sketchbook.n1.name",
+          "name": "You can't quite make heads nor tails of the sketches inside, but you better hold onto it..."
+        }
       ]
     }
   },
   {
-    "name": "Deathbringer Necklace",
-    "description": "Your planeswalkers have -2: Sac a creature, make a 4/4 trample.",
-    "equipmentSlot": "Neck",
-    "iconName": "DeathbringerNecklace",
-    "effect": {
-      "startBattleWithCard": [
-        "Way of the Deathbringer"
+    "name": "Sir Donovan's Amulet",
+    "usableOnWorldMap": true,
+    "description": "A talisman for remotely contacting your employer",
+    "iconName": "SirDonovansAmulet",
+    "dialogOnUse": {
+      "loctext": "adv.item_sir_donovans_amulet.n0.text",
+      "text": "The amulet lies inert until mana is channeled through it.",
+      "options": [
+        {
+          "locname": "adv.item_sir_donovans_amulet.n1.name",
+          "name": "Put the amulet away"
+        },
+        {
+          "condition": [
+            {
+              "checkQuestFlag": "Quest_ShardMines_Epilogue"
+            },
+            {
+              "checkQuestFlag": "Quest_ShardMines_EpilogueComplete",
+              "not": true
+            },
+            {
+              "hasShards": 3
+            }
+          ],
+          "locname": "adv.item_sir_donovans_amulet.n2.name",
+          "name": "Contact Sir Donovan (Requires 3 Mana Shards)",
+          "action": [
+            {
+              "setQuestFlag": {
+                "key": "Quest_ShardMines_EpilogueComplete",
+                "val": 1
+              },
+              "addShards": -3
+            }
+          ],
+          "loctext": "adv.item_sir_donovans_amulet.n2.text",
+          "text": "Unsure exactly what to expect, you channel a bit of energy from your own mana shards into the amulet. It glows an array of colors for the briefest of moments and then fades.",
+          "options": [
+            {
+              "locname": "adv.shared.continue_paren",
+              "name": "(Continue)",
+              "loctext": "adv.item_sir_donovans_amulet.n3.text",
+              "text": "A thought enters your mind in response, not so much words as an urge - you should go to a town.",
+              "options": [
+                {
+                  "locname": "adv.shared.continue_paren",
+                  "name": "(Continue)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "condition": [
+            {
+              "checkQuestFlag": "Quest_ShardMines_Epilogue"
+            },
+            {
+              "checkQuestFlag": "Quest_ShardMines_EpilogueComplete",
+              "not": true
+            },
+            {
+              "hasShards": 3,
+              "not": true
+            }
+          ],
+          "isDisabled": true,
+          "locname": "adv.item_sir_donovans_amulet.n2.name",
+          "name": "Contact Sir Donovan (Requires 3 Mana Shards)"
+        },
+        {
+          "condition": [
+            {
+              "getQuestFlag": {
+                "key": "exploreShand1",
+                "op": "=",
+                "val": 6
+              }
+            },
+            {
+              "getQuestFlag": {
+                "key": "exploreShand1",
+                "op": ">",
+                "val": 6
+              },
+              "not": true
+            },
+            {
+              "hasShards": 5
+            }
+          ],
+          "locname": "adv.item_sir_donovans_amulet.n4.name",
+          "name": "Contact Sir Donovan (Requires 5 Mana Shards)",
+          "loctext": "adv.item_sir_donovans_amulet.n4.text",
+          "text": "You funnel the power of your mana shards into the artifact. It takes using a few more of them before the device reacts this time, but eventually it glows in multiple colors once again.",
+          "options": [
+            {
+              "locname": "adv.shared.continue_paren",
+              "name": "(Continue)",
+              "action": [
+                {
+                  "setQuestFlag": {
+                    "key": "exploreShand1",
+                    "val": 7
+                  },
+                  "addShards": -5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "condition": [
+            {
+              "getQuestFlag": {
+                "key": "exploreShand1",
+                "op": "=",
+                "val": 6
+              }
+            },
+            {
+              "getQuestFlag": {
+                "key": "exploreShand1",
+                "op": ">",
+                "val": 6
+              },
+              "not": true
+            },
+            {
+              "hasShards": 5,
+              "not": true
+            }
+          ],
+          "isDisabled": true,
+          "locname": "adv.item_sir_donovans_amulet.n4.name",
+          "name": "Contact Sir Donovan (Requires 5 Mana Shards)"
+        }
       ]
-    }
+    },
+    "questItem": true
   },
   {
-    "name": "Healer Necklace",
-    "description": "Your planeswalkers have -2: Make a 2/2 and surveil 1.",
-    "equipmentSlot": "Neck",
-    "iconName": "HealerNecklace",
-    "effect": {
-      "startBattleWithCard": [
-        "Way of the Healer"
-      ]
-    }
+    "name": "Treasure",
+    "equipmentSlot": "Right",
+    "iconName": "Treasure",
+    "cost": 5000,
+    "effect": {}
   },
   {
-    "name": "Warlord Necklace",
-    "description": "Your planeswalkers have -4: Burn creature/walker and a player for 2.",
-    "equipmentSlot": "Neck",
-    "iconName": "WarlordNecklace",
-    "effect": {
-      "startBattleWithCard": [
-        "Way of the Warlord"
-      ]
-    }
-  },
-  {
-    "name": "Paradox Necklace",
-    "description": "When you activate a loyalty ability, gain 1 life and you can play another land.",
-    "equipmentSlot": "Neck",
-    "iconName": "ParadoxNecklace",
-    "effect": {
-      "lifeModifier": -3,
-      "startBattleWithCard": [
-        "Way of the Paradox"
-      ]
-    }
-  },
-  {
-    "name": "Thief's Hat",
-    "description": "When you cast a spell you don't own, drain opp 2 life.",
-    "equipmentSlot": "Neck",
-    "iconName": "Thief'sHat",
-    "effect": {
-      "lifeModifier": -6,
-      "startBattleWithCard": [
-        "Triumphant Getaway"
-      ]
-    }
-  },
-  {
-    "name": "Spiteful Helm",
-    "description": "Players draw an extra card each turn, take 1 damage per draw.",
-    "equipmentSlot": "Neck",
-    "iconName": "SpitefulHelm",
-    "effect": {
-      "changeStartCards": -1,
-      "startBattleWithCard": [
-        "Spiteful Visions"
-      ]
-    }
-  },
-  {
-    "name": "Fulcrum Gauntlet",
-    "description": "5, T, exile this: Destroy all creatures at sorcery speed.",
+    "name": "Bronze Sword",
     "equipmentSlot": "Left",
-    "iconName": "FulcrumGauntlet",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "The Echoverse Fulcrum"
-      ]
-    }
+    "iconName": "BronzeSword",
+    "cost": 2500,
+    "effect": {}
   },
   {
-    "name": "Pants of the Fattest Butt",
-    "description": "A legendary 3/9 with many gigantic thighs.",
-    "equipmentSlot": "Boots",
-    "iconName": "PantsoftheFattestButt",
-    "effect": {
-      "lifeModifier": -9,
-      "startBattleWithCard": [
-        "Yargle, Goliath of Otaria"
-      ]
-    }
-  },
-  {
-    "name": "Decayed Pants",
-    "description": "Two 2/2 zombie tokens that can't block and die after attacking.",
-    "equipmentSlot": "Boots",
-    "iconName": "DecayedPants",
-    "effect": {
-      "lifeModifier": -4,
-      "startBattleWithCard": [
-        "b_2_2_zombie_decayed",
-        "b_2_2_zombie_decayed"
-      ]
-    }
-  },
-  {
-    "name": "Pilgrim's Cloak",
-    "description": "Sac for a tapped basic",
-    "equipmentSlot": "Body",
-    "iconName": "Pilgrim'sCloak",
-    "effect": {
-      "lifeModifier": -5,
-      "startBattleWithCard": [
-        "Evolving Wilds|FDN"
-      ]
-    }
+    "name": "Steel Sword",
+    "equipmentSlot": "Left",
+    "iconName": "SteelSword",
+    "cost": 4500,
+    "effect": {}
   }
 ]

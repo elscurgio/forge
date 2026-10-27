@@ -11,7 +11,6 @@ Comment=Niveau 5 - Dragons et défense — Elder Dragon avec créatures non-atta
 1 Ancestral Recall|LEA
 1 Ancient Tomb|TMP
 1 Argothian Enchantress|USG
-1 Aysen Abbey|HML
 1 Back to Basics|USG
 1 Balance|LEA
 1 Benevolent Bodyguard|JUD
@@ -21,7 +20,6 @@ Comment=Niveau 5 - Dragons et défense — Elder Dragon avec créatures non-atta
 1 Brushland|ICE
 1 Cataclysm|EXO
 1 Cephalid Coliseum|ODY
-1 Channel|LEA
 1 City of Brass|ARN
 1 Cloud of Faeries|ULG
 1 Counterspell|LEA
@@ -36,7 +34,6 @@ Comment=Niveau 5 - Dragons et défense — Elder Dragon avec créatures non-atta
 1 Faerie Conclave|ULG
 1 Fastbond|LEA
 1 Flooded Strand|ONS
-1 Food Chain|MMQ
 1 Force Spike|LEG
 1 Force of Will|ALL
 1 Fyndhorn Elves|ICE
@@ -48,7 +45,6 @@ Comment=Niveau 5 - Dragons et défense — Elder Dragon avec créatures non-atta
 1 Intuition|TMP
 1 Irrigation Ditch|INV
 1 Library of Alexandria|ARN
-1 Lion's Eye Diamond|MIR
 1 Llanowar Elves|LEA
 1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
@@ -71,11 +67,13 @@ Comment=Niveau 5 - Dragons et défense — Elder Dragon avec créatures non-atta
 1 Rhystic Study|PCY
 1 Saprazzan Skerry|MMQ
 1 Savannah|LEA
+1 Seafloor Debris|ODY
 1 Serra's Sanctum|USG
 1 Sol Ring|LEA
 1 Stifle|SCG
 1 Survival of the Fittest|EXO
 1 Swords to Plowshares|LEA
+1 Sylvan Safekeeper|JUD
 1 Temporal Manipulation|PO2
 1 The Tabernacle at Pendrell Vale|LEG
 1 Time Vault|LEA
@@ -93,5 +91,7 @@ Comment=Niveau 5 - Dragons et défense — Elder Dragon avec créatures non-atta
 1 Windswept Heath|ONS
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
+1 Yavimaya Elder|UDS
+1 Zuran Orb|ICE
 6 Island|4ED
 4 Plains|4ED

@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Titans' Nest&quot;, &quot;Evolutionary Escalation&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -40,25 +40,25 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/door_up.tx" x="192.102" y="272.145">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Lair_of_Behemoths_1.tmx"/>
+    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_1.tmx"/>
     <property name="teleportObjectId" value="59"/>
    </properties>
   </object>
   <object id="61" template="../../../../common/maps/obj/door_down.tx" x="192.462" y="17.2541">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Lair_of_Behemoths_N.tmx"/>
+    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_N.tmx"/>
     <property name="teleportObjectId" value="60"/>
    </properties>
   </object>
   <object id="62" template="../../../../common/maps/obj/door_left.tx" x="464.545" y="82.0692">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Lair_of_Behemoths_E.tmx"/>
+    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_E.tmx"/>
     <property name="teleportObjectId" value="60"/>
    </properties>
   </object>
   <object id="63" template="../../../../common/maps/obj/door_right.tx" x="0.333333" y="76.3333" width="27" height="28">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/cave/Lair_of_Behemoths_W.tmx"/>
+    <property name="teleport" value="maps/map/cave/Lair_of_Behemoths_W.tmx"/>
     <property name="teleportObjectId" value="60"/>
    </properties>
   </object>

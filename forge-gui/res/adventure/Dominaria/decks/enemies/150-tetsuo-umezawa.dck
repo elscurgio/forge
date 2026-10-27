@@ -6,6 +6,7 @@ Comment=Niveau 3 - Contrôle Grixis — removal répété sur créatures tapées
 [Main]
 1 Accumulated Knowledge|NMS
 1 Animate Dead|LEA
+1 Avalanche Riders|ULG
 1 Badlands|LEA
 1 Bloodstained Mire|ONS
 1 Brainstorm|ICE
@@ -33,14 +34,13 @@ Comment=Niveau 3 - Contrôle Grixis — removal répété sur créatures tapées
 1 Force Spike|LEG
 1 Gemstone Mine|WTH
 1 Grim Tutor|S99
+1 Hapless Researcher|JUD
 1 Intuition|TMP
 1 Island Fish Jasconius|ARN
-1 Jandor's Ring|ARN
 1 Lightning Bolt|LEA
 1 Lim-Dûl's Vault|ALL
 1 Living Death|TMP
 1 Lonely Sandbar|ONS
-1 Magical Hack|LEA
 1 Mana Drain|LEG
 1 Mana Leak|STH
 1 Memory Lapse|HML
@@ -54,11 +54,11 @@ Comment=Niveau 3 - Contrôle Grixis — removal répété sur créatures tapées
 1 Pestilence|LEA
 1 Phyrexian Grimoire|TMP
 1 Phyrexian War Beast|ALL
-1 Predict|ODY
 1 Price of Progress|EXO
 1 Pyrokinesis|ALL
 1 Rewind|USG
 1 Rhystic Study|PCY
+1 Rishadan Brigand|MMQ
 1 Rocky Tar Pit|MIR
 1 Shivan Reef|APC
 1 Sindbad|ARN

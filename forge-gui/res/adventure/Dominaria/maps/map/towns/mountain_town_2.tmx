@@ -75,7 +75,7 @@
   </object>
   <object id="61" template="../../../../common/maps/obj/shop.tx" x="288.5" y="99">
    <properties>
-    <property name="commonShopList" value="Wolf4Red,Goblin,Devil,Dwarf,Dragon,     Sliver2Red,Knight4Red,Soldier4Red,Minotaur,Shaman,Dinosaur4Red,Ogre4Red,Giant"/>
+    <property name="commonShopList" value="Wolf4Red,Goblin,Devil,Dwarf,Dragon,Sliver2Red,Knight4Red,Soldier4Red,Minotaur,Shaman,Dinosaur4Red,Ogre4Red,Giant"/>
     <property name="mythicShopList" value="Planeswalker,WUBRG,Vehicle,Artifact,Equip,Wand,Legend4Red"/>
     <property name="rareShopList" value="Gruul,Izzet,Rakdos,Boros,Creature6Red,Multicolor,Land4Red,PhyrexianRed"/>
     <property name="uncommonShopList" value="Creature2Red,Creature,Red"/>

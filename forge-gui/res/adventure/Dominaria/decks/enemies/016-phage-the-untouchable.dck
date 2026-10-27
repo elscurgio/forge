@@ -13,6 +13,7 @@ Comment=Niveau 5 - Deck-piège noir — Phage ne se lance que depuis la main ; j
 1 Black Lotus|LEA
 1 Blackmail|ONS
 1 Bloodstained Mire|ONS
+1 Bog Wreckage|ODY
 1 Bone Shredder|ULG
 1 Braids, Cabal Minion|ODY
 1 Buried Alive|WTH
@@ -23,7 +24,6 @@ Comment=Niveau 5 - Deck-piège noir — Phage ne se lance que depuis la main ; j
 1 Carrion Feeder|SCG
 1 Chainer's Edict|TOR
 1 Chromatic Sphere|INV
-1 Circling Vultures|WTH
 1 City of Brass|ARN
 1 Crypt Rats|VIS
 1 Dark Ritual|LEA
@@ -44,12 +44,12 @@ Comment=Niveau 5 - Deck-piège noir — Phage ne se lance que depuis la main ; j
 1 Jeweled Amulet|ICE
 1 Lake of the Dead|ALL
 1 Library of Alexandria|ARN
-1 Lion's Eye Diamond|MIR
 1 Living Death|TMP
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
 1 Mana Vault|LEA
 1 Meekstone|LEA
+1 Mesmeric Fiend|TOR
 1 Millikin|ODY
 1 Mind Twist|LEA
 1 Mox Diamond|STH
@@ -62,11 +62,12 @@ Comment=Niveau 5 - Deck-piège noir — Phage ne se lance que depuis la main ; j
 1 Pestilence|LEA
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
-1 Rain of Filth|USG
+1 Powder Keg|UDS
 1 Reanimate|TMP
 1 Sadistic Hypnotist|ODY
 1 Sapphire Medallion|TMP
 1 Sengir Vampire|LEA
+1 Skeletal Scrying|ODY
 1 Snuff Out|MMQ
 1 Sol Ring|LEA
 1 Strip Mine|ATQ
@@ -83,4 +84,4 @@ Comment=Niveau 5 - Deck-piège noir — Phage ne se lance que depuis la main ; j
 1 Winter Orb|LEA
 1 Yawgmoth's Will|USG
 1 Zuran Orb|ICE
-20 Swamp|4ED
+19 Swamp|4ED

@@ -4,7 +4,11 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Murmuration&quot;, &quot;Soulcatcher&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Soulcatcher&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -47,7 +51,7 @@
   <object id="90" template="../../../../common/maps/obj/door_left.tx" x="399.25" y="498.25" width="20" height="20">
    <properties>
     <property name="direction" value="down"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/fort/aerie_1.tmx"/>
+    <property name="teleport" value="maps/map/fort/aerie_1.tmx"/>
     <property name="teleportObjectId" value="38"/>
    </properties>
   </object>
@@ -60,22 +64,28 @@
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -90,7 +100,12 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Aerie Mystics|C13&quot;, &quot;Animal Sanctuary|M21&quot;, &quot;Pit Trap|ICE&quot;, &quot;Soulcatchers' Aerie|JUD&quot;, &quot;Leonin Bladetrap&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Pit Trap|ICE&quot;,
+    &quot;Soulcatchers&#x27; Aerie|JUD&quot;
+  ]
+}"/>
     <property name="enemy" value="Derevi"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -113,7 +128,7 @@
   <object id="130" template="../../../../common/maps/obj/door_left.tx" x="384.75" y="335.25" width="60" height="39.5">
    <properties>
     <property name="direction" value="right"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/fort/aerie_4.tmx"/>
+    <property name="teleport" value="maps/map/fort/aerie_4.tmx"/>
     <property name="teleportObjectId" value="103"/>
    </properties>
   </object>
@@ -128,22 +143,28 @@
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -155,22 +176,28 @@
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
     &quot;cardText&quot;: &quot;flying&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="137" template="../../../../common/maps/obj/manashards.tx" x="414.667" y="419.167"/>
@@ -245,7 +272,15 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="147" template="../../../../common/maps/obj/scroll.tx" x="16.3333" y="30">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sunbird Standard&quot;, &quot;editions&quot;: [ &quot;LCI&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="148" template="../../../../common/maps/obj/shop.tx" x="511.667" y="578.333" width="33" height="31.3333">
@@ -283,7 +318,12 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Animal Sanctuary|M21&quot;, &quot;Pit Trap|ICE&quot;, &quot;Soulcatchers' Aerie|JUD&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Pit Trap|ICE&quot;,
+    &quot;Soulcatchers&#x27; Aerie|JUD&quot;
+  ]
+}"/>
     <property name="enemy" value="Derevi"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

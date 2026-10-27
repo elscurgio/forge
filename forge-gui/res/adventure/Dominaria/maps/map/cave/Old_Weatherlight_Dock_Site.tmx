@@ -90,7 +90,10 @@
     ]
    }
 ]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Sisay's Ring|VIS&quot;, &quot;Short Sword|DOM&quot;]
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Sisay&#x27;s Ring|VIS&quot;
+  ]
 }</property>
     <property name="enemy" value="Sisay"/>
     <property name="speedModifier" type="float" value="30"/>
@@ -146,30 +149,50 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;WTH&quot; ],
+    &quot;editions&quot;: [
+      &quot;WTH&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WTH&quot; ],
+    &quot;editions&quot;: [
+      &quot;WTH&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WTH&quot; ],
+    &quot;editions&quot;: [
+      &quot;WTH&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="86" template="../../../../common/maps/obj/scroll.tx" x="118.5" y="214">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Gerrard's Hourglass Pendant&quot;, &quot;editions&quot;: [ &quot;DMC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="87" template="../../../../common/maps/obj/scroll.tx" x="325.333" y="348.666">
@@ -204,25 +227,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="99" template="../../../../common/maps/obj/scroll.tx" x="349.273" y="124.364">

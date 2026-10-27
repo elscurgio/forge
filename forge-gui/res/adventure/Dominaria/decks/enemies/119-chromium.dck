@@ -33,6 +33,7 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon blanc-bleu-noir avec ra
 1 Daze|NMS
 1 Demonic Tutor|LEA
 1 Diabolic Intent|PLS
+1 Dromar's Cavern|PLS
 1 Duress|USG
 1 Ebon Stronghold|FEM
 1 Enlightened Tutor|MIR
@@ -50,7 +51,6 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon blanc-bleu-noir avec ra
 1 Imperial Seal|PTK
 1 Intuition|TMP
 1 Lake of the Dead|ALL
-1 Lion's Eye Diamond|MIR
 1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
@@ -68,7 +68,6 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon blanc-bleu-noir avec ra
 1 Parallax Wave|NMS
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
-1 Rain of Filth|USG
 1 Reanimate|TMP
 1 Rhystic Study|PCY
 1 Scrubland|LEA
@@ -85,15 +84,17 @@ Comment=Niveau 5 - Dragons et contrôle — Elder Dragon blanc-bleu-noir avec ra
 1 Time Warp|TMP
 1 Timetwister|LEA
 1 Tinker|ULG
+1 Tithe|VIS
 1 Tolarian Academy|USG
 1 Tundra|LEA
 1 Underground River|ICE
 1 Underground Sea|LEA
 1 Unearth|ULG
+1 Urza's Bauble|ICE
 1 Vampiric Tutor|VIS
 1 Vindicate|APC
 1 Wasteland|TMP
 1 Windswept Heath|ONS
 5 Island|4ED
-2 Plains|4ED
+1 Plains|4ED
 2 Swamp|4ED

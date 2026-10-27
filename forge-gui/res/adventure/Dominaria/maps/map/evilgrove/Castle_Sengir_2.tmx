@@ -30,13 +30,21 @@
  <objectgroup id="4" name="Objects">
   <object id="66" template="../../../../common/maps/obj/door_up.tx" x="35.2402" y="285.749">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/evilgrove/Castle_Sengir_1.tmx"/>
+    <property name="teleport" value="maps/map/evilgrove/Castle_Sengir_1.tmx"/>
     <property name="teleportObjectId" value="66"/>
    </properties>
   </object>
   <object id="79" template="../../../../common/maps/obj/enemy.tx" x="744.5" y="168.62">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Subversion|ULG&quot;, &quot;Cemetery Gate|HML|[44a]&quot;, &quot;Cemetery Gate|HML|[44b]&quot;, &quot;Koskun Falls|HML&quot;, &quot;Seal of Doom|NEM&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Subversion|ULG&quot;,
+    &quot;Cemetery Gate|HML|[44a]&quot;,
+    &quot;Cemetery Gate|HML|[44b]&quot;,
+    &quot;Koskun Falls|HML&quot;,
+    &quot;Seal of Doom|NMS&quot;
+  ]
+}"/>
     <property name="enemy" value="Sengir"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -64,25 +72,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;colors&quot;: [ &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [ &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [ &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="92" template="../../../../common/maps/obj/dialog.tx" x="744.281" y="188.19" width="16" height="16" rotation="0" visible="1">
@@ -118,25 +138,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;colors&quot;: [ &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [ &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [ &quot;black&quot; ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="101" template="../../obj/treasure.tx" x="743.5" y="93.5">
@@ -145,12 +177,17 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;black&quot; ],
-    &quot;subTypes&quot;: [ &quot;Vampire&quot; ],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Vampire&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -164,7 +201,13 @@
   <object id="109" template="../../../../common/maps/obj/collision.tx" x="675.149" y="130.271" width="43.0363" height="43.4571"/>
   <object id="110" template="../../../../common/maps/obj/enemy.tx" x="744.091" y="169.152">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Subversion|ULG&quot;, &quot;Cemetery Gate|HML|[44a]&quot;, &quot;Seal of Doom|NEM&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Subversion|ULG&quot;,
+    &quot;Cemetery Gate|HML|[44a]&quot;,
+    &quot;Seal of Doom|NMS&quot;
+  ]
+}"/>
     <property name="enemy" value="Sengir"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

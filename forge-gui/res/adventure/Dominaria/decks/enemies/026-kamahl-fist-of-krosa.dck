@@ -10,7 +10,6 @@ Comment=Niveau 5 - Terres-créatures et Druides — animer des terres puis +3/+3
 1 Bazaar of Baghdad|ARN
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
-1 Channel|LEA
 1 City of Brass|ARN
 1 Crop Rotation|ULG
 1 Disrupting Scepter|LEA
@@ -20,7 +19,6 @@ Comment=Niveau 5 - Terres-créatures et Druides — animer des terres puis +3/+3
 1 Exploration|USG
 1 Fastbond|LEA
 1 Fertile Ground|USG
-1 Food Chain|MMQ
 1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
@@ -34,7 +32,6 @@ Comment=Niveau 5 - Terres-créatures et Druides — animer des terres puis +3/+3
 1 Invigorate|MMQ
 1 Jester's Cap|ICE
 1 Jeweled Amulet|ICE
-1 Lion's Eye Diamond|MIR
 1 Llanowar Elves|LEA
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
@@ -50,9 +47,12 @@ Comment=Niveau 5 - Terres-créatures et Druides — animer des terres puis +3/+3
 1 Ornithopter|ATQ
 1 Overgrowth|STH
 1 Phyrexian Altar|INV
+1 Priest of Titania|USG
+1 Quirion Ranger|VIS
 1 Rampant Growth|MIR
 1 Rancor|ULG
 1 Regrowth|LEA
+1 Rofellos, Llanowar Emissary|UDS
 1 Sapphire Medallion|TMP
 1 Silklash Spider|ONS
 1 Skyshroud Ranger|TMP
@@ -62,6 +62,7 @@ Comment=Niveau 5 - Terres-créatures et Druides — animer des terres puis +3/+3
 1 Sylvan Safekeeper|JUD
 1 Tangle Wire|NMS
 1 Thran Dynamo|UDS
+1 Thran Quarry|USG
 1 Three Visits|PTK
 1 Timberland Ruins|ODY
 1 Time Vault|LEA
@@ -81,4 +82,4 @@ Comment=Niveau 5 - Terres-créatures et Druides — animer des terres puis +3/+3
 1 Worldly Tutor|MIR
 1 Yavimaya Elder|UDS
 1 Zuran Orb|ICE
-22 Forest|4ED
+21 Forest|4ED

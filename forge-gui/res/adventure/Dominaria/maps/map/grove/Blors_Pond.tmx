@@ -36,8 +36,7 @@
   <object id="49" template="../../../../common/maps/obj/gold.tx" x="174.71" y="39.7698"/>
   <object id="53" template="../../../../common/maps/obj/enemy.tx" x="219.362" y="104.732">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Short Bow&quot;, &quot;Hidden Grotto&quot;, &quot;Assault Suit&quot; ]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Blor"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -63,13 +62,23 @@ Your manasight stone glows, sensing the power of the legend here.&quot;,
   </object>
   <object id="57" template="../../../../common/maps/obj/scroll.tx" x="209.231" y="31.6916">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Overprotect&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="58" template="../../../../common/maps/obj/enemy.tx" x="217.813" y="102.493">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Short Bow&quot;, &quot;Assault Suit&quot; ]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Blor"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

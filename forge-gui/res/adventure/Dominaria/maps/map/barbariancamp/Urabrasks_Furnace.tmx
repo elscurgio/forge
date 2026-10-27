@@ -4,7 +4,7 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;The autonomous furnace&quot;, &quot;Fallen Ferromancer&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -46,7 +46,7 @@
   <object id="54" template="../../../../common/maps/obj/gold.tx" x="330.774" y="393.463"/>
   <object id="77" template="../../../../common/maps/obj/enemy.tx" x="215.667" y="164">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Shrine of Burning Rage|NPH&quot;, &quot;Furnace Skullbomb|ONE&quot;, &quot;Urabrask's Forge|ONE&quot;, &quot;Vindictive Flamestoker|ONE&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Urabrask"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -83,28 +83,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;red&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;red&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;red&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="87" template="../../../../common/maps/obj/enemy.tx" x="134.833" y="464.5">
@@ -136,28 +145,37 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;red&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;red&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;red&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="93" template="../../../../common/maps/obj/dialog.tx" x="195.167" y="187.5" width="61.1667" height="17.5">
@@ -175,7 +193,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="94" template="../../../../common/maps/obj/enemy.tx" x="215.333" y="165">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Shrine of Burning Rage|NPH&quot;, &quot;Furnace Skullbomb|ONE&quot;, &quot;Vindictive Flamestoker|ONE&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Urabrask"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

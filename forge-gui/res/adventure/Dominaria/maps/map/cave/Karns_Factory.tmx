@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Karn's Bastion&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -70,7 +70,11 @@
   </object>
   <object id="69" template="../../../../common/maps/obj/enemy.tx" x="360.086" y="110.375">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Karn, Silver Golem|USG&quot;, &quot;Silverskin Armor|MBS&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Karn, Silver Golem|USG&quot;
+  ]
+}"/>
     <property name="enemy" value="Karn"/>
     <property name="threatRange" type="int" value="0"/>
     <property name="waypoints" value=""/>
@@ -81,40 +85,54 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;DMU&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DMU&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DMU&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="75" template="../../obj/treasure.tx" x="324" y="85.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 2,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;cardTypes&quot;: [&quot;Artifact&quot;]
-},{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;uncommon&quot; ],
-  &quot;cardTypes&quot;: [&quot;Artifact&quot;]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 2,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;cardTypes&quot;: [
+      &quot;Artifact&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;cardTypes&quot;: [
+      &quot;Artifact&quot;
+    ]
+  }
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
    </properties>
   </object>

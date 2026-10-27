@@ -40,12 +40,18 @@
  <objectgroup id="4" name="Objects">
   <object id="60" template="../../../../common/maps/obj/entry_up.tx" x="357" y="768" width="38" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/magetower/Mirror_Gallery_1.tmx"/>
+    <property name="teleport" value="maps/map/magetower/Mirror_Gallery_1.tmx"/>
    </properties>
   </object>
   <object id="95" template="../../../../common/maps/obj/enemy.tx" x="366.667" y="519.333">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Absolute Grace|USG&quot;, &quot;Compost|UDS&quot;, &quot;Command Tower&quot;, &quot;Exotic Orchard&quot;, &quot;Ink-Treader Nephilim&quot;, &quot;Guardians of Meletis&quot;, &quot;Powerstone Minefield&quot;, &quot;Fisher's Talent&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Absolute Grace|USG&quot;,
+    &quot;Compost|UDS&quot;,
+    &quot;Powerstone Minefield&quot;
+  ]
+}"/>
     <property name="enemy" value="Kynaios and Tiro"/>
     <property name="pursueRange" type="int" value="0"/>
    </properties>
@@ -53,8 +59,11 @@
   <object id="96" template="../../../../common/maps/obj/enemy.tx" x="316.667" y="558.667">
    <properties>
     <property name="effect">{
-&quot;startBattleWithCard&quot;: [&quot;Absolute Grace|USG&quot;, &quot;Compost|UDS&quot;, &quot;Extravagant Replication&quot;, &quot;Double Vision&quot;, &quot;Mirror Gallery&quot;
-]}</property>
+  &quot;startBattleWithCard&quot;: [
+    &quot;Absolute Grace|USG&quot;,
+    &quot;Compost|UDS&quot;
+  ]
+}</property>
     <property name="enemy" value="Riku"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -63,8 +72,12 @@
   <object id="97" template="../../../../common/maps/obj/enemy.tx" x="318.667" y="482">
    <properties>
     <property name="effect">{
-&quot;startBattleWithCard&quot;: [&quot;Absolute Grace|USG&quot;, &quot;Compost|UDS&quot;, &quot;Hardened Scales&quot;, &quot;Jungle Shrine&quot;, &quot;Creeping Trailblazer&quot;, &quot;Gorgon Flail&quot;, &quot;Afiya Grove&quot;
-]}</property>
+  &quot;startBattleWithCard&quot;: [
+    &quot;Absolute Grace|USG&quot;,
+    &quot;Compost|UDS&quot;,
+    &quot;Afiya Grove&quot;
+  ]
+}</property>
     <property name="enemy" value="Marath"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -73,8 +86,11 @@
   <object id="98" template="../../../../common/maps/obj/enemy.tx" x="369.333" y="464.667">
    <properties>
     <property name="effect">{
-&quot;startBattleWithCard&quot;: [&quot;Absolute Grace|USG&quot;, &quot;Compost|UDS&quot;, &quot;Voice of Resurgence&quot;, &quot;Twinflame Travelers&quot;, &quot;Celestial Colonnade&quot;, &quot;Raging Ravine&quot;
-]}</property>
+  &quot;startBattleWithCard&quot;: [
+    &quot;Absolute Grace|USG&quot;,
+    &quot;Compost|UDS&quot;
+  ]
+}</property>
     <property name="enemy" value="Omnath"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -82,8 +98,11 @@
   <object id="99" template="../../../../common/maps/obj/enemy.tx" x="418.667" y="488.667">
    <properties>
     <property name="effect">{
-&quot;startBattleWithCard&quot;: [&quot;Absolute Grace|USG&quot;, &quot;Compost|UDS&quot;, &quot;Boon of the Spirit Realm&quot;, &quot;Destiny Spinner&quot;, &quot;Seaside Citadel&quot;, &quot;Helm of the Gods&quot;
-]}</property>
+  &quot;startBattleWithCard&quot;: [
+    &quot;Absolute Grace|USG&quot;,
+    &quot;Compost|UDS&quot;
+  ]
+}</property>
     <property name="enemy" value="Amareth"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -92,7 +111,12 @@
   <object id="100" template="../../../../common/maps/obj/enemy.tx" x="415.333" y="553.333">
    <properties>
     <property name="effect">{
-&quot;startBattleWithCard&quot;: [&quot;Absolute Grace|USG&quot;, &quot;Compost|UDS&quot;, &quot;Urza Assembles the Titans&quot;, &quot;Fight or Flight&quot;, &quot;Pramikon, Sky Rampart&quot;]}</property>
+  &quot;startBattleWithCard&quot;: [
+    &quot;Absolute Grace|USG&quot;,
+    &quot;Compost|UDS&quot;,
+    &quot;Fight or Flight&quot;
+  ]
+}</property>
     <property name="enemy" value="Commodore Guff"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -100,29 +124,33 @@
   </object>
   <object id="101" template="../../../../common/maps/obj/enemy.tx" x="118" y="412">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Mox Jet&quot;, &quot;Jet Medallion&quot;, &quot;Jet Collector&quot;, &quot;Wound Reflection|2xm&quot;, &quot;Grave Betrayal|rtr&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mox Jet&quot;,
+    &quot;Jet Medallion&quot;
+  ]
+}"/>
     <property name="enemy" value="Ihsan's Shade"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="102" template="../../../../common/maps/obj/enemy.tx" x="99.3333" y="606" width="24" height="24">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Giggling Skitterspike|DSC&quot;, &quot;Found Footage&quot;, &quot;Murky Sewer|DSK&quot;, &quot;Razortrap Gorge|DSK&quot;, &quot;Unholy Annex|DSK&quot;, &quot;Cramped Vents|DSC&quot;, &quot;Funeral Room|DSK&quot;, &quot;nowhere to run|DSK&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Valgavoth"/>
    </properties>
   </object>
   <object id="103" template="../../../../common/maps/obj/enemy.tx" x="631.333" y="603.164" width="16" height="17.6724">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Rampant Frogantua|M3C&quot;, &quot;Haunted Cloak&quot;, &quot;Crawling Infestation&quot;, &quot;Sinister Concoction|SOI&quot;, &quot;Foul Orchard|SOI&quot;, &quot;Drownyard Temple|SOI&quot;, &quot;Crawling Sensation|SOI&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="The Gitrog Monster"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/enemy.tx" x="614" y="413.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Voldaren Estate|VOW&quot;, &quot;Voldaren Bloodcaster&quot;, &quot;Ceremonial Knife|VOW&quot;, &quot;Groom's Finery|VOW&quot;, &quot;Markov Waltzer|VOW&quot;, &quot;Markov Patrician|ISD&quot;, &quot;Glass-Cast Heart|VOC&quot;, &quot;Blood Fountain|VOW&quot;, &quot;Wedding Invitation|VOW&quot;]}"/>
-    <property name="enemy" value="Edgar"/>
+    <property name="effect" value="{}"/>
+    <property name="enemy" value="High Vampire"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -130,17 +158,26 @@
   <object id="105" template="../../../../common/maps/obj/enemy.tx" x="229.333" y="222">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Altar of the Pantheon&quot;, &quot;Brain Weevil&quot;, &quot;Dark Prophecy&quot;, &quot;Tymaret, Chosen from death&quot;, &quot;Font of Return|JOU&quot;, &quot;Waste Not&quot;, &quot;Elvish Doomsayer&quot;, &quot;Draugr's Helm&quot;
-]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Tergrid"/>
    </properties>
   </object>
   <object id="106" template="../../../../common/maps/obj/enemy.tx" x="284.667" y="224">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Castle Sengir|HML&quot;, &quot;Greater Werewolf&quot;, &quot;Baron Sengir&quot;, &quot;Subversion|ULG&quot;, &quot;Cemetery Gate|HML|[44a]&quot;, &quot;Cemetery Gate|HML|[44b]&quot;, &quot;Koskun Falls|HML&quot;, &quot;Seal of Doom|NEM&quot;]}</property>
+  &quot;lifeModifier&quot;: 20,
+  &quot;startBattleWithCard&quot;: [
+    &quot;Castle Sengir|HML&quot;,
+    &quot;Greater Werewolf&quot;,
+    &quot;Baron Sengir&quot;,
+    &quot;Subversion|ULG&quot;,
+    &quot;Cemetery Gate|HML|[44a]&quot;,
+    &quot;Cemetery Gate|HML|[44b]&quot;,
+    &quot;Koskun Falls|HML&quot;,
+    &quot;Seal of Doom|NMS&quot;
+  ]
+}</property>
     <property name="enemy" value="Sengir"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -149,8 +186,8 @@
   <object id="107" template="../../../../common/maps/obj/enemy.tx" x="365.333" y="219.333">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Séance Board&quot;, &quot;Hostile Hostel&quot;, &quot;Infernal vessel|FDN&quot;, &quot;Infernal Idol&quot;, &quot;Tempting Contract&quot;, &quot;Scroll of griselbrand|AVR&quot;, &quot;Mask of Griselbrand|mid&quot;, &quot;Hound of griselbrand|AVR&quot;]}</property>
+  &quot;lifeModifier&quot;: 20
+}</property>
     <property name="enemy" value="Griselbrand"/>
     <property name="waypoints" value=""/>
    </properties>
@@ -158,8 +195,14 @@
   <object id="108" template="../../../../common/maps/obj/enemy.tx" x="441.333" y="219.333">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;Phyrexian arena|APC&quot;, &quot;Body Snatcher&quot;, &quot;Order of Yawgmoth&quot;, &quot;Urborg, Tomb of Yawgmoth&quot;, &quot;Phyrexian Tower|USG&quot;, &quot;Gift of Compleation&quot;, &quot;No Mercy&quot;, &quot;Bonehoard|MBS&quot;]}</property>
+  &quot;lifeModifier&quot;: 20,
+  &quot;startBattleWithCard&quot;: [
+    &quot;Body Snatcher&quot;,
+    &quot;Order of Yawgmoth&quot;,
+    &quot;Phyrexian Tower|USG&quot;,
+    &quot;No Mercy&quot;
+  ]
+}</property>
     <property name="enemy" value="Yawgmoth"/>
     <property name="waypoints" value=""/>
    </properties>
@@ -167,8 +210,12 @@
   <object id="109" template="../../../../common/maps/obj/enemy.tx" x="502" y="221.333">
    <properties>
     <property name="effect">{
-&quot;lifeModifier&quot;: 20, 
-&quot;startBattleWithCard&quot;: [&quot;The dross pits|ONE&quot;, &quot;Grafted Butcher&quot;, &quot;Underworld Dreams|10E&quot;, &quot;Font of Mythos&quot;, &quot;Shrine of Limitless Power|NPH&quot;, &quot;Dross Skullbomb|ONE&quot;, &quot;Phyrexian Arena|ONE&quot;, &quot;Sheoldred's Assimilator|YONE&quot;]}</property>
+  &quot;lifeModifier&quot;: 20,
+  &quot;startBattleWithCard&quot;: [
+    &quot;Underworld Dreams|LEG&quot;,
+    &quot;Phyrexian Arena|APC&quot;
+  ]
+}</property>
     <property name="enemy" value="Sheoldred"/>
     <property name="threatRange" value="0"/>
     <property name="waypoints" value=""/>

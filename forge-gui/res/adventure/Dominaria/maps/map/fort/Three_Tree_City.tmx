@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Three Tree Mascot&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -88,7 +88,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Scavenger's Talent|BLB&quot;, &quot;Brightblade Stoat|BLB&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Infamous Cruelclaw"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="int" value="0"/>
@@ -104,7 +104,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Artist's Talent|BLB&quot;, &quot;Brambleguard Veteran|BLB&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Bello"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="20"/>
@@ -115,25 +115,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="72" template="../../../../common/maps/obj/manashards.tx" x="581.667" y="52.8333"/>
@@ -170,7 +173,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Fortune Teller's Talent|BLC&quot;, &quot;Brambleguard Captain|BLB&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Arthur"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="20"/>
@@ -186,7 +189,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Short Bow&quot;, &quot;Rockface Village&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Mabel"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -217,7 +220,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Gourmand's Talent|BLC&quot;, &quot;Burrowguard Mentor|BLB&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Baylen"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="20"/>
@@ -233,7 +236,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Caretaker's Talent|BLB&quot;, &quot;Bumbleflower's Sharepot|BLB&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Ms. Bumbleflower"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -274,25 +277,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="103" template="../../../../common/maps/obj/shop.tx" x="105" y="422">
@@ -313,47 +319,140 @@
   </object>
   <object id="105" template="../../../../common/maps/obj/scroll.tx" x="198" y="131.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Three Tree City&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="106" template="../../../../common/maps/obj/scroll.tx" x="10" y="280">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Hare Apparent&quot;, &quot;editions&quot;: [ &quot;FDN&quot; ], &quot;count&quot;: 20 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 20,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/scroll.tx" x="403" y="286.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Fountainport&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="109" template="../../../../common/maps/obj/scroll.tx" x="9.5" y="420.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Hare Apparent&quot;, &quot;editions&quot;: [ &quot;FDN&quot; ], &quot;count&quot;: 20 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 20,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="112" template="../../../../common/maps/obj/scroll.tx" x="112" y="40">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Lupinflower Village&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="113" template="../../../../common/maps/obj/scroll.tx" x="527" y="152.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Lilypad Village&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="114" template="../../../../common/maps/obj/scroll.tx" x="525" y="415">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Mudflat Village&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="115" template="../../../../common/maps/obj/scroll.tx" x="150.5" y="465">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Rockface Village&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="116" template="../../../../common/maps/obj/scroll.tx" x="80" y="283.25">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Oakhollow Village&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="117" template="../../../../common/maps/obj/shop.tx" x="362.583" y="357.833">
@@ -425,49 +524,135 @@ Though uprooted from our home in Valley, still we stand together.&quot;,
   <object id="131" template="../../../../common/maps/obj/enemy.tx" x="218" y="417.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Do you see this?! I am a PENGUIN!'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;Not sure how I feel about it, but the task is done.&quot;,
-					&quot;text&quot;: &quot;'You know, while you were busy, I found out it wasn't the animals fault that I became a penguin at all - its something to do with this very place's innate magic. Oh well. Spreading a bit more suffering in the world is always worthwhile.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashiok, Nightmare Muse&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashiok, Nightmare Weaver&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashiok, Dream Render&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashiok, Sculptor of Fears&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashiok, Wicked Manipulator&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashiok's Erasure&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashiok's Reaper&quot;, &quot;count&quot;: 1 },
-                        {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 60}                
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 12
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Is that not normal for you?&quot;,
-					&quot;text&quot;: &quot;'No! I am Ashiok! Dream render! Nightmare weaver! Sculptor of fears! Not some flightless bird! Its ridiculous. If I was going to be an animal, I should at least be something like a snake. But I'm rambling. I want all dozen of these animals dead for what they did to me. Its a shame they're all ready to fight anyway from the curse of violence in this world, but in lieu of making them properly suffer I suppose execution will do. Oh, and I'll reward you of course. A great deal of mana shards will be yours, plus a healthy helping of my nightmare power as well.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't have time for this.&quot;,
-					&quot;text&quot;: &quot;'See you in your nightmares.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Do you see this?! I am a PENGUIN!&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;Not sure how I feel about it, but the task is done.&quot;,
+        &quot;text&quot;: &quot;&#x27;You know, while you were busy, I found out it wasn&#x27;t the animals fault that I became a penguin at all - its something to do with this very place&#x27;s innate magic. Oh well. Spreading a bit more suffering in the world is always worthwhile.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;,
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;,
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;,
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;,
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;shards&quot;,
+                &quot;count&quot;: 60
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 12
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Is that not normal for you?&quot;,
+        &quot;text&quot;: &quot;&#x27;No! I am Ashiok! Dream render! Nightmare weaver! Sculptor of fears! Not some flightless bird! Its ridiculous. If I was going to be an animal, I should at least be something like a snake. But I&#x27;m rambling. I want all dozen of these animals dead for what they did to me. Its a shame they&#x27;re all ready to fight anyway from the curse of violence in this world, but in lieu of making them properly suffer I suppose execution will do. Oh, and I&#x27;ll reward you of course. A great deal of mana shards will be yours, plus a healthy helping of my nightmare power as well.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t have time for this.&quot;,
+        &quot;text&quot;: &quot;&#x27;See you in your nightmares.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Ashiok"/>
     <property name="speedModifier" type="float" value="0"/>

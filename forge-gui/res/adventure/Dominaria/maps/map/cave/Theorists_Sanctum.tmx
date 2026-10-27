@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="0" nextlayerid="7" nextobjectid="74">
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Avatar of Burgeoning Echoes&quot;, &quot;Theorist's Sanctum&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -93,7 +93,7 @@ With that, he is finally dead.&quot;,
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Arena Rector&quot;, &quot;Sanctum Lurker&quot;, &quot;Plan for All Outcomes&quot;, &quot;Way of the Mind Sculptor&quot; ]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Theorist"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -103,7 +103,7 @@ With that, he is finally dead.&quot;,
   </object>
   <object id="50" template="../../../../common/maps/obj/enemy.tx" x="231.167" y="94">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Way of the Paradox&quot;, &quot;Tam, Observant Sequencer&quot;, &quot;Hover Barrier&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Tam the Possibility"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -144,22 +144,67 @@ With that, he is finally dead.&quot;,
   <object id="65" template="../../../../common/maps/obj/collision.tx" x="319.25" y="64.75" width="49.5" height="47.5"/>
   <object id="67" template="../../../../common/maps/obj/scroll.tx" x="67" y="74.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Loyal Tutor&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="68" template="../../../../common/maps/obj/scroll.tx" x="381" y="109">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Vraska's Final Mercy&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="70" template="../../../../common/maps/obj/scroll.tx" x="67.5" y="107.25">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Entrust the Spark&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="71" template="../../../../common/maps/obj/scroll.tx" x="379" y="79">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Overwrite the Multiverse&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="72" template="../../../../common/maps/obj/enemy.tx" x="231" y="60">
@@ -175,7 +220,11 @@ With that, he is finally dead.&quot;,
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Fog Bank&quot;, &quot;Sanctum Lurker&quot;, &quot;Plan for All Outcomes&quot;, &quot;Way of the Mind Sculptor&quot; ]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Fog Bank&quot;
+  ]
+}"/>
     <property name="enemy" value="The Theorist"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -187,7 +236,7 @@ With that, he is finally dead.&quot;,
   </object>
   <object id="73" template="../../../../common/maps/obj/enemy.tx" x="231.818" y="92.1818">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Way of the Paradox&quot;, &quot;Tam, Observant Sequencer&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Tam the Possibility"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

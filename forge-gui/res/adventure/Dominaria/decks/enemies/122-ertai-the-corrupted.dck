@@ -4,6 +4,7 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 [Commander]
 1 Ertai, the Corrupted|PLS
 [Main]
+1 Abandoned Outpost|ODY
 1 Accumulated Knowledge|NMS
 1 Adarkar Wastes|ICE
 1 Akroma's Vengeance|ONS
@@ -44,12 +45,12 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 1 Flooded Strand|ONS
 1 Force Spike|LEG
 1 Force of Will|ALL
+1 Gilded Drake|USG
 1 Grim Monolith|ULG
 1 Humility|TMP
 1 Imperial Seal|PTK
 1 Intuition|TMP
 1 Lake of the Dead|ALL
-1 Lion's Eye Diamond|MIR
 1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
@@ -68,7 +69,6 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 1 Parallax Wave|NMS
 1 Phyrexian Tower|USG
 1 Polluted Delta|ONS
-1 Rain of Filth|USG
 1 Reanimate|TMP
 1 Rhystic Study|PCY
 1 Scrubland|LEA
@@ -91,9 +91,10 @@ Comment=Niveau 5 - Contrôle et sacrifice — contresorts en sacrifiant des cré
 1 Underground River|ICE
 1 Underground Sea|LEA
 1 Unearth|ULG
+1 Urza's Bauble|ICE
 1 Vampiric Tutor|VIS
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
 5 Island|4ED
-3 Plains|4ED
+2 Plains|4ED
 1 Swamp|4ED

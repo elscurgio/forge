@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Dragon Egg&quot;, &quot;Dragon Egg&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -63,7 +63,7 @@
   <object id="61" template="../../../../common/maps/obj/gold.tx" x="401.404" y="198.409"/>
   <object id="62" template="../../../../common/maps/obj/enemy.tx" x="369.677" y="236.144">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;brg_3_3_cat_dragon_flying&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Wasitora"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -90,7 +90,7 @@ Your manasight stone glows, sensing the power of the legend here.&quot;,
   </object>
   <object id="94" template="../../../../common/maps/obj/enemy.tx" x="369.091" y="238.818">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;brg_3_3_cat_dragon_flying&quot;, &quot;Crucible of Fire&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Wasitora"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Hard" type="bool" value="true"/>

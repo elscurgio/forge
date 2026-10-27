@@ -32,7 +32,7 @@
   <object id="79" template="../../../../common/maps/obj/gold.tx" x="426.667" y="294.666"/>
   <object id="84" template="../../../../common/maps/obj/enemy.tx" x="402.333" y="575.999">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;nomad stadium|ody&quot;, &quot;true believer|ONS&quot;, &quot;divine sacrament|ody&quot;, &quot;seal of cleansing|nem&quot;, &quot;sword of the chosen|sth&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jareth"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -42,7 +42,11 @@
   </object>
   <object id="94" template="../../../../common/maps/obj/enemy.tx" x="113.667" y="434">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Barbarian Ring|ODY&quot;, &quot;desert drake|POR&quot;, &quot;dragon roost|ONS&quot;, &quot;seal of fire|nem&quot;, &quot;dragon mask|VIS&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Barbarian Ring|ODY&quot;
+  ]
+}"/>
     <property name="enemy" value="Rorix"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -144,7 +148,11 @@
   </object>
   <object id="105" template="../../../../common/maps/obj/enemy.tx" x="176.334" y="576">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Cabal Pit|ODY&quot;, &quot;infernal medusa|LEG&quot;, &quot;no rest for the wicked|USG&quot;, &quot;bad moon|5ed&quot;, &quot;phyrexian splicer|tmp&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Cabal Pit|ODY&quot;
+  ]
+}"/>
     <property name="enemy" value="Visara"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -154,7 +162,11 @@
   </object>
   <object id="106" template="../../../../common/maps/obj/enemy.tx" x="413.666" y="410.334">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Cephalid Coliseum|ODY&quot;, &quot;jandor's saddlebags|7ed&quot;, &quot;ghosthelm courier|ONS&quot;, &quot;rhystic deluge|pcy&quot;, &quot;second chance|ULG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Cephalid Coliseum|ODY&quot;
+  ]
+}"/>
     <property name="enemy" value="Arcanis"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -164,7 +176,7 @@
   </object>
   <object id="107" template="../../../../common/maps/obj/enemy.tx" x="95.3337" y="499.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Centaur garden|ODY&quot;, &quot;storm front|TMP&quot;, &quot;floral spuzzem|LEG&quot;, &quot;seal of strength|nem&quot;, &quot;triangle of war|VIS&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Silvos"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -282,150 +294,222 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;SCG&quot; ],
+    &quot;editions&quot;: [
+      &quot;SCG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SCG&quot; ],
+    &quot;editions&quot;: [
+      &quot;SCG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SCG&quot; ],
+    &quot;editions&quot;: [
+      &quot;SCG&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="128" template="../../../../common/maps/obj/booster.tx" x="97.3337" y="401.333">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;LGN&quot; ],
+    &quot;editions&quot;: [
+      &quot;LGN&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;LGN&quot; ],
+    &quot;editions&quot;: [
+      &quot;LGN&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;LGN&quot; ],
+    &quot;editions&quot;: [
+      &quot;LGN&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="129" template="../../../../common/maps/obj/booster.tx" x="119.333" y="375.333">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ONS&quot; ],
+    &quot;editions&quot;: [
+      &quot;ONS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ONS&quot; ],
+    &quot;editions&quot;: [
+      &quot;ONS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ONS&quot; ],
+    &quot;editions&quot;: [
+      &quot;ONS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="130" template="../../../../common/maps/obj/booster.tx" x="64.5" y="918.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ODY&quot; ],
+    &quot;editions&quot;: [
+      &quot;ODY&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ODY&quot; ],
+    &quot;editions&quot;: [
+      &quot;ODY&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ODY&quot; ],
+    &quot;editions&quot;: [
+      &quot;ODY&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="131" template="../../../../common/maps/obj/booster.tx" x="137.5" y="825.25">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;TOR&quot; ],
+    &quot;editions&quot;: [
+      &quot;TOR&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;TOR&quot; ],
+    &quot;editions&quot;: [
+      &quot;TOR&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;TOR&quot; ],
+    &quot;editions&quot;: [
+      &quot;TOR&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="132" template="../../../../common/maps/obj/booster.tx" x="413.25" y="716.75">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;JUD&quot; ],
+    &quot;editions&quot;: [
+      &quot;JUD&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;JUD&quot; ],
+    &quot;editions&quot;: [
+      &quot;JUD&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;JUD&quot; ],
+    &quot;editions&quot;: [
+      &quot;JUD&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="133" template="../../../../common/maps/obj/treasure.tx" x="371.167" y="81.8333">
@@ -477,150 +561,222 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;INV&quot; ],
+    &quot;editions&quot;: [
+      &quot;INV&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;INV&quot; ],
+    &quot;editions&quot;: [
+      &quot;INV&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;INV&quot; ],
+    &quot;editions&quot;: [
+      &quot;INV&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="138" template="../../../../common/maps/obj/booster.tx" x="209.667" y="119.167">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="139" template="../../../../common/maps/obj/booster.tx" x="193.667" y="89.5">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;APC&quot; ],
+    &quot;editions&quot;: [
+      &quot;APC&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;APC&quot; ],
+    &quot;editions&quot;: [
+      &quot;APC&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;APC&quot; ],
+    &quot;editions&quot;: [
+      &quot;APC&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="140" template="../../../../common/maps/obj/booster.tx" x="84.3333" y="75.6667">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;INV&quot; ],
+    &quot;editions&quot;: [
+      &quot;INV&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;INV&quot; ],
+    &quot;editions&quot;: [
+      &quot;INV&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;INV&quot; ],
+    &quot;editions&quot;: [
+      &quot;INV&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="141" template="../../../../common/maps/obj/booster.tx" x="48.6667" y="98.6667">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;APC&quot; ],
+    &quot;editions&quot;: [
+      &quot;APC&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;APC&quot; ],
+    &quot;editions&quot;: [
+      &quot;APC&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;APC&quot; ],
+    &quot;editions&quot;: [
+      &quot;APC&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="142" template="../../../../common/maps/obj/booster.tx" x="73.6667" y="121.667">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;PLS&quot; ],
+    &quot;editions&quot;: [
+      &quot;PLS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="143" template="../../../../common/maps/obj/entry_up.tx" x="288.5" y="958.75" width="46" height="14.5">
@@ -632,30 +788,42 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ONS&quot; ],
+    &quot;editions&quot;: [
+      &quot;ONS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ONS&quot; ],
+    &quot;editions&quot;: [
+      &quot;ONS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ONS&quot; ],
+    &quot;editions&quot;: [
+      &quot;ONS&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="145" template="../../../../common/maps/obj/enemy.tx" x="176.25" y="575.75">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;infernal medusa|LEG&quot;, &quot;no rest for the wicked|USG&quot;, &quot;bad moon|5ed&quot;, &quot;phyrexian splicer|tmp&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Visara"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -665,7 +833,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="146" template="../../../../common/maps/obj/enemy.tx" x="96" y="499.5">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;storm front|TMP&quot;, &quot;floral spuzzem|LEG&quot;, &quot;seal of strength|nem&quot;, &quot;triangle of war|VIS&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Silvos"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -675,7 +843,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="147" template="../../../../common/maps/obj/enemy.tx" x="113.5" y="433.25">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;desert drake|POR&quot;, &quot;dragon roost|ONS&quot;, &quot;seal of fire|nem&quot;, &quot;dragon mask|VIS&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Rorix"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -685,7 +853,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="148" template="../../../../common/maps/obj/enemy.tx" x="401" y="575.25">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;true believer|ONS&quot;, &quot;divine sacrament|ody&quot;, &quot;seal of cleansing|nem&quot;, &quot;sword of the chosen|sth&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Jareth"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -695,7 +863,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="149" template="../../../../common/maps/obj/enemy.tx" x="415.25" y="409.75">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;jandor's saddlebags|7ed&quot;, &quot;ghosthelm courier|ONS&quot;, &quot;rhystic deluge|pcy&quot;, &quot;second chance|ULG&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Arcanis"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

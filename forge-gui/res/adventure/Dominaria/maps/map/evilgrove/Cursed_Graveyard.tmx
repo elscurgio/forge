@@ -48,7 +48,15 @@
   <object id="38" template="../../../../common/maps/obj/entry_up.tx" x="243.021" y="396.963" width="43" height="16"/>
   <object id="61" template="../../../../common/maps/obj/enemy.tx" x="256.5" y="123.5" visible="1">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Endless Ranks of the Dead&quot;, &quot;Butcher Ghoul&quot;, &quot;Sightless Ghoul&quot;, &quot;Maalfeld Twins&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Wall of Tombstones&quot;, &quot;Wall of Tombstones&quot;, &quot;Wall of Tombstones&quot;, &quot;Wall of Tombstones&quot; ]}
+    <property name="effect">{
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Wall of Tombstones&quot;,
+      &quot;Wall of Tombstones&quot;,
+      &quot;Wall of Tombstones&quot;,
+      &quot;Wall of Tombstones&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Vogar"/>
     <property name="hidden" type="bool" value="true"/>
@@ -89,12 +97,17 @@
   {
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;black&quot; ],
-    &quot;subTypes&quot;: [ &quot;Zombie&quot; ],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Zombie&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>

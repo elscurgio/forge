@@ -4,7 +4,12 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Mox Ruby|LEA&quot;, &quot;Ruby Collector&quot;, &quot;Ruby Medallion|TMP&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mox Ruby|LEA&quot;,
+    &quot;Ruby Medallion|TMP&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -44,7 +49,11 @@
   <object id="71" template="../../../../common/maps/obj/collision.tx" x="479.667" y="-0.333333" width="16" height="495.12"/>
   <object id="73" template="../../../../common/maps/obj/enemy.tx" x="232.407" y="351.717">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Gratuitous Violence|ons&quot;, &quot;Sunbird's Invocation|xln&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Gratuitous Violence|ons&quot;
+  ]
+}"/>
     <property name="enemy" value="Maraxus"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -66,7 +75,19 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
   </object>
   <object id="91" template="../../../../common/maps/obj/scroll.tx" x="375.5" y="368">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ruby Collector&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="92" template="../../../../common/maps/obj/scroll.tx" x="380.628" y="421.164">
@@ -76,7 +97,7 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
   </object>
   <object id="93" template="../../../../common/maps/obj/enemy.tx" x="233.667" y="351.667">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Sunbird's Invocation|xln&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Maraxus"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

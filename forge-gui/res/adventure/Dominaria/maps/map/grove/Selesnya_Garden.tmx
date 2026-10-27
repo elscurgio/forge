@@ -4,7 +4,9 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Dryad Militant&quot;, &quot;Crown of Convergence&quot; ], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Crown of Convergence&quot; ]}}"/>,
+  <property name="dungeonEffect" value="{
+  &quot;opponent&quot;: {}
+}"/>,
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -46,8 +48,7 @@
   </object>
   <object id="76" template="../../../../common/maps/obj/enemy.tx" x="72.1846" y="126.775">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Vitu-Ghazi, the City-Tree|RAV&quot;, &quot;Carven Caryatid|RAV&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Trostani"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="20"/>
@@ -80,43 +81,79 @@
   </object>
   <object id="107" template="../../../../common/maps/obj/scroll.tx" x="262.5" y="87.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Selesnya Sanctuary&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/scroll.tx" x="151.273" y="84.7273">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Selesnya Charm&quot;, &quot;editions&quot;: [ &quot;RTR&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="110" template="../../obj/treasure.tx" x="34.4091" y="117.545">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;RTR&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;RTR&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;RTR&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -124,31 +161,43 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;RTR&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;RTR&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;RTR&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -173,7 +222,19 @@
   <object id="117" template="../../../../common/maps/obj/collision.tx" x="52.3124" y="158.964" width="59.7375" height="14.8333"/>
   <object id="118" template="../../../../common/maps/obj/scroll.tx" x="51.6364" y="126.182">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Temple Garden&quot;, &quot;editions&quot;: [ &quot;RAV&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

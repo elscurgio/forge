@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Loxodon Peacekeeper&quot;, &quot;Enduring Innocence&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -34,90 +34,143 @@
   </object>
   <object id="48" template="../../obj/treasure.tx" x="159.636" y="51.0834">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;FDN&quot; ],
-  &quot;cardName&quot;: &quot;Good-Fortune Unicorn&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;CMM&quot; ],
-  &quot;cardName&quot;: &quot;Loyal Unicorn&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;WOE&quot; ],
-  &quot;cardName&quot;: &quot;Regal Bunnicorn&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;OTJ&quot; ],
-  &quot;cardName&quot;: &quot;Seraphic Steed&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;CSP&quot; ],
-  &quot;cardName&quot;: &quot;Ronom Unicorn&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;HOU&quot; ],
-  &quot;cardName&quot;: &quot;Crested Sunmare&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;DFT&quot; ],
-  &quot;cardName&quot;: &quot;Guardian Sunmare&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;J21&quot; ],
-  &quot;cardName&quot;: &quot;Wingsteed Trainer&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;C18&quot; ],
-  &quot;cardName&quot;: &quot;Boreas Charger&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;GPT&quot; ],
-  &quot;cardName&quot;: &quot;Storm Herd&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;SNC&quot; ],
-  &quot;cardName&quot;: &quot;Park Heights Pegasus&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;probability&quot;: 1,
-  &quot;editions&quot;: [ &quot;M21&quot; ],
-  &quot;cardName&quot;: &quot;Vryn Wingmare&quot;
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;probability&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="50" template="../../../../common/maps/obj/enemy.tx" x="77.409" y="113.493" visible="1">
@@ -138,7 +191,11 @@
   </object>
   <object id="62" template="../../../../common/maps/obj/enemy.tx" x="158.48" y="72.18" visible="1">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Wingsteed Trainer&quot;, &quot;Pegasus Refuge&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Pegasus Refuge&quot;
+  ]
+}"/>
     <property name="enemy" value="Thurid"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="20"/>
@@ -186,7 +243,18 @@
   </object>
   <object id="86" template="../../../../common/maps/obj/scroll.tx" x="47.75" y="45.4167">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Mandate of Peace&quot;, &quot;editions&quot;: [ &quot;C19&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="87" template="../../../../common/maps/obj/scroll.tx" x="369" y="76.1667">
@@ -196,7 +264,18 @@
   </object>
   <object id="88" template="../../../../common/maps/obj/scroll.tx" x="362" y="216">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Blessed Sanctuary&quot;, &quot;editions&quot;: [ &quot;JMP&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="89" template="../../../../common/maps/obj/scroll.tx" x="71.3333" y="214">
@@ -219,7 +298,18 @@ Despite the calm attitude of the place, there is a lingering sense of danger beh
   </object>
   <object id="91" template="../../../../common/maps/obj/scroll.tx" x="163" y="109">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Enduring Innocence&quot;, &quot;editions&quot;: [ &quot;DSK&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

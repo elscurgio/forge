@@ -4,7 +4,11 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Murmuration&quot;, &quot;Soulcatcher&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Soulcatcher&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -43,7 +47,7 @@
   <object id="38" template="../../../../common/maps/obj/entry_up.tx" x="192" y="270.665" width="48" height="16">
    <properties>
     <property name="direction" value="up"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/fort/aerie_0.tmx"/>
+    <property name="teleport" value="maps/map/fort/aerie_0.tmx"/>
     <property name="teleportObjectId" value="90"/>
    </properties>
   </object>
@@ -57,7 +61,7 @@
   <object id="83" template="../../../../common/maps/obj/door_up.tx" x="309.411" y="157.773" width="37.0004" height="36.4089">
    <properties>
     <property name="direction" value="down"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/fort/aerie_2.tmx"/>
+    <property name="teleport" value="maps/map/fort/aerie_2.tmx"/>
     <property name="teleportObjectId" value="90"/>
    </properties>
   </object>

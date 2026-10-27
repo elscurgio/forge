@@ -41,7 +41,7 @@
   </object>
   <object id="43" template="../../../../common/maps/obj/shop.tx" x="254.667" y="307.333">
    <properties>
-    <property name="commonShopList" value="White1, White2, White3, White4, White5"/>
+    <property name="commonShopList" value="White1,White2,White3,White4,White5"/>
     <property name="mythicShopList" value=""/>
     <property name="rareShopList" value=""/>
     <property name="uncommonShopList" value=""/>

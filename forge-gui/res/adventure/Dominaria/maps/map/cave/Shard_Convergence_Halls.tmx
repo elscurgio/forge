@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Obelisk of Alara&quot;, &quot;Armillary Sphere&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -56,7 +56,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Crumbling Necropolis|ALA&quot;, &quot;Demon's Herald|ALA&quot;, &quot;Executioner's Capsule|ALA&quot;, &quot;Unscythe, Killer of Kings|ARB&quot;, &quot;Grixis Grimblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sedris"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -79,7 +79,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Seaside Citadel|ALA&quot;, &quot;Angel's Herald|ALA&quot;, &quot;Angelic Benediction|ALA&quot;, &quot;Dispeller's Capsule|ALA&quot;, &quot;Bant Sureblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Rafiq"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -106,32 +106,34 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ALA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="65" template="../../../../common/maps/obj/gold.tx" x="319.75" y="182"/>
   <object id="72" template="../../../../common/maps/obj/enemy.tx" x="208.203" y="125.343">
    <properties>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Kaleidostone|CFX&quot;, &quot;Manaforce Mace|CFX&quot;, &quot;Maelstrom Nexus|ARB&quot;, &quot;Exotic Orchard|CFX&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Child of Alara"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -191,7 +193,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Arcane Sanctum|ALA&quot;, &quot;Sphinx's Herald|ALA&quot;, &quot;Courier's Capsule|ALA&quot;, &quot;Etherwrought Page|ARB&quot;, &quot;Esper Stormblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sharuum"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -208,7 +210,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Savage Lands|ALA&quot;, &quot;Dragon's Herald|ALA&quot;, &quot;Where Ancients Tread|ALA&quot;, &quot;Jund Hackblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Karrthus"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -225,7 +227,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Jungle Shrine|ALA&quot;, &quot;Behemoth's Herald|ALA&quot;, &quot;Mayael's Aria|ARB&quot;, &quot;Behemoth Sledge&quot;, &quot;Naya Hushblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Uril"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -237,125 +239,140 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CFX&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CFX&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CFX&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="82" template="../../../../common/maps/obj/booster.tx" x="280" y="148">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ARB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ARB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ARB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="84" template="../../../../common/maps/obj/booster.tx" x="124.667" y="121">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ALA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="85" template="../../../../common/maps/obj/booster.tx" x="124.667" y="99">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CFX&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CFX&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CFX&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="86" template="../../../../common/maps/obj/booster.tx" x="124.667" y="148">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ARB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ARB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ARB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="87" template="../../../../common/maps/obj/dialog.tx" x="205.151" y="402.071" width="52.697" height="20.858" visible="1">
@@ -392,7 +409,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Savage Lands|ALA&quot;, &quot;Dragon's Herald|ALA&quot;, &quot;Jund Hackblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Karrthus"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -409,7 +426,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Jungle Shrine|ALA&quot;, &quot;Behemoth's Herald|ALA&quot;, &quot;Behemoth Sledge&quot;, &quot;Naya Hushblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Uril"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -426,7 +443,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Arcane Sanctum|ALA&quot;, &quot;Sphinx's Herald|ALA&quot;, &quot;Courier's Capsule|ALA&quot;, &quot;Esper Stormblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sharuum"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -443,7 +460,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Crumbling Necropolis|ALA&quot;, &quot;Demon's Herald|ALA&quot;, &quot;Executioner's Capsule|ALA&quot;, &quot;Grixis Grimblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sedris"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -460,7 +477,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Seaside Citadel|ALA&quot;, &quot;Angel's Herald|ALA&quot;, &quot;Dispeller's Capsule|ALA&quot;, &quot;Bant Sureblade|ARB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Rafiq"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -469,8 +486,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="99" template="../../../../common/maps/obj/enemy.tx" x="208.667" y="124.667">
    <properties>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Kaleidostone|CFX&quot;, &quot;Manaforce Mace|CFX&quot;, &quot;Maelstrom Nexus|ARB&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Child of Alara"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

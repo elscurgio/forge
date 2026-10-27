@@ -31,6 +31,9 @@ from dominaria_common import edition_printings
 PTS = {"S+": 5, "S": 4, "A": 3, "B": 2, "C": 1}
 BASIC = {"W": "Plains", "U": "Island", "B": "Swamp", "R": "Mountain", "G": "Forest"}
 BASIC_SET = "4ED"
+# cartes marquées AI:RemoveDeck:All que l'on garde dans les decks : leur IA est à corriger (utilisateur, 27 oct. 2026)
+AI_FIX = {"Vampiric Tutor", "Reverent Mantra", "Insidious Dreams", "Polymorph",
+          "Barrin, Master Wizard", "Lady Evangela", "Ragnar"}
 STOPWORDS = set("""this that with your from into onto each other than they them their have when whenever
 until turn turns card cards target creature creatures player players control controls controller under
 gets gains where would instead only also more less then life damage deals dealt upkeep beginning step
@@ -100,6 +103,7 @@ class Card:
         main = [x for x in ("Creature", "Artifact", "Enchantment", "Instant", "Sorcery", "Land") if x in self.types]
         self.kind = main[0] if main else None
         self.ai_ok = not re.search(r"^AI:RemoveDeck:(All|Random)", self.txt, re.M)
+        self.ai_all = bool(re.search(r"^AI:RemoveDeck:All", self.txt, re.M))
         produced = set()
         for sym in re.findall(r"Add \{([^}]+)\}", " ".join(re.findall(r"^Oracle:(.*)$", self.txt, re.M))):
             produced |= {p for p in sym.split("/") if p in "WUBRG"}
@@ -351,11 +355,13 @@ def main():
         changes = []
         fixed = []
         for n, sec in nonbasic:
-            if n in rs.pool and legal(n):
+            ai_blocked = n in cards and cards[n].ai_all and n not in AI_FIX
+            if n in rs.pool and legal(n) and not ai_blocked:
                 fixed.append((n, sec))
                 continue
-            reason = "hors identité" if n in rs.pool else ("nom inventé" if v.script_for(rs.scripts, n) is None
-                                                          else "hors pool (après Scourge)")
+            reason = "IA ne sait pas la jouer" if ai_blocked and legal(n) else \
+                "hors identité" if n in rs.pool else ("nom inventé" if v.script_for(rs.scripts, n) is None
+                                                      else "hors pool (après Scourge)")
             removed = cards.get(n) or (Card(n, v.script_for(rs.scripts, n)) if v.script_for(rs.scripts, n) else None)
             is_land = sec == "land"
             want = gen_tier.get(n)

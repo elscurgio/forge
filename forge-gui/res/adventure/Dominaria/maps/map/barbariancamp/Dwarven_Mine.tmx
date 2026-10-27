@@ -134,7 +134,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Goldvein Pick|KHM&quot;, &quot;Fearless Liberator|KHM&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Magda"/>
     <property name="threatRange" type="int" value="20"/>
    </properties>
@@ -286,18 +286,33 @@
   </object>
   <object id="124" template="../../../../common/maps/obj/scroll.tx" x="902.167" y="216">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Dwarven Mine&quot;, &quot;editions&quot;: [ &quot;ELD&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="126" template="../../obj/treasure.tx" x="54" y="202.667">
    <properties>
     <property name="reward">[
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 7,
-  &quot;cardName&quot;: &quot;Seven Dwarves&quot;,
-  &quot;editions&quot;: [ &quot;ELD&quot; ]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 7,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
 ]</property>
    </properties>
   </object>

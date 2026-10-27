@@ -51,7 +51,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Nexus of Becoming&quot;, &quot;Blinkmoth Urn&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Horrible Spirit"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>
@@ -86,17 +86,41 @@
   </object>
   <object id="96" template="../../../../common/maps/obj/scroll.tx" x="411" y="235">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Nexus of Becoming&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="97" template="../../../../common/maps/obj/scroll.tx" x="27" y="30">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Blinkmoth Urn&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="98" template="../../../../common/maps/obj/scroll.tx" x="72.5" y="191">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Power Depot&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="99" template="../../obj/treasure.tx" x="452.5" y="140">
@@ -121,7 +145,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Nexus of Becoming&quot;, &quot;Blinkmoth Urn&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Horrible Spirit"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>
@@ -137,7 +161,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Nexus of Becoming&quot;, &quot;Blinkmoth Urn&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Horrible Spirit"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>
@@ -153,7 +177,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Nexus of Becoming&quot;, &quot;Blinkmoth Urn&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Horrible Spirit"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>
@@ -169,7 +193,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Nexus of Becoming&quot;, &quot;Blinkmoth Urn&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Horrible Spirit"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>
@@ -185,7 +209,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Nexus of Becoming&quot;, &quot;Blinkmoth Urn&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Horrible Spirit"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>
@@ -201,7 +225,7 @@
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Nexus of Becoming&quot;, &quot;Blinkmoth Urn&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;, &quot;Power Depot&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Horrible Spirit"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>

@@ -43,7 +43,7 @@
   <object id="58" template="../../../../common/maps/obj/gold.tx" x="39" y="60"/>
   <object id="67" template="../../../../common/maps/obj/enemy.tx" x="280.593" y="41.6899">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Triumphant Getaway&quot;, &quot;Thieving Aven&quot;, &quot;Thieving Varmint&quot;, &quot;Stolen Strategy&quot;, &quot;Cunning Rhetoric&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Gwendlyn Di Corci"/>
     <property name="hidden" type="bool" value="true"/>
    </properties>
@@ -52,11 +52,11 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'Why hello dearie, its your Auntie Blyte! Say, heard of tokens? Powerful items in their own special slot? Capitols charge a fortune for them, but I have some unique and very strong ones for no gold at all! They just cost a few slivers of your soul, no big deal really. You'd look great with a bit less soul anyway. Fitter. Sleeker. Sexier. So, why take some for a spin?!'&quot;,
+    &quot;text&quot;: &quot;&#x27;Why hello dearie, its your Auntie Blyte! Say, heard of tokens? Powerful items in their own special slot? Capitols charge a fortune for them, but I have some unique and very strong ones for no gold at all! They just cost a few slivers of your soul, no big deal really. You&#x27;d look great with a bit less soul anyway. Fitter. Sleeker. Sexier. So, why take some for a spin?!&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;This sounds like a bad idea.&quot;,
-        &quot;text&quot;: &quot;'But the bad ideas are the most fun! I'll be here if you decide to play things less safe.'&quot;,
+        &quot;text&quot;: &quot;&#x27;But the bad ideas are the most fun! I&#x27;ll be here if you decide to play things less safe.&#x27;&quot;,
         &quot;options&quot;: [
           {
             &quot;name&quot;: &quot;(Continue)&quot;
@@ -64,16 +64,16 @@
         ]
       },
       {
-        &quot;name&quot;: &quot;Tell me about what you're offering.&quot;,
-        &quot;text&quot;: &quot;'Of course, darling! I have a 1/1 devil token that deals 1 damage to anything when it dies, a 1/1 changeling that's every creature type, a munitions artifact token that deals 2 damage to anything when it goes to the graveyard, and my ultimate token - a 1/1 ninja that can't be blocked!'&quot;,
+        &quot;name&quot;: &quot;Tell me about what you&#x27;re offering.&quot;,
+        &quot;text&quot;: &quot;&#x27;Of course, darling! I have a 1/1 devil token that deals 1 damage to anything when it dies, a 1/1 changeling that&#x27;s every creature type, a munitions artifact token that deals 2 damage to anything when it goes to the graveyard, and my ultimate token - a 1/1 ninja that can&#x27;t be blocked!&#x27;&quot;,
         &quot;options&quot;: [
           {
             &quot;name&quot;: &quot;Alright, what about prices.&quot;,
-            &quot;text&quot;: &quot;'I think you'll find them a steal!'&quot;,
+            &quot;text&quot;: &quot;&#x27;I think you&#x27;ll find them a steal!&#x27;&quot;,
             &quot;options&quot;: [
               {
-                &quot;name&quot;: &quot;I'll take the devil token! (PAY 4 MAX LIFE.)&quot;,
-                &quot;text&quot;: &quot;'Excellent choice! Just between us, that one's my favorite! But then, I'm a bit biased.'&quot;,
+                &quot;name&quot;: &quot;I&#x27;ll take the devil token! (PAY 4 MAX LIFE.)&quot;,
+                &quot;text&quot;: &quot;&#x27;Excellent choice! Just between us, that one&#x27;s my favorite! But then, I&#x27;m a bit biased.&#x27;&quot;,
                 &quot;options&quot;: [
                   {
                     &quot;name&quot;: &quot;(Continue)&quot;,
@@ -85,9 +85,8 @@
                             &quot;count&quot;: -4
                           },
                           {
-                            &quot;type&quot;: &quot;item&quot;,
-                            &quot;count&quot;: 1,
-                            &quot;itemName&quot;: &quot;Token of the Devil&quot;
+                            &quot;type&quot;: &quot;gold&quot;,
+                            &quot;count&quot;: 200
                           }
                         ]
                       }
@@ -96,8 +95,8 @@
                 ]
               },
               {
-                &quot;name&quot;: &quot;I'll take the changeling token! (PAY 3 MAX LIFE.)&quot;,
-                &quot;text&quot;: &quot;'Excellent choice! Versatile and useful for any deck! I hear they can really do ANYTHING if you know what I mean...'&quot;,
+                &quot;name&quot;: &quot;I&#x27;ll take the changeling token! (PAY 3 MAX LIFE.)&quot;,
+                &quot;text&quot;: &quot;&#x27;Excellent choice! Versatile and useful for any deck! I hear they can really do ANYTHING if you know what I mean...&#x27;&quot;,
                 &quot;options&quot;: [
                   {
                     &quot;name&quot;: &quot;(Continue)&quot;,
@@ -109,9 +108,8 @@
                             &quot;count&quot;: -3
                           },
                           {
-                            &quot;type&quot;: &quot;item&quot;,
-                            &quot;count&quot;: 1,
-                            &quot;itemName&quot;: &quot;Token of Change&quot;
+                            &quot;type&quot;: &quot;gold&quot;,
+                            &quot;count&quot;: 200
                           }
                         ]
                       }
@@ -120,8 +118,8 @@
                 ]
               },
               {
-                &quot;name&quot;: &quot;I'll take the munitions token! (PAY 2 MAX LIFE.)&quot;,
-                &quot;text&quot;: &quot;'Excellent choice! Nothing like blowing things up to improve your day!'&quot;,
+                &quot;name&quot;: &quot;I&#x27;ll take the munitions token! (PAY 2 MAX LIFE.)&quot;,
+                &quot;text&quot;: &quot;&#x27;Excellent choice! Nothing like blowing things up to improve your day!&#x27;&quot;,
                 &quot;options&quot;: [
                   {
                     &quot;name&quot;: &quot;(Continue)&quot;,
@@ -133,9 +131,8 @@
                             &quot;count&quot;: -2
                           },
                           {
-                            &quot;type&quot;: &quot;item&quot;,
-                            &quot;count&quot;: 1,
-                            &quot;itemName&quot;: &quot;Token of Munitions&quot;
+                            &quot;type&quot;: &quot;gold&quot;,
+                            &quot;count&quot;: 200
                           }
                         ]
                       }
@@ -144,8 +141,8 @@
                 ]
               },
               {
-                &quot;name&quot;: &quot;I'll take the Ninja token! (PAY 6 MAX LIFE.)&quot;,
-                &quot;text&quot;: &quot;'Excellent choice! I respect you going for the most opulent and expensive! Nothing beats the power of money!'&quot;,
+                &quot;name&quot;: &quot;I&#x27;ll take the Ninja token! (PAY 6 MAX LIFE.)&quot;,
+                &quot;text&quot;: &quot;&#x27;Excellent choice! I respect you going for the most opulent and expensive! Nothing beats the power of money!&#x27;&quot;,
                 &quot;options&quot;: [
                   {
                     &quot;name&quot;: &quot;(Continue)&quot;,
@@ -157,9 +154,8 @@
                             &quot;count&quot;: -6
                           },
                           {
-                            &quot;type&quot;: &quot;item&quot;,
-                            &quot;count&quot;: 1,
-                            &quot;itemName&quot;: &quot;Token of Ninjutsu&quot;
+                            &quot;type&quot;: &quot;gold&quot;,
+                            &quot;count&quot;: 200
                           }
                         ]
                       }
@@ -168,8 +164,8 @@
                 ]
               },
               {
-                &quot;name&quot;: &quot;I think I'll pass.&quot;,
-                &quot;text&quot;: &quot;'Perhaps some other time, hmm darling? I'll be waiting with tea when you get back!'&quot;,
+                &quot;name&quot;: &quot;I think I&#x27;ll pass.&quot;,
+                &quot;text&quot;: &quot;&#x27;Perhaps some other time, hmm darling? I&#x27;ll be waiting with tea when you get back!&#x27;&quot;,
                 &quot;options&quot;: [
                   {
                     &quot;name&quot;: &quot;(Continue)&quot;
@@ -182,7 +178,7 @@
       }
     ]
   }
-  ]</property>
+]</property>
     <property name="enemy" value="Auntie Blyte"/>
    </properties>
   </object>
@@ -220,59 +216,120 @@
   </object>
   <object id="83" template="../../../../common/maps/obj/scroll.tx" x="90.6667" y="74.6667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Rogue's Passage&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="84" template="../../../../common/maps/obj/scroll.tx" x="344" y="189.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Auntie Blyte, Bad Influence&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="85" template="../../obj/treasure.tx" x="389" y="86.75">
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Triumphant Getaway&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Stolen Strategy&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Thieving Aven&quot;
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Thieving Varmint&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Impetuous Lootmonger&quot;
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Polterheist&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Cunning Rhetoric&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Stolen Goods&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>

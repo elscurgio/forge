@@ -4,11 +4,11 @@ Comment=Niveau 3 - Contrôle Esper défensif — neutralise l'attaquant principa
 [Commander]
 1 Lady Evangela|LEG
 [Main]
-1 Accumulated Knowledge|NMS
 1 Akroma, Angel of Wrath|LGN
 1 Angel of Mercy|PO2
 1 Angelic Page|USG
 1 Angelic Protector|TMP
+1 Animate Dead|LEA
 1 Back to Basics|USG
 1 Benevolent Bodyguard|JUD
 1 Bloodstained Mire|ONS
@@ -37,7 +37,6 @@ Comment=Niveau 3 - Contrôle Esper défensif — neutralise l'attaquant principa
 1 Evasive Action|APC
 1 Exalted Angel|ONS
 1 Fact or Fiction|INV
-1 Faerie Conclave|ULG
 1 Fallen Angel|LEG
 1 Force Spike|LEG
 1 Frantic Search|ULG
@@ -57,7 +56,6 @@ Comment=Niveau 3 - Contrôle Esper défensif — neutralise l'attaquant principa
 1 Mystical Tutor|MIR
 1 Orim's Chant|PLS
 1 Parallax Wave|NMS
-1 Predict|ODY
 1 Radiant, Archangel|ULG
 1 Remote Farm|MMQ
 1 Rhystic Study|PCY
@@ -78,8 +76,9 @@ Comment=Niveau 3 - Contrôle Esper défensif — neutralise l'attaquant principa
 1 Unearth|ULG
 1 Vampiric Tutor|VIS
 1 Vindicate|APC
+1 Weathered Wayfarer|ONS
 1 Windswept Heath|ONS
 1 Wrath of God|LEA
 8 Island|4ED
-6 Plains|4ED
+7 Plains|4ED
 9 Swamp|4ED

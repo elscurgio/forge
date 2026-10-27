@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Ominous seas&quot;, &quot;Quest for Ula's Temple&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -57,8 +57,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;komas_coil&quot;, &quot;komas_coil&quot;,  &quot;komas_coil&quot; ]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Koma"/>
     <property name="hidden" type="bool" value="true"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -143,22 +142,34 @@
   <object id="79" template="../../../../common/maps/obj/gold.tx" x="330.5" y="99"/>
   <object id="80" template="../../obj/treasure.tx" x="290.909" y="99">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 3,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;green&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="81" template="../../obj/treasure.tx" x="309.046" y="99">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 3,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ],
-  &quot;colors&quot;: [ &quot;blue&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="82" template="../../../../common/maps/obj/dialog.tx" x="187.545" y="471.25" width="81.9091" height="15.5" visible="1">
@@ -188,44 +199,77 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="85" template="../../../../common/maps/obj/enemy.tx" x="122" y="534">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Hello, landwalker. I have need of you.'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;Serpents have been slain, Ms. Empress&quot;,
-					&quot;text&quot;: &quot;'Well, your work left quite the mess, but you got the job done quite efficiently for a landwalker.''&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Llawan, Cephalid Empress&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Blue&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-                        {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 5000}                
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 5
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;What do you need?&quot;,
-					&quot;text&quot;: &quot;'I am Empress Llawan of the cephalid empire. But as you can see, here I am... on land like some sort of dog. Absolutely inelegant. The temple ahead is meant to be mine, but massive serpents swirl around it, making it uninhabitable. It may seem empty... but they're there. Five creatures in total terrorize what is rightfully mine. Slay them all, and you shall have a reward only an empress could offer.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't have time for this.&quot;,
-					&quot;text&quot;: &quot;'Hmph. Landwalkers have no respect for their betters.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Hello, landwalker. I have need of you.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;Serpents have been slain, Ms. Empress&quot;,
+        &quot;text&quot;: &quot;&#x27;Well, your work left quite the mess, but you got the job done quite efficiently for a landwalker.&#x27;&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardName&quot;: &quot;Llawan, Cephalid Empress&quot;,
+                &quot;count&quot;: 1
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;colors&quot;: [
+                  &quot;Blue&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 4
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 5000
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 5
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;What do you need?&quot;,
+        &quot;text&quot;: &quot;&#x27;I am Empress Llawan of the cephalid empire. But as you can see, here I am... on land like some sort of dog. Absolutely inelegant. The temple ahead is meant to be mine, but massive serpents swirl around it, making it uninhabitable. It may seem empty... but they&#x27;re there. Five creatures in total terrorize what is rightfully mine. Slay them all, and you shall have a reward only an empress could offer.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t have time for this.&quot;,
+        &quot;text&quot;: &quot;&#x27;Hmph. Landwalkers have no respect for their betters.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Llawan"/>
     <property name="speedModifier" type="float" value="0"/>
@@ -242,8 +286,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;komas_coil&quot;, &quot;komas_coil&quot; ]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Koma"/>
     <property name="hidden" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

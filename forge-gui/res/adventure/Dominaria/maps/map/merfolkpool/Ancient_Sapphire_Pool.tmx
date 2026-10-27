@@ -4,7 +4,12 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Mox Sapphire|LEA&quot;, &quot;Sapphire Collector&quot;, &quot;Sapphire Medallion|TMP&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mox Sapphire|LEA&quot;,
+    &quot;Sapphire Medallion|TMP&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -34,8 +39,7 @@
   </object>
   <object id="54" template="../../../../common/maps/obj/enemy.tx" x="227.847" y="118.678">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Thought Reflection|2XM&quot;, &quot;Mind's Dilation|EMN&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Hakim"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -48,7 +52,19 @@
   <object id="71" template="../../../../common/maps/obj/collision.tx" x="0" y="272" width="480" height="16"/>
   <object id="72" template="../../../../common/maps/obj/scroll.tx" x="313" y="153">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sapphire Collector&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="73" template="../../../../common/maps/obj/scroll.tx" x="125.5" y="161.5">
@@ -71,8 +87,7 @@ Your manasight stone blazes with power, near-blindingly bright.&quot;,
   </object>
   <object id="75" template="../../../../common/maps/obj/enemy.tx" x="227.722" y="117.523">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Mind's Dilation|EMN&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Hakim"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

@@ -13,6 +13,7 @@ Comment=Niveau 5 - Bounce et valeur ETB — rejouer des créatures avec effet d'
 1 Brainstorm|ICE
 1 Careful Study|ODY
 1 Cephalid Coliseum|ODY
+1 Cephalid Illusionist|TOR
 1 City of Brass|ARN
 1 Cloud of Faeries|ULG
 1 Concentrate|ODY
@@ -35,7 +36,6 @@ Comment=Niveau 5 - Bounce et valeur ETB — rejouer des créatures avec effet d'
 1 Icy Manipulator|LEA
 1 Intuition|TMP
 1 Jeweled Amulet|ICE
-1 Lion's Eye Diamond|MIR
 1 Lonely Sandbar|ONS
 1 Lotus Petal|TMP
 1 Mana Crypt|PHPR
@@ -69,6 +69,7 @@ Comment=Niveau 5 - Bounce et valeur ETB — rejouer des créatures avec effet d'
 1 Temporal Manipulation|PO2
 1 The Tabernacle at Pendrell Vale|LEG
 1 Thran Dynamo|UDS
+1 Thran Quarry|USG
 1 Time Vault|LEA
 1 Time Walk|LEA
 1 Time Warp|TMP
@@ -81,4 +82,4 @@ Comment=Niveau 5 - Bounce et valeur ETB — rejouer des créatures avec effet d'
 1 Windfall|USG
 1 Winter Orb|LEA
 1 Zuran Orb|ICE
-22 Island|4ED
+21 Island|4ED

@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Legion Guildmage&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -55,7 +55,7 @@
   </object>
   <object id="50" template="../../../../common/maps/obj/enemy.tx" x="310.606" y="192.186">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Sunhome, Fortress of the Legion|RAV&quot;, &quot;Aegis of the Legion&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Aurelia"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="50"/>
@@ -110,28 +110,41 @@
    <properties>
     <property name="reward">[
   {
-   &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;red&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-   &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;red&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-   &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;red&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -142,28 +155,41 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;red&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;red&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;RAV&quot;, &quot;GTC&quot;, &quot;GRN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;red&quot;, &quot;white&quot; ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;white&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -172,12 +198,36 @@
   <object id="82" template="../../../../common/maps/obj/manashards.tx" x="130.5" y="182.5"/>
   <object id="83" template="../../../../common/maps/obj/scroll.tx" x="45.5" y="395.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Boros Garrison&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="84" template="../../../../common/maps/obj/scroll.tx" x="431" y="393.25">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Boros Charm&quot;, &quot;editions&quot;: [ &quot;GTC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="85" template="../../../../common/maps/obj/collision.tx" x="494.903" y="-30" width="20.195" height="529"/>
@@ -192,7 +242,19 @@
   <object id="95" template="../../../../common/maps/obj/gold.tx" x="346.5" y="188.75"/>
   <object id="96" template="../../../../common/maps/obj/scroll.tx" x="281.5" y="167.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sacred Foundry&quot;, &quot;editions&quot;: [ &quot;RAV&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

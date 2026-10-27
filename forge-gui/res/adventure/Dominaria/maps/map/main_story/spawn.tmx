@@ -153,39 +153,49 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 12,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 4,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 2,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -194,25 +204,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;FDN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 9,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;FDN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;FDN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 2,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -220,25 +233,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;M13&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M13&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M13&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -246,25 +262,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;10E&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;10E&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;10E&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -272,39 +291,49 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 12,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 4,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 2,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -313,39 +342,49 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 12,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 5,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -354,39 +393,49 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 12,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 5,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CMR&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ],
-    &quot;superTypes&quot; :[&quot;Legendary&quot;]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;superTypes&quot;: [
+      &quot;Legendary&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -395,25 +444,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;FDN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 9,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;FDN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;FDN&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 2,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -421,25 +473,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;M13&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M13&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;M13&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -447,93 +502,85 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;10E&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;10E&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;10E&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
   <object id="140" template="../../../../common/maps/obj/treasure.tx" x="215" y="255">
    <properties>
     <property name="reward">[
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Colorless rune&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;White Rune&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Blue Rune&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Black Rune&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Red Rune&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Green Rune&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Staff of Speed&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Staff of Flight&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Staff of Healing&quot;
- },
-{
-        &quot;type&quot;: &quot;item&quot;,
-        &quot;probability&quot;: 1,
-        &quot;count&quot;: 1,
-        &quot;itemName&quot;: &quot;Manasight Stone&quot;
- }
-]
-</property>
+  {
+    &quot;type&quot;: &quot;item&quot;,
+    &quot;probability&quot;: 1,
+    &quot;count&quot;: 1,
+    &quot;itemName&quot;: &quot;Colorless rune&quot;
+  },
+  {
+    &quot;type&quot;: &quot;gold&quot;,
+    &quot;count&quot;: 200
+  },
+  {
+    &quot;type&quot;: &quot;gold&quot;,
+    &quot;count&quot;: 200
+  },
+  {
+    &quot;type&quot;: &quot;gold&quot;,
+    &quot;count&quot;: 200
+  },
+  {
+    &quot;type&quot;: &quot;gold&quot;,
+    &quot;count&quot;: 200
+  },
+  {
+    &quot;type&quot;: &quot;gold&quot;,
+    &quot;count&quot;: 200
+  },
+  {
+    &quot;type&quot;: &quot;item&quot;,
+    &quot;probability&quot;: 1,
+    &quot;count&quot;: 1,
+    &quot;itemName&quot;: &quot;Staff of Speed&quot;
+  },
+  {
+    &quot;type&quot;: &quot;item&quot;,
+    &quot;probability&quot;: 1,
+    &quot;count&quot;: 1,
+    &quot;itemName&quot;: &quot;Staff of Flight&quot;
+  },
+  {
+    &quot;type&quot;: &quot;item&quot;,
+    &quot;probability&quot;: 1,
+    &quot;count&quot;: 1,
+    &quot;itemName&quot;: &quot;Staff of Healing&quot;
+  },
+  {
+    &quot;type&quot;: &quot;item&quot;,
+    &quot;probability&quot;: 1,
+    &quot;count&quot;: 1,
+    &quot;itemName&quot;: &quot;Manasight Stone&quot;
+  }
+]</property>
    </properties>
   </object>
   <object id="150" template="../../../../common/maps/obj/dialog.tx" type="dialog" gid="11530" x="112.152" y="116" width="16" height="16" visible="1">

@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Idyllic Beachfront&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -83,9 +83,14 @@
     &quot;cardName&quot;: &quot;Deep Spawn&quot;
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Homarid Explorer&quot;
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -115,17 +120,44 @@ ALL SUMMERS MUST BE VEILED&quot;,
   </object>
   <object id="94" template="../../../../common/maps/obj/scroll.tx" x="451.5" y="320">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Guard Gomazoa&quot;, &quot;editions&quot;: [ &quot;ROE&quot; ], &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="95" template="../../../../common/maps/obj/scroll.tx" x="156" y="308.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Deserted Beach&quot;, &quot;editions&quot;: [ &quot;MID&quot; ], &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="96" template="../../../../common/maps/obj/enemy.tx" x="63.1667" y="406.333">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Spiny Starfish&quot;, &quot;Sigiled Starfish&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Spiny Starfish&quot;
+  ]
+}"/>
     <property name="enemy" value="Plagon"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="50"/>
@@ -180,9 +212,14 @@ ALL SUMMERS MUST BE VEILED&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Sigiled Starfish&quot;
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
@@ -190,20 +227,29 @@ ALL SUMMERS MUST BE VEILED&quot;,
     &quot;cardName&quot;: &quot;Spiny Starfish&quot;
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;High Alert&quot;
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;editions&quot;: [ &quot;TDC&quot; ],
-    &quot;cardName&quot;: &quot;Baldin, Century Herdmaster&quot;
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   },
   {
-    &quot;type&quot;: &quot;card&quot;,
+    &quot;type&quot;: &quot;randomCard&quot;,
     &quot;count&quot;: 1,
-    &quot;cardName&quot;: &quot;Walking Bulwark&quot;
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   }
 ]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -211,7 +257,19 @@ ALL SUMMERS MUST BE VEILED&quot;,
   </object>
   <object id="111" template="../../../../common/maps/obj/scroll.tx" x="7" y="260.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Idyllic Beachfront&quot;, &quot;editions&quot;: [ &quot;DMU&quot; ], &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

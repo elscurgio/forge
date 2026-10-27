@@ -4,7 +4,9 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Jetmir's Garden&quot;, &quot;Life of the Party&quot; ], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Life of the Party&quot; ]}}"/>,
+  <property name="dungeonEffect" value="{
+  &quot;opponent&quot;: {}
+}"/>,
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -55,8 +57,7 @@
   </object>
   <object id="76" template="../../../../common/maps/obj/enemy.tx" x="75.1868" y="137.073">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Cabaretti Initiate|SNC&quot;, &quot;Cabaretti Ascendancy|SNC&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Jetmir"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="30"/>
@@ -87,40 +88,80 @@
   <object id="99" template="../../../../common/maps/obj/waypoint.tx" x="263.667" y="122"/>
   <object id="101" template="../../../../common/maps/obj/scroll.tx" x="152" y="86">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Jungle Shrine&quot;, &quot;editions&quot;: [ &quot;LCC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="102" template="../../../../common/maps/obj/scroll.tx" x="30.3182" y="137.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Jetmir's Garden&quot;, &quot;editions&quot;: [ &quot;SNC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="103" template="../../obj/treasure.tx" x="54.2576" y="143.697">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot;, &quot;red&quot; ],
-    &quot;rarity&quot;: [ &quot;common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;,
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot;, &quot;red&quot; ],
-    &quot;rarity&quot;: [ &quot;uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;,
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot;, &quot;red&quot; ],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;,
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/dialog.tx" x="279.583" y="239.227" width="65.8333" height="22.5455" visible="1">
@@ -153,33 +194,60 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot;, &quot;red&quot; ],
-    &quot;rarity&quot;: [ &quot;common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;,
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot;, &quot;red&quot; ],
-    &quot;rarity&quot;: [ &quot;uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;,
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;SNC&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;white&quot;, &quot;red&quot; ],
-    &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic Rare&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;white&quot;,
+      &quot;red&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="110" template="../../../../common/maps/obj/scroll.tx" x="93" y="203.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Cabaretti Charm&quot;, &quot;editions&quot;: [ &quot;SNC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

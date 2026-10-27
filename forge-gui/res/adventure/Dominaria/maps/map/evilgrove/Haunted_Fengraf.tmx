@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Ghoulish Procession&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -48,7 +48,7 @@
   </object>
   <object id="56" template="../../../../common/maps/obj/enemy.tx" x="200.5" y="70.5">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Graf Reaver&quot;, &quot;Graf Harvest|EMN&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Wilhelt"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -82,7 +82,7 @@
   <object id="70" template="../../../../common/maps/obj/manashards.tx" x="320.167" y="371.667"/>
   <object id="71" template="../../../../common/maps/obj/enemy.tx" x="322.75" y="92.4167" visible="1">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Haunted Fengraf&quot;, &quot;Hobbling Zombie|MID&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Gisa"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="float" value="0"/>
@@ -90,7 +90,7 @@
   </object>
   <object id="72" template="../../../../common/maps/obj/enemy.tx" x="97" y="113.5" visible="1">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Stitchwing Skaab&quot;, &quot;Haunted Fengraf&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Geralf"/>
     <property name="speedModifier" type="float" value="0"/>
     <property name="threatRange" type="float" value="0"/>
@@ -109,25 +109,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;DKA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DKA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DKA&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="90" template="../../../../common/maps/obj/enemy.tx" x="110" y="142.5" visible="1">
@@ -150,24 +153,27 @@
     <property name="reward">[
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;SOI&quot; ],
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;SOI&quot; ],
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;SOI&quot; ],
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="95" template="../../../../common/maps/obj/booster.tx" x="79.5" y="113.5">
@@ -175,24 +181,27 @@
     <property name="reward">[
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;EMN&quot; ],
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;EMN&quot; ],
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
     &quot;type&quot;: &quot;card&quot;,
-    &quot;editions&quot;: [ &quot;EMN&quot; ],
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="96" template="../../../../common/maps/obj/waypoint.tx" x="339.5" y="239"/>
@@ -200,50 +209,56 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="101" template="../../../../common/maps/obj/booster.tx" x="219" y="46.6667">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
    </properties>
@@ -309,7 +324,15 @@
   </object>
   <object id="107" template="../../../../common/maps/obj/scroll.tx" x="395.5" y="27.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Haunted Fengraf&quot;, &quot;editions&quot;: [ &quot;DKA&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/collision.tx" x="79.25" y="71.278" width="33.75" height="24.694"/>

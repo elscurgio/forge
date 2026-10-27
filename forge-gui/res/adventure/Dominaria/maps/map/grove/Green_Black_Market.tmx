@@ -98,19 +98,25 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two powerful tutors to find what you need. Survival of the Fittest can repeatedly discard creatures to find new better ones and Finale of Devastation can get any creature into play and with enough mana provide a devastating boost to your forces.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two powerful tutors to find what you need. Survival of the Fittest can repeatedly discard creatures to find new better ones and Finale of Devastation can get any creature into play and with enough mana provide a devastating boost to your forces.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Survival of the Fittest. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Survival of the Fittest&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardName&quot;: &quot;Survival of the Fittest&quot;,
+                &quot;count&quot;: 1
+              }
             ]
           }
         ]
@@ -118,22 +124,40 @@
       {
         &quot;name&quot;: &quot;I want the Survival of the Fittest. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Finale of Devastation. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Finale of Devastation&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              }
             ]
           }
         ]
@@ -141,16 +165,27 @@
       {
         &quot;name&quot;: &quot;I want the Finale of Devastation. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -160,42 +195,71 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two efficient ways to search for any creatures you want. Green Sun's Zenith pulls creatures from your library to the battlefield. Chord of Calling does the same, but faster and your creatures can help pay, but its a bit more expensive up front.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two efficient ways to search for any creatures you want. Green Sun&#x27;s Zenith pulls creatures from your library to the battlefield. Chord of Calling does the same, but faster and your creatures can help pay, but its a bit more expensive up front.&#x27;&quot;,
     &quot;options&quot;: [
       {
-        &quot;name&quot;: &quot;I want the Green Sun's Zenith. (Spend 20,0000 gold)&quot;,
+        &quot;name&quot;: &quot;I want the Green Sun&#x27;s Zenith. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Green Sun's Zenith&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              }
             ]
           }
         ]
       },
       {
-        &quot;name&quot;: &quot;I want the Green Sun's Zenith. (Spend 20,0000 gold)&quot;,
+        &quot;name&quot;: &quot;I want the Green Sun&#x27;s Zenith. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Chord of Calling. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Chord of Calling&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              }
             ]
           }
         ]
@@ -203,16 +267,27 @@
       {
         &quot;name&quot;: &quot;I want the Chord of Calling. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -222,19 +297,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two powerful sources of card advantage for sale. The Great Henge turns every creature into draw while gaining life, making mana, AND making them stronger. Sylvan Library lets you dig deep for advantage if you pay life, or just reorder things for free.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two powerful sources of card advantage for sale. The Great Henge turns every creature into draw while gaining life, making mana, AND making them stronger. Sylvan Library lets you dig deep for advantage if you pay life, or just reorder things for free.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want The Great Henge. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;The Great Henge&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ]
+              }
             ]
           }
         ]
@@ -242,22 +328,35 @@
       {
         &quot;name&quot;: &quot;I want The Great Henge. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Sylvan Library. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sylvan Library&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardName&quot;: &quot;Sylvan Library&quot;,
+                &quot;count&quot;: 1
+              }
             ]
           }
         ]
@@ -265,16 +364,27 @@
       {
         &quot;name&quot;: &quot;I want the Sylvan Library. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>

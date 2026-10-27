@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Seraph Sanctuary&quot;, &quot;Avacynian Priest&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -42,15 +42,20 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;AVR&quot;, &quot;SOI&quot;, &quot;MID&quot;, &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
-    &quot;cardTypes&quot;: [&quot;Creature&quot;],
-    &quot;subTypes&quot;: [&quot;Angel&quot;],
+    &quot;cardTypes&quot;: [
+      &quot;Creature&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Angel&quot;
+    ],
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
    </properties>
   </object>
@@ -64,7 +69,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Scroll of Avacyn|AVR&quot;, &quot;Mask of Avacyn|ISD&quot;, &quot;Angel of Jubilation&quot;, &quot;Helvault|DKA&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Avacyn"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -139,15 +144,20 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;AVR&quot;, &quot;SOI&quot;, &quot;MID&quot;, &quot;ISD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
-    &quot;cardTypes&quot;: [&quot;Creature&quot;],
-    &quot;subTypes&quot;: [&quot;Angel&quot;],
+    &quot;cardTypes&quot;: [
+      &quot;Creature&quot;
+    ],
+    &quot;subTypes&quot;: [
+      &quot;Angel&quot;
+    ],
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="spawn.Normal" type="bool" value="true"/>
    </properties>
@@ -174,44 +184,79 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="91" template="../../../../common/maps/obj/enemy.tx" x="129" y="241.833">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'So, how about it then?'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;I have slain the angels. Don't try to pull anything.&quot;,
-					&quot;text&quot;: &quot;'Oh how I wish I could, but I can at least rest easy now that my revenge has once again been sated the barest amount. Enjoy your promised reward.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Elbrus, the Binding Blade&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Black&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 4 },
-                        {&quot;type&quot;: &quot;shards&quot;, &quot;count&quot;: 100}                
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 5
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Tell me of this task.&quot;,
-					&quot;text&quot;: &quot;'I am Withengar. Once, long ago, I was the most feared demon on all Innistrad... until that damned Avacyn trapped me in a dagger. When I heard she and her angels were slain I was happy to get at least a modicum of revenge... but now they're back. Unfortunately, the same distortions in time and space that brought them from the past to here brought me with them. I've only barely loosened the bonds of my prison, hence my... diminished state. I can hide from them, but not fight them. So I offer you all the rewards my remaining power can muster to return Avacyn and her accursed followers here to their grave.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't have time for this.&quot;,
-					&quot;text&quot;: &quot;You leave the tiny demon behind. It sulks, frustrated.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;So, how about it then?&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;I have slain the angels. Don&#x27;t try to pull anything.&quot;,
+        &quot;text&quot;: &quot;&#x27;Oh how I wish I could, but I can at least rest easy now that my revenge has once again been sated the barest amount. Enjoy your promised reward.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;colors&quot;: [
+                  &quot;Black&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 4
+              },
+              {
+                &quot;type&quot;: &quot;shards&quot;,
+                &quot;count&quot;: 100
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 5
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Tell me of this task.&quot;,
+        &quot;text&quot;: &quot;&#x27;I am Withengar. Once, long ago, I was the most feared demon on all Innistrad... until that damned Avacyn trapped me in a dagger. When I heard she and her angels were slain I was happy to get at least a modicum of revenge... but now they&#x27;re back. Unfortunately, the same distortions in time and space that brought them from the past to here brought me with them. I&#x27;ve only barely loosened the bonds of my prison, hence my... diminished state. I can hide from them, but not fight them. So I offer you all the rewards my remaining power can muster to return Avacyn and her accursed followers here to their grave.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t have time for this.&quot;,
+        &quot;text&quot;: &quot;You leave the tiny demon behind. It sulks, frustrated.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Withengar"/>
     <property name="speedModifier" type="float" value="0"/>
@@ -243,7 +288,7 @@ The demon's small size undercuts his attempted bluster.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Scroll of Avacyn|AVR&quot;, &quot;Mask of Avacyn|ISD&quot;, &quot;Helvault|DKA&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Avacyn"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

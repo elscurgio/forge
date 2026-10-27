@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Rampant Frogantua&quot;, &quot;Haunted Cloak&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -48,25 +48,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="76" template="../../../../common/maps/obj/collision.tx" x="-17.1423" y="-16.4193" width="16" height="978.944"/>
@@ -76,50 +79,56 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;DOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="91" template="../../../../common/maps/obj/booster.tx" x="929.997" y="634.043">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="101" template="../../../../common/maps/obj/enemy.tx" x="396.5" y="475.497" width="16" height="17.6724">
@@ -131,8 +140,7 @@
   </object>
   <object id="124" template="../../../../common/maps/obj/enemy.tx" x="760.833" y="188.331" width="16" height="17.6724">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Witches' Eye|THS&quot;, &quot;Agatha's Champion|WOE&quot;, &quot;Scalding Cauldron|ELD&quot;, &quot;Bleeding Woods|DSK&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Agatha"/>
     <property name="reward">[
   {
@@ -163,31 +171,33 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="155" template="../../../../common/maps/obj/enemy.tx" x="585" y="524.664" width="16" height="17.6724">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Eriette's Tempting Apple|WOE&quot;, &quot;Restless Fortress|WOE&quot;, &quot;The Witch's Vanity|WOE&quot;, &quot;Neva, Stalked by Nightmares|WOE&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Eriette"/>
     <property name="reward">[
   {
@@ -207,7 +217,7 @@
   <object id="159" template="../../../../common/maps/obj/door_up.tx" x="847.493" y="236.665" width="45.9814" height="16.6705" rotation="359.74">
    <properties>
     <property name="direction" value="right"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/evilgrove/Gitrog_Bog_2.tmx"/>
+    <property name="teleport" value="maps/map/evilgrove/Gitrog_Bog_2.tmx"/>
    </properties>
   </object>
   <object id="160" template="../../../../common/maps/obj/enemy.tx" x="223.167" y="718.831" width="16" height="17.6724">
@@ -235,8 +245,7 @@
   <object id="210" template="../../../../common/maps/obj/manashards.tx" x="64.3333" y="451.333"/>
   <object id="217" template="../../../../common/maps/obj/enemy.tx" x="648.5" y="179.33" width="16" height="17.6724">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Frostbridge Guard|WOE&quot;, &quot;Solitary Sanctuary|WOE&quot;, &quot;Glacial Fortress|M10&quot;, &quot;Three Bowls of Porridge|WOE&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Hylda"/>
     <property name="reward">[
   {
@@ -276,25 +285,28 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BLB&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="245" template="../../../../common/maps/obj/dialog.tx" x="700.599" y="925.339" width="12.1818" height="11.2727" rotation="0" visible="1">
@@ -312,30 +324,39 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;MID&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="251" template="../../../../common/maps/obj/scroll.tx" x="1017.5" y="896.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Forest&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 12 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Forest&quot;,
+    &quot;count&quot;: 12
+  }
+]"/>
    </properties>
   </object>
   <object id="252" template="../../../../common/maps/obj/manashards.tx" x="585" y="507"/>
@@ -343,25 +364,28 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="254" template="../../../../common/maps/obj/gold.tx" x="656.667" y="162.167"/>
@@ -406,56 +430,146 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="259" template="../../../../common/maps/obj/scroll.tx" x="1021.33" y="400">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Swamp&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 6 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Plains&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 6 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Swamp&quot;,
+    &quot;count&quot;: 6
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Plains&quot;,
+    &quot;count&quot;: 6
+  }
+]</property>
    </properties>
   </object>
   <object id="260" template="../../../../common/maps/obj/scroll.tx" x="784.667" y="414">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Mountain&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 6 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Forest&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 6 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Mountain&quot;,
+    &quot;count&quot;: 6
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Forest&quot;,
+    &quot;count&quot;: 6
+  }
+]</property>
    </properties>
   </object>
   <object id="261" template="../../../../common/maps/obj/scroll.tx" x="12" y="338.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Forest&quot;, &quot;editions&quot;: [ &quot;MID&quot; ], &quot;count&quot;: 12 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Forest&quot;,
+    &quot;count&quot;: 12
+  }
+]"/>
    </properties>
   </object>
   <object id="262" template="../../../../common/maps/obj/scroll.tx" x="910" y="601.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Swamp&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 12 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Swamp&quot;,
+    &quot;count&quot;: 12
+  }
+]"/>
    </properties>
   </object>
   <object id="263" template="../../../../common/maps/obj/scroll.tx" x="374" y="732.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Island&quot;, &quot;editions&quot;: [ &quot;BLB&quot; ], &quot;count&quot;: 12 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Island&quot;,
+    &quot;count&quot;: 12
+  }
+]"/>
    </properties>
   </object>
   <object id="264" template="../../../../common/maps/obj/scroll.tx" x="448" y="26.6667">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Swamp|MID|[272]&quot;, &quot;count&quot;: 6 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Swamp|MID|[273]&quot;, &quot;count&quot;: 6 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Swamp|LEA&quot;,
+    &quot;count&quot;: 6
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Swamp|LEA&quot;,
+    &quot;count&quot;: 6
+  }
+]</property>
    </properties>
   </object>
   <object id="266" template="../../../../common/maps/obj/scroll.tx" x="647.5" y="145.833">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Island&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 6 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Plains&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 6 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Island&quot;,
+    &quot;count&quot;: 6
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Plains&quot;,
+    &quot;count&quot;: 6
+  }
+]</property>
    </properties>
   </object>
   <object id="267" template="../../../../common/maps/obj/scroll.tx" x="1019.5" y="30">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Swamp&quot;, &quot;editions&quot;: [ &quot;VOW&quot; ], &quot;count&quot;: 12 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Swamp&quot;,
+    &quot;count&quot;: 12
+  }
+]"/>
    </properties>
   </object>
   <object id="268" template="../../../../common/maps/obj/scroll.tx" x="49" y="31.5">
    <properties>
-    <property name="reward">[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Forest|NEO|[301]&quot;, &quot;count&quot;: 3 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Forest|NEO|[302]&quot;, &quot;count&quot;: 3 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Swamp|NEO|[297]&quot;, &quot;count&quot;: 3 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Swamp|NEO|[298]&quot;, &quot;count&quot;: 3 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Island|NEO|[295]&quot;, &quot;count&quot;: 3 },
-{ &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Island|NEO|[296]&quot;, &quot;count&quot;: 3 } ]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Forest|LEA&quot;,
+    &quot;count&quot;: 3
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Forest|LEA&quot;,
+    &quot;count&quot;: 3
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Swamp|LEA&quot;,
+    &quot;count&quot;: 3
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Swamp|LEA&quot;,
+    &quot;count&quot;: 3
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Island|LEA&quot;,
+    &quot;count&quot;: 3
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;cardName&quot;: &quot;Island|LEA&quot;,
+    &quot;count&quot;: 3
+  }
+]</property>
    </properties>
   </object>
   <object id="269" template="../../../../common/maps/obj/dialog.tx" x="632.25" y="195.958" width="48.5" height="12.8333" visible="1">
@@ -530,8 +644,7 @@ NORTH: DOMAIN OF THE THREE WITCHES&quot;,
   </object>
   <object id="281" template="../../../../common/maps/obj/enemy.tx" x="585.875" y="524.372" width="16" height="17.6724">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Eriette's Tempting Apple|WOE&quot;, &quot;Restless Fortress|WOE&quot;, &quot;The Witch's Vanity|WOE&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Eriette"/>
     <property name="reward">[
   {
@@ -549,8 +662,7 @@ NORTH: DOMAIN OF THE THREE WITCHES&quot;,
   </object>
   <object id="282" template="../../../../common/maps/obj/enemy.tx" x="649.75" y="178.914" width="16" height="17.6724">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Solitary Sanctuary|WOE&quot;, &quot;Glacial Fortress|M10&quot;, &quot;Three Bowls of Porridge|WOE&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Hylda"/>
     <property name="reward">[
   {
@@ -568,8 +680,7 @@ NORTH: DOMAIN OF THE THREE WITCHES&quot;,
   </object>
   <object id="283" template="../../../../common/maps/obj/enemy.tx" x="761" y="189.414" width="16" height="17.6724">
    <properties>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Witches' Eye|THS&quot;, &quot;Scalding Cauldron|ELD&quot;, &quot;Bleeding Woods|DSK&quot;]
-}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Agatha"/>
     <property name="reward">[
   {

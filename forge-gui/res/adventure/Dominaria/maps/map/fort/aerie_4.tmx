@@ -4,7 +4,11 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Murmuration&quot;, &quot;Soulcatcher&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Soulcatcher&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -47,7 +51,7 @@
   <object id="87" template="../../../../common/maps/obj/door_down.tx" x="308.967" y="159.096" width="38.783" height="47.596">
    <properties>
     <property name="direction" value="up"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/fort/aerie_3.tmx"/>
+    <property name="teleport" value="maps/map/fort/aerie_3.tmx"/>
     <property name="teleportObjectId" value="87"/>
    </properties>
   </object>
@@ -75,14 +79,22 @@
   <object id="103" template="../../../../common/maps/obj/door_left.tx" x="212" y="160" width="35" height="39.5">
    <properties>
     <property name="direction" value="left"/>
-    <property name="teleport" value="../Realm of Legends/maps/map/fort/aerie_0.tmx"/>
+    <property name="teleport" value="maps/map/fort/aerie_0.tmx"/>
     <property name="teleportObjectId" value="130"/>
    </properties>
   </object>
   <object id="104" template="../../../../common/maps/obj/gold.tx" x="119.255" y="83.2803"/>
   <object id="105" template="../../../../common/maps/obj/scroll.tx" x="300.742" y="204.092">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Animal Sanctuary&quot;, &quot;editions&quot;: [ &quot;M21&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

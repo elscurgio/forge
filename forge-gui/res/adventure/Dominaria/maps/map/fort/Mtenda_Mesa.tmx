@@ -78,7 +78,12 @@
     ]
    }
 ]</property>
-    <property name="effect">{ &quot;startBattleWithCard&quot;: [ &quot;Rite of the Dragoncaller&quot;, &quot;Dragon Typhoon&quot;, &quot;Awaken the Sky Tyrant&quot;, &quot;Dragonmaster Outcast&quot;], &quot;opponent&quot;: { &quot;startBattleWithCard&quot;: [ &quot;Rashida Scalebane&quot;, &quot;Dragon Hunter&quot;, &quot;Mtenda Hunter&quot;, &quot;Mtenda Hunter&quot;, &quot;Mtenda Hunter&quot; ]}
+    <property name="effect">{
+  &quot;opponent&quot;: {
+    &quot;startBattleWithCard&quot;: [
+      &quot;Rashida Scalebane&quot;
+    ]
+  }
 }</property>
     <property name="enemy" value="Balefang"/>
     <property name="spawn.Easy" type="bool" value="true"/>
@@ -95,7 +100,18 @@
   </object>
   <object id="160" template="../../../../common/maps/obj/scroll.tx" x="451" y="29">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Bristlebud Farmer&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="161" template="../../../../common/maps/obj/scroll.tx" x="432.5" y="515.667">
@@ -111,43 +127,66 @@
   <object id="163" template="../../../../common/maps/obj/enemy.tx" gid="23323" x="190" y="452.667">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Are you a warrior? Or better, a mage? I need help defending my people.'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The dragons are slain. The people are safe.&quot;,
-					&quot;text&quot;: &quot;'I can't thank you enough. This blade belonged to a dear friend who fell in the dragon's initial raid. Wield it with honor.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Rashida Scalebane&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;item&quot;, &quot;itemName&quot;: &quot;Forebear's Blade&quot;, &quot;count&quot;: 1 }       
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 1
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;What do your people need defending from?&quot;,
-					&quot;text&quot;: &quot;'My people live a hard but honest life. But a few days ago, a whole flock of dragons swooped in, demanded tribute. We couldn't come close to paying. They took 'mercy' by not burning ALL our farms and people. But they'll be back soon, and they'll kill us all. Well, I'm planning to kill them first. If we work together, we can slay them.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;Your people will have to defend themselves.&quot;,
-					&quot;text&quot;: &quot;'They won't be alone. They'll have me.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Are you a warrior? Or better, a mage? I need help defending my people.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The dragons are slain. The people are safe.&quot;,
+        &quot;text&quot;: &quot;&#x27;I can&#x27;t thank you enough. This blade belonged to a dear friend who fell in the dragon&#x27;s initial raid. Wield it with honor.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardName&quot;: &quot;Rashida Scalebane&quot;,
+                &quot;count&quot;: 1
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 1
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;What do your people need defending from?&quot;,
+        &quot;text&quot;: &quot;&#x27;My people live a hard but honest life. But a few days ago, a whole flock of dragons swooped in, demanded tribute. We couldn&#x27;t come close to paying. They took &#x27;mercy&#x27; by not burning ALL our farms and people. But they&#x27;ll be back soon, and they&#x27;ll kill us all. Well, I&#x27;m planning to kill them first. If we work together, we can slay them.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Your people will have to defend themselves.&quot;,
+        &quot;text&quot;: &quot;&#x27;They won&#x27;t be alone. They&#x27;ll have me.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Rashida Scalebane"/>
     <property name="threatRange" type="int" value="0"/>
@@ -169,7 +208,15 @@
   </object>
   <object id="165" template="../../../../common/maps/obj/scroll.tx" x="257" y="189.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Arid Mesa&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

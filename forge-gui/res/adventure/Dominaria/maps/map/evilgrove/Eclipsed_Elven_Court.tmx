@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Firdoch Core&quot;, &quot;Moon-Vigil Adherents&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -50,7 +50,7 @@
   <object id="67" template="../../../../common/maps/obj/collision.tx" x="-14.6667" y="561.333" width="511" height="16"/>
   <object id="126" template="../../../../common/maps/obj/enemy.tx" x="144.75" y="274.75">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Morcant's Loyalist&quot;, &quot;Morcant's Eyes&quot;, &quot;Blight Sickle&quot;, &quot;Elderfang Venom&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Morcant"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -67,7 +67,7 @@
   </object>
   <object id="128" template="../../../../common/maps/obj/enemy.tx" x="142" y="105">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Hoofprints of the Stag&quot;, &quot;Evershrike&quot;, &quot;Deathrender&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Eirdu"/>
     <property name="pursueRange" type="int" value="40"/>
     <property name="spawn.Easy" type="bool" value="false"/>
@@ -78,7 +78,7 @@
   </object>
   <object id="129" template="../../../../common/maps/obj/enemy.tx" x="296" y="134.167">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Faerie Tauntings&quot;, &quot;Bitterblossom&quot;, &quot;Polluted Bonds&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Oura"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -105,7 +105,15 @@
   <object id="146" template="../../../../common/maps/obj/collision.tx" x="-16.0361" y="-18.323" width="511" height="16"/>
   <object id="147" template="../../../../common/maps/obj/scroll.tx" x="413" y="239.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Eclipsed Realms&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="149" template="../../../../common/maps/obj/gold.tx" x="114.167" y="320.833"/>
@@ -140,7 +148,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="153" template="../../../../common/maps/obj/enemy.tx" x="145.667" y="273.5">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Morcant's Loyalist&quot;, &quot;Morcant's Eyes&quot;, &quot;Blight Sickle&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Morcant"/>
     <property name="pursueRange" type="int" value="0"/>
     <property name="spawn.Easy" type="bool" value="true"/>
@@ -154,35 +162,49 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="155" template="../../../../common/maps/obj/scroll.tx" x="132.5" y="58">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Celestial Reunion&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="157" template="../../../../common/maps/obj/enemy.tx" x="142" y="106.5">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Hoofprints of the Stag&quot;, &quot;Evershrike&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Eirdu"/>
     <property name="pursueRange" type="int" value="40"/>
     <property name="spawn.Easy" type="bool" value="true"/>
@@ -195,7 +217,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="158" template="../../../../common/maps/obj/enemy.tx" x="299" y="134.5">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Faerie Tauntings&quot;, &quot;Bitterblossom&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Oura"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -209,25 +231,28 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="160" template="../../../../common/maps/obj/gold.tx" x="176.5" y="320.5"/>
@@ -237,45 +262,91 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="164" template="../../../../common/maps/obj/scroll.tx" x="413.75" y="388.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Firdoch Core&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="165" template="../../../../common/maps/obj/scroll.tx" x="145.5" y="303">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Trystan's Command&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="166" template="../../../../common/maps/obj/scroll.tx" x="196" y="254">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Morcant's Eyes&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="167" template="../../../../common/maps/obj/scroll.tx" x="93.75" y="254">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Morcant's Loyalist&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

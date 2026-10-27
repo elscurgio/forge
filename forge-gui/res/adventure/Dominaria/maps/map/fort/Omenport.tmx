@@ -4,7 +4,7 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Omenport Vigilante&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -58,7 +58,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Thunder Lasso|OTJ&quot;, &quot;Sterling Keykeeper|OTJ&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Baron Bertram"/>
     <property name="spawn.Hard" type="bool" value="true"/>
     <property name="speedModifier" type="float" value="10"/>
@@ -198,25 +198,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="269" template="../../../../common/maps/obj/waypoint.tx" x="638.342" y="87.6053"/>
@@ -231,7 +234,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Bucolic Ranch|OTJ&quot;, &quot;Bristlepack Sentry|OTJ&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Yuma"/>
     <property name="speedModifier" type="float" value="10"/>
     <property name="threatRange" type="int" value="50"/>
@@ -294,35 +297,41 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;A25&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;A25&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;A25&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="309" template="../../obj/treasure.tx" x="60.9936" y="71.9537">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 3,
-  &quot;rarity&quot;: [ &quot;mythic rare&quot; ],
-  &quot;editions&quot;: [ &quot;BIG&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 3,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
    </properties>
   </object>
@@ -386,25 +395,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;OTJ&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="326" template="../../../../common/maps/obj/shop.tx" x="160.175" y="141.439" width="16" height="16">
@@ -513,43 +525,71 @@
   <object id="348" template="../../../../common/maps/obj/enemy.tx" x="548.175" y="284.772">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Howdy. How do ya feel about causing a real ruckus in this town?'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;This town wasn't big enough to handle me.&quot;,
-					&quot;text&quot;: &quot;'Excellent. You know, some say slaughtering an entire town is too big a crime for a fashion violation but I say they just don't understand style.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Vadmir, New Blood&quot;, &quot;count&quot;: 1 },
-                        {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 3000}                
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 14
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Sure, I like a good ruckus&quot;,
-					&quot;text&quot;: &quot;'This place's called Omenport. Built around a bunch'a portals. Real boomtown. But all these would-be cowpokes and outlaws have stolen from me the one thing that can never be replaced - my fashion! Yes, they're all wearing cowboy hats and I want them dead for stealing my style. There's a whole mess of em' around, but take out all 14 and there'll be a fat stack of coin for ya.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I'm not much for ruckus raising.&quot;,
-					&quot;text&quot;: &quot;'Sayonara.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Howdy. How do ya feel about causing a real ruckus in this town?&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;This town wasn&#x27;t big enough to handle me.&quot;,
+        &quot;text&quot;: &quot;&#x27;Excellent. You know, some say slaughtering an entire town is too big a crime for a fashion violation but I say they just don&#x27;t understand style.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 3000
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 14
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Sure, I like a good ruckus&quot;,
+        &quot;text&quot;: &quot;&#x27;This place&#x27;s called Omenport. Built around a bunch&#x27;a portals. Real boomtown. But all these would-be cowpokes and outlaws have stolen from me the one thing that can never be replaced - my fashion! Yes, they&#x27;re all wearing cowboy hats and I want them dead for stealing my style. There&#x27;s a whole mess of em&#x27; around, but take out all 14 and there&#x27;ll be a fat stack of coin for ya.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I&#x27;m not much for ruckus raising.&quot;,
+        &quot;text&quot;: &quot;&#x27;Sayonara.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Vadmir"/>
     <property name="threatRange" type="int" value="0"/>

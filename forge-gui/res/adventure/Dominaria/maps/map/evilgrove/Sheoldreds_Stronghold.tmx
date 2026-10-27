@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;The dross pits&quot;, &quot;Grafted Butcher&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -52,7 +52,11 @@
   </object>
   <object id="54" template="../../../../common/maps/obj/enemy.tx" x="399.841" y="149.68">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Shrine of Limitless Power|NPH&quot;, &quot;Dross Skullbomb|ONE&quot;, &quot;Phyrexian Arena|ONE&quot;, &quot;Sheoldred's Assimilator|YONE&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Phyrexian Arena|APC&quot;
+  ]
+}"/>
     <property name="enemy" value="Sheoldred"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -64,28 +68,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;black&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;black&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;black&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="85" template="../../../../common/maps/obj/enemy.tx" x="216.75" y="165.25">
@@ -142,33 +155,46 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
-    &quot;colors&quot;: [ &quot;black&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
-    &quot;colors&quot;: [ &quot;black&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NPH&quot;,&quot;ONE&quot;,&quot;MOM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
-    &quot;colors&quot;: [ &quot;black&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="93" template="../../../../common/maps/obj/enemy.tx" x="400.657" y="149.425">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Shrine of Limitless Power|NPH&quot;, &quot;Dross Skullbomb|ONE&quot;, &quot;Phyrexian Arena|ONE&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Phyrexian Arena|APC&quot;
+  ]
+}"/>
     <property name="enemy" value="Sheoldred"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

@@ -90,7 +90,11 @@
   </object>
   <object id="56" template="../../../../common/maps/obj/enemy.tx" x="55.0776" y="126.697">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Kobold Taskmaster&quot;, &quot;Kher Keep&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Kobold Taskmaster&quot;
+  ]
+}"/>
     <property name="enemy" value="Prossh"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -157,7 +161,18 @@ POPULATION: 2 to 24 million, depending on how hungry Prossh has been lately.&quo
   </object>
   <object id="72" template="../../../../common/maps/obj/scroll.tx" x="378" y="96">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Kher Keep&quot;, &quot;editions&quot;: [ &quot;ONC&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="73" template="../../../../common/maps/obj/shop.tx" x="208" y="135">

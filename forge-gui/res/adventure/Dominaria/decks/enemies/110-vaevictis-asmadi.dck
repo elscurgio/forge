@@ -10,7 +10,6 @@ Comment=Niveau 5 - Dragons — Elder Dragon 7/7 volant avec ramp trois couleurs 
 1 Argothian Enchantress|USG
 1 Badlands|LEA
 1 Barbarian Ring|ODY
-1 Barren Moor|ONS
 1 Bayou|LEA
 1 Birds of Paradise|LEA
 1 Black Lotus|LEA
@@ -19,7 +18,6 @@ Comment=Niveau 5 - Dragons — Elder Dragon 7/7 volant avec ramp trois couleurs 
 1 Cabal Ritual|TOR
 1 Chain Lightning|LEG
 1 Chainer's Edict|TOR
-1 Channel|LEA
 1 City of Brass|ARN
 1 Crop Rotation|ULG
 1 Crypt Rats|VIS
@@ -36,7 +34,7 @@ Comment=Niveau 5 - Dragons — Elder Dragon 7/7 volant avec ramp trois couleurs 
 1 Entomb|ODY
 1 Exploration|USG
 1 Fastbond|LEA
-1 Food Chain|MMQ
+1 Forsaken City|PLS
 1 Fyndhorn Elves|ICE
 1 Gaea's Cradle|USG
 1 Geothermal Crevice|INV
@@ -53,7 +51,6 @@ Comment=Niveau 5 - Dragons — Elder Dragon 7/7 volant avec ramp trois couleurs 
 1 Lake of the Dead|ALL
 1 Library of Alexandria|ARN
 1 Lightning Bolt|LEA
-1 Lion's Eye Diamond|MIR
 1 Living Death|TMP
 1 Llanowar Elves|LEA
 1 Llanowar Wastes|APC
@@ -74,7 +71,6 @@ Comment=Niveau 5 - Dragons — Elder Dragon 7/7 volant avec ramp trois couleurs 
 1 Price of Progress|EXO
 1 Pyroblast|ICE
 1 Pyrokinesis|ALL
-1 Rain of Filth|USG
 1 Rancor|ULG
 1 Reanimate|TMP
 1 Sapphire Medallion|TMP
@@ -82,6 +78,7 @@ Comment=Niveau 5 - Dragons — Elder Dragon 7/7 volant avec ramp trois couleurs 
 1 Sol Ring|LEA
 1 Sulfurous Springs|ICE
 1 Survival of the Fittest|EXO
+1 Sylvan Safekeeper|JUD
 1 Taiga|LEA
 1 Tainted Pact|ODY
 1 Time Vault|LEA
@@ -92,7 +89,10 @@ Comment=Niveau 5 - Dragons — Elder Dragon 7/7 volant avec ramp trois couleurs 
 1 Wasteland|TMP
 1 Wild Growth|LEA
 1 Windswept Heath|ONS
+1 Wood Elves|POR
 1 Wooded Foothills|ONS
 1 Worldly Tutor|MIR
-6 Forest|4ED
-3 Mountain|4ED
+1 Yavimaya Elder|UDS
+1 Zuran Orb|ICE
+7 Forest|4ED
+2 Mountain|4ED

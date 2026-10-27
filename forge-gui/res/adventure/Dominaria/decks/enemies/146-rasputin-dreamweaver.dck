@@ -47,7 +47,6 @@ Comment=Niveau 3 - Mana et prévention blanc-bleu — Rasputin sert de réserve 
 1 Palinchron|ULG
 1 Parallax Wave|NMS
 1 Peek|ODY
-1 Predict|ODY
 1 Reverent Mantra|MMQ
 1 Reviving Dose|INV
 1 Rhystic Study|PCY
@@ -73,6 +72,7 @@ Comment=Niveau 3 - Mana et prévention blanc-bleu — Rasputin sert de réserve 
 1 Vodalian Serpent|INV
 1 Wall of Swords|LEA
 1 Water Elemental|LEA
+1 Weathered Wayfarer|ONS
 1 Windfall|USG
 1 Windswept Heath|ONS
 1 Wing Shards|SCG
@@ -80,5 +80,5 @@ Comment=Niveau 3 - Mana et prévention blanc-bleu — Rasputin sert de réserve 
 1 Wooded Foothills|ONS
 1 Wrath of God|LEA
 1 Zuran Orb|ICE
-15 Island|4ED
-8 Plains|4ED
+14 Island|4ED
+9 Plains|4ED

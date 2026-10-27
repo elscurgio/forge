@@ -5,9 +5,13 @@
  </editorsettings>
  <properties>
   <property name="dungeonEffect">{
-  &quot;startBattleWithCard&quot;: [ &quot;Recycle&quot; ],
+  &quot;startBattleWithCard&quot;: [
+    &quot;Recycle&quot;
+  ],
   &quot;opponent&quot;: {
-    &quot;startBattleWithCard&quot;: [ &quot;Recycle&quot; ],
+    &quot;startBattleWithCard&quot;: [
+      &quot;Recycle&quot;
+    ]
   }
 }</property>
  </properties>
@@ -42,10 +46,8 @@
   <object id="50" template="../obj/enemy.tx" x="128" y="192" width="64" height="64">
    <properties>
     <property name="effect">{
- &quot;lifeModifier&quot;: -25,
- &quot;opponent&quot;:{
-  &quot;startBattleWithCard&quot;: [ &quot;c_0_1_eldrazi_spawn_sac&quot;, &quot;c_0_1_eldrazi_spawn_sac&quot;, &quot;c_0_1_eldrazi_spawn_sac&quot;, &quot;c_0_1_eldrazi_spawn_sac&quot; ]
- }
+  &quot;lifeModifier&quot;: -25,
+  &quot;opponent&quot;: {}
 }</property>
     <property name="enemy" value="Emrakul"/>
     <property name="name" value="Emrakul, the promised rest"/>

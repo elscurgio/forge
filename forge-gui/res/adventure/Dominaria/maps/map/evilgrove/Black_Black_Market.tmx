@@ -98,19 +98,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two powerful tutors to find what you need. Beseech the Mirror can cast what you find for free if you pay the bargain. Grim Tutor finds anything for a bit of life.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two powerful tutors to find what you need. Beseech the Mirror can cast what you find for free if you pay the bargain. Grim Tutor finds anything for a bit of life.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Beseech the Mirror. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Beseech the Mirror&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              }
             ]
           }
         ]
@@ -118,22 +129,35 @@
       {
         &quot;name&quot;: &quot;I want the Beseech the Mirror. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Grim Tutor. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Grim Tutor&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardName&quot;: &quot;Grim Tutor&quot;,
+                &quot;count&quot;: 1
+              }
             ]
           }
         ]
@@ -141,16 +165,27 @@
       {
         &quot;name&quot;: &quot;I want the Grim Tutor. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -222,19 +257,30 @@
    <properties>
     <property name="dialog">[
   {
-    &quot;text&quot;: &quot;'I have two powerful spells to deal or defy death while barely spending any mana. Deadly Rollick can kill for free, while Reanimate revives anything for just one mana and some life.'&quot;,
+    &quot;text&quot;: &quot;&#x27;I have two powerful spells to deal or defy death while barely spending any mana. Deadly Rollick can kill for free, while Reanimate revives anything for just one mana and some life.&#x27;&quot;,
     &quot;options&quot;: [
       {
         &quot;name&quot;: &quot;I want the Deadly Rollick. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Deadly Rollick&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              }
             ]
           }
         ]
@@ -242,22 +288,35 @@
       {
         &quot;name&quot;: &quot;I want the Deadly Rollick. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
       {
         &quot;name&quot;: &quot;I want the Reanimate. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000 }
+          {
+            &quot;hasGold&quot;: 20000
+          }
         ],
-        &quot;text&quot;: &quot;'Pleasure doing business with you.'&quot;,
+        &quot;text&quot;: &quot;&#x27;Pleasure doing business with you.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addGold&quot;: -20000,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Reanimate&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;card&quot;,
+                &quot;cardName&quot;: &quot;Reanimate&quot;,
+                &quot;count&quot;: 1
+              }
             ]
           }
         ]
@@ -265,16 +324,27 @@
       {
         &quot;name&quot;: &quot;I want the Reanimate. (Spend 20,0000 gold)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasGold&quot;: 20000, &quot;not&quot;: true }
+          {
+            &quot;hasGold&quot;: 20000,
+            &quot;not&quot;: true
+          }
         ],
-        &quot;text&quot;: &quot;'No gold, no sale.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;text&quot;: &quot;&#x27;No gold, no sale.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;Perhaps some other time.&quot;,
-					&quot;text&quot;: &quot;'Come back with heavier pockets.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;Perhaps some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;Come back with heavier pockets.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>

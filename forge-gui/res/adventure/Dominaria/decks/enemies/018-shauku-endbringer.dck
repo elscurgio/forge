@@ -10,6 +10,7 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Black Lotus|LEA
 1 Black Vise|LEA
 1 Bloodstained Mire|ONS
+1 Brass Secretary|UDS
 1 Cabal Coffers|TOR
 1 Cabal Pit|ODY
 1 Cabal Ritual|TOR
@@ -35,7 +36,6 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Expunge|USG
 1 Faceless Butcher|TOR
 1 Fallen Askari|VIS
-1 Forced March|MMQ
 1 Fountain of Youth|DRK
 1 Gemstone Mine|WTH
 1 Gravedigger|POR
@@ -44,6 +44,7 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Imperial Seal|PTK
 1 Iron Maiden|ULG
 1 Jeweled Amulet|ICE
+1 Krovikan Vampire|ICE
 1 Lake of the Dead|ALL
 1 Life Chisel|LEG
 1 Living Death|TMP
@@ -59,7 +60,6 @@ Comment=Niveau 3 - Contrôle noir sur board vide — exile les créatures, joue 
 1 Phyrexian War Beast|ALL
 1 Polluted Delta|ONS
 1 Reanimate|TMP
-1 Ring of Ma'rûf|ARN
 1 Sapphire Medallion|TMP
 1 Snuff Out|MMQ
 1 Tainted Pact|ODY

@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Trouble in Pairs|MKC&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -119,48 +119,61 @@
   <object id="82" template="../../obj/treasure.tx" x="870.583" y="228.833">
    <properties>
     <property name="reward">[
-{
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Victory Chimes&quot;,
-      &quot;editions&quot;: [&quot;BBD&quot;]
-},
-{
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Champion's Helm&quot;,
-      &quot;editions&quot;: [&quot;CMM&quot;]
-},
-{
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Last One Standing&quot;,
-      &quot;editions&quot;: [&quot;BBD&quot;]
-},
-{
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Phyrexian Arena&quot;,
-      &quot;editions&quot;: [&quot;SCD&quot;]
-},
-{
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Arena of Glory&quot;,
-      &quot;editions&quot;: [&quot;MH3&quot;]
-},
-{
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Arena&quot;,
-      &quot;editions&quot;: [&quot;TSB&quot;]
-}
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Phyrexian Arena&quot;
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;card&quot;,
+    &quot;count&quot;: 1,
+    &quot;cardName&quot;: &quot;Arena&quot;
+  }
 ]</property>
    </properties>
   </object>
   <object id="84" template="../../../../common/maps/obj/enemy.tx" x="870.167" y="265">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Rushblade Commander|BBD&quot;, &quot;Triangle of War|VIS&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Triangle of War|VIS&quot;
+  ]
+}"/>
     <property name="enemy" value="Najeela"/>
     <property name="speedModifier" type="float" value="50"/>
     <property name="threatRange" type="int" value="40"/>
@@ -297,50 +310,56 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BBD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BBD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BBD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="102" template="../../../../common/maps/obj/booster.tx" x="891.667" y="228.333">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;BBD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BBD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;BBD&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="103" template="../../../../common/maps/obj/gold.tx" x="916.917" y="221.667"/>
@@ -491,65 +510,85 @@
    <properties>
     <property name="reward">[
   {
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Bountiful Promenade&quot;,
-      &quot;editions&quot;: [ &quot;BBD&quot; ]
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="122" template="../../../../common/maps/obj/scroll.tx" x="587" y="1092.14">
    <properties>
     <property name="reward">[
   {
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Spire Garden&quot;,
-      &quot;editions&quot;: [ &quot;BBD&quot; ]
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;red&quot;,
+      &quot;green&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="123" template="../../../../common/maps/obj/scroll.tx" x="18.4545" y="1109.55">
    <properties>
     <property name="reward">[
   {
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Sea of Clouds&quot;,
-      &quot;editions&quot;: [ &quot;BBD&quot; ]
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="124" template="../../../../common/maps/obj/scroll.tx" x="933.5" y="390.5">
    <properties>
     <property name="reward">[
   {
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Luxury Suite&quot;,
-      &quot;editions&quot;: [ &quot;BBD&quot; ]
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="125" template="../../../../common/maps/obj/scroll.tx" x="600.273" y="635.622">
    <properties>
     <property name="reward">[
   {
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Morphic Pool&quot;,
-      &quot;editions&quot;: [ &quot;BBD&quot; ]
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="126" template="../../../../common/maps/obj/collision.tx" x="414.902" y="1186.67" width="17.8617" height="92"/>
@@ -634,13 +673,17 @@
    <properties>
     <property name="reward">[
   {
-      &quot;type&quot;: &quot;card&quot;,
-      &quot;count&quot;:1, 
-      &quot;cardName&quot;: &quot;Gwafa Hazid, Profiteer&quot;,
-      &quot;editions&quot;: [ &quot;BBD&quot; ]
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
  </objectgroup>

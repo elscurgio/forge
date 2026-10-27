@@ -4,7 +4,7 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Altar of the Pantheon&quot;, &quot;Urn of Godfire&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -39,7 +39,7 @@
   </object>
   <object id="58" template="../../../../common/maps/obj/enemy.tx" x="150.126" y="152.347">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Fertility|JOU&quot;, &quot;Font of Return|JOU&quot;, &quot;Pharika's Chosen|JOU&quot;, &quot;Pharika's Spawn|THB&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Pharika"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -48,7 +48,7 @@
   </object>
   <object id="59" template="../../../../common/maps/obj/enemy.tx" x="265.148" y="152.884">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Fertility|JOU&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Dictate of Kruphix|JOU&quot;, &quot;Prophet of Kruphix&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kruphix"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -57,7 +57,7 @@
   </object>
   <object id="60" template="../../../../common/maps/obj/enemy.tx" x="265.277" y="233.151">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Return|JOU&quot;, &quot;Font of Vigor|JOU&quot;, &quot;Scholar of Atheros|THS&quot;, &quot;Grim Guardian|JOU&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Athreos"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -66,7 +66,7 @@
   </object>
   <object id="61" template="../../../../common/maps/obj/enemy.tx" x="149.589" y="231.393">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Ire|JOU&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Stormcaller of Keranos|BNG&quot;, &quot;Storm God's Oracle|MH2&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Keranos"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -76,7 +76,7 @@
   <object id="67" template="../../../../common/maps/obj/manashards.tx" x="107.973" y="135.78"/>
   <object id="71" template="../../../../common/maps/obj/enemy.tx" x="209.462" y="90.7975">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Favored of Iroas&quot;, &quot;Priest of Iroas&quot;, &quot;Armory of Iroas|JOU&quot;, &quot;Font of Ire|JOU&quot;, &quot;Font of Vigor|JOU&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Iroas"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -177,7 +177,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="97" template="../../../../common/maps/obj/enemy.tx" x="210.696" y="89.7037">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Priest of Iroas&quot;, &quot;Armory of Iroas|JOU&quot;, &quot;Font of Ire|JOU&quot;, &quot;Font of Vigor|JOU&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Iroas"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -186,7 +186,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="100" template="../../../../common/maps/obj/enemy.tx" x="264.75" y="151.25">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Fertility|JOU&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Dictate of Kruphix|JOU&quot;, &quot;Courser of Kruphix&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kruphix"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -195,7 +195,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="101" template="../../../../common/maps/obj/enemy.tx" x="266" y="233.25">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Return|JOU&quot;, &quot;Font of Vigor|JOU&quot;, &quot;Scholar of Atheros|THS&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Athreos"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -204,7 +204,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="102" template="../../../../common/maps/obj/enemy.tx" x="149.75" y="231.25">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Ire|JOU&quot;, &quot;Font of Fortunes|JOU&quot;, &quot;Stormcaller of Keranos|BNG&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Keranos"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -213,7 +213,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="103" template="../../../../common/maps/obj/enemy.tx" x="151.5" y="151.25">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Fertility|JOU&quot;, &quot;Font of Return|JOU&quot;, &quot;Pharika's Chosen|JOU&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Pharika"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

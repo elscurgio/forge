@@ -78,7 +78,7 @@
   </object>
   <object id="65" template="../../../../../common/maps/obj/entry_down.tx" x="347.5" y="544.5" width="56.5" height="16">
    <properties>
-    <property name="teleport" value="../Realm of Legends/maps/map/main_story/castles/green_castle_f1.tmx"/>
+    <property name="teleport" value="maps/map/main_story/castles/green_castle_f1.tmx"/>
    </properties>
   </object>
   <object id="66" template="../../../../../common/maps/obj/enemy.tx" x="79.3333" y="603">
@@ -91,8 +91,12 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Crumbling Necropolis&quot;, &quot;Kederekt Parasite&quot;, &quot;Crawlspace&quot;, &quot;Anvil of Bogardan&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Crawlspace&quot;,
+    &quot;Anvil of Bogardan&quot;
+  ]
+}</property>
     <property name="enemy" value="Nekusar"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -109,8 +113,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Arcane Sanctum&quot;, &quot;Interface Ace&quot;, &quot;Experimental Pilot&quot;, &quot;Deathless Pilot&quot;, &quot;Aradara Express&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Sydri"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -127,8 +130,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Mystic Monastery&quot;, &quot;Guide of Souls&quot;, &quot;Era of Innovation&quot;, &quot;Phyrexian Ironworks&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Satya"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -145,8 +147,7 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Command Tower&quot;, &quot;Tidehollow Strix&quot;, &quot;Bladehold War-Whip&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Akiri and Silas"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -163,8 +164,11 @@
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Nomad Outpost&quot;, &quot;Sword of the Chosen&quot;, &quot;Helm of the Host&quot; , &quot;Aether Membrane&quot;, &quot;Souls of the Faultless&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Sword of the Chosen&quot;
+  ]
+}</property>
     <property name="enemy" value="Dihada"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -186,20 +190,28 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="84" template="../../../../../common/maps/obj/treasure.tx" x="310.286" y="465">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="85" template="../../../../../common/maps/obj/treasure.tx" x="425.256" y="465">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="86" template="../../../../../common/maps/obj/enemy.tx" x="487.954" y="324.326">
@@ -234,8 +246,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Crumbling Necropolis&quot;, &quot;Kederekt Parasite&quot;, &quot;Anvil of Bogardan&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Anvil of Bogardan&quot;
+  ]
+}</property>
     <property name="enemy" value="Nekusar"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -252,8 +267,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Nomad Outpost&quot;, &quot;Sword of the Chosen&quot;, &quot;Aether Membrane&quot;, &quot;Souls of the Faultless&quot;
-]}</property>
+    <property name="effect">{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Sword of the Chosen&quot;
+  ]
+}</property>
     <property name="enemy" value="Dihada"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -270,8 +288,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Sacred Peaks&quot;, &quot;Contaminated Aquifer&quot;, &quot;Tidehollow Strix&quot;, &quot;Bladehold War-Whip&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Akiri and Silas"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -288,8 +305,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Mystic Monastery&quot;, &quot;Guide of Souls&quot;, &quot;Era of Innovation&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Satya"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -306,8 +322,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
     ]
    }
 ]</property>
-    <property name="effect">{&quot;startBattleWithCard&quot;: [&quot;Arcane Sanctum&quot;, &quot;Interface Ace&quot;, &quot;Experimental Pilot&quot;
-]}</property>
+    <property name="effect">{}</property>
     <property name="enemy" value="Sydri"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

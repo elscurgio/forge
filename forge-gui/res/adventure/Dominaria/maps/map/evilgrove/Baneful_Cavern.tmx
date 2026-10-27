@@ -38,7 +38,7 @@
   <object id="49" template="../../../../common/maps/obj/gold.tx" x="192.625" y="171.837"/>
   <object id="53" template="../../../../common/maps/obj/enemy.tx" x="182.833" y="193.041">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Baneful Omen&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Axelrod Gunnarson"/>
     <property name="speedModifier" type="float" value="20"/>
     <property name="threatRange" type="int" value="30"/>

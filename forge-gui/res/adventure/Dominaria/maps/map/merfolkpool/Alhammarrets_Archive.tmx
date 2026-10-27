@@ -28,7 +28,11 @@
  <objectgroup id="5" name="Objects">
   <object id="44" template="../../../../common/maps/obj/enemy.tx" x="232" y="143">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Propaganda|C13&quot;, &quot;Sphinx's Tutelage&quot;, &quot;Sphinx's Tutelage&quot;, &quot;Sphinx's Tutelage&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Propaganda|TMP&quot;
+  ]
+}"/>
     <property name="enemy" value="Alhammarret"/>
     <property name="speedModifier" type="float" value="50"/>
     <property name="threatRange" type="int" value="80"/>
@@ -58,47 +62,140 @@
   </object>
   <object id="47" template="../../../../common/maps/obj/scroll.tx" x="353.333" y="120.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Jace's Archivist&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="48" template="../../../../common/maps/obj/scroll.tx" x="397.333" y="120.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Meticulous Archive&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="49" template="../../../../common/maps/obj/scroll.tx" x="367.333" y="249.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Hedron Archive&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="50" template="../../../../common/maps/obj/scroll.tx" x="399.939" y="206.788">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Archival Whorl&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="51" template="../../../../common/maps/obj/scroll.tx" x="350.909" y="206.182">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Archive Trap&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="52" template="../../../../common/maps/obj/scroll.tx" x="142.909" y="247.455">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Waterlogged Teachings&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="53" template="../../../../common/maps/obj/scroll.tx" x="192" y="206.727">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Investigator's Journal&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="54" template="../../../../common/maps/obj/scroll.tx" x="127.818" y="206.545">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Geth's Grimoire&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="55" template="../../../../common/maps/obj/scroll.tx" x="399.333" y="73.6667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Walking Archive&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;,
+      &quot;blue&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="56" template="../../../../common/maps/obj/scroll.tx" x="127.333" y="72">
@@ -108,7 +205,15 @@
   </object>
   <object id="57" template="../../../../common/maps/obj/scroll.tx" x="230.5" y="62.5">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Alhammarret's Archive&quot;, &quot;count&quot;: 1 } ] "/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="58" template="../../../../common/maps/obj/entry_up.tx" x="206.467" y="302.807" width="66.4742" height="16">

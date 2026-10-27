@@ -38,66 +38,148 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;DTK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DTK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;DTK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="88" template="../../../../common/maps/obj/enemy.tx" x="207.503" y="67.3349">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Say, you look like a capable mage. I can sense a great ability for violence within you. Perhaps I can interest you in a job...?'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The five families have fallen.&quot;,
-                    &quot;text&quot;: &quot;'Your actions will bring a new dawn of justice to my people. I thank you.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-		      {&quot;type&quot;: &quot;item&quot;, &quot;count&quot;: 1, &quot;itemName&quot;: &quot;Scroll of the Masters&quot;},
-                        {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 500},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Taigam, Master Opportunist&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Taigam, Ojutai Master&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Taigam, Sidisi's Hand&quot;},
-                        {&quot;type&quot;: &quot;card&quot;, &quot;count&quot;: 1, &quot;cardName&quot;: &quot;Taigam's Scheming&quot;}              
-                      ] } ]
-                    ,
-					&quot;condition&quot;: [{&quot;item&quot;: &quot;Abzan Gauntlet&quot;}, {&quot;item&quot;: &quot;Jeskai Gauntlet&quot;}, {&quot;item&quot;: &quot;Mardu Gauntlet&quot;}, {&quot;item&quot;: &quot;Sultai Gauntlet&quot;}, {&quot;item&quot;: &quot;Temur Gauntlet&quot;}],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;What kind of job?&quot;,
-					&quot;text&quot;: &quot;'Quite simply, the khans of Tarkir's five clans have arrived on this blasted world, bereft of most of their defenses. I would like them all dead.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;What's in it for me?&quot;,
-					&quot;text&quot;: &quot;'A chunk of gold and a powerful ancient scroll with the magical might of the ancient masters. Take the gauntlet from each khan's corpse and show me them for your reward.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;I'll see what I can do.&quot; } ]
-					 }]
-				},
-                {
-					&quot;name&quot;: &quot;I don't work for the world's sketchiest people.&quot;,
-					&quot;text&quot;: &quot;'Begone, then. I have no use for those with an overdeveloped sense of morals.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Say, you look like a capable mage. I can sense a great ability for violence within you. Perhaps I can interest you in a job...?&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The five families have fallen.&quot;,
+        &quot;text&quot;: &quot;&#x27;Your actions will bring a new dawn of justice to my people. I thank you.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 500
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;white&quot;,
+                  &quot;blue&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;,
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;common&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;blue&quot;
+                ]
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;item&quot;: &quot;Abzan Gauntlet&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Jeskai Gauntlet&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Mardu Gauntlet&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Sultai Gauntlet&quot;
+          },
+          {
+            &quot;item&quot;: &quot;Temur Gauntlet&quot;
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;What kind of job?&quot;,
+        &quot;text&quot;: &quot;&#x27;Quite simply, the khans of Tarkir&#x27;s five clans have arrived on this blasted world, bereft of most of their defenses. I would like them all dead.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;What&#x27;s in it for me?&quot;,
+            &quot;text&quot;: &quot;&#x27;A chunk of gold and a powerful ancient scroll with the magical might of the ancient masters. Take the gauntlet from each khan&#x27;s corpse and show me them for your reward.&#x27;&quot;,
+            &quot;options&quot;: [
+              {
+                &quot;name&quot;: &quot;I&#x27;ll see what I can do.&quot;
+              }
+            ]
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t work for the world&#x27;s sketchiest people.&quot;,
+        &quot;text&quot;: &quot;&#x27;Begone, then. I have no use for those with an overdeveloped sense of morals.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Taigam"/>
    </properties>
@@ -106,25 +188,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="108" template="../../../../common/maps/obj/dialog.tx" x="177.169" y="250.807" width="77.6667" height="15.5" visible="1">
@@ -140,7 +225,15 @@
   </object>
   <object id="109" template="../../../../common/maps/obj/scroll.tx" x="311" y="150">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Altar of the Brood&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
  </objectgroup>

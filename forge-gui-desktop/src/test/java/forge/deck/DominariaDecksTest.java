@@ -103,6 +103,31 @@ public class DominariaDecksTest extends AITest {
         assertTrue(problems.isEmpty(), problems.size() + " problems:\n" + String.join("\n", problems));
     }
 
+    /** Start items and enemy item rewards name existing items; no shop is left without rewards. */
+    @Test
+    public void itemsExistAndShopsAreStocked() {
+        final String plane = ForgeConstants.ADVENTURE_DIR + "Dominaria/";
+        Set<String> items = new HashSet<>();
+        for (JsonElement el : JsonParser.parseString(FileUtil.readFileToString(plane + "world/items.json")).getAsJsonArray())
+            items.add(el.getAsJsonObject().get("name").getAsString());
+        List<String> problems = new ArrayList<>();
+        JsonObject config = JsonParser.parseString(FileUtil.readFileToString(plane + "config.json")).getAsJsonObject();
+        for (JsonElement d : config.getAsJsonArray("difficulties"))
+            for (String item : names(d.getAsJsonObject().getAsJsonArray("startItems")))
+                if (!items.contains(item))
+                    problems.add("start item " + item);
+        for (JsonElement el : JsonParser.parseString(FileUtil.readFileToString(plane + "world/enemies.json")).getAsJsonArray())
+            for (JsonElement r : el.getAsJsonObject().getAsJsonArray("rewards")) {
+                JsonObject reward = r.getAsJsonObject();
+                if (reward.has("itemName") && !items.contains(reward.get("itemName").getAsString()))
+                    problems.add(el.getAsJsonObject().get("name").getAsString() + ": item " + reward.get("itemName").getAsString());
+            }
+        for (JsonElement el : JsonParser.parseString(FileUtil.readFileToString(plane + "world/shops.json")).getAsJsonArray())
+            if (el.getAsJsonObject().getAsJsonArray("rewards").isEmpty())
+                problems.add("empty shop " + el.getAsJsonObject().get("name").getAsString());
+        assertTrue(problems.isEmpty(), problems.size() + " problems:\n" + String.join("\n", problems));
+    }
+
     private static Set<String> names(JsonArray array) {
         Set<String> out = new HashSet<>();
         for (JsonElement e : array)

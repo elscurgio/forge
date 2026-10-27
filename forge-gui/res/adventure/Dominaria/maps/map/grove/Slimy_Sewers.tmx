@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Gutter Grime&quot;, &quot;Biowaste Blob&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -82,7 +82,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Ooze Flux|GTC&quot;, &quot;Predator Ooze&quot;, &quot;Murky Sewer|DSK&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Mimeoplasm"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -177,20 +177,28 @@
   <object id="156" template="../../../../common/maps/obj/waypoint.tx" x="635.462" y="450.332"/>
   <object id="157" template="../../obj/treasure.tx" x="190" y="156">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="158" template="../../obj/treasure.tx" x="156.667" y="156">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;randomCard&quot;,
-  &quot;count&quot;: 4,
-  &quot;rarity&quot;: [ &quot;rare&quot;, &quot;mythic rare&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 4,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="159" template="../../../../common/maps/obj/dialog.tx" x="334.18" y="576.25" width="154.307" height="15.5" visible="1">
@@ -208,66 +216,127 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="162" template="../../obj/treasure.tx" x="697" y="436.667">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 20,
-  &quot;cardName&quot;: &quot;Slime Against Humanity&quot;,
-  &quot;editions&quot;: [ &quot;MKM&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 20,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="163" template="../../obj/treasure.tx" x="6.33333" y="362">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 20,
-  &quot;cardName&quot;: &quot;Slime Against Humanity&quot;,
-  &quot;editions&quot;: [ &quot;MKM&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 20,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="164" template="../../../../common/maps/obj/gold.tx" x="693.333" y="454.667"/>
   <object id="165" template="../../../../common/maps/obj/enemy.tx" x="349.333" y="542">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Ey you. Gotta dirty job for ya. Can't pay in gold or crystals or what have ya but I got lotsa rare spells I can teach ya.'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;I've cleaned the sewer. Well... sort of.&quot;,
-					&quot;text&quot;: &quot;'Eh, I don't mind regular dirty one bit. Good job squashin. The next generation o' trolls thanks ya for yer service.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Bortuk Bonerattle&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;subTypes&quot;: [&quot;Troll&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 6 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;cardTypes&quot;: [&quot;Sorcery&quot;], &quot;colors&quot;: [&quot;green&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 8 }             
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 7
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;I don't mind dirty.&quot;,
-					&quot;text&quot;: &quot;'This place may not look like much, but I had big plans for this stretch o' sewer. Gonna resurrect the next generation of trolls down here, I was. But now there's huge slimes and slugs and such all over the damn place. I tried killin' em but they're too... spongey fer my magic. Ye might have better luck though. Kill em' all and I'll give ya that reward I mentioned.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't have time for this.&quot;,
-					&quot;text&quot;: &quot;'Too prissy to get yer hands dirty. I see. Might as well leave this place, its too filthy for your delicateness.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Ey you. Gotta dirty job for ya. Can&#x27;t pay in gold or crystals or what have ya but I got lotsa rare spells I can teach ya.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;I&#x27;ve cleaned the sewer. Well... sort of.&quot;,
+        &quot;text&quot;: &quot;&#x27;Eh, I don&#x27;t mind regular dirty one bit. Good job squashin. The next generation o&#x27; trolls thanks ya for yer service.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;,
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;subTypes&quot;: [
+                  &quot;Troll&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 6
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;cardTypes&quot;: [
+                  &quot;Sorcery&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;green&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 8
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 7
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t mind dirty.&quot;,
+        &quot;text&quot;: &quot;&#x27;This place may not look like much, but I had big plans for this stretch o&#x27; sewer. Gonna resurrect the next generation of trolls down here, I was. But now there&#x27;s huge slimes and slugs and such all over the damn place. I tried killin&#x27; em but they&#x27;re too... spongey fer my magic. Ye might have better luck though. Kill em&#x27; all and I&#x27;ll give ya that reward I mentioned.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t have time for this.&quot;,
+        &quot;text&quot;: &quot;&#x27;Too prissy to get yer hands dirty. I see. Might as well leave this place, its too filthy for your delicateness.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Bortuk"/>
     <property name="threatRange" type="int" value="0"/>
@@ -283,7 +352,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Ooze Flux|GTC&quot;, &quot;Murky Sewer|DSK&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Mimeoplasm"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

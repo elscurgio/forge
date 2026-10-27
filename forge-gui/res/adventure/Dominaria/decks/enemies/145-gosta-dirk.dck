@@ -4,7 +4,6 @@ Comment=Niveau 1 - Combat blanc-bleu — Guerriers à première frappe, contreso
 [Commander]
 1 Gosta Dirk|LEG
 [Main]
-1 Aether Tide|EXO
 1 Arrest|MMQ
 1 Bottle Gnomes|TMP
 1 Bottle of Suleiman|ARN
@@ -25,6 +24,7 @@ Comment=Niveau 1 - Combat blanc-bleu — Guerriers à première frappe, contreso
 1 Healing Salve|LEA
 1 Holy Day|LEG
 1 Holy Strength|LEA
+1 Icatian Infantry|FEM
 1 Iron Maiden|ULG
 1 Jade Statue|LEA
 1 Jalum Tome|ATQ
@@ -33,7 +33,6 @@ Comment=Niveau 1 - Combat blanc-bleu — Guerriers à première frappe, contreso
 1 Kjeldoran Skyknight|ICE
 1 Longbow Archer|VIS
 1 Lord of Atlantis|LEA
-1 Magical Hack|LEA
 1 Mana Chains|WTH
 1 Mana Matrix|LEG
 1 Merfolk of the Pearl Trident|LEA
@@ -45,6 +44,7 @@ Comment=Niveau 1 - Combat blanc-bleu — Guerriers à première frappe, contreso
 1 Phyrexian Portal|ALL
 1 Phyrexian Splicer|TMP
 1 Phyrexian War Beast|ALL
+1 Pikemen|DRK
 1 Reprisal|ALL
 1 Sands of Time|VIS
 1 Serrated Biskelion|WTH

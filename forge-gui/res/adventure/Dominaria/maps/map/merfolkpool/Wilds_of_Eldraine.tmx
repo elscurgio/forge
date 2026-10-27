@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Ferocity of the Wilds&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -52,7 +52,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Mephitic Draught|LCI&quot;, &quot;Hopeless Nightmare|WOE&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Korvold"/>
     <property name="speedModifier" type="float" value="20"/>
     <property name="threatRange" type="int" value="50"/>
@@ -69,7 +69,11 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Faerie Conclave|WOC&quot;, &quot;Cloudseeder|TSR&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Faerie Conclave|ULG&quot;
+  ]
+}"/>
     <property name="enemy" value="Talion"/>
     <property name="threatRange" type="int" value="0"/>
    </properties>
@@ -200,7 +204,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Golden Egg|ELD&quot;, &quot;Gilded Goose|ELD&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="The Goose Mother"/>
     <property name="speedModifier" type="float" value="40"/>
     <property name="threatRange" type="int" value="60"/>
@@ -301,17 +305,47 @@
   </object>
   <object id="160" template="../../../../common/maps/obj/scroll.tx" x="45.25" y="535.25">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Gilded Goose&quot;, &quot;editions&quot;: [ &quot;ELD&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="162" template="../../../../common/maps/obj/scroll.tx" x="719.667" y="479.333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;The Irencrag&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="163" template="../../../../common/maps/obj/scroll.tx" x="780.667" y="59.3333">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Rankle's Prank&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="164" template="../../../../common/maps/obj/gold.tx" x="558.667" y="103.667">
@@ -328,50 +362,56 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="168" template="../../../../common/maps/obj/booster.tx" x="344.25" y="243">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
    </properties>
   </object>
@@ -379,56 +419,70 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="170" template="../../../../common/maps/obj/booster.tx" x="558.667" y="64">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;WOE&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
     <property name="spawn.Hard" type="bool" value="false"/>
    </properties>
   </object>
   <object id="171" template="../../../../common/maps/obj/scroll.tx" x="558.333" y="83.6667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Collector's Vault&quot;, &quot;editions&quot;: [ &quot;WOE&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="172" template="../../../../common/maps/obj/collision.tx" x="374.045" y="204.862" width="22.6364" height="46.458"/>
@@ -443,51 +497,115 @@
   <object id="181" template="../../../../common/maps/obj/collision.tx" x="385.75" y="54.271" width="30.5" height="20.958"/>
   <object id="182" template="../../../../common/maps/obj/scroll.tx" x="29.25" y="518.75">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;A Golden Opportunity&quot;, &quot;editions&quot;: [ &quot;YWOE&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="183" template="../../../../common/maps/obj/enemy.tx" x="246" y="446.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Hey! I could use some help here!'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;This part of the wild now stands quiet.&quot;,
-					&quot;text&quot;: &quot;'And may my brother's soul be able to rest as well.''&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ruby, Daring Tracker&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Blue&quot;], &quot;rarity&quot;: [&quot;Rare&quot;], &quot;count&quot;: 5 },
-{ &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Green&quot;], &quot;rarity&quot;: [&quot;Rare&quot;], &quot;count&quot;: 5 },
-{ &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Red&quot;], &quot;rarity&quot;: [&quot;Rare&quot;], &quot;count&quot;: 5 }              
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 9
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;What's wrong, girl?&quot;,
-					&quot;text&quot;: &quot;'Name's Ruby. My brother got dragged off by the fae here and served as a feast! They all deserve to die for their gruesome crimes. I'm just not strong enough to kill them all on my own. If you can manage taking out all nine fiends that lurk here, I'll give you a stock of spells I found when I went on a wild goose chase looking for my brother before coming here.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;Don't trust you. You could be a fae in disguise.&quot;,
-					&quot;text&quot;: &quot;'I'm not, but that IS what a fae would say. Can't fault you for being cautious.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Hey! I could use some help here!&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;This part of the wild now stands quiet.&quot;,
+        &quot;text&quot;: &quot;&#x27;And may my brother&#x27;s soul be able to rest as well.&#x27;&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;uncommon&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;red&quot;,
+                  &quot;green&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;colors&quot;: [
+                  &quot;Blue&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;
+                ],
+                &quot;count&quot;: 5
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;colors&quot;: [
+                  &quot;Green&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;
+                ],
+                &quot;count&quot;: 5
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;colors&quot;: [
+                  &quot;Red&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;
+                ],
+                &quot;count&quot;: 5
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 9
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;What&#x27;s wrong, girl?&quot;,
+        &quot;text&quot;: &quot;&#x27;Name&#x27;s Ruby. My brother got dragged off by the fae here and served as a feast! They all deserve to die for their gruesome crimes. I&#x27;m just not strong enough to kill them all on my own. If you can manage taking out all nine fiends that lurk here, I&#x27;ll give you a stock of spells I found when I went on a wild goose chase looking for my brother before coming here.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Don&#x27;t trust you. You could be a fae in disguise.&quot;,
+        &quot;text&quot;: &quot;&#x27;I&#x27;m not, but that IS what a fae would say. Can&#x27;t fault you for being cautious.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Ruby"/>
     <property name="speedModifier" type="float" value="0"/>

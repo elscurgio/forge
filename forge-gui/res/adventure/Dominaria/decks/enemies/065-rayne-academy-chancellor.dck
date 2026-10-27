@@ -5,7 +5,6 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 1 Rayne, Academy Chancellor|UDS
 [Main]
 1 Aether Burst|ODY
-1 Aether Tide|EXO
 1 Ancestral Recall|LEA
 1 Apprentice Wizard|DRK
 1 Battering Ram|ATQ
@@ -24,6 +23,7 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 1 Crystal Vein|MIR
 1 Daze|NMS
 1 Disrupt|WTH
+1 Disruptive Student|USG
 1 Empress Galina|INV
 1 Enchantment Alteration|LEG
 1 Enervate|ICE
@@ -31,6 +31,7 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 1 Flooded Strand|ONS
 1 Giant Octopus|POR
 1 Hakim, Loreweaver|MIR
+1 Hapless Researcher|JUD
 1 Intuition|TMP
 1 Jade Monolith|LEA
 1 Jandor's Saddlebags|ARN
@@ -50,7 +51,6 @@ Comment=Niveau 2 - Auras et cibles — piocher quand on vous cible, avec Auras e
 1 Phyrexian Vault|MIR
 1 Polluted Delta|ONS
 1 Power Sink|LEA
-1 Reins of Power|STH
 1 Rhystic Study|PCY
 1 Sea Monster|TMP
 1 Stifle|SCG

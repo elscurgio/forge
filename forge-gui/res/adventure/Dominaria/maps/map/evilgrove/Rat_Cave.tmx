@@ -75,25 +75,28 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;NEO&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="69" template="../../../../common/maps/obj/enemy.tx" x="289.944" y="164.038">
@@ -106,7 +109,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Nezumi Cutthroat&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Marrow-Gnawer"/>
     <property name="speedModifier" type="float" value="30"/>
     <property name="threatRange" type="int" value="30"/>
@@ -177,37 +180,46 @@
   <object id="84" template="../../../../common/maps/obj/manashards.tx" x="269.211" y="359.241"/>
   <object id="88" template="../../obj/treasure.tx" x="667.5" y="361">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 15,
-  &quot;cardName&quot;: &quot;Relentless Rats&quot;,
-  &quot;editions&quot;: [ &quot;A25&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 15,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="90" template="../../../../common/maps/obj/booster.tx" x="303" y="128">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;CHK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CHK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;CHK&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="91" template="../../../../common/maps/obj/gold.tx" x="271.75" y="103.75">
@@ -224,52 +236,82 @@
   <object id="96" template="../../../../common/maps/obj/waypoint.tx" x="533.5" y="247.5"/>
   <object id="97" template="../../obj/treasure.tx" x="616.5" y="160.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 15,
-  &quot;cardName&quot;: &quot;Relentless Rats&quot;,
-  &quot;editions&quot;: [ &quot;A25&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 15,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="98" template="../../obj/treasure.tx" x="574" y="110.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 15,
-  &quot;cardName&quot;: &quot;Relentless Rats&quot;,
-  &quot;editions&quot;: [ &quot;A25&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 15,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="99" template="../../obj/treasure.tx" x="303" y="358.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 15,
-  &quot;cardName&quot;: &quot;Rat Colony&quot;,
-  &quot;editions&quot;: [ &quot;DOM&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 15,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="100" template="../../obj/treasure.tx" x="95" y="249.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 15,
-  &quot;cardName&quot;: &quot;Rat Colony&quot;,
-  &quot;editions&quot;: [ &quot;DOM&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 15,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="101" template="../../obj/treasure.tx" x="180" y="112">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 15,
-  &quot;cardName&quot;: &quot;Rat Colony&quot;,
-  &quot;editions&quot;: [ &quot;DOM&quot; ]
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 15,
+    &quot;rarity&quot;: [
+      &quot;common&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="102" template="../../../../common/maps/obj/dialog.tx" x="550.334" y="346.25" width="16" height="16.3333" rotation="0" visible="1">
@@ -286,44 +328,82 @@
   <object id="103" template="../../../../common/maps/obj/enemy.tx" x="641.5" y="279.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;A ninja reveals herself from the shadows ahead. 'You've come here to kill, no? Let us talk.'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;The job is done.&quot;,
-                    &quot;text&quot;: &quot;'Excellent job.'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ink-Eyes, Servant of Oni&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;randomCard&quot;, &quot;colors&quot;: [ &quot;Black&quot;], &quot;rarity&quot;: [&quot;Rare&quot;, &quot;Mythic Rare&quot;], &quot;count&quot;: 3 },
-                        {&quot;type&quot;: &quot;gold&quot;, &quot;count&quot;: 1500}              
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 7
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;Well, talk then.&quot;,
-					&quot;text&quot;: &quot;'My blade thirsts for vengeance - I have been betrayed by my former kin who hide here. But the blood oath I once swore to them still holds due to their deceptive magic, so I cannot fulfill my revenge alone. Slay the seven and I shall reward you.'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;I don't trust you.&quot;,
-					&quot;text&quot;: &quot;She fades back into the shadows, though you can still see her eyes.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;A ninja reveals herself from the shadows ahead. &#x27;You&#x27;ve come here to kill, no? Let us talk.&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;The job is done.&quot;,
+        &quot;text&quot;: &quot;&#x27;Excellent job.&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ],
+                &quot;colors&quot;: [
+                  &quot;black&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;colors&quot;: [
+                  &quot;Black&quot;
+                ],
+                &quot;rarity&quot;: [
+                  &quot;Rare&quot;,
+                  &quot;rare&quot;
+                ],
+                &quot;count&quot;: 3
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 1500
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 7
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Well, talk then.&quot;,
+        &quot;text&quot;: &quot;&#x27;My blade thirsts for vengeance - I have been betrayed by my former kin who hide here. But the blood oath I once swore to them still holds due to their deceptive magic, so I cannot fulfill my revenge alone. Slay the seven and I shall reward you.&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;I don&#x27;t trust you.&quot;,
+        &quot;text&quot;: &quot;She fades back into the shadows, though you can still see her eyes.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Ink-Eyes"/>
     <property name="speedModifier" type="float" value="0"/>

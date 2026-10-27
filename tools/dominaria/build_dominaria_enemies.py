@@ -25,7 +25,7 @@ import validate_deck as v
 
 DIFFICULTY = {1: 0, 2: 0.5, 3: 1, 4: 2, 5: 3}
 BIOME = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
-QUEST_TAGS = {"Elf": "Elf", "Goblin": "Goblin", "Merfolk": "Merfolk", "Soldier": "Soldier",
+QUEST_TAGS = {"Elf": "Elf", "Goblin": "Goblin", "Merfolk": "Merfolk", "Soldier": "Soldier", "Human": "Human",
               "Zombie": "Undead", "Skeleton": "Undead", "Vampire": "Undead", "Shade": "Undead"}
 # type de créature -> sprite (sprites/enemy/...), du plus précis au plus général
 SPRITES = {
@@ -136,7 +136,7 @@ def main():
         for b in where:
             biomes[b].append(cmd)
         tags = sorted({"Biome" + b.capitalize() for b in where} | {QUEST_TAGS[t] for t in types if t in QUEST_TAGS}
-                      | {"Leader"})
+                      | {"Leader"} | ({"Captain"} if cmd.startswith("Captain") else set()))
         entry = {"name": cmd, "sprite": sprite, "deck": [deck], "ai": "", "speed": 45, "life": 20,
                  "rewards": rewards(level[cmd], cmd), "colors": ident or "C", "questTags": tags,
                  "difficulty": DIFFICULTY[level[cmd]], "spawnRate": 1}
@@ -152,6 +152,10 @@ def main():
             if fn.endswith(".tmx"):
                 with open(os.path.join(root, fn), encoding="utf-8") as f:
                     referenced |= set(re.findall(r'name="enemy" value="([^"]+)"', f.read()))
+    # ennemis de l'arène des capitales (modèle commun common/maps/obj/arena.tx)
+    with open(os.path.join(a.res, "adventure", "common", "maps", "obj", "arena.tx"), encoding="utf-8") as f:
+        pool = re.search(r"enemyPool&quot;:\[(.*?)\]", f.read(), re.S)
+    referenced |= set(re.findall(r"&quot;([^&]+)&quot;", pool.group(1))) if pool else set()
     names = {e["name"] for e in enemies}
     with open(os.path.join(a.res, "adventure", "common", "world", "enemies.json"), encoding="utf-8") as f:
         common = {e["name"]: e for e in json.load(f)}

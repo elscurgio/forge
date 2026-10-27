@@ -58,32 +58,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Fire and Ice&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -98,32 +117,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Light and Shadow&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -138,32 +176,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Body and Mind&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -178,32 +235,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Feast and Famine&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -218,32 +294,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of War and Peace&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -258,32 +353,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Sinew and Steel&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -298,32 +412,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Truth and Justice&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -338,32 +471,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Hearth and Home&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -378,32 +530,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Forge and Frontier&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -418,32 +589,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Once and Future&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>
@@ -458,32 +648,51 @@
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50 }
+          {
+            &quot;hasShards&quot;: 50
+          }
         ],
-        &quot;text&quot;: &quot;'You pull the sword free, raising it into the air with a smile.'&quot;,
+        &quot;text&quot;: &quot;&#x27;You pull the sword free, raising it into the air with a smile.&#x27;&quot;,
         &quot;action&quot;: [
           {
             &quot;addShards&quot;: -50,
             &quot;grantRewards&quot;: [
-              { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Sword of Wealth and Power&quot;, &quot;count&quot;: 1 }
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              }
             ],
-		&quot;deleteMapObject&quot;:-1
+            &quot;deleteMapObject&quot;: -1
           }
         ]
       },
       {
         &quot;name&quot;: &quot;Pull it forth. (Spend 50 mana shards)&quot;,
         &quot;condition&quot;: [
-          { &quot;hasShards&quot;: 50, &quot;not&quot;: true }
+          {
+            &quot;hasShards&quot;: 50,
+            &quot;not&quot;: true
+          }
         ],
         &quot;text&quot;: &quot;You lack the magical strength to pull out the sword.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
       },
-				{
-					&quot;name&quot;: &quot;(Step away from the sword)&quot;,
-					&quot;text&quot;: &quot;You step away from this sword for now.&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
+      {
+        &quot;name&quot;: &quot;(Step away from the sword)&quot;,
+        &quot;text&quot;: &quot;You step away from this sword for now.&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
     ]
   }
 ]</property>

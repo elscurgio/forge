@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Sultai Devotee&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -37,29 +37,44 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KTK&quot;, &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;black&quot;, &quot;blue&quot; ],
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;black&quot;,
+      &quot;blue&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KTK&quot;, &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;black&quot;, &quot;blue&quot; ],
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;black&quot;,
+      &quot;blue&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KTK&quot;, &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;black&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;black&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="61" template="../../../../common/maps/obj/entry_right.tx" x="623.5" y="320" width="16" height="32">
@@ -89,7 +104,7 @@
   </object>
   <object id="71" template="../../../../common/maps/obj/enemy.tx" x="175.5" y="111">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sultai Monument|TDM&quot;, &quot;Sultai Banner|KTK&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kotis"/>
    </properties>
   </object>
@@ -115,7 +130,20 @@
   </object>
   <object id="110" template="../../../../common/maps/obj/scroll.tx" x="413.333" y="348.667">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Opulent Palace&quot;, &quot;editions&quot;: [ &quot;TDM&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;black&quot;,
+      &quot;green&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="111" template="../../../../common/maps/obj/dialog.tx" x="169.917" y="130.417" width="27.3333" height="16.5" visible="1">
@@ -165,29 +193,44 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;KTK&quot;, &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 11,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;black&quot;, &quot;blue&quot; ],
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;black&quot;,
+      &quot;blue&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KTK&quot;, &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;black&quot;, &quot;blue&quot; ],
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;black&quot;,
+      &quot;blue&quot;
+    ],
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;KTK&quot;, &quot;TDM&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;colors&quot;: [ &quot;green&quot;, &quot;black&quot;, &quot;blue&quot; ],
+    &quot;colors&quot;: [
+      &quot;green&quot;,
+      &quot;black&quot;,
+      &quot;blue&quot;
+    ],
     &quot;colorType&quot;: &quot;MultiColor&quot;,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
  </objectgroup>

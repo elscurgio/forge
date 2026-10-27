@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Strionic Resonator&quot;, &quot;Dolmen Gate&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -55,7 +55,7 @@ With that, she finally collapses, dead.&quot;,
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Tariel, Reckoner of Souls|CMD&quot;, &quot;Nomad Outpost|TDM&quot;, &quot;Swiftfoot Boots&quot;, &quot;Scroll of griselbrand|AVR&quot;, &quot;Scroll of avacyn|AVR&quot;, &quot;Vial of Dragonfire|DTK&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kaalia"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -92,7 +92,11 @@ With that, she finally collapses, dead.&quot;,
   </object>
   <object id="74" template="../../../../common/maps/obj/enemy.tx" x="134.833" y="88.3333">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Tombstalker|TSR&quot;, &quot;Swamp|JMP|[54]&quot;, &quot;Unholy Annex|DSK&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Swamp|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Vilis"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -101,7 +105,7 @@ With that, she finally collapses, dead.&quot;,
   </object>
   <object id="75" template="../../../../common/maps/obj/enemy.tx" gid="2147495067" x="276.5" y="88.6667">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Great Hall of Starnheim|KHM&quot;, &quot;Starnheim Memento|J25&quot;, &quot;youthful valkyrie|kld&quot;, &quot;angelic armaments|avr&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Firja"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -110,7 +114,12 @@ With that, she finally collapses, dead.&quot;,
   </object>
   <object id="84" template="../../../../common/maps/obj/enemy.tx" x="207.5" y="163.834">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Dragon Whelp|LEA&quot;, &quot;Mountain|JMP|[62]&quot;, &quot;awaken the sky tyrant|C15&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Dragon Whelp|LEA&quot;,
+    &quot;Mountain|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Drakuseth"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -169,7 +178,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="95" template="../../../../common/maps/obj/enemy.tx" x="208.667" y="163.333">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Mountain|JMP|[62]&quot;, &quot;awaken the sky tyrant|C15&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mountain|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Drakuseth"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -180,7 +193,7 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="96" template="../../../../common/maps/obj/enemy.tx" gid="2147495067" x="277" y="89">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Great Hall of Starnheim|KHM&quot;, &quot;youthful valkyrie|kld&quot;, &quot;angelic armaments|avr&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Firja"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -191,7 +204,11 @@ Your manasight stone glows brightly, sensing a truly mighty legend in this place
   </object>
   <object id="97" template="../../../../common/maps/obj/enemy.tx" x="134.667" y="88.3333">
    <properties>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Tombstalker|TSR&quot;, &quot;Swamp|JMP|[54]&quot; ] }"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Swamp|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Vilis"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -213,7 +230,7 @@ With that, she finally collapses, dead.&quot;,
       &quot;name&quot;: &quot;(Continue)&quot;, &quot;action&quot;: [{&quot;deleteMapObject&quot;:-1}]}]
 	}
 	]</property>
-    <property name="effect" value="{ &quot;startBattleWithCard&quot;: [ &quot;Nomad Outpost|TDM&quot;, &quot;Swiftfoot Boots&quot;, &quot;Scroll of griselbrand|AVR&quot;, &quot;Scroll of avacyn|AVR&quot;, &quot;Vial of Dragonfire|DTK&quot; ] }"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Kaalia"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

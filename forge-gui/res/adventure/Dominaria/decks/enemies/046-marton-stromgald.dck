@@ -23,6 +23,7 @@ Comment=Niveau 2 - Go-wide d'assaut — nombreuses petites créatures qui attaqu
 1 Dwarven Weaponsmith|ATQ
 1 Earthquake|LEA
 1 Feldon's Cane|ATQ
+1 Fire Bowman|PTK
 1 Flashfires|LEA
 1 Flowstone Giant|TMP
 1 Flowstone Salamander|TMP
@@ -37,7 +38,6 @@ Comment=Niveau 2 - Go-wide d'assaut — nombreuses petites créatures qui attaqu
 1 Horn of Deafening|LEG
 1 Horn of Greed|STH
 1 Inferno|DRK
-1 Jandor's Ring|ARN
 1 Jeweled Amulet|ICE
 1 Keldon Champion|UDS
 1 Keldon Firebombers|PCY
@@ -45,7 +45,6 @@ Comment=Niveau 2 - Go-wide d'assaut — nombreuses petites créatures qui attaqu
 1 Latulla, Keldon Overseer|PCY
 1 Lava Hounds|WTH
 1 Lightning Bolt|LEA
-1 Mana Clash|DRK
 1 Maraxus of Keld|WTH
 1 Mirror Universe|LEG
 1 Mishra's Factory|ATQ
@@ -64,6 +63,7 @@ Comment=Niveau 2 - Go-wide d'assaut — nombreuses petites créatures qui attaqu
 1 Thran Foundry|UDS
 1 Thran Lens|ULG
 1 Thran Turbine|USG
+1 Thran War Machine|ULG
 1 Tin-Wing Chimera|VIS
 1 Urza's Bauble|ICE
 1 Viashino Outrider|USG

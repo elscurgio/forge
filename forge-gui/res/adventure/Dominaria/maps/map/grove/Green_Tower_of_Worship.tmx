@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Tribute to the World Tree&quot;, &quot;Renata, called to the hunt&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -53,7 +53,7 @@
   </object>
   <object id="86" template="../../../../common/maps/obj/enemy.tx" x="197.666" y="87.6667">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Fertility|JOU&quot;, &quot;Basking Capybara|LCI&quot;, &quot;Hunter's blowgun|LCI&quot;, &quot;Shapers' Sanctuary|XLN&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Ojer Kaslem"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -94,25 +94,37 @@
    <properties>
     <property name="reward">[
   {
-    &quot;colors&quot;: [&quot;Green&quot;],
+    &quot;colors&quot;: [
+      &quot;Green&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;Green&quot;],
+    &quot;colors&quot;: [
+      &quot;Green&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;Green&quot;],
+    &quot;colors&quot;: [
+      &quot;Green&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="139" template="../../../../common/maps/obj/dialog.tx" x="172.417" y="240.083" width="91.5" height="22.5" visible="1">
@@ -132,30 +144,42 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;colors&quot;: [&quot;Green&quot;],
+    &quot;colors&quot;: [
+      &quot;Green&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;Green&quot;],
+    &quot;colors&quot;: [
+      &quot;Green&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;colors&quot;: [&quot;Green&quot;],
+    &quot;colors&quot;: [
+      &quot;Green&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="144" template="../../../../common/maps/obj/enemy.tx" x="198.748" y="86.1762">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Font of Fertility|JOU&quot;, &quot;Hunter's blowgun|LCI&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Ojer Kaslem"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>

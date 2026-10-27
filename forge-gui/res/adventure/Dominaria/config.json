@@ -57,10 +57,7 @@
         "G": "decks/starter/commanderprecon/La marche de Silvos.dck"
       },
       "startItems": [
-        "Steel Boots",
         "Chromatic Sphere",
-        "Echo Shield",
-        "Cloak of the Wastes",
         "Commander's Sphere"
       ]
     },
@@ -85,7 +82,6 @@
         "G": "decks/starter/commanderprecon/La marche de Silvos.dck"
       },
       "startItems": [
-        "Steel Boots",
         "Steel Armor",
         "Chromatic Sphere"
       ]
@@ -95,7 +91,7 @@
       "startingLife": 20,
       "startingShards": 10,
       "startingMoney": 500,
-      "enemyLifeFactor": 1.3,
+      "enemyLifeFactor": 1.0,
       "rewardMaxFactor": 0.5,
       "spawnRank": 2,
       "goldLoss": 0,
@@ -118,7 +114,7 @@
       "startingLife": 20,
       "startingShards": 10,
       "startingMoney": 0,
-      "enemyLifeFactor": 1.5,
+      "enemyLifeFactor": 1.0,
       "rewardMaxFactor": 0.1,
       "spawnRank": 2,
       "goldLoss": 0,
@@ -352,5 +348,6 @@
     "Ragnar"
   ],
   "commanderDamage": false,
-  "eventsEnabled": false
+  "eventsEnabled": false,
+  "enableGeneticAI": false
 }

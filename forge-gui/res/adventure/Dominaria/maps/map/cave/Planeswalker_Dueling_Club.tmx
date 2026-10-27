@@ -4,7 +4,7 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Interplanar Beacon&quot;, &quot;Onakke Oathkeeper&quot; ]}"/>
+  <property name="dungeonEffect" value="{}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -47,26 +47,45 @@
   </object>
   <object id="48" template="../../obj/treasure.tx" x="359.75" y="147.5">
    <properties>
-    <property name="reward">[{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Interplanar Beacon&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Onakke Oathkeeper&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Sparkshaper Visionary&quot;
-},
-{
-  &quot;type&quot;: &quot;card&quot;,
-  &quot;count&quot;: 1,
-  &quot;cardName&quot;: &quot;Gatewatch Beacon&quot;
-}]</property>
+    <property name="reward">[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;uncommon&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;
+    ]
+  },
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;white&quot;
+    ]
+  }
+]</property>
    </properties>
   </object>
   <object id="65" template="../../../../common/maps/obj/waypoint.tx" x="107.5" y="218"/>
@@ -93,7 +112,7 @@
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Venser's Journal&quot;, &quot;Venser, Corpse Puppet&quot;, &quot;Well of Ideas&quot;, &quot;Venser's Sliver&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Venser"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -117,44 +136,72 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   <object id="88" template="../../../../common/maps/obj/enemy.tx" x="332" y="118.5">
    <properties>
     <property name="dialog">[
-	{
-		&quot;name&quot;: &quot;&quot;,
-		&quot;text&quot;: &quot;'Come to participate in the thrill of battle against some of the multiverse's finest?'&quot;,
-		&quot;options&quot;:
-			[
-				{
-					&quot;name&quot;: &quot;I have defeated all challengers.&quot;,
-					&quot;text&quot;: &quot;'Excellent work! A reward fit for a champion, then!'&quot;,
-					&quot;action&quot;: [ { &quot;deleteMapObject&quot;: -1 },
-                    {&quot;grantRewards&quot;: [
-                        { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Zo-zu the Punisher&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;item&quot;, &quot;itemName&quot;: &quot;Cloud Keeper Armor&quot;, &quot;count&quot;: 1 },
-                        { &quot;type&quot;: &quot;item&quot;, &quot;itemName&quot;: &quot;Interplanar Armor&quot;, &quot;count&quot;: 1 }       
-                      ]
-                    } ],
-					&quot;condition&quot;: [
-						{
-							&quot;getMapFlag&quot;: {
-								&quot;key&quot;: &quot;enemiesDefeated&quot;,
-								&quot;op&quot;: &quot;&gt;=&quot;,
-								&quot;val&quot;: 6
-							}
-						}
-					],
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-				{
-					&quot;name&quot;: &quot;What's the deal with this place?&quot;,
-					&quot;text&quot;: &quot;'A group of planeswalkers have come here to hone their dueling skills with the hopes of escaping this forsaken realm. I'm not a planeswalker myself, I just like watching people fight! If you defeat them all, I've got a fine reward waiting for you!'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				},
-                {
-					&quot;name&quot;: &quot;Some other time.&quot;,
-					&quot;text&quot;: &quot;'We'll always have opponents eager for a challenge!'&quot;,
-					&quot;options&quot;: [ { &quot;name&quot;: &quot;(Continue)&quot; } ]
-				}
-			]
-	}
+  {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;text&quot;: &quot;&#x27;Come to participate in the thrill of battle against some of the multiverse&#x27;s finest?&#x27;&quot;,
+    &quot;options&quot;: [
+      {
+        &quot;name&quot;: &quot;I have defeated all challengers.&quot;,
+        &quot;text&quot;: &quot;&#x27;Excellent work! A reward fit for a champion, then!&#x27;&quot;,
+        &quot;action&quot;: [
+          {
+            &quot;deleteMapObject&quot;: -1
+          },
+          {
+            &quot;grantRewards&quot;: [
+              {
+                &quot;type&quot;: &quot;randomCard&quot;,
+                &quot;count&quot;: 1,
+                &quot;rarity&quot;: [
+                  &quot;rare&quot;
+                ]
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              },
+              {
+                &quot;type&quot;: &quot;gold&quot;,
+                &quot;count&quot;: 200
+              }
+            ]
+          }
+        ],
+        &quot;condition&quot;: [
+          {
+            &quot;getMapFlag&quot;: {
+              &quot;key&quot;: &quot;enemiesDefeated&quot;,
+              &quot;op&quot;: &quot;&gt;=&quot;,
+              &quot;val&quot;: 6
+            }
+          }
+        ],
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;What&#x27;s the deal with this place?&quot;,
+        &quot;text&quot;: &quot;&#x27;A group of planeswalkers have come here to hone their dueling skills with the hopes of escaping this forsaken realm. I&#x27;m not a planeswalker myself, I just like watching people fight! If you defeat them all, I&#x27;ve got a fine reward waiting for you!&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;Some other time.&quot;,
+        &quot;text&quot;: &quot;&#x27;We&#x27;ll always have opponents eager for a challenge!&#x27;&quot;,
+        &quot;options&quot;: [
+          {
+            &quot;name&quot;: &quot;(Continue)&quot;
+          }
+        ]
+      }
+    ]
+  }
 ]</property>
     <property name="enemy" value="Zo-Zu the Punisher"/>
    </properties>
@@ -169,7 +216,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Circle of Flame&quot;, &quot;Blood Reckoning&quot;, &quot;Triumphant Getaway&quot;, &quot;Bloodchief Ascension&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sifa Grent"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -187,7 +234,12 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Freyalise's Charm&quot;, &quot;Freyalise's Winds&quot;, &quot;Song of Freyalise&quot;, &quot;The Mending of Dominaria&quot;, &quot;Llanowar Loamspeaker&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Freyalise&#x27;s Charm&quot;,
+    &quot;Freyalise&#x27;s Winds&quot;
+  ]
+}"/>
     <property name="enemy" value="Freyalise"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -205,7 +257,11 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sivitri Scarzam|LEG&quot;, &quot;Corroding Dragonstorm&quot;, &quot;Roiling Dragonstorm&quot;, &quot;Silumgar's Monument&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Sivitri Scarzam|LEG&quot;
+  ]
+}"/>
     <property name="enemy" value="Sivitri"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -223,7 +279,12 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Baird, Steward of Argive&quot;, &quot;Arena Rector&quot;, &quot;Castle|LEA&quot;, &quot;Kismet|LEG&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Castle|LEA&quot;,
+    &quot;Kismet|LEG&quot;
+  ]
+}"/>
     <property name="enemy" value="Worzel"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -241,7 +302,12 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Bad Moon|LEA&quot;, &quot;Bitterblossom|MOR&quot;, &quot;Drudge Spell&quot;, &quot;Dreadhorde Invasion&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Bad Moon|LEA&quot;,
+    &quot;Drudge Spell&quot;
+  ]
+}"/>
     <property name="enemy" value="Thomil"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -259,7 +325,11 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Baird, Steward of Argive&quot;, &quot;Arena Rector&quot;, &quot;Castle|LEA&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Castle|LEA&quot;
+  ]
+}"/>
     <property name="enemy" value="Worzel"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -279,7 +349,12 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Bad Moon|LEA&quot;, &quot;Bitterblossom|MOR&quot;, &quot;Drudge Spell&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Bad Moon|LEA&quot;,
+    &quot;Drudge Spell&quot;
+  ]
+}"/>
     <property name="enemy" value="Thomil"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -299,7 +374,12 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Freyalise's Charm&quot;, &quot;Freyalise's Winds&quot;, &quot;Song of Freyalise&quot;, &quot;The Mending of Dominaria&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Freyalise&#x27;s Charm&quot;,
+    &quot;Freyalise&#x27;s Winds&quot;
+  ]
+}"/>
     <property name="enemy" value="Freyalise"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -319,7 +399,11 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Sivitri Scarzam|LEG&quot;, &quot;Corroding Dragonstorm&quot;, &quot;Roiling Dragonstorm&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Sivitri Scarzam|LEG&quot;
+  ]
+}"/>
     <property name="enemy" value="Sivitri"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -339,7 +423,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Venser's Journal&quot;, &quot;Venser, Corpse Puppet&quot;, &quot;Well of Ideas&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Venser"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
@@ -359,7 +443,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
     ]
    }
 ]</property>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Circle of Flame&quot;, &quot;Blood Reckoning&quot;, &quot;Triumphant Getaway&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Sifa Grent"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

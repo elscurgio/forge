@@ -7,7 +7,6 @@ Comment=Niveau 2 - Artefacts et enchantements récursifs — contrôle blanc-ble
 1 Abolish|PCY
 1 Akroma, Angel of Wrath|LGN
 1 Aladdin's Ring|ARN
-1 Arcane Denial|ALL
 1 Aura of Silence|WTH
 1 Azure Drake|LEG
 1 Basalt Monolith|LEA
@@ -27,6 +26,7 @@ Comment=Niveau 2 - Artefacts et enchantements récursifs — contrôle blanc-ble
 1 Copper Tablet|LEA
 1 Counterspell|LEA
 1 Daze|NMS
+1 Devout Witness|MMQ
 1 Disenchant|LEA
 1 Enlightened Tutor|MIR
 1 Exile|ALL
@@ -47,12 +47,11 @@ Comment=Niveau 2 - Artefacts et enchantements récursifs — contrôle blanc-ble
 1 Mobilization|ONS
 1 Mother of Runes|ULG
 1 Parallax Wave|NMS
-1 Predict|ODY
 1 Reprisal|ALL
 1 Rhystic Study|PCY
 1 Riptide Replicator|ONS
 1 Rushing River|PLS
-1 Scapegoat|STH
+1 Seal of Cleansing|NMS
 1 Serra Angel|LEA
 1 Stern Proctor|USG
 1 Su-Chi|ATQ
@@ -62,13 +61,15 @@ Comment=Niveau 2 - Artefacts et enchantements récursifs — contrôle blanc-ble
 1 Thieving Magpie|UDS
 1 Thran Dynamo|UDS
 1 Tormod's Crypt|DRK
+1 Tragic Poet|ULG
 1 Transmute Artifact|ATQ
 1 Tundra|LEA
 1 Urza's Armor|USG
 1 Urza's Bauble|ICE
+1 Urza's Mine|ATQ
 1 Urza's Power Plant|ATQ
 1 Vodalian Mystic|APC
 1 Winter Orb|LEA
 1 Wrath of God|LEA
-18 Island|4ED
+17 Island|4ED
 15 Plains|4ED

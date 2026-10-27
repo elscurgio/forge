@@ -4,7 +4,11 @@
   <export target="wastetown..tmx" format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Keeper of Tresserhorn&quot;, &quot;Tresserhorn Sinks&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Keeper of Tresserhorn&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -34,7 +38,7 @@
  </layer>
  <objectgroup id="4" name="Objects">
   <properties>
-   <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Staff of the Death Magus&quot; ]}"/>
+   <property name="dungeonEffect" value="{}"/>
   </properties>
   <object id="38" template="../../../../common/maps/obj/entry_up.tx" x="192" y="274.665" width="48" height="16">
    <properties>
@@ -43,7 +47,13 @@
   </object>
   <object id="50" template="../../../../common/maps/obj/enemy.tx" x="206.914" y="94.4451">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Legions of Lim-Dûl&quot;, &quot;Lim-Dûl's Cohort&quot;, &quot;Lim-Dûl's High Guard&quot;, &quot;Spiteful Visions&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Legions of Lim-Dûl&quot;,
+    &quot;Lim-Dûl&#x27;s Cohort&quot;,
+    &quot;Lim-Dûl&#x27;s High Guard&quot;
+  ]
+}"/>
     <property name="enemy" value="Lord of Tresserhorn"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -55,100 +65,148 @@
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="81" template="../../../../common/maps/obj/booster.tx" x="246.248" y="52.8686">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="82" template="../../../../common/maps/obj/booster.tx" x="272.103" y="71.183">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="83" template="../../../../common/maps/obj/booster.tx" x="139.054" y="71.7217">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ALL&quot; ],
+    &quot;editions&quot;: [
+      &quot;ALL&quot;
+    ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="84" template="../../../../common/maps/obj/dialog.tx" x="169.175" y="252.693" width="91.5" height="11.7268" visible="1">
@@ -171,12 +229,29 @@ Your manasight stone glows, sensing the power of the legend here.&quot;,
   </object>
   <object id="86" template="../../../../common/maps/obj/scroll.tx" x="263.485" y="142.402">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Spiteful Visions&quot;, &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="87" template="../../../../common/maps/obj/enemy.tx" x="209.5" y="96">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Legions of Lim-Dûl&quot;, &quot;Lim-Dûl's Cohort&quot;, &quot;Spiteful Visions&quot;]}"/>
+    <property name="effect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Legions of Lim-Dûl&quot;,
+    &quot;Lim-Dûl&#x27;s Cohort&quot;
+  ]
+}"/>
     <property name="enemy" value="Lord of Tresserhorn"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>

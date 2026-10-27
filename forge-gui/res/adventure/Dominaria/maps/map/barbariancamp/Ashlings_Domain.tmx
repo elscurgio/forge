@@ -4,7 +4,11 @@
   <export format="tmx"/>
  </editorsettings>
  <properties>
-  <property name="dungeonEffect" value="{&quot;startBattleWithCard&quot;: [ &quot;Mana Flare&quot;, &quot;Flamekin Village&quot;, &quot;Taurean Mauler&quot; ]}"/>
+  <property name="dungeonEffect" value="{
+  &quot;startBattleWithCard&quot;: [
+    &quot;Mana Flare&quot;
+  ]
+}"/>
  </properties>
  <tileset firstgid="1" source="../../../../common/maps/tileset/main.tsx"/>
  <tileset firstgid="10113" source="../../../../common/maps/tileset/buildings.tsx"/>
@@ -71,7 +75,7 @@
   </object>
   <object id="169" template="../../../../common/maps/obj/enemy.tx" x="294.842" y="192.606">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Lasting Tarfire&quot;, &quot;Boggart Mischief&quot;, &quot;Boggart Ram-Gang&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Grub"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Hard" type="bool" value="true"/>
@@ -82,7 +86,7 @@
   </object>
   <object id="178" template="../../../../common/maps/obj/enemy.tx" x="368.337" y="52.2495">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Enraged Flamecaster&quot;, &quot;Tend to the Kiln&quot;, &quot;Lightning Coils&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Ashling"/>
     <property name="spawn.Easy" type="bool" value="false"/>
     <property name="spawn.Normal" type="bool" value="false"/>
@@ -151,65 +155,95 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="258" template="../../../../common/maps/obj/scroll.tx" x="368.478" y="31.1962">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Ashling's Command&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;blue&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="259" template="../../../../common/maps/obj/scroll.tx" x="351.933" y="220.833">
    <properties>
-    <property name="reward" value="[ { &quot;type&quot;: &quot;card&quot;, &quot;cardName&quot;: &quot;Grub's Command&quot;, &quot;editions&quot;: [ &quot;ECL&quot; ], &quot;count&quot;: 1 } ]"/>
+    <property name="reward" value="[
+  {
+    &quot;type&quot;: &quot;randomCard&quot;,
+    &quot;count&quot;: 1,
+    &quot;rarity&quot;: [
+      &quot;rare&quot;
+    ],
+    &quot;colors&quot;: [
+      &quot;black&quot;,
+      &quot;red&quot;
+    ]
+  }
+]"/>
    </properties>
   </object>
   <object id="260" template="../../../../common/maps/obj/booster.tx" x="356.509" y="265.439">
    <properties>
     <property name="reward">[
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 10,
-    &quot;rarity&quot;: [ &quot;Common&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Common&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 3,
-    &quot;rarity&quot;: [ &quot;Uncommon&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Uncommon&quot;
+    ]
   },
   {
-    &quot;editions&quot;: [ &quot;ECL&quot; ],
     &quot;type&quot;: &quot;card&quot;,
     &quot;count&quot;: 1,
-    &quot;rarity&quot;: [ &quot;Rare&quot;, &quot;Mythic Rare&quot; ]
+    &quot;rarity&quot;: [
+      &quot;Rare&quot;,
+      &quot;rare&quot;
+    ]
   }
-]
-</property>
+]</property>
    </properties>
   </object>
   <object id="263" template="../../../../common/maps/obj/enemy.tx" x="368.418" y="51.7113">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Enraged Flamecaster&quot;, &quot;Tend to the Kiln&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Ashling"/>
     <property name="spawn.Hard" type="bool" value="false"/>
     <property name="spawn.Insane" type="bool" value="false"/>
@@ -219,7 +253,7 @@ Your manasight stone glows, sensing the power of the legends here.&quot;,
   </object>
   <object id="264" template="../../../../common/maps/obj/enemy.tx" x="295.569" y="192.469">
    <properties>
-    <property name="effect" value="{&quot;startBattleWithCard&quot;: [&quot;Lasting Tarfire&quot;, &quot;Boggart Mischief&quot;]}"/>
+    <property name="effect" value="{}"/>
     <property name="enemy" value="Grub"/>
     <property name="spawn.Easy" type="bool" value="true"/>
     <property name="spawn.Hard" type="bool" value="false"/>
