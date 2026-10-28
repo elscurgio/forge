@@ -19,16 +19,22 @@ package forge.screens.match.views;
 
 import java.awt.Font;
 import java.awt.Insets;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import javax.swing.ComponentInputMap;
+import javax.swing.InputMap;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 
+import forge.Singletons;
 import forge.game.card.CardView;
 import forge.gui.framework.DragCell;
 import forge.gui.framework.DragTab;
@@ -99,6 +105,25 @@ public class VPrompt implements IVDoc<CPrompt> {
                 .build();
 
         txtComment.addActionListener(e -> btnOK.doClick()); // Enter = Continuer
+        txtComment.addFocusListener(new FocusAdapter() {
+            // match shortcuts live on the frame (WHEN_IN_FOCUSED_WINDOW) and would fire while typing a comment
+            private InputMap shortcuts;
+
+            @Override
+            public void focusGained(final FocusEvent e) {
+                final JComponent pane = Singletons.getView().getFrame().getLayeredPane();
+                shortcuts = pane.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+                pane.setInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW, new ComponentInputMap(pane));
+            }
+
+            @Override
+            public void focusLost(final FocusEvent e) {
+                if (shortcuts != null) {
+                    Singletons.getView().getFrame().getLayeredPane().setInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW, shortcuts);
+                    shortcuts = null;
+                }
+            }
+        });
         btnOK.addKeyListener(buttonKeyAdapter);
         btnCancel.addKeyListener(buttonKeyAdapter);
 
