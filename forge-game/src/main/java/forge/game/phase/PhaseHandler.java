@@ -1073,6 +1073,7 @@ public class PhaseHandler implements java.io.Serializable, IHasForgeLog {
                 }
 
                 if (chosenSa == null) {
+                    game.fireEvent(new GameEventPriorityPassed(PlayerView.get(playerTurn), phase, PlayerView.get(getPriorityPlayer()), game.getStack().isEmpty()));
                     break; // that means 'I pass'
                 }
 

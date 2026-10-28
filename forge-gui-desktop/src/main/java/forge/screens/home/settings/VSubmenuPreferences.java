@@ -110,6 +110,7 @@ public enum VSubmenuPreferences implements IVSubmenu<CSubmenuPreferences> {
     private final JCheckBox cbDetailedPaymentDesc = new OptionsCheckBox(localizer.getMessage("cbDetailedPaymentDesc"));
     private final JCheckBox cbGrayText = new OptionsCheckBox(localizer.getMessage("cbGrayText"));
     private final JCheckBox cbPauseWhileMinimized = new OptionsCheckBox(localizer.getMessage("cbPauseWhileMinimized"));
+    private final JCheckBox cbAiReviewMode = new OptionsCheckBox("Revue AI (AI vs AI pas-à-pas)");
     private final JCheckBox cbCompactPrompt = new OptionsCheckBox(localizer.getMessage("cbCompactPrompt"));
     private final JCheckBox cbEscapeEndsTurn = new OptionsCheckBox(localizer.getMessage("cbEscapeEndsTurn"));
     private final JCheckBox cbHideReminderText = new OptionsCheckBox(localizer.getMessage("cbHideReminderText"));
@@ -285,6 +286,9 @@ public enum VSubmenuPreferences implements IVSubmenu<CSubmenuPreferences> {
 
         pnlPrefs.add(cbPauseWhileMinimized, titleConstraints);
         pnlPrefs.add(new NoteLabel(localizer.getMessage("nlPauseWhileMinimized")), descriptionConstraints);
+
+        pnlPrefs.add(cbAiReviewMode, titleConstraints);
+        pnlPrefs.add(new NoteLabel("Dans une partie AI vs AI, plein écran, arrêt à chaque passe de priorité importante avec un champ commentaire ; tout est écrit dans <dossier utilisateur>/ai-review/."), descriptionConstraints);
 
         pnlPrefs.add(cbEscapeEndsTurn, titleConstraints);
         pnlPrefs.add(new NoteLabel(localizer.getMessage("nlEscapeEndsTurn")), descriptionConstraints);
@@ -1029,6 +1033,10 @@ public enum VSubmenuPreferences implements IVSubmenu<CSubmenuPreferences> {
 
     public JCheckBox getCbPauseWhileMinimized() {
         return cbPauseWhileMinimized;
+    }
+
+    public JCheckBox getCbAiReviewMode() {
+        return cbAiReviewMode;
     }
 
     /** @return {@link javax.swing.JCheckBox} */

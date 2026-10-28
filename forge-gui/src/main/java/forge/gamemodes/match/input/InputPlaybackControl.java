@@ -2,6 +2,7 @@ package forge.gamemodes.match.input;
 
 import forge.game.Game;
 import forge.game.card.Card;
+import forge.game.event.GameEventPriorityPassed;
 import forge.game.phase.PhaseHandler;
 import forge.gui.control.FControlGamePlayback;
 import forge.gui.control.PlaybackSpeed;
@@ -12,6 +13,7 @@ public class InputPlaybackControl extends InputSyncronizedBase {
     final FControlGamePlayback control;
 
     private boolean isPaused = false;
+    private boolean isReviewStop = false;
 
     private final Game game;
     public InputPlaybackControl(final Game game0, final FControlGamePlayback fControlGamePlayback) {
@@ -57,8 +59,28 @@ public class InputPlaybackControl extends InputSyncronizedBase {
         setPause(true);
     }
 
+    /** AI review mode: the game thread is about to wait until the spectator continues. */
+    public void reviewPause(final GameEventPriorityPassed ev) {
+        isReviewStop = true;
+        showMessage(ev.player() + " passe la priorité - " + ev.phase().nameForUi
+                + (ev.stackEmpty() ? "" : " (pile non vide)")
+                + "\nCommentaire optionnel dans le champ ci-dessous, puis Continuer.");
+        getController().getGui().updateButtons(null, "Continuer", "Fin du tour", true, true, true);
+    }
+
+    private void endReviewStop(final boolean toNextTurn) {
+        isReviewStop = false;
+        currentTurn = 0;
+        setPause(isPaused);
+        control.reviewContinue(toNextTurn);
+    }
+
     @Override
     protected void onOk() {
+        if (isReviewStop) {
+            endReviewStop(false);
+            return;
+        }
         if (isPaused) {
             control.resume();
             setPause(false);
@@ -70,6 +92,10 @@ public class InputPlaybackControl extends InputSyncronizedBase {
 
     @Override
     protected void onCancel() {
+        if (isReviewStop) {
+            endReviewStop(true);
+            return;
+        }
         if (isPaused) {
             control.singleStep();
         }

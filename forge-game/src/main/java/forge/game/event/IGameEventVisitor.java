@@ -35,6 +35,7 @@ public interface IGameEventVisitor<T> {
     T visit(GameEventPlayerPoisoned event);
     T visit(GameEventPlayerRadiation event);
     T visit(GameEventPlayerPriority event);
+    T visit(GameEventPriorityPassed event);
     T visit(GameEventPlayerShardsChanged event);
     T visit(GameEventPlayerStatsChanged event);
     T visit(GameEventRandomLog event);
@@ -97,6 +98,7 @@ public interface IGameEventVisitor<T> {
         public T visit(GameEventPlayerPoisoned event) { return null; }
         public T visit(GameEventPlayerRadiation event) { return null; }
         public T visit(GameEventPlayerPriority event) { return null; }
+        public T visit(GameEventPriorityPassed event) { return null; }
         public T visit(GameEventPlayerShardsChanged event) { return null; }
         public T visit(GameEventPlayerStatsChanged event) { return null; }
         public T visit(GameEventRandomLog event) { return null; }

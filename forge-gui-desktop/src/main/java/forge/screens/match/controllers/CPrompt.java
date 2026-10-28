@@ -35,6 +35,7 @@ import forge.game.GameView;
 import forge.game.card.CardView;
 import forge.gui.FThreads;
 import forge.gui.framework.ICDoc;
+import forge.gui.control.AiReviewSession;
 import forge.gui.framework.SDisplayUtil;
 import forge.localinstance.properties.ForgePreferences;
 import forge.model.FModel;
@@ -137,11 +138,21 @@ public class CPrompt implements ICDoc {
     }
 
     private void selectButtonOk() {
+        submitReviewComment();
         matchUI.getGameController().selectButtonOk();
     }
 
     private void selectButtonCancel() {
+        submitReviewComment();
         matchUI.getGameController().selectButtonCancel();
+    }
+
+    /** AI review mode: hand the spectator's comment over before the game goes on. */
+    private void submitReviewComment() {
+        if (AiReviewSession.getCurrent() != null) {
+            AiReviewSession.submitComment(view.getTxtComment().getText());
+            view.getTxtComment().setText("");
+        }
     }
 
     public void setMessage(final String s0, final CardView card) {

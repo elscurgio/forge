@@ -5,6 +5,8 @@ import forge.game.Game;
 import forge.game.event.*;
 import forge.gamemodes.match.input.InputPlaybackControl;
 import forge.gui.FThreads;
+import forge.localinstance.properties.ForgePreferences.FPref;
+import forge.model.FModel;
 import forge.player.PlayerControllerHuman;
 
 import java.util.concurrent.BrokenBarrierException;
@@ -38,7 +40,16 @@ public class FControlGamePlayback extends IGameEventVisitor.Base<Void> {
 
     public void setGame(final Game game0) {
         game = game0;
+        if (FModel.getPreferences().getPrefBoolean(FPref.UI_AI_REVIEW_MODE)) {
+            review = new AiReviewSession(game);
+        }
         inputPlayback = new InputPlaybackControl(game, this);
+    }
+
+    private AiReviewSession review;
+
+    public boolean isReviewMode() {
+        return review != null;
     }
 
     @Subscribe
@@ -103,6 +114,9 @@ public class FControlGamePlayback extends IGameEventVisitor.Base<Void> {
     @Override
     public Void visit(final GameEventGameFinished event) {
         humanController.getInputQueue().removeInput(inputPlayback);
+        if (review != null) {
+            review.close();
+        }
         return null;
     }
 
@@ -141,16 +155,38 @@ public class FControlGamePlayback extends IGameEventVisitor.Base<Void> {
     @Override
     public Void visit(final GameEventPlayerPriority event) {
         inputPlayback.updateTurnMessage();
+        if (review != null) {
+            review.onPriority();
+        }
         if (paused.get()) {
-            try {
-                gameThreadPauser.await();
-                gameThreadPauser.reset();
-            }
-            catch (final InterruptedException | BrokenBarrierException e) {
-                e.printStackTrace();
-            }
+            waitForSpectator();
         }
         return null;
+    }
+
+    @Override
+    public Void visit(final GameEventPriorityPassed event) {
+        if (review != null && review.onPriorityPassed(event)) {
+            inputPlayback.reviewPause(event);
+            waitForSpectator();
+        }
+        return null;
+    }
+
+    private void waitForSpectator() {
+        try {
+            gameThreadPauser.await();
+            gameThreadPauser.reset();
+        }
+        catch (final InterruptedException | BrokenBarrierException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /** AI review mode: the spectator let the game go on, to the next stop or to the next turn. */
+    public void reviewContinue(final boolean toNextTurn) {
+        review.onContinue(toNextTurn);
+        releaseGameThread();
     }
 
     public void onGameStopRequested() {

@@ -43,6 +43,7 @@ import forge.toolbox.FHtmlViewer;
 import forge.toolbox.FLabel;
 import forge.toolbox.FScrollPane;
 import forge.toolbox.FSkin;
+import forge.toolbox.FTextField;
 import forge.util.Localizer;
 import net.miginfocom.swing.MigLayout;
 
@@ -61,6 +62,7 @@ public class VPrompt implements IVDoc<CPrompt> {
     // Various components
     private final FButton btnOK = new FButton(localizer.getMessage("lblOK"));
     private final FButton btnCancel = new FButton(localizer.getMessage("lblCancel"));
+    private final FTextField txtComment = new FTextField.Builder().ghostText("Commentaire (revue AI, optionnel)").build();
     private final FHtmlViewer tarMessage = new FHtmlViewer();
     private final FScrollPane messageScroller = new FScrollPane(tarMessage, false,
     		ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED, ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
@@ -96,6 +98,7 @@ public class VPrompt implements IVDoc<CPrompt> {
                 .opaque()
                 .build();
 
+        txtComment.addActionListener(e -> btnOK.doClick()); // Enter = Continuer
         btnOK.addKeyListener(buttonKeyAdapter);
         btnCancel.addKeyListener(buttonKeyAdapter);
 
@@ -133,6 +136,9 @@ public class VPrompt implements IVDoc<CPrompt> {
         lblGames.setText(localizer.getMessage("lblGameSetup"));
 
         container.add(messageScroller, "span 2, w 10:100%, h 0:100%");
+        if (prefs.getPrefBoolean(FPref.UI_AI_REVIEW_MODE)) {
+            container.add(txtComment, "span 2, w 10:100%, hmin 24px, gaptop 2px!");
+        }
 
         boolean largerButtons = prefs.getPrefBoolean(FPref.UI_TOUCHSCREEN_OPTIMIZE);
         String constraints = largerButtons ? "w 10:50%, h 40%:40%:60px" : "w 10:50%, hmin 24px";
@@ -191,6 +197,10 @@ public class VPrompt implements IVDoc<CPrompt> {
     /** @return {@link javax.swing.JButton} */
     public FButton getBtnCancel() {
         return this.btnCancel;
+    }
+
+    public FTextField getTxtComment() {
+        return this.txtComment;
     }
 
     /** @return {@link javax.swing.JTextArea} */

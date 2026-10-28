@@ -1258,6 +1258,9 @@ public final class CMatchUI
         SDisplayUtil.showTab(EDocID.REPORT_LOG.getDoc());
 
         SOverlayUtils.hideOverlay();
+        if (myPlayers == null && FModel.getPreferences().getPrefBoolean(FPref.UI_AI_REVIEW_MODE)) {
+            Singletons.getView().getFrame().setFullScreen(true); // AI review mode: watch AI vs AI full screen
+        }
         //reset every match
         getScreen().setDaytime(null);
         if (FModel.getPreferences().getPrefBoolean(FPref.UI_MATCH_IMAGE_VISIBLE))

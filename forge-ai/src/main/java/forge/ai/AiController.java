@@ -1776,6 +1776,8 @@ public class AiController {
                     // PhaseHandler ph = game.getPhaseHandler();
                     // System.out.printf("Ai thinks '%s' of %s -> %s @ %s %s >>> \n", opinion, sa.getHostCard(), sa, Lang.getInstance().getPossesive(ph.getPlayerTurn().getName()), ph.getPhase());
 
+                    AiDecisionTrace.record(sa, opinion);
+
                     if (opinion != AiPlayDecision.WillPlay) {
                         continue;
                     }
