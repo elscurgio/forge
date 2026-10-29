@@ -1327,6 +1327,65 @@ public class ComputerUtilCard {
         return chosen;
     }
 
+    /** A "target player sacrifices a creature" spell (Chainer's Edict, Innocent Blood) aimed at the opponents. */
+    public static boolean isCreatureEdict(final SpellAbility sa) {
+        if (sa.getApi() != ApiType.Sacrifice || !sa.getParamOrDefault("SacValid", "Self").startsWith("Creature")) {
+            return false;
+        }
+        if (sa.usesTargeting()) {
+            return sa.getTargetRestrictions().canTgtPlayer();
+        }
+        final String defined = sa.getParamOrDefault("Defined", "You");
+        return defined.equals("Player") || defined.contains("Opponent");
+    }
+
+    /**
+     * A targeted removal spell in the AI's hand, other than {@code except}, that can destroy {@code c} now:
+     * Smother on a small creature should go before Chainer's Edict, which is the only answer to protection and shroud.
+     */
+    public static SpellAbility getNarrowRemovalFor(final Player ai, final Card c, final Card except) {
+        if (!c.canBeDestroyed()) {
+            return null;
+        }
+        for (final Card card : ai.getCardsIn(ZoneType.Hand)) {
+            if (card.equals(except)) {
+                continue;
+            }
+            for (final SpellAbility sp : card.getSpells()) {
+                if (sp.getApi() != ApiType.Destroy || !sp.usesTargeting()) {
+                    continue;
+                }
+                sp.setActivatingPlayer(ai);
+                if (!sp.canTarget(c) || (!sp.hasParam("NoRegen") && (c.getShieldCount() > 0 || ComputerUtil.canRegenerate(ai, c)))) {
+                    continue;
+                }
+                if (!ComputerUtil.canBeProtectedFrom(ai, c, sp) && ComputerUtilCost.canPayCost(sp, ai, false)) {
+                    return sp;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** The AI could cast a creature edict from its hand right now. */
+    private static boolean canCastEdictNow(final Player ai, final Card except) {
+        for (final Card card : ai.getCardsIn(ZoneType.Hand)) {
+            if (card.equals(except)) {
+                continue;
+            }
+            for (final SpellAbility sp : card.getSpells()) {
+                if (!isCreatureEdict(sp)) {
+                    continue;
+                }
+                sp.setActivatingPlayer(ai);
+                if (sp.canPlay() && ComputerUtilCost.canPayCost(sp, ai, false)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public static boolean useRemovalNow(final SpellAbility sa, final Card c, final int dmg, ZoneType destination) {
         final Player ai = sa.getActivatingPlayer();
         final Game game = ai.getGame();
@@ -1407,6 +1466,12 @@ public class ComputerUtilCard {
             if (topStack.getActivatingPlayer().equals(opp) && c.equals(topStack.getTargetCard()) && topStack.isSpell()) {
                 return true;
             }
+        }
+
+        //interrupt 5: the AI would spend an edict on this creature now; the narrower removal keeps the edict
+        if (c.isCreature() && destination == ZoneType.Graveyard && sa.getApi() == ApiType.Destroy
+                && canCastEdictNow(ai, sa.getHostCard())) {
+            return true;
         }
 
         //burn and curse spells

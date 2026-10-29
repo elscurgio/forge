@@ -1147,7 +1147,7 @@ public class ComputerUtil {
         final Game game = controller.getGame();
         for (final Card c : controller.getCardsIn(ZoneType.Battlefield)) {
             for (final SpellAbility sa : c.getSpellAbilities()) {
-                if (!sa.isActivatedAbility() || !protectsFrom(sa, removalColors)) {
+                if (!sa.isActivatedAbility() || !protectsFrom(sa, removalColors) || costsALand(sa)) {
                     continue;
                 }
                 final TargetRestrictions tgt = sa.getTargetRestrictions();
@@ -1162,6 +1162,16 @@ public class ComputerUtil {
                 if (sa.canPlay() && ComputerUtilCost.canPayCost(sa, controller, false)) {
                     return true;
                 }
+            }
+        }
+        return false;
+    }
+
+    // Sacrificing a land to save the creature (Sylvan Safekeeper) is a trade the removal is happy to force
+    private static boolean costsALand(final SpellAbility sa) {
+        for (final CostPart part : sa.getPayCosts().getCostParts()) {
+            if (part instanceof CostSacrifice && !part.payCostFromSource() && part.getType().startsWith("Land")) {
+                return true;
             }
         }
         return false;

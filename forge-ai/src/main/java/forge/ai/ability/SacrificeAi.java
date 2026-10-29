@@ -52,6 +52,23 @@ public class SacrificeAi extends SpellAbilityAi {
         return decision;
     }
 
+    /**
+     * Keep a creature edict when a targeted removal in hand can handle every creature the opponent could sacrifice:
+     * the edict is the answer to protection, shroud and hexproof, so it shouldn't go on a creature Smother kills.
+     */
+    private static boolean keepEdict(final Player ai, final SpellAbility sa, final List<Card> oppCreatures) {
+        if (sa.isTrigger() || !ComputerUtilCard.isCreatureEdict(sa) || oppCreatures.isEmpty()
+                || ComputerUtil.aiLifeInDanger(ai, false, 0)) {
+            return false;
+        }
+        for (final Card c : oppCreatures) {
+            if (ComputerUtilCard.getNarrowRemovalFor(ai, c, sa.getHostCard()) == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private AiAbilityDecision sacrificeTgtAI(final Player ai, final SpellAbility sa, boolean mandatory) {
         final Card source = sa.getHostCard();
         final boolean destroy = sa.hasParam("Destroy");
@@ -109,6 +126,9 @@ public class SacrificeAi extends SpellAbilityAi {
             if (!sa.isTrigger() && list.size() < half) {
                 return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
             }
+            if (keepEdict(ai, sa, list)) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
         }
 
         final String defined = sa.getParamOrDefault("Defined", "You");
@@ -131,6 +151,9 @@ public class SacrificeAi extends SpellAbilityAi {
             }
 
             List<Card> humanList = CardLists.getValidCards(ai.getStrongestOpponent().getCardsIn(ZoneType.Battlefield), valid, sa.getActivatingPlayer(), source, sa);
+            if (keepEdict(ai, sa, humanList)) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
 
             // Since all of the cards have AI:RemoveDeck:All, I enabled 1 for 1
             // (or X for X) trades for special decks
