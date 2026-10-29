@@ -132,6 +132,9 @@ public class DestroyAllAi extends SpellAbilityAi {
 
             // if only creatures are affected evaluate both lists and pass only if human creatures are more valuable
             if (CardLists.getNotType(opplist, "Creature").isEmpty() && CardLists.getNotType(ailist, "Creature").isEmpty()) {
+                if (sa.getRootAbility() == sa && ComputerUtilCard.holdSweeper(ai, opplist)) {
+                    return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+                }
                 if (ComputerUtilCard.evaluateCreatureList(ailist) + CREATURE_EVAL_THRESHOLD < ComputerUtilCard.evaluateCreatureList(opplist)) {
                     return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
 

@@ -120,4 +120,32 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         AssertJUnit.assertTrue(keeps(true, "Forest", "Plains", "Brushland", "Glory", "Call of the Herd",
                 "Phantom Centaur", "Mystic Enforcer"));
     }
+
+    /** Mutilate with four Swamps against {@code oppCreatures}, MBC at {@code life}: was it cast this turn? */
+    private int mutilate(int life, String... oppCreatures) {
+        Game game = mbcTurn(4, "Mutilate");
+        game.getPlayers().get(1).setLife(life, null);
+        for (String card : oppCreatures) {
+            addCard(card, opp(game)).setSickness(false);
+        }
+        Round round = record(game, "Mutilate");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        return round.cast;
+    }
+
+    /** Game 1, turn 16: Mutilate at 20 life for a lone Glory. Keep the sweeper for when the opponent overextends. */
+    @Test
+    public void testMutilateWaitsForMoreCreatures() {
+        AssertJUnit.assertEquals(0, mutilate(20, "Glory"));
+    }
+
+    @Test
+    public void testMutilateTwoCreatures() {
+        AssertJUnit.assertEquals(1, mutilate(20, "Glory", "Mystic Enforcer"));
+    }
+
+    @Test
+    public void testMutilateLowOnLife() {
+        AssertJUnit.assertEquals(1, mutilate(6, "Glory"));
+    }
 }

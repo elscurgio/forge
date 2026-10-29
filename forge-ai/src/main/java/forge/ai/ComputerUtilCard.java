@@ -1327,6 +1327,15 @@ public class ComputerUtilCard {
         return chosen;
     }
 
+    /**
+     * A creature sweeper (the spell itself, not a sweep of a chosen number or type like Void) waits while it would kill a single opposing creature and the AI has life to spare:
+     * spot removal handles one creature, the sweeper is for when the opponent overextends.
+     */
+    public static boolean holdSweeper(final Player ai, final List<Card> oppCreaturesKilled) {
+        return oppCreaturesKilled.size() < 2 && ai.getLife() > ai.getStartingLife() / 2
+                && !ComputerUtil.aiLifeInDanger(ai, false, 0);
+    }
+
     /** A "target player sacrifices a creature" spell (Chainer's Edict, Innocent Blood) aimed at the opponents. */
     public static boolean isCreatureEdict(final SpellAbility sa) {
         if (sa.getApi() != ApiType.Sacrifice || !sa.getParamOrDefault("SacValid", "Self").startsWith("Creature")) {

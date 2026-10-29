@@ -118,6 +118,10 @@ public class PumpAllAi extends PumpAiBase {
             	return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
             }
 
+            if (defense < 0 && sa.getRootAbility() == sa && ComputerUtilCard.holdSweeper(ai, human)) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+
             // evaluate both lists and pass only if human creatures are more valuable
             boolean result = (ComputerUtilCard.evaluateCreatureList(comp) + 200) < ComputerUtilCard.evaluateCreatureList(human);
             return result ? new AiAbilityDecision(100, AiPlayDecision.WillPlay) : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
