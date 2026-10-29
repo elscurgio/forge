@@ -47,6 +47,36 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals("Chainer's Edict should be kept " + edict.log, 0, edict.cast);
     }
 
+    /** Visara and an opponent's Anurid Brushhopper, from {@code phase} of the AI's turn ({@code aiTurn}) or the opponent's. */
+    private Game visaraBoard(PhaseType phase, boolean aiTurn) {
+        Game game = mbcTurn(6);
+        Player ai = game.getPlayers().get(1);
+        addCard("Visara the Dreadful", ai).setSickness(false);
+        addCard("Anurid Brushhopper", opp(game)).setSickness(false);
+        game.getPhaseHandler().devModeSet(phase, aiTurn ? ai : opp(game));
+        return game;
+    }
+
+    /** Game 2, turn 13: Visara tapped in MBC's upkeep and then couldn't block. */
+    @Test
+    public void testVisaraNotInOwnUpkeep() {
+        Game game = visaraBoard(PhaseType.UPKEEP, true);
+        Round visara = record(game, "Visara the Dreadful");
+        playUntilPhase(game, PhaseType.COMBAT_BEGIN);
+        AssertJUnit.assertEquals("not on its own turn " + visara.log, 0, visara.activated);
+    }
+
+    /** On the opponent's turn it waits until blockers are declared (or the end step), then destroys. */
+    @Test
+    public void testVisaraOnOpponentsTurn() {
+        Game game = visaraBoard(PhaseType.UPKEEP, false);
+        Round visara = record(game, "Visara the Dreadful");
+        playUntilPhase(game, PhaseType.CLEANUP);
+        AssertJUnit.assertEquals("on the opponent's turn " + visara.log, 1, visara.activated);
+        AssertJUnit.assertTrue("only after blockers or at the end step " + visara.log,
+                visara.log.get(0).startsWith("opp:COMBAT_") || visara.log.get(0).startsWith("opp:END_OF_TURN"));
+    }
+
     /** Smother can't touch a pro-black Mystic Enforcer: the Edict is the right answer. */
     @Test
     public void testEdictWhenSmotherCantTarget() {

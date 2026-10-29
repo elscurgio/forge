@@ -65,6 +65,25 @@ public class DestroyAi extends SpellAbilityAi {
         return super.checkAiLogic(ai, sa, aiLogic);
     }
 
+    /**
+     * A creature that taps to destroy (Visara the Dreadful) keeps its blocking duty: it waits for the opponent's turn,
+     * after blockers are declared or in the end step, and untaps for its own turn. It still answers a spell on the stack.
+     */
+    @Override
+    protected boolean checkPhaseRestrictions(final Player ai, final SpellAbility sa, final PhaseHandler ph) {
+        final Card source = sa.getHostCard();
+        if (sa.isTrigger() || !sa.isActivatedAbility() || !source.isCreature() || !sa.getPayCosts().hasTapCost()
+                || sa.getPayCosts().hasSpecificCostType(CostSacrifice.class)
+                || !sa.getParamOrDefault("ValidTgts", "").startsWith("Creature")
+                || !ai.getGame().getStack().isEmpty()) {
+            return super.checkPhaseRestrictions(ai, sa, ph);
+        }
+        if (ph.isPlayerTurn(ai) || ph.getPhase().isBefore(PhaseType.COMBAT_DECLARE_BLOCKERS)) {
+            return false;
+        }
+        return super.checkPhaseRestrictions(ai, sa, ph);
+    }
+
     protected boolean checkPhaseRestrictions(final Player ai, final SpellAbility sa, final PhaseHandler ph, final String logic) {
         if ("AtOpponentsCombatOrAfter".equals(logic)) {
             if (ph.isPlayerTurn(ai) || ph.getPhase().isBefore(PhaseType.COMBAT_DECLARE_ATTACKERS)) {
