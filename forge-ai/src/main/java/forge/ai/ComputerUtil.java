@@ -1953,6 +1953,26 @@ public class ComputerUtil {
             }
         }
 
+        // Edict => a player with no more creatures than it must sacrifice loses all of them,
+        // so they can be sacrificed for value in response (Ravenous Baloth)
+        if (threatApi == ApiType.Sacrifice) {
+            if (saviourApi == ApiType.Regenerate || saviourApi == ApiType.Pump || saviourApi == ApiType.PumpAll
+                    || saviourApi == ApiType.Protection || saviourApi == ApiType.PutCounter || saviourApi == ApiType.PutCounterAll) {
+                return threatened;
+            }
+            for (final Object o : objects) {
+                if (o instanceof Player p && p.equals(aiPlayer)) {
+                    final CardCollection valid = CardLists.getValidCards(p.getCardsIn(ZoneType.Battlefield),
+                            topStack.getParamOrDefault("SacValid", "Self"), source.getController(), source, topStack);
+                    final int amount = AbilityUtils.calculateAmount(source, topStack.getParamOrDefault("Amount", "1"), topStack);
+                    if (!valid.isEmpty() && valid.size() <= amount) {
+                        threatened.addAll(valid);
+                    }
+                }
+            }
+            return threatened;
+        }
+
         // Determine if Defined Objects are "threatened" will be destroyed
         // due to this SA
 

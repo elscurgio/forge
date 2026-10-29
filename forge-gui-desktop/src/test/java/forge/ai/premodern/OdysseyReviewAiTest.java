@@ -184,4 +184,30 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
     public void testTutorForASweeperAgainstTwoProBlackCreatures() {
         AssertJUnit.assertEquals("Mutilate", tutorAgainst("Mystic Enforcer", "Mystic Enforcer"));
     }
+
+    // ---- series 2 (2026-10-29 logs) ----
+
+    /** MBC casts Chainer's Edict against GWW's {@code oppCreatures}: GWW's life once the turn is over. */
+    private int lifeAfterEdict(String... oppCreatures) {
+        Game game = mbcTurn(2, "Chainer's Edict");
+        for (String card : oppCreatures) {
+            addCard(card, opp(game)).setSickness(false);
+        }
+        Round edict = record(game, "Chainer's Edict");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Chainer's Edict should be cast " + edict.log, 1, edict.cast);
+        return opp(game).getLife();
+    }
+
+    /** Game 2, turns 9 and 11: the lone Ravenous Baloth died to the Edict instead of being sacrificed for 4 life. */
+    @Test
+    public void testBalothSacrificedInResponseToEdict() {
+        AssertJUnit.assertEquals(24, lifeAfterEdict("Ravenous Baloth"));
+    }
+
+    /** With another creature to give up, sacrificing the Baloth would lose both. */
+    @Test
+    public void testBalothKeptWhenEdictHasAnotherChoice() {
+        AssertJUnit.assertEquals(20, lifeAfterEdict("Ravenous Baloth", "Llanowar Elves"));
+    }
 }
