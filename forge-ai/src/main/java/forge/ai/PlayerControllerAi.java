@@ -788,7 +788,18 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public boolean mulliganKeepHand(Player firstPlayer, int cardsToReturn)  {
+        if (player.equals(firstPlayer) && cardsToReturn == 0 && isSlowTwoLander(player.getCardsIn(ZoneType.Hand))) {
+            return false;
+        }
         return !ComputerUtil.wantMulligan(player, cardsToReturn);
+    }
+
+    /** Seven cards on the play with two lands and nothing to cast before the third: too slow to keep. */
+    private static boolean isSlowTwoLander(final CardCollectionView hand) {
+        if (hand.size() < 7 || CardLists.count(hand, CardPredicates.LANDS) != 2) {
+            return false;
+        }
+        return CardLists.count(hand, c -> !c.isLand() && c.getManaCost().getCMC() <= 2) == 0;
     }
 
     @Override

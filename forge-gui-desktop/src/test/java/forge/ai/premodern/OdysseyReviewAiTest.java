@@ -1,6 +1,7 @@
 package forge.ai.premodern;
 
 import forge.game.Game;
+import forge.game.player.PlayerController;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.zone.ZoneType;
@@ -85,5 +86,38 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         Round edict = record(game, "Chainer's Edict");
         playUntilPhase(game, PhaseType.END_OF_TURN);
         AssertJUnit.assertEquals("Chainer's Edict should hit the Enforcer " + edict.log, 1, edict.cast);
+    }
+
+    /** Does the AI keep {@code hand} as its opening seven, on the play or on the draw? */
+    private boolean keeps(boolean onThePlay, String... hand) {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        for (String card : hand) {
+            addCardToZone(card, ai, ZoneType.Hand);
+        }
+        fillLibrary(ai, 20);
+        PlayerController controller = ai.getController();
+        return controller.mulliganKeepHand(onThePlay ? ai : game.getPlayers().get(0), 0);
+    }
+
+    /** Game 1: GWW kept two lands on the play with nothing below three mana. */
+    @Test
+    public void testMulliganSlowTwoLanderOnThePlay() {
+        AssertJUnit.assertFalse(keeps(true, "Forest", "Windswept Heath", "Glory", "Call of the Herd",
+                "Phantom Centaur", "Phantom Centaur", "Mystic Enforcer"));
+    }
+
+    /** Two lands with cheap plays is a keep. */
+    @Test
+    public void testKeepTwoLanderWithCheapSpells() {
+        AssertJUnit.assertTrue(keeps(true, "Forest", "Plains", "Sylvan Safekeeper", "True Believer",
+                "Call of the Herd", "Mystic Enforcer", "Glory"));
+    }
+
+    /** Three lands is a keep. */
+    @Test
+    public void testKeepThreeLanders() {
+        AssertJUnit.assertTrue(keeps(true, "Forest", "Plains", "Brushland", "Glory", "Call of the Herd",
+                "Phantom Centaur", "Mystic Enforcer"));
     }
 }
