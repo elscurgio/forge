@@ -1360,7 +1360,7 @@ public class ComputerUtilCard {
         for (final Card card : ai.getCardsIn(ZoneType.Hand)) {
             for (final SpellAbility sp : card.getSpells()) {
                 sp.setActivatingPlayer(ai);
-                if (isCreatureSweeper(sp) || (isCreatureEdict(sp) && threats.size() == 1)
+                if (sweeperKills(ai, sp, threat) || (isCreatureEdict(sp) && threats.size() == 1)
                         || (sp.getApi() == ApiType.Destroy && sp.usesTargeting() && sp.canTarget(threat))) {
                     return null; // already holding an answer
                 }
@@ -1373,7 +1373,7 @@ public class ComputerUtilCard {
                     targeted = targeted == null ? card : targeted;
                 } else if (isCreatureEdict(sp)) {
                     edict = edict == null ? card : edict;
-                } else if (isCreatureSweeper(sp)) {
+                } else if (sweeperKills(ai, sp, threat)) {
                     sweeper = sweeper == null ? card : sweeper;
                 }
             }
@@ -1406,6 +1406,18 @@ public class ComputerUtilCard {
             }
         }
         return true;
+    }
+
+    /** Would sweeper {@code sa} kill {@code c}? Mutilate with three Swamps is only -3/-3. */
+    private static boolean sweeperKills(final Player ai, final SpellAbility sa, final Card c) {
+        if (!isCreatureSweeper(sa)) {
+            return false;
+        }
+        if (sa.getApi() == ApiType.DestroyAll) {
+            return c.canBeDestroyed();
+        }
+        sa.setActivatingPlayer(ai);
+        return -AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParam("NumDef"), sa) >= c.getNetToughness();
     }
 
     /** A "target player sacrifices a creature" spell (Chainer's Edict, Innocent Blood) aimed at the opponents. */

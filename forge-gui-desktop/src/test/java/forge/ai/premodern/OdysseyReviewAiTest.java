@@ -271,4 +271,24 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         AssertJUnit.assertTrue("Chainer's Edict stays " + gameStateToString(game),
                 ai.getCardsIn(ZoneType.Graveyard).anyMatch(c -> c.getName().equals("Chainer's Edict")));
     }
+
+    /**
+     * Game 1, turn 10: with three Swamps Mutilate is only -3/-3, so it doesn't answer a 3/4 Anurid Brushhopper;
+     * the tutor went for Undead Gladiator instead of Smother.
+     */
+    @Test
+    public void testTutorDoesNotCountASweeperThatCantKill() {
+        Game game = mbcTurn(3, "Diabolic Tutor", "Mutilate");
+        Player ai = game.getPlayers().get(1);
+        addCard("Cabal Coffers", ai);
+        addCardToZone("Undead Gladiator", ai, ZoneType.Library);
+        addCardToZone("Smother", ai, ZoneType.Library);
+        addCard("Anurid Brushhopper", opp(game)).setSickness(false);
+        Round round = record(game, "Diabolic Tutor");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Diabolic Tutor should be cast " + round.log, 1, round.cast);
+        AssertJUnit.assertTrue("Smother fetched " + gameStateToString(game),
+                ai.getCardsIn(ZoneType.Hand).anyMatch(c -> c.getName().equals("Smother"))
+                        || ai.getCardsIn(ZoneType.Graveyard).anyMatch(c -> c.getName().equals("Smother")));
+    }
 }
