@@ -31,8 +31,9 @@ public final class AiDecisionTrace {
         if (!enabled || sa.isManaAbility()) {
             return;
         }
-        final String line = String.format("%s [%s] %s : %s", sa.getActivatingPlayer(), opinion,
-                sa.getHostCard().getName(), StringUtils.abbreviate(sa.toString(), 120));
+        final String target = sa.usesTargeting() && !sa.getTargets().isEmpty() ? " -> " + sa.getTargets() : "";
+        final String line = String.format("%s [%s] %s : %s%s", sa.getActivatingPlayer(), opinion,
+                sa.getHostCard().getName(), StringUtils.abbreviate(sa.toString(), 120), target);
         synchronized (lines) {
             lines.add(line);
         }
