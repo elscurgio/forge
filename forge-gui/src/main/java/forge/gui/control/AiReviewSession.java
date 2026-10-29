@@ -14,12 +14,16 @@ import java.util.Observable;
 import java.util.Observer;
 
 import com.google.common.collect.Multiset;
+import com.google.common.eventbus.Subscribe;
 
 import forge.ai.AiDecisionTrace;
 import forge.game.card.CounterType;
 import forge.game.Game;
 import forge.game.GameLogEntry;
 import forge.game.card.Card;
+import forge.game.event.GameEvent;
+import forge.game.event.GameEventGameFinished;
+import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventPriorityPassed;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbilityStackInstance;
@@ -30,6 +34,7 @@ import forge.localinstance.properties.ForgeConstants;
  * AI review mode: AI vs AI, the game stops each time an AI passes priority at a meaningful moment,
  * the spectator can type a comment, and everything (game log, hands, AI reasoning, comments) is written
  * to a text file under {@code <user dir>/ai-review/} for later analysis.
+ * When a human plays against the AI ({@link #watch}), the game never stops and comments are written as they come.
  */
 public class AiReviewSession implements Observer {
     public static final String COMMENT_PREFIX = "[Commentaire] ";
@@ -42,6 +47,8 @@ public class AiReviewSession implements Observer {
     private int logEntriesWritten = 0;
     private int skipUntilTurn = -1;
     private String pendingComment = null;
+    /** a human plays: no "Continuer" will come to write the comment */
+    private final boolean playing;
 
     public static AiReviewSession getCurrent() {
         return current;
@@ -51,12 +58,39 @@ public class AiReviewSession implements Observer {
     public static void submitComment(final String comment) {
         final AiReviewSession session = current;
         if (session != null && comment != null && !comment.isBlank()) {
-            session.pendingComment = comment.trim();
+            if (session.playing) {
+                session.writeComment(comment.trim());
+            } else {
+                session.pendingComment = comment.trim();
+            }
         }
     }
 
+    /** A human plays against the AI: log the game without stopping it, until it ends. */
+    public static AiReviewSession watch(final Game game) {
+        final AiReviewSession session = new AiReviewSession(game, true);
+        game.subscribeToEvents(new Object() {
+            @Subscribe
+            public void receive(final GameEvent ev) {
+                if (ev instanceof GameEventPlayerPriority) {
+                    session.onPriority();
+                } else if (ev instanceof GameEventPriorityPassed passed) {
+                    session.onPriorityPassed(passed);
+                } else if (ev instanceof GameEventGameFinished) {
+                    session.close();
+                }
+            }
+        });
+        return session;
+    }
+
     public AiReviewSession(final Game game0) {
+        this(game0, false);
+    }
+
+    public AiReviewSession(final Game game0, final boolean playing0) {
         game = game0;
+        playing = playing0;
         final List<String> decks = new ArrayList<>();
         for (final Player p : game.getRegisteredPlayers()) {
             decks.add(p.getRegisteredPlayer().getDeck().getName());
@@ -223,13 +257,17 @@ public class AiReviewSession implements Observer {
         final String comment = pendingComment;
         pendingComment = null;
         if (comment != null) {
-            out.println("### COMMENTAIRE: " + comment);
-            game.getGameLog().add(forge.game.GameLogEntryType.INFORMATION, COMMENT_PREFIX + comment);
+            writeComment(comment);
         }
         if (toNextTurn) {
             skipUntilTurn = game.getPhaseHandler().getTurn() + 1;
             out.println("  (spectateur : avance jusqu'au tour " + skipUntilTurn + ")");
         }
+    }
+
+    private synchronized void writeComment(final String comment) {
+        out.println("### COMMENTAIRE: " + comment);
+        game.getGameLog().add(forge.game.GameLogEntryType.INFORMATION, COMMENT_PREFIX + comment);
     }
 
     public synchronized void close() {

@@ -68,4 +68,28 @@ public class AiReviewSessionTest extends AITest {
                 game.getGameLog().getAllEntries().stream().anyMatch(e -> e.message().contains("aurait dû garder")));
         AssertJUnit.assertFalse("trace is off once the session is closed", AiDecisionTrace.isEnabled());
     }
+
+    /** A human plays against the AI: no pause, and a comment goes to the file at once. */
+    @Test
+    public void playerSessionWritesCommentsRightAway() throws Exception {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        addCard("Forest", ai);
+        addCardToZone("Grizzly Bears", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getAction().checkStateEffects(true);
+
+        final AiReviewSession session = AiReviewSession.watch(game);
+        AiReviewSession.submitComment("je regarde l'AI");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        session.close();
+
+        final File file = session.getFile();
+        final String log = Files.readString(file.toPath(), StandardCharsets.UTF_8);
+        file.delete();
+        AssertJUnit.assertTrue("comment is written without Continuer: " + log, log.contains("### COMMENTAIRE: je regarde l'AI"));
+        AssertJUnit.assertTrue("passes are logged: " + log, log.contains(">>> PASSE"));
+    }
 }

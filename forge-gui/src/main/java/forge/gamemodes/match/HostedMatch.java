@@ -290,6 +290,9 @@ public class HostedMatch {
                 playbackControl = new FControlGamePlayback(humanControllers.get(0));
                 playbackControl.setGame(currentGame);
                 currentGame.subscribeToEvents(playbackControl);
+            } else if (humanCount == 1 && currentGame.getPlayers().size() > 1 && FModel.getPreferences().getPrefBoolean(FPref.UI_AI_REVIEW_MODE)) {
+                // the human plays against the AI: the review log still records the AI's reasoning and the comments
+                AiReviewSession.watch(currentGame);
             }
             // Actually start the game!
             try {
