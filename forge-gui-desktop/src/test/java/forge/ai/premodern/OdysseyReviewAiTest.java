@@ -291,4 +291,23 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
                 ai.getCardsIn(ZoneType.Hand).anyMatch(c -> c.getName().equals("Smother"))
                         || ai.getCardsIn(ZoneType.Graveyard).anyMatch(c -> c.getName().equals("Smother")));
     }
+
+    /** Game 2, turns 4 and 6: GWW played Sungrass Prairie while Windswept Heath, its way to a Forest, stayed in hand. */
+    @Test
+    public void testFetchlandForTheMissingColor() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Plains", ai);
+        for (String card : new String[] {"Windswept Heath", "Sungrass Prairie", "Call of the Herd", "Ravenous Baloth"}) {
+            addCardToZone(card, ai, ZoneType.Hand);
+        }
+        addCardToZone("Forest", ai, ZoneType.Library);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        Round heath = record(game, "Windswept Heath");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Windswept Heath should be the land drop " + gameStateToString(game), 1, heath.played);
+    }
 }

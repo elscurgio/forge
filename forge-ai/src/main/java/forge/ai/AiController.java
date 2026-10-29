@@ -662,46 +662,70 @@ public class AiController {
 
         // pick the land with the best score.
         // use the evaluation plus a modifier for each new color pip and basic type
+        final boolean canPayFilters = landsInBattlefield.anyMatch(l -> l.getManaAbilities().anyMatch(m -> !m.getPayCosts().hasManaCost()));
         Card toReturn = Aggregates.itemWithMax(IterableUtil.filter(landList, Card::hasPlayableLandFace),
-                (card -> {
-                    // base score is for the evaluation score
-                    int score = GameStateEvaluator.evaluateLand(card);
-                    // add for new basic type
-                    for (String cardType: card.getType().getLandTypes()) {
-                        if (CardType.isABasicLandType(cardType) && !basics.contains(cardType)) {
-                            score += 25;
-                        }
-                    }
-
-                    // TODO handle fetchlands and what they can fetch for
-                    // determine new color pips
-                    int[] card_counts = new int[6]; // in WUBRGC order
-                    for (SpellAbility m: card.getManaAbilities()) {
-                        m.setActivatingPlayer(card.getController());
-                        for (AbilityManaPart mp : m.getAllManaParts()) {
-                            for (String part : mp.mana(m).split(" ")) {
-                                // TODO handle any
-                                int index = ManaAtom.getIndexFromName(part);
-                                if (index != -1) {
-                                    card_counts[index] += 1;
+                card -> {
+                    // a fetchland is worth the best land it can go get
+                    int fetched = Integer.MIN_VALUE;
+                    for (SpellAbility sa : card.getNonManaAbilities()) {
+                        if (sa.getApi() == ApiType.ChangeZone && "Library".equals(sa.getParam("Origin"))
+                                && "Battlefield".equals(sa.getParam("Destination")) && sa.hasParam("ChangeType")) {
+                            for (Card land : CardLists.getValidCards(player.getCardsIn(ZoneType.Library), sa.getParam("ChangeType").split(","), player, card, sa)) {
+                                if (land.isLand()) {
+                                    fetched = max(fetched, landPlayScore(land, counts, basics, canPayFilters) - 5);
                                 }
                             }
                         }
                     }
-
-                    // use 1 / x+1 for diminishing returns
-                    // TODO use max pips of each color in the deck from deck statistics to weight this
-                    for (int i = 0; i < card_counts.length; i++) {
-                        int diff = (card_counts[i] * 50) / (counts[i] + 1);
-                        score += diff;
-                    }
-
-                    // TODO utility lands only if we have enough to pay their costs
-                    // TODO Tron lands and other lands that care about land counts
-
-                    return score;
-                }));
+                    return max(fetched, landPlayScore(card, counts, basics, canPayFilters));
+                });
         return toReturn;
+    }
+
+    /**
+     * The evaluation of a land to play, plus a modifier for each new color pip and basic type. A filter land's colors
+     * ({1}, {T}: Add {G}{W}) count for half, and only when another land can pay for them.
+     */
+    private static int landPlayScore(final Card card, final int[] counts, final Set<String> basics, final boolean canPayFilters) {
+        // base score is for the evaluation score
+        int score = GameStateEvaluator.evaluateLand(card);
+        // add for new basic type
+        for (String cardType: card.getType().getLandTypes()) {
+            if (CardType.isABasicLandType(cardType) && !basics.contains(cardType)) {
+                score += 25;
+            }
+        }
+
+        // determine new color pips
+        int[] card_counts = new int[6]; // in WUBRGC order
+        int[] filter_counts = new int[6];
+        for (SpellAbility m: card.getManaAbilities()) {
+            m.setActivatingPlayer(card.getController());
+            final boolean filter = m.getPayCosts().hasManaCost();
+            for (AbilityManaPart mp : m.getAllManaParts()) {
+                for (String part : mp.mana(m).split(" ")) {
+                    // TODO handle any
+                    int index = ManaAtom.getIndexFromName(part);
+                    if (index != -1) {
+                        (filter ? filter_counts : card_counts)[index] += 1;
+                    }
+                }
+            }
+        }
+
+        // use 1 / x+1 for diminishing returns
+        // TODO use max pips of each color in the deck from deck statistics to weight this
+        for (int i = 0; i < card_counts.length; i++) {
+            score += (card_counts[i] * 50) / (counts[i] + 1);
+            if (canPayFilters) {
+                score += (filter_counts[i] * 25) / (counts[i] + 1);
+            }
+        }
+
+        // TODO utility lands only if we have enough to pay their costs
+        // TODO Tron lands and other lands that care about land counts
+
+        return score;
     }
 
     // if return true, go to next phase
