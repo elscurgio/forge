@@ -1645,6 +1645,9 @@ public class ChangeZoneAi extends SpellAbilityAi {
                     !hand.anyMatch(crd -> ComputerUtilMana.hasEnoughManaSourcesToCast(crd.getFirstSpellAbility(), decider))) {
                 c = basicManaFixing(decider, fetchList);
             }
+            if (c == null && origin.contains(ZoneType.Library)) {
+                c = ComputerUtilCard.getAnswerToThreat(decider, fetchList);
+            }
             if (c == null) {
                 if (fetchList.allMatch(CardPredicates.LANDS)) {
                     // we're only choosing from lands, so get the best land

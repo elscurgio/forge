@@ -1336,6 +1336,60 @@ public class ComputerUtilCard {
                 && !ComputerUtil.aiLifeInDanger(ai, false, 0);
     }
 
+    /** A spell that kills every creature it hits without targeting: Mutilate, Wrath of God. */
+    public static boolean isCreatureSweeper(final SpellAbility sa) {
+        if (sa.getApi() == ApiType.DestroyAll) {
+            return sa.getParamOrDefault("ValidCards", "").startsWith("Creature");
+        }
+        return sa.getApi() == ApiType.PumpAll && sa.isCurse() && sa.getParamOrDefault("NumDef", "").startsWith("-")
+                && sa.getParamOrDefault("ValidCards", "").startsWith("Creature");
+    }
+
+    /**
+     * When tutoring: a card from {@code fetchList} that answers the opponent's best creature, if the AI holds no
+     * answer for it. A targeted removal that can target it, else an edict against a lone creature or a sweeper against
+     * several: Smother and Visara can't touch a pro-black Mystic Enforcer, Chainer's Edict and Mutilate can.
+     */
+    public static Card getAnswerToThreat(final Player ai, final CardCollectionView fetchList) {
+        final CardCollection threats = ai.getStrongestOpponent().getCreaturesInPlay();
+        if (threats.isEmpty()) {
+            return null;
+        }
+        final Card threat = getBestCreatureAI(threats);
+        Card targeted = null, edict = null, sweeper = null;
+        for (final Card card : ai.getCardsIn(ZoneType.Hand)) {
+            for (final SpellAbility sp : card.getSpells()) {
+                sp.setActivatingPlayer(ai);
+                if (isCreatureSweeper(sp) || (isCreatureEdict(sp) && threats.size() == 1)
+                        || (sp.getApi() == ApiType.Destroy && sp.usesTargeting() && sp.canTarget(threat))) {
+                    return null; // already holding an answer
+                }
+            }
+        }
+        for (final Card card : fetchList) {
+            for (final SpellAbility sp : card.getSpells()) {
+                sp.setActivatingPlayer(ai);
+                if (sp.getApi() == ApiType.Destroy && sp.usesTargeting() && sp.canTarget(threat)) {
+                    targeted = targeted == null ? card : targeted;
+                } else if (isCreatureEdict(sp)) {
+                    edict = edict == null ? card : edict;
+                } else if (isCreatureSweeper(sp)) {
+                    sweeper = sweeper == null ? card : sweeper;
+                }
+            }
+        }
+        if (threats.size() >= 2 && sweeper != null) {
+            return sweeper;
+        }
+        if (targeted != null) {
+            return targeted;
+        }
+        if (edict != null && threats.size() == 1) {
+            return edict;
+        }
+        return sweeper != null ? sweeper : edict;
+    }
+
     /** A "target player sacrifices a creature" spell (Chainer's Edict, Innocent Blood) aimed at the opponents. */
     public static boolean isCreatureEdict(final SpellAbility sa) {
         if (sa.getApi() != ApiType.Sacrifice || !sa.getParamOrDefault("SacValid", "Self").startsWith("Creature")) {

@@ -148,4 +148,40 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
     public void testMutilateLowOnLife() {
         AssertJUnit.assertEquals(1, mutilate(6, "Glory"));
     }
+
+    /** MBC casts Diabolic Tutor with Visara, Smother, Chainer's Edict and Mutilate in the library: what did it fetch? */
+    private String tutorAgainst(String... oppCreatures) {
+        Game game = mbcTurn(4, "Diabolic Tutor");
+        Player ai = game.getPlayers().get(1);
+        for (String card : new String[] {"Visara the Dreadful", "Smother", "Chainer's Edict", "Mutilate"}) {
+            addCardToZone(card, ai, ZoneType.Library);
+        }
+        for (String card : oppCreatures) {
+            addCard(card, opp(game)).setSickness(false);
+        }
+        Round round = record(game, "Diabolic Tutor");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Diabolic Tutor should be cast " + round.log, 1, round.cast);
+        StringBuilder fetched = new StringBuilder();
+        for (String card : new String[] {"Visara the Dreadful", "Smother", "Chainer's Edict", "Mutilate"}) {
+            if (ai.getCardsIn(ZoneType.Hand).anyMatch(c -> c.getName().equals(card))
+                    || ai.getCardsIn(ZoneType.Stack).anyMatch(c -> c.getName().equals(card))
+                    || ai.getCardsIn(ZoneType.Graveyard).anyMatch(c -> c.getName().equals(card))
+                    || ai.getCardsIn(ZoneType.Battlefield).anyMatch(c -> c.getName().equals(card))) {
+                fetched.append(card);
+            }
+        }
+        return fetched.toString();
+    }
+
+    /** Game 2, turn 9: against a pro-black Mystic Enforcer the tutor went for Visara, which can't target it. */
+    @Test
+    public void testTutorForAnAnswerThatWorks() {
+        AssertJUnit.assertEquals("Chainer's Edict", tutorAgainst("Mystic Enforcer"));
+    }
+
+    @Test
+    public void testTutorForASweeperAgainstTwoProBlackCreatures() {
+        AssertJUnit.assertEquals("Mutilate", tutorAgainst("Mystic Enforcer", "Mystic Enforcer"));
+    }
 }
