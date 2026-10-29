@@ -310,4 +310,23 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         playUntilPhase(game, PhaseType.END_OF_TURN);
         AssertJUnit.assertEquals("Windswept Heath should be the land drop " + gameStateToString(game), 1, heath.played);
     }
+
+    /** Game 2, turn 6: with three mana GWW cast True Believer (2/2) and kept Call of the Herd (3/3, flashback). */
+    @Test
+    public void testCallOfTheHerdBeforeTwoDrop() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Plains", ai);
+        addCard("Plains", ai);
+        addCard("Forest", ai);
+        addCardToZone("True Believer", ai, ZoneType.Hand);
+        addCardToZone("Call of the Herd", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        Round call = record(game, "Call of the Herd");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Call of the Herd uses all the mana " + call.log, 1, call.cast);
+    }
 }

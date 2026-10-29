@@ -356,8 +356,8 @@ public class ComputerUtilAbility {
             final boolean noCreatures = ai.getCreaturesInPlay().isEmpty();
 
             if (source != null) {
-                // puts creatures in front of spells
-                if (source.isCreature()) {
+                // puts creatures in front of spells, token makers too (Call of the Herd over a cheaper creature)
+                if (source.isCreature() || (sa.isSpell() && sa.getApi() == ApiType.Token)) {
                     p += 1;
                 }
                 if (ComputerUtilCard.isCardRemAIDeck(sa.getOriginalHost() != null ? sa.getOriginalHost() : source)) {
