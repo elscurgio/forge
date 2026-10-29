@@ -799,6 +799,11 @@ public class ComputerUtilCost {
                         count++;
                     }
                     val = ObjectUtils.min(val, count);
+                } else if (part instanceof CostExile exile && exile.from.contains(ZoneType.Graveyard) && "X".equals(part.getAmount())) {
+                    // Skeletal Scrying: don't exile what still has a use there (flashback)
+                    int spare = CardLists.count(CardLists.getValidCards(ai.getCardsIn(ZoneType.Graveyard), part.getType().split(";"),
+                            source.getController(), source, sa), c -> !ComputerUtil.hasGraveyardValue(c));
+                    val = ObjectUtils.min(val, spare);
                 }
             }
         }

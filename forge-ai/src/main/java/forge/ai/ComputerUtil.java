@@ -687,6 +687,9 @@ public class ComputerUtil {
             }); // something that's not on the battlefield should come first
         }
 
+        // keep what can still be used from the graveyard (flashback) for last
+        typeList.sort(Comparator.comparing(c -> c.isInZone(ZoneType.Graveyard) && hasGraveyardValue(c)));
+
         return typeList.subList(0, amount);
     }
 
@@ -3541,6 +3544,22 @@ public class ComputerUtil {
                 && !ComputerUtilCombat.willOpposingCreatureDieInCombat(ai, c, combat) && !ComputerUtilCombat.isDangerousToSacInCombat(ai, c, combat))
                 || (!c.isCreature() && ComputerUtil.predictThreatenedObjects(ai, sa).contains(c));
         return isThreatened;
+    }
+
+    /** A card in the graveyard that can still be used from there: Chainer's Edict (flashback), Undead Gladiator. */
+    public static boolean hasGraveyardValue(final Card c) {
+        for (final Keyword k : List.of(Keyword.FLASHBACK, Keyword.ESCAPE, Keyword.UNEARTH, Keyword.RETRACE, Keyword.JUMP_START,
+                Keyword.AFTERMATH, Keyword.DISTURB, Keyword.EMBALM, Keyword.ETERNALIZE, Keyword.SCAVENGE, Keyword.ENCORE)) {
+            if (c.hasKeyword(k)) {
+                return true;
+            }
+        }
+        for (final SpellAbility sa : c.getSpellAbilities()) {
+            if (sa.getRestrictions() != null && sa.getRestrictions().getZone() == ZoneType.Graveyard) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // some AI checks can lead to loops depending on the boardstate

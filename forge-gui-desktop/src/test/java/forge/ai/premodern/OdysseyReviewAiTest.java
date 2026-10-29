@@ -240,4 +240,35 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         Player ai = game.getPlayers().get(1);
         AssertJUnit.assertTrue(gameStateToString(game), ai.getCardsIn(ZoneType.Hand).anyMatch(c -> c.getName().equals("Duress")));
     }
+
+    /** Skeletal Scrying with three Swamps at GWW's end step, with {@code graveyard} in MBC's graveyard. */
+    private Game scryingAtEndStep(Round[] round, String... graveyard) {
+        Game game = mbcTurn(3, "Skeletal Scrying");
+        Player ai = game.getPlayers().get(1);
+        for (String card : graveyard) {
+            addCardToZone(card, ai, ZoneType.Graveyard);
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, opp(game));
+        round[0] = record(game, "Skeletal Scrying");
+        playUntilPhase(game, PhaseType.CLEANUP);
+        return game;
+    }
+
+    /** Game 1, turn 8: Scrying for one card exiled Chainer's Edict, the deck's flashback answer. */
+    @Test
+    public void testScryingKeepsFlashbackEdict() {
+        Round[] round = new Round[1];
+        scryingAtEndStep(round, "Chainer's Edict");
+        AssertJUnit.assertEquals("nothing else to exile " + round[0].log, 0, round[0].cast);
+    }
+
+    @Test
+    public void testScryingExilesTheRestOfTheGraveyard() {
+        Round[] round = new Round[1];
+        Game game = scryingAtEndStep(round, "Chainer's Edict", "Duress", "Swamp");
+        Player ai = game.getPlayers().get(1);
+        AssertJUnit.assertEquals("Scrying with the two spare cards " + round[0].log, 1, round[0].cast);
+        AssertJUnit.assertTrue("Chainer's Edict stays " + gameStateToString(game),
+                ai.getCardsIn(ZoneType.Graveyard).anyMatch(c -> c.getName().equals("Chainer's Edict")));
+    }
 }
