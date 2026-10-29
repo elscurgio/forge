@@ -1390,6 +1390,24 @@ public class ComputerUtilCard {
         return sweeper != null ? sweeper : edict;
     }
 
+    /** A card that can do nothing now: hand disruption (Duress, Mind Sludge) when every opponent's hand is empty. */
+    public static boolean isDeadCard(final Player ai, final Card c) {
+        if (c.isLand() || c.getSpells().isEmpty()) {
+            return false;
+        }
+        for (final SpellAbility sp : c.getSpells()) {
+            if (sp.getApi() != ApiType.Discard || !sp.usesTargeting()) {
+                return false;
+            }
+        }
+        for (final Player opp : ai.getOpponents()) {
+            if (!opp.getCardsIn(ZoneType.Hand).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** A "target player sacrifices a creature" spell (Chainer's Edict, Innocent Blood) aimed at the opponents. */
     public static boolean isCreatureEdict(final SpellAbility sa) {
         if (sa.getApi() != ApiType.Sacrifice || !sa.getParamOrDefault("SacValid", "Self").startsWith("Creature")) {

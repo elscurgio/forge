@@ -466,6 +466,13 @@ public class ComputerUtil {
                 return SpecialCardAi.SurvivalOfTheFittest.considerDiscardTarget(ai);
             }
 
+            // Duress against an empty hand
+            for (Card c : typeList) {
+                if (ComputerUtilCard.isDeadCard(ai, c)) {
+                    return c;
+                }
+            }
+
             // Discard lands
             final CardCollection landsInHand = CardLists.getType(typeList, "Land");
             if (!landsInHand.isEmpty()) {

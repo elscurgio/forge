@@ -210,4 +210,34 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
     public void testBalothKeptWhenEdictHasAnotherChoice() {
         AssertJUnit.assertEquals(20, lifeAfterEdict("Ravenous Baloth", "Llanowar Elves"));
     }
+
+    /** MBC's upkeep with Undead Gladiator in the graveyard and Duress, Mind Sludge in hand; GWW holds {@code oppHand}. */
+    private Game gladiatorUpkeep(String... oppHand) {
+        Game game = mbcTurn(3, "Duress", "Mind Sludge");
+        Player ai = game.getPlayers().get(1);
+        addCardToZone("Undead Gladiator", ai, ZoneType.Graveyard);
+        for (String card : oppHand) {
+            addCardToZone(card, opp(game), ZoneType.Hand);
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.UPKEEP, ai);
+        playUntilPhase(game, PhaseType.MAIN1);
+        return game;
+    }
+
+    /** Game 2, turn 21: Duress and Mind Sludge do nothing against an empty hand, so one of them pays for the Gladiator. */
+    @Test
+    public void testGladiatorReturnsByDiscardingADeadCard() {
+        Game game = gladiatorUpkeep();
+        Player ai = game.getPlayers().get(1);
+        AssertJUnit.assertTrue("Undead Gladiator should come back " + gameStateToString(game),
+                ai.getCardsIn(ZoneType.Hand).anyMatch(c -> c.getName().equals("Undead Gladiator")));
+    }
+
+    /** Against a full hand Duress is a real card: don't throw it away. */
+    @Test
+    public void testDuressKeptAgainstAFullHand() {
+        Game game = gladiatorUpkeep("Glory", "Call of the Herd", "Mystic Enforcer");
+        Player ai = game.getPlayers().get(1);
+        AssertJUnit.assertTrue(gameStateToString(game), ai.getCardsIn(ZoneType.Hand).anyMatch(c -> c.getName().equals("Duress")));
+    }
 }

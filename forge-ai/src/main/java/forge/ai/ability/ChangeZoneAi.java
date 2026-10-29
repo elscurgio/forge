@@ -797,10 +797,12 @@ public class ChangeZoneAi extends SpellAbilityAi {
         // don't return something to your hand if your hand is full of good stuff
         if (destination.equals(ZoneType.Hand) && origin.contains(ZoneType.Graveyard)) {
             final int handSize = ai.getCardsIn(ZoneType.Hand).size();
-            if (ph.getPhase().isBefore(PhaseType.MAIN1)) {
+            // Undead Gladiator: only during the upkeep, so no waiting for a later phase
+            final boolean onlyNow = sa.hasParam("ActivationPhases");
+            if (!onlyNow && ph.getPhase().isBefore(PhaseType.MAIN1)) {
                 return false;
             }
-            if (ph.getPhase().isBefore(PhaseType.MAIN2) && handSize > 1) {
+            if (!onlyNow && ph.getPhase().isBefore(PhaseType.MAIN2) && handSize > 1) {
                 return false;
             }
             if (ph.isPlayerTurn(ai) && handSize >= ai.getMaxHandSize()) {
