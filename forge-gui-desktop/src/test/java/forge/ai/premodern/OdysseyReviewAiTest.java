@@ -329,4 +329,23 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         playUntilPhase(game, PhaseType.END_OF_TURN);
         AssertJUnit.assertEquals("Call of the Herd uses all the mana " + call.log, 1, call.cast);
     }
+
+    // ---- series 3 (2026-10-30 logs) ----
+
+    /** Log 124757, turn 1: GWW played Sungrass Prairie, which needs another land, and couldn't cast Weathered Wayfarer. */
+    @Test
+    public void testFirstLandCastsTheOneDrop() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        for (String card : new String[] {"Sungrass Prairie", "Forest", "Weathered Wayfarer", "Ravenous Baloth"}) {
+            addCardToZone(card, ai, ZoneType.Hand);
+        }
+        fillLibrary(ai, 10);
+        fillLibrary(opp(game), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        Round forest = record(game, "Forest");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals(gameStateToString(game), 1, forest.played);
+    }
 }

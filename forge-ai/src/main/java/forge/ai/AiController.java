@@ -621,7 +621,8 @@ public class AiController {
                             return land;
                         }
                         for (final SpellAbility m : ComputerUtilMana.getAIPlayableMana(land)) {
-                            if (m.canProduce(color.getShortName())) {
+                            // a filter land (Sungrass Prairie) needs another land to make anything
+                            if (m.canProduce(color.getShortName()) && !m.getPayCosts().hasManaCost()) {
                                 return land;
                             }
                         }
