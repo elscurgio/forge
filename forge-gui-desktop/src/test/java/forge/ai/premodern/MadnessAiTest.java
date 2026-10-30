@@ -66,4 +66,28 @@ public class MadnessAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals(gameStateToString(game), 1, countCardsWithName(game, "Basking Rootwalla", ZoneType.Battlefield));
         AssertJUnit.assertEquals(gameStateToString(game), 1, countCardsWithName(game, "Arrogant Wurm", ZoneType.Battlefield));
     }
+
+    /**
+     * Log 124757, turn 2: one Island and Careful Study, Basking Rootwalla, Deep Analysis in hand, and the AI did nothing.
+     * Careful Study pitches Rootwalla (cast for free) and Deep Analysis (flashback later).
+     */
+    @Test
+    public void testCarefulStudyFeedsMadness() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Island", ai);
+        for (String card : new String[] {"Wild Mongrel", "Careful Study", "Forest", "Deep Analysis", "Deep Analysis", "Forest", "Basking Rootwalla"}) {
+            addCardToZone(card, ai, ZoneType.Hand);
+        }
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        ai.addLandPlayedThisTurn(); // the Island was this turn's land
+        Round study = record(game, "Careful Study");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Careful Study should be cast " + gameStateToString(game), 1, study.cast);
+        AssertJUnit.assertEquals("Rootwalla discarded and cast " + gameStateToString(game), 1,
+                countCardsWithName(game, "Basking Rootwalla", ZoneType.Battlefield));
+    }
 }

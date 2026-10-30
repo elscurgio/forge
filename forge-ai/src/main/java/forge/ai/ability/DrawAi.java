@@ -261,6 +261,13 @@ public class DrawAi extends SpellAbilityAi {
         boolean assumeSafeX = false; // if true, the AI will assume that the X value has been set to a value that is safe to draw
 
         int computerHandSize = ai.getCardsIn(ZoneType.Hand).size();
+        // the hand once it resolves, for "too many cards" checks: a looter (Careful Study) is spent and discards after drawing
+        int handLoss = 0;
+        final SpellAbility selfDiscard = sa.findSubAbilityByType(ApiType.Discard);
+        if (!drawback && selfDiscard != null && "You".equals(selfDiscard.getParam("Defined"))) {
+            handLoss = AbilityUtils.calculateAmount(source, selfDiscard.getParamOrDefault("NumCards", "1"), selfDiscard)
+                    + (source.isInZone(ZoneType.Hand) ? 1 : 0);
+        }
         final int computerLibrarySize = ai.getCardsIn(ZoneType.Library).size();
         final int computerMaxHandSize = ai.getMaxHandSize();
 
@@ -464,7 +471,7 @@ public class DrawAi extends SpellAbilityAi {
             }
 
             if (aiTarget) {
-                if (!ai.isCardInPlay("Laboratory Maniac") && computerHandSize + numCards > computerMaxHandSize && game.getPhaseHandler().isPlayerTurn(ai)) {
+                if (!ai.isCardInPlay("Laboratory Maniac") && computerHandSize - handLoss + numCards > computerMaxHandSize && game.getPhaseHandler().isPlayerTurn(ai)) {
                     if (xPaid) {
                         numCards = computerMaxHandSize - computerHandSize;
                         if (source.isInZone(ZoneType.Hand)) {
@@ -553,7 +560,7 @@ public class DrawAi extends SpellAbilityAi {
                 return false;
             }
 
-            if ((computerHandSize + numCards > computerMaxHandSize)) {
+            if (computerHandSize - handLoss + numCards > computerMaxHandSize) {
                 // Don't draw too many cards and then risk discarding cards at EOT
                  if (game.getPhaseHandler().isPlayerTurn(ai)
                         && !sa.isTrigger()
