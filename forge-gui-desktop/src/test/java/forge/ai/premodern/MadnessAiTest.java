@@ -117,4 +117,25 @@ public class MadnessAiTest extends PremodernAiTest {
         playUntilPhase(game, PhaseType.CLEANUP);
         AssertJUnit.assertEquals(gameStateToString(game), 1, countCardsWithName(game, "Basking Rootwalla", ZoneType.Battlefield));
     }
+
+    /** User's game 1, turn 9: Intuition at the opponent's end step for Roar of the Wurm, Roar, Deep Analysis, all flashback. */
+    @Test
+    public void testIntuitionForFlashback() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards("Island", 2, ai);
+        addCards("Forest", 2, ai);
+        addCardToZone("Intuition", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        for (String card : new String[] {"Roar of the Wurm", "Roar of the Wurm", "Deep Analysis", "Wild Mongrel", "Aquamoeba"}) {
+            addCardToZone(card, ai, ZoneType.Library);
+        }
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, game.getPlayers().get(0));
+        game.getAction().checkStateEffects(true);
+        playUntilPhase(game, PhaseType.CLEANUP);
+        AssertJUnit.assertEquals("Intuition cast " + gameStateToString(game), 1, countCardsWithName(game, "Intuition", ZoneType.Graveyard));
+        int flashback = countCardsWithName(game, "Roar of the Wurm", ZoneType.Graveyard) + countCardsWithName(game, "Deep Analysis", ZoneType.Graveyard);
+        AssertJUnit.assertEquals("two flashback cards in the graveyard " + gameStateToString(game), 2, flashback);
+    }
 }

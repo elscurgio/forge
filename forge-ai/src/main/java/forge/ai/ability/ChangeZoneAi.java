@@ -458,6 +458,9 @@ public class ChangeZoneAi extends SpellAbilityAi {
                 sa.getTargets().add(opp);
             } else if (!isCurse && sa.canTarget(aiPlayer)) {
                 sa.getTargets().add(aiPlayer);
+            } else if (sa.hasParam("DefinedPlayer") && sa.canTarget(opp)) {
+                // Intuition: the targeted opponent only chooses among the AI's own cards
+                sa.getTargets().add(opp);
             } else {
                 return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
             }
@@ -1548,6 +1551,9 @@ public class ChangeZoneAi extends SpellAbilityAi {
             } else if ("MazesEnd".equals(logic)) {
                 return SpecialCardAi.MazesEnd.considerCardToGet(decider, sa);
             } else if ("Intuition".equals(logic)) {
+                if (multipleCardsToChoose.isEmpty()) {
+                    multipleCardsToChoose = CardLists.filter(SpecialCardAi.Intuition.considerMultiple(decider, sa), fetchList::contains);
+                }
                 if (!multipleCardsToChoose.isEmpty()) {
                     Card choice = multipleCardsToChoose.get(0);
                     multipleCardsToChoose.remove(0);

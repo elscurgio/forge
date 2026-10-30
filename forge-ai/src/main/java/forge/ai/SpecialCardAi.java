@@ -969,6 +969,15 @@ public class SpecialCardAi {
     // one of which will then be picked for you by the opponent)
     public static class Intuition {
         public static CardCollection considerMultiple(final Player ai, final SpellAbility sa) {
+            // a flashback deck (Roar of the Wurm, Deep Analysis): the opponent hands over one, the others are cast
+            // from the graveyard anyway
+            final int num = AbilityUtils.calculateAmount(sa.getHostCard(), sa.getParamOrDefault("ChangeNum", "1"), sa);
+            final CardCollection flashback = CardLists.filter(ai.getCardsIn(ZoneType.Library),
+                    c -> !c.isLand() && c.hasKeyword(Keyword.FLASHBACK));
+            if (num > 1 && flashback.size() >= num) {
+                flashback.sort(CardLists.CmcComparatorInv);
+                return new CardCollection(flashback.subList(0, num));
+            }
             if (ai.getController().isAI()) {
                 if (!((PlayerControllerAi) ai.getController()).getAi().getBoolProperty(AiProps.INTUITION_ALTERNATIVE_LOGIC)) {
                     return new CardCollection(); // fall back to standard ChangeZoneAi considerations
