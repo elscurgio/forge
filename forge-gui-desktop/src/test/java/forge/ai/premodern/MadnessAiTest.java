@@ -90,4 +90,31 @@ public class MadnessAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals("Rootwalla discarded and cast " + gameStateToString(game), 1,
                 countCardsWithName(game, "Basking Rootwalla", ZoneType.Battlefield));
     }
+
+    /** User's game 1, turn 6: Wild Mongrel attacks unblocked, then pitches Basking Rootwalla and Arrogant Wurm to madness. */
+    @Test
+    public void testMongrelPitchesMadnessCreaturesInCombat() {
+        Game game = madnessTurn(3, "Basking Rootwalla", "Arrogant Wurm");
+        Player opp = game.getPlayers().get(0);
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals(gameStateToString(game), 1, countCardsWithName(game, "Basking Rootwalla", ZoneType.Battlefield));
+        AssertJUnit.assertEquals(gameStateToString(game), 1, countCardsWithName(game, "Arrogant Wurm", ZoneType.Battlefield));
+        AssertJUnit.assertTrue("the pumped Mongrel hit: " + opp.getLife(), opp.getLife() <= 16);
+    }
+
+    /** With mana left at the opponent's end step, an outlet turns a madness creature into a free body. */
+    @Test
+    public void testAquamoebaPitchesAtTheEndStep() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards("Forest", 2, ai);
+        addCard("Aquamoeba", ai).setSickness(false);
+        addCardToZone("Basking Rootwalla", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, game.getPlayers().get(0));
+        game.getAction().checkStateEffects(true);
+        playUntilPhase(game, PhaseType.CLEANUP);
+        AssertJUnit.assertEquals(gameStateToString(game), 1, countCardsWithName(game, "Basking Rootwalla", ZoneType.Battlefield));
+    }
 }

@@ -11,6 +11,7 @@ import com.google.common.collect.Lists;
 import forge.card.ICardFace;
 import forge.card.mana.ManaCost;
 import forge.game.GameEntity;
+import forge.game.ability.ApiType;
 import forge.game.ability.SpellAbilityEffect;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
@@ -19,6 +20,7 @@ import forge.game.card.CardLists;
 import forge.game.card.CardState;
 import forge.game.card.CounterType;
 import forge.game.cost.Cost;
+import forge.game.cost.CostDiscard;
 import forge.game.cost.CostPart;
 import forge.game.cost.CostSacrifice;
 import forge.game.mana.ManaCostBeingPaid;
@@ -61,6 +63,9 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
             // the whole chain is decided and targeted by the cantrip logic, whatever the API's own canPlay does
             return cantrip(aiPlayer, sa);
         }
+        if (madnessOutletNow(aiPlayer, sa)) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
         AiAbilityDecision decision = canPlay(aiPlayer, sa);
         if (!decision.willingToPlay() && !"PlayForSub".equals(sa.getParam("AILogic"))) {
             return decision;
@@ -71,6 +76,33 @@ public abstract class SpellAbilityAi extends SpellAbilityEffect {
         }
 
         return chkDrawbackWithSubs(aiPlayer, subAb);
+    }
+
+    /**
+     * Wild Mongrel or Aquamoeba at the end of the opponent's turn: the discard is the point when it pitches a madness
+     * creature the AI can still pay for with the mana it has left. Harmless untargeted abilities only; Waterfront Bouncer
+     * keeps its own target logic.
+     */
+    private static boolean madnessOutletNow(final Player ai, final SpellAbility sa) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if (!sa.isActivatedAbility() || sa.usesTargeting() || sa.isCurse() || sa.getPayCosts() == null
+                || !ph.is(PhaseType.END_OF_TURN) || !ph.getNextTurn().equals(ai) || !ai.getGame().getStack().isEmpty()) {
+            return false;
+        }
+        if (sa.getApi() != ApiType.Pump || !"Self".equals(sa.getParam("Defined"))) {
+            return false;
+        }
+        boolean discards = false;
+        for (final CostPart part : sa.getPayCosts().getCostParts()) {
+            if (part instanceof CostDiscard && !part.payCostFromSource()) {
+                discards = true;
+            }
+        }
+        if (!discards || (sa.getRestrictions() != null && !sa.getRestrictions().canPlay(sa.getHostCard(), sa))) {
+            return false;
+        }
+        final int manaLeft = ComputerUtilMana.getAvailableManaEstimate(ai, false) - sa.getPayCosts().getTotalMana().getCMC();
+        return ai.getCardsIn(ZoneType.Hand).anyMatch(c -> ComputerUtilCard.isMadnessFodder(c, manaLeft));
     }
 
     /**
