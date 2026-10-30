@@ -3,6 +3,7 @@ package forge.ai.ability;
 import forge.ai.*;
 import forge.game.Game;
 import forge.game.ability.AbilityUtils;
+import forge.game.ability.ApiType;
 import forge.game.card.*;
 import forge.game.cost.Cost;
 import forge.game.phase.PhaseType;
@@ -42,6 +43,12 @@ public class ChangeZoneAllAi extends SpellAbilityAi {
                     return new AiAbilityDecision(0, AiPlayDecision.CostNotAcceptable);
                 }
             }
+        }
+
+        // Haunting Echoes waits while a discard spell can first fill the opponent's graveyard
+        if (origin.equals(ZoneType.Graveyard) && destination.equals(ZoneType.Exile) && sa.usesTargeting()
+                && discardFeedsGraveyardFirst(ai, source)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
 
         // prevent run-away activations - first time will always return true
@@ -245,6 +252,31 @@ public class ChangeZoneAllAi extends SpellAbilityAi {
      * @param sa       a {@link SpellAbility} object.
      * @return a boolean.
      */
+    /** Mind Sludge castable now, on an opponent holding at least two nonland cards it would discard. */
+    private static boolean discardFeedsGraveyardFirst(final Player ai, final Card source) {
+        final Player opp = ai.getWeakestOpponent();
+        final int oppSpells = CardLists.count(opp.getCardsIn(ZoneType.Hand), c -> !c.isLand());
+        if (oppSpells < 2) {
+            return false;
+        }
+        for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
+            if (c.equals(source)) {
+                continue;
+            }
+            for (final SpellAbility sp : c.getSpells()) {
+                if (sp.getApi() != ApiType.Discard || !sp.usesTargeting() || !sp.canTarget(opp)) {
+                    continue;
+                }
+                sp.setActivatingPlayer(ai);
+                final int num = AbilityUtils.calculateAmount(c, sp.getParamOrDefault("NumCards", "1"), sp);
+                if (num >= 2 && ComputerUtilMana.canPayManaCost(sp, ai, 0, false)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     @Override
     public AiAbilityDecision chkDrawback(Player aiPlayer, SpellAbility sa) {
         // if putting cards from hand to library and parent is drawing cards

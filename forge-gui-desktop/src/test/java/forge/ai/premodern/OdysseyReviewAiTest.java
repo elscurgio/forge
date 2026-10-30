@@ -370,4 +370,26 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals("Wayfarer searched " + wayfarer.log, 1, wayfarer.activated);
         AssertJUnit.assertEquals("and the land was still played " + gameStateToString(game), 2, ai.getLandsInPlay().size());
     }
+
+    /**
+     * Log 124039, turn 10: Haunting Echoes on a two-card graveyard, while Mind Sludge would first put GWW's whole hand
+     * (three Mystic Enforcers) there for Echoes to take the copies from the library next turn.
+     */
+    @Test
+    public void testMindSludgeBeforeHauntingEchoes() {
+        Game game = mbcTurn(5, "Haunting Echoes", "Mind Sludge");
+        Player gww = opp(game);
+        for (String card : new String[] {"Mystic Enforcer", "Mystic Enforcer", "Mystic Enforcer"}) {
+            addCardToZone(card, gww, ZoneType.Hand);
+        }
+        addCardToZone("Elephant Guide", gww, ZoneType.Graveyard);
+        addCardToZone("Glowrider", gww, ZoneType.Graveyard);
+        addCardToZone("Mystic Enforcer", gww, ZoneType.Library);
+        addCardToZone("Glowrider", gww, ZoneType.Library);
+        Round sludge = record(game, "Mind Sludge");
+        Round echoes = record(game, "Haunting Echoes");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Mind Sludge first " + sludge.log + echoes.log, 1, sludge.cast);
+        AssertJUnit.assertEquals("Echoes waits " + echoes.log, 0, echoes.cast);
+    }
 }
