@@ -1,6 +1,7 @@
 package forge.ai.premodern;
 
 import forge.game.Game;
+import forge.game.card.CardLists;
 import forge.game.player.PlayerController;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
@@ -391,5 +392,20 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         playUntilPhase(game, PhaseType.END_OF_TURN);
         AssertJUnit.assertEquals("Mind Sludge first " + sludge.log + echoes.log, 1, sludge.cast);
         AssertJUnit.assertEquals("Echoes waits " + echoes.log, 0, echoes.cast);
+    }
+
+    /** Log 124411, turn 9: Mutilate paid with four Swamps, Cabal Coffers untouched. Coffers makes four, leaving two Swamps open. */
+    @Test
+    public void testCabalCoffersPaysMutilate() {
+        Game game = mbcTurn(4, "Mutilate");
+        Player ai = game.getPlayers().get(1);
+        addCard("Cabal Coffers", ai);
+        addCard("Glory", opp(game)).setSickness(false);
+        addCard("Mystic Enforcer", opp(game)).setSickness(false);
+        Round mutilate = record(game, "Mutilate");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Mutilate cast " + mutilate.log, 1, mutilate.cast);
+        AssertJUnit.assertEquals("two Swamps still open " + gameStateToString(game), 2,
+                CardLists.count(ai.getCardsIn(ZoneType.Battlefield), c -> c.getName().equals("Swamp") && !c.isTapped()));
     }
 }

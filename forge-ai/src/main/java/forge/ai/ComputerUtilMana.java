@@ -235,7 +235,11 @@ public class ComputerUtilMana {
             // stable partition: filter abilities to the back (or the front when they're needed)
             final List<SpellAbility> filters = new ArrayList<>();
             newAbilities.removeIf(m -> getGenericCostToActivate(m) > 0 && filters.add(m));
+            // Cabal Coffers makes two more than it costs: it saves lands when the whole output goes into the cost
+            final List<SpellAbility> multipliers = new ArrayList<>();
+            filters.removeIf(m -> savesSources(m, cost) && multipliers.add(m));
             newAbilities.addAll(filtersFirst ? 0 : newAbilities.size(), filters);
+            newAbilities.addAll(0, multipliers);
 
             if (DEBUG_MANA_PAYMENT) {
                 System.out.println("Sorted Abilities: " + newAbilities);
@@ -1934,6 +1938,12 @@ public class ComputerUtilMana {
     /**
      * Generic mana that has to be paid to activate a mana ability.
      */
+    /** A mana ability making at least two more than its own cost, all of it usable for {@code cost}. */
+    private static boolean savesSources(final SpellAbility ma, final ManaCostBeingPaid cost) {
+        final int produced = ma.amountOfManaGenerated(true);
+        return produced - getGenericCostToActivate(ma) >= 2 && produced <= cost.getConvertedManaCost();
+    }
+
     public static int getGenericCostToActivate(final SpellAbility ma) {
         //TODO(correctness) this ignores cost modifiers, but might be too rare for the performance price
         final Cost cost = ma.getPayCosts();
