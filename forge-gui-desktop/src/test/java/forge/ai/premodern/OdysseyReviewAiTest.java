@@ -348,4 +348,26 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         playUntilPhase(game, PhaseType.END_OF_TURN);
         AssertJUnit.assertEquals(gameStateToString(game), 1, forest.played);
     }
+
+    /** Log 124411, turn 4: Weathered Wayfarer must search in GWW's upkeep, while MBC still has more lands, then GWW plays its land. */
+    @Test
+    public void testWayfarerBeforeTheLandDrop() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Plains", ai);
+        addCard("Weathered Wayfarer", ai).setSickness(false);
+        for (String card : new String[] {"Plains", "True Believer", "Sylvan Safekeeper", "Genesis", "Call of the Herd"}) {
+            addCardToZone(card, ai, ZoneType.Hand);
+        }
+        addCards("Swamp", 2, opp(game));
+        fillLibrary(ai, 10);
+        addCardToZone("Forest", ai, ZoneType.Library);
+        fillLibrary(opp(game), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.UPKEEP, ai);
+        game.getAction().checkStateEffects(true);
+        Round wayfarer = record(game, "Weathered Wayfarer");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Wayfarer searched " + wayfarer.log, 1, wayfarer.activated);
+        AssertJUnit.assertEquals("and the land was still played " + gameStateToString(game), 2, ai.getLandsInPlay().size());
+    }
 }

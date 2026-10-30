@@ -410,6 +410,16 @@ public class ChangeZoneAi extends SpellAbilityAi {
             return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         }
 
+        // Weathered Wayfarer: "an opponent controls more lands than you" stops being true once the land is played,
+        // so search in the upkeep or draw step, before the land drop
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if ("Hand".equals(destination) && sa.getParamOrDefault("SVarCompare", "").startsWith("GT")
+                && sa.getSVar(sa.getParamOrDefault("SVarCompare", "").substring(2)).contains("Land.YouCtrl")
+                && ph.isPlayerTurn(ai) && ph.getPhase().isBefore(PhaseType.MAIN1) && ai.getLandsPlayedThisTurn() < ai.getMaxLandPlays()
+                && ai.getCardsIn(ZoneType.Hand).anyMatch(Card::isLand)) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
+
         // don't use fetching to top of library/graveyard before main2
         if (ai.getGame().getPhaseHandler().getPhase().isBefore(PhaseType.MAIN2)
                 && !sa.hasParam("ActivationPhases")) {
