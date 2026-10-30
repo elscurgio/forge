@@ -421,6 +421,14 @@ public class ComputerUtil {
             }
         }
         else if (pref.contains("DiscardCost")) { // search for permanents with DiscardMe
+            // a madness creature the AI can then cast: Arrogant Wurm for {2}{G} instead of five
+            final int manaLeft = ComputerUtilMana.getAvailableManaEstimate(ai, false)
+                    - (sa == null ? 0 : sa.getPayCosts().getTotalMana().getCMC());
+            for (Card c : typeList) {
+                if (ComputerUtilCard.isMadnessFodder(c, manaLeft)) {
+                    return c;
+                }
+            }
             for (int ip = 0; ip < 6; ip++) { // priority 0 is the lowest, priority 5 the highest
                 final int priority = 6 - ip;
                 for (Card c : typeList) {

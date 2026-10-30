@@ -32,6 +32,7 @@ import forge.card.ColorSet;
 import forge.card.MagicColor;
 import forge.card.MagicColor.Constant;
 import forge.card.mana.ManaCost;
+import forge.card.mana.ManaCostParser;
 import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.deck.DeckSection;
@@ -1388,6 +1389,24 @@ public class ComputerUtilCard {
             return edict;
         }
         return sweeper != null ? sweeper : edict;
+    }
+
+    /** The mana value of {@code c}'s madness cost, or -1 when it has no madness. */
+    public static int getMadnessCMC(final Card c) {
+        for (final KeywordInterface ki : c.getKeywords(Keyword.MADNESS)) {
+            final String cost = ki.getOriginal().split(":")[1];
+            return "ManaCost".equals(cost) ? c.getCMC() : new ManaCost(new ManaCostParser(cost)).getCMC();
+        }
+        return -1;
+    }
+
+    /**
+     * A card worth discarding for its madness: the AI has {@code manaLeft} mana to cast it when it is discarded
+     * (Basking Rootwalla for free, Arrogant Wurm for {2}{G}). Circular Logic needs a spell to counter, so it is left out.
+     */
+    public static boolean isMadnessFodder(final Card c, final int manaLeft) {
+        final int cmc = getMadnessCMC(c);
+        return cmc >= 0 && cmc <= manaLeft && c.isCreature();
     }
 
     /** A card that can do nothing now: hand disruption (Duress, Mind Sludge) when every opponent's hand is empty. */
