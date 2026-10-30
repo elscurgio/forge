@@ -21,6 +21,7 @@ import forge.game.GameType;
 import forge.game.Match;
 import forge.game.player.RegisteredPlayer;
 import forge.gamemodes.tournament.system.AbstractTournament;
+import forge.gui.control.AiReviewSession;
 import forge.gamemodes.tournament.system.TournamentBracket;
 import forge.gamemodes.tournament.system.TournamentPairing;
 import forge.gamemodes.tournament.system.TournamentPlayer;
@@ -36,6 +37,9 @@ import forge.util.WordUtil;
 import forge.util.storage.IStorage;
 
 public class SimulateMatch {
+    /** -r: write an AI review log (hands and the AI's reasoning) for each game */
+    private static boolean reviewLog = false;
+
     public static void simulate(String[] args) {
         FModel.initialize(null, null);
 
@@ -87,6 +91,7 @@ public class SimulateMatch {
         }
 
         boolean outputGamelog = !params.containsKey("q");
+        reviewLog = params.containsKey("r");
 
         Long seed = null;
         if (params.containsKey("s")) {
@@ -205,6 +210,7 @@ public class SimulateMatch {
         System.out.println("\tA - AI profile per player, in the same order as the decks (e.g. -a Default Experimental)");
         System.out.println("\tc - Clock flag. Set the maximum time in seconds before calling the match a draw, defaults to 120.");
         System.out.println("\tq - Quiet flag. Output just the game result, not the entire game log.");
+        System.out.println("\tr - Review flag. Write an AI review log (hands, AI reasoning) for each game in <user dir>/ai-review.");
     }
 
     public static void simulateSingleMatch(final Match mc, int iGame, boolean outputGamelog) {
@@ -213,6 +219,7 @@ public class SimulateMatch {
 
         final Game g1 = mc.createGame();
         g1.setNoGUIUser();
+        final AiReviewSession review = reviewLog ? AiReviewSession.watch(g1) : null;
         // will run match in the same thread
         try {
             TimeLimitedCodeBlock.runWithTimeout(() -> {
@@ -228,6 +235,9 @@ public class SimulateMatch {
                 sw.stop();
             }
             g1.setGameOver(GameEndReason.Draw);
+            if (review != null) {
+                review.close();
+            }
         }
 
         List<GameLogEntry> log;
