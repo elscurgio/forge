@@ -1,10 +1,13 @@
 package forge.ai.premodern;
 
+import forge.ai.SpellApiToAi;
 import forge.game.Game;
+import forge.game.card.Card;
 import forge.game.card.CardLists;
 import forge.game.player.PlayerController;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
 import forge.game.zone.ZoneType;
 import org.testng.AssertJUnit;
 import org.testng.annotations.Test;
@@ -407,5 +410,88 @@ public class OdysseyReviewAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals("Mutilate cast " + mutilate.log, 1, mutilate.cast);
         AssertJUnit.assertEquals("two Swamps still open " + gameStateToString(game), 2,
                 CardLists.count(ai.getCardsIn(ZoneType.Battlefield), c -> c.getName().equals("Swamp") && !c.isTapped()));
+    }
+
+    // ---- series 4 (2026-11-06 logs, UG Madness vs MBC) ----
+
+    /** A spell by the opponent on the stack, aimed at {@code target}. */
+    private void oppCasts(Game game, String spell, Card target) {
+        Card card = addCardToZone(spell, opp(game), ZoneType.Hand);
+        SpellAbility sa = card.getFirstSpellAbility();
+        sa.setActivatingPlayer(opp(game));
+        sa.getTargets().add(target);
+        game.getStackZone().add(card);
+        game.getStack().add(sa);
+    }
+
+    private boolean willActivate(Player ai, SpellAbility sa) {
+        sa.setActivatingPlayer(ai);
+        return SpellApiToAi.Converter.get(sa).canPlayWithSubs(ai, sa).willingToPlay();
+    }
+
+    private SpellAbility activated(Card card) {
+        return card.getSpellAbilities().stream().filter(SpellAbility::isActivatedAbility).findFirst().get();
+    }
+
+    /** Log 101054, turns 14 and 18: Visara tapped in MBC's own turn, in response to a Daze, and couldn't block. */
+    @Test
+    public void testVisaraNotInOwnTurnEvenWithSomethingOnTheStack() {
+        Game game = visaraBoard(PhaseType.MAIN2, true);
+        Player ai = game.getPlayers().get(1);
+        Card visara = findCardWithName(game, "Visara the Dreadful");
+        oppCasts(game, "Shock", findCardWithName(game, "Anurid Brushhopper"));
+        AssertJUnit.assertFalse(willActivate(ai, activated(visara)));
+    }
+
+    /** On the opponent's turn it still answers what is on the stack. */
+    @Test
+    public void testVisaraAnswersOnTheOpponentsTurn() {
+        Game game = visaraBoard(PhaseType.MAIN1, false);
+        Player ai = game.getPlayers().get(1);
+        Card visara = findCardWithName(game, "Visara the Dreadful");
+        oppCasts(game, "Shock", findCardWithName(game, "Anurid Brushhopper"));
+        AssertJUnit.assertTrue(willActivate(ai, activated(visara)));
+    }
+
+    /** MBC with {@code swamps} Swamps and a Skeletal Scrying: the graveyard holds three spare cards. */
+    private Game scryingBoard(PhaseType phase, boolean aiTurn) {
+        Game game = mbcTurn(5, "Skeletal Scrying");
+        Player ai = game.getPlayers().get(1);
+        for (String card : new String[] {"Duress", "Duress", "Swamp"}) {
+            addCardToZone(card, ai, ZoneType.Graveyard);
+        }
+        game.getPhaseHandler().devModeSet(phase, aiTurn ? ai : opp(game));
+        return game;
+    }
+
+    /** Log 101054, comment 1: Skeletal Scrying waits for the end of the opponent's turn, to draw as many as possible. */
+    @Test
+    public void testScryingWaitsForTheOpponentsEndStep() {
+        Game game = scryingBoard(PhaseType.MAIN1, true);
+        Round own = record(game, "Skeletal Scrying");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("not in its own turn " + own.log, 0, own.cast);
+    }
+
+    @Test
+    public void testScryingAtTheOpponentsEndStep() {
+        Game game = scryingBoard(PhaseType.END_OF_TURN, false);
+        Round end = record(game, "Skeletal Scrying");
+        playUntilPhase(game, PhaseType.CLEANUP);
+        AssertJUnit.assertEquals("at the opponent's end step " + end.log, 1, end.cast);
+    }
+
+    /** Log 101054, comment 1: Diabolic Tutor for Riptide Replicator (a token every turn) rather than Undead Gladiator. */
+    @Test
+    public void testTutorForTheTokenEngine() {
+        Game game = mbcTurn(7, "Diabolic Tutor");
+        Player ai = game.getPlayers().get(1);
+        addCardToZone("Undead Gladiator", ai, ZoneType.Library);
+        addCardToZone("Riptide Replicator", ai, ZoneType.Library);
+        Round round = record(game, "Diabolic Tutor");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals("Diabolic Tutor should be cast " + round.log, 1, round.cast);
+        AssertJUnit.assertTrue("Riptide Replicator fetched " + gameStateToString(game),
+                ai.getCardsIn(ZoneType.Hand, ZoneType.Battlefield, ZoneType.Stack).anyMatch(c -> c.getName().equals("Riptide Replicator")));
     }
 }

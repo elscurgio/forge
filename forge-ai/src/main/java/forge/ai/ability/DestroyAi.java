@@ -74,11 +74,16 @@ public class DestroyAi extends SpellAbilityAi {
         final Card source = sa.getHostCard();
         if (sa.isTrigger() || !sa.isActivatedAbility() || !source.isCreature() || !sa.getPayCosts().hasTapCost()
                 || sa.getPayCosts().hasSpecificCostType(CostSacrifice.class)
-                || !sa.getParamOrDefault("ValidTgts", "").startsWith("Creature")
-                || !ai.getGame().getStack().isEmpty()) {
+                || !sa.getParamOrDefault("ValidTgts", "").startsWith("Creature")) {
             return super.checkPhaseRestrictions(ai, sa, ph);
         }
-        if (ph.isPlayerTurn(ai) || ph.getPhase().isBefore(PhaseType.COMBAT_DECLARE_BLOCKERS)) {
+        final boolean stackEmpty = ai.getGame().getStack().isEmpty();
+        if (ph.isPlayerTurn(ai)) {
+            // tapped now, it can't block: only when forced, something on the stack about to kill it
+            if (stackEmpty || !ComputerUtil.predictCreatureWillDieThisTurn(ai, source, sa)) {
+                return false;
+            }
+        } else if (stackEmpty && ph.getPhase().isBefore(PhaseType.COMBAT_DECLARE_BLOCKERS)) {
             return false;
         }
         return super.checkPhaseRestrictions(ai, sa, ph);

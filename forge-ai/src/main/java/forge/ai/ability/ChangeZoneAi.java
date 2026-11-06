@@ -1666,6 +1666,9 @@ public class ChangeZoneAi extends SpellAbilityAi {
             if (c == null && origin.contains(ZoneType.Library)) {
                 c = ComputerUtilCard.getAnswerToThreat(decider, fetchList);
             }
+            if (c == null && origin.contains(ZoneType.Library)) {
+                c = ComputerUtilCard.getTokenEngine(decider, fetchList);
+            }
             if (c == null) {
                 if (fetchList.allMatch(CardPredicates.LANDS)) {
                     // we're only choosing from lands, so get the best land

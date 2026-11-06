@@ -1409,6 +1409,39 @@ public class ComputerUtilCard {
         return cmc >= 0 && cmc <= manaLeft && c.isCreature();
     }
 
+    /**
+     * When tutoring with the mana to use it: a noncreature permanent that makes a token for mana every turn
+     * (Riptide Replicator) is a win condition, worth more than the best creature.
+     */
+    public static Card getTokenEngine(final Player ai, final CardCollectionView fetchList) {
+        if (ai.getLandsInPlay().size() < 6) {
+            return null;
+        }
+        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
+            if (isTokenEngine(c)) {
+                return null;
+            }
+        }
+        for (final Card c : fetchList) {
+            if (isTokenEngine(c)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isTokenEngine(final Card c) {
+        if (c.isCreature() || c.isLand() || c.isInstant() || c.isSorcery()) {
+            return false;
+        }
+        for (final SpellAbility sa : c.getSpellAbilities()) {
+            if (sa.isActivatedAbility() && sa.getApi() == ApiType.Token) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** A card that can do nothing now: hand disruption (Duress, Mind Sludge) when every opponent's hand is empty. */
     public static boolean isDeadCard(final Player ai, final Card c) {
         if (c.isLand() || c.getSpells().isEmpty()) {

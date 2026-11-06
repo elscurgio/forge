@@ -166,6 +166,14 @@ public class DrawAi extends SpellAbilityAi {
             isSacCost = true;
         }
 
+        // Skeletal Scrying: an instant that draws X, X being the cards exiled from the graveyard. Wait for the end of
+        // the opponent's turn, when the graveyard and the mana are at their biggest.
+        if (sa.isSpell() && sa.getHostCard().isInstant() && "Count$xPaid".equals(sa.getSVar("X")) && sa.getPayCosts() != null
+                && sa.getPayCosts().getCostParts().stream().anyMatch(part -> part instanceof CostExile)
+                && ai.getGame().getStack().isEmpty()) {
+            return !ph.isPlayerTurn(ai) && ph.is(PhaseType.END_OF_TURN);
+        }
+
         // Don't use draw abilities before main 2 if possible
         if (ph.getPhase().isBefore(PhaseType.MAIN2) && !sa.hasParam("ActivationPhases")
                 && !ComputerUtil.castSpellInMain1(ai, sa) && !isSacCost) {
