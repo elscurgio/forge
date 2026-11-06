@@ -360,6 +360,14 @@ public class ComputerUtilAbility {
                 if (source.isCreature() || (sa.isSpell() && sa.getApi() == ApiType.Token)) {
                     p += 1;
                 }
+                // madness: the discard outlet first, and the looter that digs for one, before a bigger creature
+                if (source.isInZone(ZoneType.Hand) && sa.isSpell() && ComputerUtilCard.needsDiscardOutlet(ai)) {
+                    if (ComputerUtilCard.isDiscardOutlet(source)) {
+                        p += 10;
+                    } else if (sa.getApi() == ApiType.Draw && sa.findSubAbilityByType(ApiType.Discard) != null) {
+                        p += 5;
+                    }
+                }
                 if (ComputerUtilCard.isCardRemAIDeck(sa.getOriginalHost() != null ? sa.getOriginalHost() : source)) {
                     p -= 10;
                 }

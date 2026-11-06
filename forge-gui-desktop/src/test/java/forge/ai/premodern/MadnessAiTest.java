@@ -138,4 +138,45 @@ public class MadnessAiTest extends PremodernAiTest {
         int flashback = countCardsWithName(game, "Roar of the Wurm", ZoneType.Graveyard) + countCardsWithName(game, "Deep Analysis", ZoneType.Graveyard);
         AssertJUnit.assertEquals("two flashback cards in the graveyard " + gameStateToString(game), 2, flashback);
     }
+
+    /** Log 101054, comment 2: with four lands the discard outlet comes down before Wonder. */
+    @Test
+    public void testOutletBeforeWonder() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards("Island", 2, ai);
+        addCards("Forest", 2, ai);
+        addCardToZone("Wonder", ai, ZoneType.Hand);
+        addCardToZone("Wild Mongrel", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        ai.addLandPlayedThisTurn();
+        Round mongrel = record(game, "Wild Mongrel");
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals(gameStateToString(game), 1, mongrel.cast);
+    }
+
+    /** Log 101054, turn 11: seven lands, Wonder and Careful Study in hand, Wild Mongrel on top of the library. Study first. */
+    @Test
+    public void testStudyDigsForTheOutletBeforeWonder() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCards("Island", 4, ai);
+        addCards("Forest", 3, ai);
+        addCardToZone("Wonder", ai, ZoneType.Hand);
+        addCardToZone("Careful Study", ai, ZoneType.Hand);
+        addCardToZone("Circular Logic", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        Card mongrel = createCard("Wild Mongrel", ai);
+        mongrel.setGameTimestamp(game.getNextTimestamp());
+        ai.getZone(ZoneType.Library).add(mongrel, 0);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        ai.addLandPlayedThisTurn();
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        AssertJUnit.assertEquals(gameStateToString(game), 1, countCardsWithName(game, "Wild Mongrel", ZoneType.Battlefield));
+    }
 }

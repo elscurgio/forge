@@ -51,6 +51,8 @@ import forge.game.card.CounterEnumType;
 import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
 import forge.game.cost.Cost;
+import forge.game.cost.CostDiscard;
+import forge.game.cost.CostPart;
 import forge.game.cost.CostPayEnergy;
 import forge.game.cost.CostRemoveCounter;
 import forge.game.cost.CostSacrifice;
@@ -1407,6 +1409,32 @@ public class ComputerUtilCard {
     public static boolean isMadnessFodder(final Card c, final int manaLeft) {
         final int cmc = getMadnessCMC(c);
         return cmc >= 0 && cmc <= manaLeft && c.isCreature();
+    }
+
+    /** A creature that turns cards from the hand into an effect: Wild Mongrel, Aquamoeba, Waterfront Bouncer. */
+    public static boolean isDiscardOutlet(final Card c) {
+        if (!c.isCreature()) {
+            return false;
+        }
+        for (final SpellAbility sa : c.getSpellAbilities()) {
+            if (sa.isActivatedAbility() && sa.getPayCosts() != null) {
+                for (final CostPart part : sa.getPayCosts().getCostParts()) {
+                    if (part instanceof CostDiscard && !part.payCostFromSource()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * A deck built around a discard outlet (madness) that has none on the battlefield yet: it finds or casts one
+     * before the rest of its turn.
+     */
+    public static boolean needsDiscardOutlet(final Player ai) {
+        return !ai.getCardsIn(ZoneType.Battlefield).anyMatch(ComputerUtilCard::isDiscardOutlet)
+                && ai.getCardsIn(List.of(ZoneType.Hand, ZoneType.Library)).anyMatch(ComputerUtilCard::isDiscardOutlet);
     }
 
     /**
