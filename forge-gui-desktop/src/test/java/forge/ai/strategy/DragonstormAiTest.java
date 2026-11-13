@@ -172,4 +172,50 @@ public class DragonstormAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals("Rite of Flame kept", 1, countCardsWithName(game, "Rite of Flame", ZoneType.Hand));
         AssertJUnit.assertEquals("Dragonstorm kept", 1, countCardsWithName(game, "Dragonstorm", ZoneType.Hand));
     }
+
+    /** Turn one: with a land and nothing else to spend it on, the AI suspends Lotus Bloom for 0. */
+    @Test
+    public void testAiSuspendsLotusBloomOnTurnOne() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        addCard("Island", ai);
+        addCardToZone("Lotus Bloom", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(game.getPlayers().get(0), 10);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals("Lotus Bloom suspended", 1, countCardsWithName(game, "Lotus Bloom", ZoneType.Exile));
+        Card suspended = ai.getCardsIn(ZoneType.Exile).get(0);
+        AssertJUnit.assertEquals(3, suspended.getCounters(forge.game.card.CounterEnumType.TIME));
+    }
+
+    /** The guide's turn four: Bloom comes off suspend at the upkeep (spell one), then Rite, Song and Dragonstorm. */
+    @Test
+    public void testAiRunsTheTurnFourLine() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCards("Mountain", 4, ai);
+        Card bloom = addCardToZone("Lotus Bloom", ai, ZoneType.Exile);
+        bloom.addCounterInternal(forge.game.card.CounterEnumType.TIME, 1, ai, false,
+                new forge.game.GameEntityCounterTable(), null);
+        addCardToZone("Rite of Flame", ai, ZoneType.Hand);
+        addCardToZone("Seething Song", ai, ZoneType.Hand);
+        addCardToZone("Dragonstorm", ai, ZoneType.Hand);
+        stack(ai, 4);
+        fillLibrary(opponent, 10);
+        opponent.setLife(20, null);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, opponent);
+        game.getAction().checkStateEffects(true);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+        for (int i = 0; i < 400 && !game.isGameOver() && !(game.getPhaseHandler().is(PhaseType.END_OF_TURN)
+                && game.getPhaseHandler().isPlayerTurn(ai)); i++) {
+            game.getPhaseHandler().mainLoopStep();
+        }
+
+        AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
 }
