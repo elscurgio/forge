@@ -1,5 +1,7 @@
 package forge.ai.ability;
 
+import com.google.common.collect.Iterables;
+
 import forge.ai.*;
 import forge.game.Game;
 import forge.game.ability.AbilityUtils;
@@ -73,6 +75,10 @@ public class ChangeZoneAllAi extends SpellAbilityAi {
         oppType = AbilityUtils.filterListByType(oppType, sa.getParam("ChangeType"), sa);
         computerType = AbilityUtils.filterListByType(computerType, sa.getParam("ChangeType"), sa);
         
+        if ("DiscardProtection".equals(aiLogic)) {
+            return discardProtection(ai) ? new AiAbilityDecision(100, AiPlayDecision.WillPlay)
+                    : new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
         if ("LivingDeath".equals(aiLogic)) {
             return SpecialCardAi.LivingDeath.consider(ai, sa);
         } else if ("Timetwister".equals(aiLogic)) {
@@ -400,4 +406,18 @@ public class ChangeZoneAllAi extends SpellAbilityAi {
         return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
     }
 
+    /**
+     * Ignorant Bliss: exiling the hand is only worth it as the answer to an opponent's discard that targets the AI and
+     * has something to take. On the AI's own turn it would only lose the turn.
+     */
+    private static boolean discardProtection(final Player ai) {
+        final SpellAbility top = ai.getGame().getStack().peekAbility();
+        if (top == null || !top.getActivatingPlayer().isOpponentOf(ai) || top.getApi() != ApiType.Discard) {
+            return false;
+        }
+        if (ai.getCardsIn(ZoneType.Hand).size() < 2) {
+            return false; // the Bliss itself is the only card
+        }
+        return top.usesTargeting() && top.getTargets().getTargetPlayers().iterator().hasNext() && Iterables.contains(top.getTargets().getTargetPlayers(), ai);
+    }
 }
