@@ -1554,6 +1554,11 @@ public class ChangeZoneAi extends SpellAbilityAi {
                 if (keycardFound != null) return keycardFound;
 
                 return ComputerUtilCard.getBestAI(fetchList); // generally also means the most expensive one or close to it
+            } else if ("StormDragons".equals(logic)) {
+                final Card damaging = StormCombo.bestDamageDragon(fetchList);
+                if (damaging != null) {
+                    return damaging;
+                }
             } else if ("Mairsil".equals(logic)) {
                 return SpecialCardAi.MairsilThePretender.considerCardFromList(fetchList, sa);
             } else if ("SurvivalOfTheFittest".equals(logic)) {

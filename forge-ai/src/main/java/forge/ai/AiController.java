@@ -1738,6 +1738,10 @@ public class AiController {
                         continue;
                     }
 
+                    if (sa.getApi() != ApiType.Counter && (StormCombo.holdFinisher(player, sa) || StormCombo.reservedForCombo(player, sa))) {
+                        continue; // a kill is in the library but not with this storm count and mana
+                    }
+
                     if (sa.getHostCard().hasKeyword(Keyword.STORM)
                             && sa.getApi() != ApiType.Counter // AI would suck at trying to deliberately proc a Storm counterspell
                             && player.getZone(ZoneType.Hand).contains(

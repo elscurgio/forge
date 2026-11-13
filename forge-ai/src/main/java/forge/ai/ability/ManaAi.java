@@ -74,6 +74,9 @@ public class ManaAi extends SpellAbilityAi {
         if (logic.startsWith("ManaRitual")) {
              return ph.is(PhaseType.MAIN2, ai) || ph.is(PhaseType.MAIN1, ai);
         }
+        if (logic.startsWith("BlackLotus") && StormCombo.planActive(ai)) {
+            return ph.is(PhaseType.MAIN1, ai) || ph.is(PhaseType.MAIN2, ai); // its mana floats until the finisher
+        }
         if ("AtOppEOT".equals(logic)) {
             return ph.is(PhaseType.END_OF_TURN) && ph.getNextTurn() == ai
                     && (!ai.getManaPool().hasBurn() || !ai.canLoseLife() || ai.cantLoseForZeroOrLessLife());
@@ -131,6 +134,15 @@ public class ManaAi extends SpellAbilityAi {
     public static boolean doManaRitualLogic(Player ai, SpellAbility sa, boolean fromTrigger) {
         final Card host = sa.getHostCard();
         final String logic = sa.getParamOrDefault("AILogic", "");
+
+        // a ritual that starts a chain ending in a storm kill (Dragonstorm)
+        if (logic.startsWith("ManaRitual") && StormCombo.ritualFeedsKill(ai, sa)) {
+            return true;
+        }
+        // Lotus Bloom and the like: their mana is part of the chain
+        if (logic.startsWith("BlackLotus") && host.isInZone(ZoneType.Battlefield) && StormCombo.planActive(ai)) {
+            return true;
+        }
 
         if (sa.usesTargeting()) { // Rousing Refrain
             PlayerCollection targetableOpps = ai.getOpponents().filter(PlayerPredicates.isTargetableBy(sa));
