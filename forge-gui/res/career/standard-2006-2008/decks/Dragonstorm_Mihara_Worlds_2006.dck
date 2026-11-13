@@ -1,0 +1,30 @@
+[metadata]
+Name=Dragonstorm (Makihito Mihara, World Championship 2006)
+Event=World Championship 2006
+Pilot=Makihito Mihara
+Source URL=https://www.mtgtop8.com/event?d=253163&e=9255&f=ST
+[Main]
+1 Calciform Pools|TSP
+1 Dreadship Reef|TSP
+8 Island|TSP
+4 Mountain|TSP
+4 Shivan Reef|10E
+4 Steam Vents|GPT
+4 Bogardan Hellkite|TSP
+2 Hunted Dragon|RAV
+4 Dragonstorm|SCG
+4 Gigadrowse|GPT
+4 Remand|RAV
+4 Rite of Flame|CSP
+4 Seething Song|9ED
+4 Sleight of Hand|9ED
+4 Telling Time|RAV
+4 Lotus Bloom|TSP
+[Sideboard]
+1 Calciform Pools|TSP
+2 Dreadship Reef|TSP
+3 Ignorant Bliss|DIS
+3 Pyroclasm|10E
+4 Repeal|GPT
+1 Teferi, Mage of Zhalfir|TSP
+1 Trickbind|TSP
