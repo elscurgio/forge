@@ -85,4 +85,39 @@ public class DragonstormAiTest extends PremodernAiTest {
                 + ai.getCardsIn(ZoneType.Graveyard) + " bf " + ai.getCardsIn(ZoneType.Battlefield) + " life "
                 + game.getPlayers().get(0).getLife(), game.isGameOver());
     }
+
+    /** An opponent Island left untapped may be a counterspell: the AI waits and keeps its rituals. */
+    @Test
+    public void testAiWaitsForOpenBlueMana() {
+        Game game = comboTurn(15, 4, 4);
+        game.getPlayers().get(0).getZone(ZoneType.Battlefield).add(createCard("Island", game.getPlayers().get(0)));
+        Round round = record(game, "Dragonstorm");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals("Dragonstorm kept: " + round.log, 0, round.cast);
+        AssertJUnit.assertEquals("Rite of Flame kept", 1, countCardsWithName(game, "Rite of Flame", ZoneType.Hand));
+        AssertJUnit.assertEquals(15, game.getPlayers().get(0).getLife());
+    }
+
+    /** The same table with the Island tapped, or with no blue at all: the window is open. */
+    @Test
+    public void testAiGoesWhenTheOpenManaIsNotBlue() {
+        Game game = comboTurn(15, 4, 4);
+        addCard("Mountain", game.getPlayers().get(0));
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
+
+    @Test
+    public void testAiGoesWhenTheBlueManaIsTapped() {
+        Game game = comboTurn(15, 4, 4);
+        addCard("Island", game.getPlayers().get(0)).setTapped(true);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
 }

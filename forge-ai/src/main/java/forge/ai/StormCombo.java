@@ -148,6 +148,33 @@ public final class StormCombo {
         return false;
     }
 
+    /** Whether an opponent has an untapped source of blue mana: the AI can't know it is not a counterspell. */
+    static boolean opponentHasOpenBlue(final Player ai) {
+        for (final Player opp : ai.getOpponents()) {
+            for (final Card c : opp.getCardsIn(ZoneType.Battlefield)) {
+                if (c.isTapped()) {
+                    continue;
+                }
+                for (final SpellAbility ma : c.getManaAbilities()) {
+                    if (ma.getManaPart() != null && ma.getManaPart().canProduce("U", ma)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The plan B: in danger of dying or late in the game, the AI goes whatever the opponent may hold. */
+    static boolean forced(final Player ai) {
+        return ai.getTurn() >= 8 || ComputerUtil.aiLifeInDanger(ai, false, 0);
+    }
+
+    /** The chain may start: no open blue mana across the table, or no time to wait. */
+    static boolean windowOpen(final Player ai) {
+        return !opponentHasOpenBlue(ai) || forced(ai);
+    }
+
     private static int stormNow(final Player ai) {
         final Game game = ai.getGame();
         return game.getStack().getSpellsCastThisTurn().size();
@@ -156,7 +183,7 @@ public final class StormCombo {
     /** Whether casting this ritual first can still lead to a kill with the finisher. */
     public static boolean ritualFeedsKill(final Player ai, final SpellAbility ritualSa) {
         final Card finisher = finisher(ai);
-        if (finisher == null) {
+        if (finisher == null || !windowOpen(ai)) {
             return false;
         }
         final List<Integer> dragons = dragonDamage(ai);
@@ -178,7 +205,7 @@ public final class StormCombo {
     /** Whether the rituals in hand, the lands and the mana sources make a chain that ends in a kill now. */
     public static boolean planActive(final Player ai) {
         final Card finisher = finisher(ai);
-        if (finisher == null) {
+        if (finisher == null || !windowOpen(ai)) {
             return false;
         }
         return search(rituals(ai, finisher), ComputerUtilMana.getAvailableManaEstimate(ai), stormNow(ai), finisher.getCMC(),
@@ -194,7 +221,7 @@ public final class StormCombo {
             return false;
         }
         final Card finisher = finisher(ai);
-        if (finisher == null) {
+        if (finisher == null || !windowOpen(ai)) {
             return false;
         }
         final Card host = sa.getHostCard();
@@ -226,6 +253,6 @@ public final class StormCombo {
         if (dragons.isEmpty() || damage(dragons, dragons.size()) < life) {
             return false; // no kill in the library: cast it for the best creature, as before
         }
-        return damage(dragons, stormNow(ai) + 1) < life;
+        return damage(dragons, stormNow(ai) + 1) < life || !windowOpen(ai);
     }
 }
