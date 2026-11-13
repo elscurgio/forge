@@ -164,6 +164,8 @@ public class DragonstormAiTest extends PremodernAiTest {
     public void testAiDoesNotCountACantripThatCostsTheKill() {
         Game game = comboTurn(20, 4, 4);
         Player ai = game.getPlayers().get(1);
+        // an open flyer: Hunted Dragon would not get through, so it is no damage
+        addCard("Serra Angel", game.getPlayers().get(0)).setSickness(false);
         addCard("Island", ai);
         addCardToZone("Sleight of Hand", ai, ZoneType.Hand);
 
@@ -217,5 +219,125 @@ public class DragonstormAiTest extends PremodernAiTest {
         }
 
         AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
+
+    /** Four lands, Lotus Bloom, two Rites, Seething Song and Dragonstorm: four copies. */
+    private Game fourCopies(int opponentLife, int hellkites) {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCards("Mountain", 4, ai);
+        addCard("Lotus Bloom", ai);
+        addCards("Rite of Flame", 2, ai).forEach(c -> c.getGame().getAction().moveTo(ZoneType.Hand, c, null, null));
+        addCardToZone("Seething Song", ai, ZoneType.Hand);
+        addCardToZone("Dragonstorm", ai, ZoneType.Hand);
+        stack(ai, hellkites);
+        fillLibrary(opponent, 10);
+        opponent.setLife(opponentLife, null);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        return game;
+    }
+
+    /** Hunted Dragon flies in with haste for 6: three Hellkites and Hunted Dragon make the 21. */
+    @Test
+    public void testHuntedDragonMakesUpTheDamage() {
+        Game game = fourCopies(21, 3);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
+
+    /** An opposing flyer can block it: 15 damage is not 21, so the AI keeps its cards. */
+    @Test
+    public void testAnOpenFlyerTakesHuntedDragonOutOfTheCount() {
+        Game game = fourCopies(21, 3);
+        addCard("Serra Angel", game.getPlayers().get(0)).setSickness(false);
+        Round round = record(game, "Dragonstorm");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals("Dragonstorm kept: " + round.log, 0, round.cast);
+        AssertJUnit.assertEquals(2, countCardsWithName(game, "Rite of Flame", ZoneType.Hand));
+    }
+
+    /** A Hellkite drawn is no longer a copy in the library: three left make 15, and ten mana leave nothing to cast it. */
+    @Test
+    public void testADrawnHellkiteIsNotCountedTwice() {
+        Game game = fourCopies(20, 3);
+        addCard("Serra Angel", game.getPlayers().get(0)).setSickness(false);
+        addCardToZone("Bogardan Hellkite", game.getPlayers().get(1), ZoneType.Hand);
+        Round round = record(game, "Dragonstorm");
+
+        playUntilPhase(game, PhaseType.MAIN2);
+
+        AssertJUnit.assertEquals("Dragonstorm kept: " + round.log, 0, round.cast);
+    }
+
+    /** No Dragonstorm, but Hunted Dragon in hand: a Rite pays for it and it kills in the air. */
+    @Test
+    public void testAiWinsWithoutTheComboWhenAHastyDragonKills() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCards("Mountain", 4, ai);
+        addCardToZone("Rite of Flame", ai, ZoneType.Hand);
+        addCardToZone("Seething Song", ai, ZoneType.Hand);
+        addCardToZone("Hunted Dragon", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(opponent, 10);
+        opponent.setLife(6, null);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
+
+    /** No kill and no Dragonstorm: rituals still pay for the Hellkite the lands alone can't cast. */
+    @Test
+    public void testAiUsesRitualsToCastABigDragon() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCards("Mountain", 5, ai);
+        addCardToZone("Rite of Flame", ai, ZoneType.Hand);
+        addCardToZone("Seething Song", ai, ZoneType.Hand);
+        addCardToZone("Bogardan Hellkite", ai, ZoneType.Hand);
+        fillLibrary(ai, 10);
+        fillLibrary(opponent, 10);
+        opponent.setLife(30, null);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals("Hellkite cast", 1, countCardsWithName(game, "Bogardan Hellkite", ZoneType.Battlefield));
+    }
+
+    /** Plan B: from its eighth turn the AI casts Dragonstorm even when the copies will not kill. */
+    @Test
+    public void testAiGoesAnywayOnItsEighthTurn() {
+        Game game = fourCopies(40, 4);
+        Player ai = game.getPlayers().get(1);
+        for (int i = 0; i < 8; i++) {
+            ai.incrementTurn();
+        }
+        Round round = record(game, "Dragonstorm");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertTrue("Dragonstorm cast: " + round.log, round.cast > 0);
+    }
+
+    /** Before that, with 40 life to go and 20 damage in the library, there is no kill and no reason to rush: as before. */
+    @Test
+    public void testAiWaitsWhileTheKillIsOutOfReachButPossible() {
+        Game game = fourCopies(21, 4);
+        addCard("Serra Angel", game.getPlayers().get(0)).setSickness(false);
+        Round round = record(game, "Dragonstorm");
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals("Dragonstorm kept: " + round.log, 0, round.cast);
     }
 }

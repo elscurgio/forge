@@ -3,6 +3,7 @@ package forge.ai.ability;
 import forge.ai.ComputerUtil;
 import forge.ai.ComputerUtilCombat;
 import forge.ai.SpellAbilityAi;
+import forge.ai.StormCombo;
 import forge.game.Game;
 import forge.game.card.Card;
 import forge.game.card.CardCollectionView;
@@ -96,6 +97,10 @@ public abstract class DamageAiBase extends SpellAbilityAi {
         }
         if (restDamage == 0) {
             return false;
+        }
+
+        if (StormCombo.lethalWithPending(comp, restDamage)) {
+            return true; // the damage still to come finishes the opponent: all of it goes to the face
         }
 
         if ((enemy.getLife() - restDamage) < 5) {
