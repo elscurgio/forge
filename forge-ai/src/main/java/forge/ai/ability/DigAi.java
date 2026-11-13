@@ -55,7 +55,8 @@ public class DigAi extends SpellAbilityAi {
 
         // Don't use draw abilities before main 2 if possible
         if (game.getPhaseHandler().getPhase().isBefore(PhaseType.MAIN2) && !sa.hasParam("ActivationPhases")
-                && !sa.hasParam("DestinationZone") && !ComputerUtil.castSpellInMain1(ai, sa)) {
+                && !sa.hasParam("DestinationZone") && !ComputerUtil.castSpellInMain1(ai, sa)
+                && !StormCombo.castCantripFirst(ai, sa)) {
             return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
         }
 

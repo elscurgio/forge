@@ -144,4 +144,32 @@ public class DragonstormAiTest extends PremodernAiTest {
 
         AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
     }
+
+    /** A cantrip is one more spell: Sleight of Hand first, then the chain makes four copies, 20 damage. */
+    @Test
+    public void testAiCastsACantripFirstToGetTheLastCopy() {
+        // five in the library: Sleight of Hand may take one of them into the hand
+        Game game = comboTurn(20, 5, 4);
+        Player ai = game.getPlayers().get(1);
+        addCard("Island", ai);
+        addCardToZone("Sleight of Hand", ai, ZoneType.Hand);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
+
+    /** With only four Hellkites a cantrip that takes one would leave three copies short: no cantrip, no waste. */
+    @Test
+    public void testAiDoesNotCountACantripThatCostsTheKill() {
+        Game game = comboTurn(20, 4, 4);
+        Player ai = game.getPlayers().get(1);
+        addCard("Island", ai);
+        addCardToZone("Sleight of Hand", ai, ZoneType.Hand);
+
+        playUntilPhase(game, PhaseType.MAIN2);
+
+        AssertJUnit.assertEquals("Rite of Flame kept", 1, countCardsWithName(game, "Rite of Flame", ZoneType.Hand));
+        AssertJUnit.assertEquals("Dragonstorm kept", 1, countCardsWithName(game, "Dragonstorm", ZoneType.Hand));
+    }
 }

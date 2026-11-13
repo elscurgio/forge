@@ -221,6 +221,67 @@ public final class StormCombo {
         return true;
     }
 
+    /** Cheap library-digging spells in hand: one more spell for the count, at the price of a dragon taken into the hand. */
+    static List<Card> cantrips(final Player ai) {
+        final List<Card> out = new ArrayList<>();
+        for (final Card c : ai.getCardsIn(ZoneType.Hand)) {
+            final SpellAbility sa = c.getFirstSpellAbility();
+            if (!c.isPermanent() && c.getCMC() >= 1 && c.getCMC() <= 2 && sa != null && sa.isSpell()
+                    && sa.getApi() == ApiType.Dig) {
+                out.add(c);
+            }
+        }
+        out.sort((a, b) -> Integer.compare(a.getCMC(), b.getCMC()));
+        return out;
+    }
+
+    private static int blueSources(final Player ai) {
+        int n = 0;
+        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
+            for (final SpellAbility ma : c.getManaAbilities()) {
+                if (ma.getManaPart() != null && ma.getManaPart().canProduce("U", ma) && !c.isTapped()) {
+                    n++;
+                    break;
+                }
+            }
+        }
+        return n;
+    }
+
+    /**
+     * The fewest cantrips, cast before the rituals, that make a chain ending in a kill; -1 if there is none. A cantrip
+     * counts as one more spell, costs its mana and, to be safe, takes the best dragon of the library into the hand.
+     */
+    static int cantripsNeeded(final Player ai) {
+        final Card finisher = finisher(ai);
+        if (finisher == null || !windowOpen(ai)) {
+            return -1;
+        }
+        final List<Ritual> rituals = rituals(ai, finisher);
+        final List<Card> cantrips = cantrips(ai);
+        final List<Integer> dragons = dragonDamage(ai);
+        final int mana = manaNow(ai), life = opponentLife(ai);
+        int cost = 0;
+        for (int n = 0; n <= Math.min(cantrips.size(), blueSources(ai)); n++) {
+            if (n > 0) {
+                cost += cantrips.get(n - 1).getCMC();
+            }
+            if (n > dragons.size() || mana < cost) {
+                break;
+            }
+            if (search(rituals, mana - cost, stormNow(ai) + n, finisher.getCMC(), dragons.subList(n, dragons.size()), life,
+                    redNow(ai))) {
+                return n;
+            }
+        }
+        return -1;
+    }
+
+    /** Whether the cantrip must be cast now, in the first main phase, before the rituals. */
+    public static boolean castCantripFirst(final Player ai, final SpellAbility sa) {
+        return cantrips(ai).contains(sa.getHostCard()) && cantripsNeeded(ai) > 0;
+    }
+
     private static int stormNow(final Player ai) {
         final Game game = ai.getGame();
         return game.getStack().getSpellsCastThisTurn().size();
@@ -280,9 +341,7 @@ public final class StormCombo {
                 return false;
             }
         }
-        final List<Integer> dragons = dragonDamage(ai);
-        final int life = opponentLife(ai);
-        return search(all, manaNow(ai), stormNow(ai), finisher.getCMC(), dragons, life, redNow(ai));
+        return cantripsNeeded(ai) >= 0 && !castCantripFirst(ai, sa);
     }
 
     /**
