@@ -340,4 +340,91 @@ public class DragonstormAiTest extends PremodernAiTest {
 
         AssertJUnit.assertEquals("Dragonstorm kept: " + round.log, 0, round.cast);
     }
+
+    // ---- Gigadrowse ----
+
+    /** The AI's turn comes next, with the chain ready and three blue sources open on the other side. */
+    private Game endOfTheirTurn(int hellkites) {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCards("Mountain", 4, ai);
+        addCards("Island", 3, ai);
+        addCard("Lotus Bloom", ai);
+        addCardToZone("Rite of Flame", ai, ZoneType.Hand);
+        addCardToZone("Seething Song", ai, ZoneType.Hand);
+        addCardToZone("Dragonstorm", ai, ZoneType.Hand);
+        addCardToZone("Gigadrowse", ai, ZoneType.Hand);
+        stack(ai, hellkites);
+        fillLibrary(opponent, 10);
+        addCards("Island", 3, opponent);
+        opponent.setLife(15, null);
+        game.getPhaseHandler().devModeSet(PhaseType.END_OF_TURN, opponent);
+        game.getAction().checkStateEffects(true);
+        return game;
+    }
+
+    private long tappedIslands(Game game) {
+        return game.getPlayers().get(0).getCardsIn(ZoneType.Battlefield).stream()
+                .filter(c -> c.getName().equals("Island") && c.isTapped()).count();
+    }
+
+    /** The chain would kill next turn but the Islands may hold a counterspell: Gigadrowse, replicated, taps all three. */
+    @Test
+    public void testGigadrowseTapsTheOpenBlueManaAtTheirEndOfTurn() {
+        Game game = endOfTheirTurn(4);
+        Round round = record(game, "Gigadrowse");
+
+        playUntilNextTurn(game);
+
+        AssertJUnit.assertEquals("Gigadrowse and two copies: " + round.log, 3, round.cast);
+        AssertJUnit.assertEquals("three Islands tapped: " + round.log, 3, tappedIslands(game));
+    }
+
+    /** No chain, no window to make: Gigadrowse stays in hand. */
+    @Test
+    public void testGigadrowseWaitsWithoutAChain() {
+        Game game = endOfTheirTurn(0);
+        Round round = record(game, "Gigadrowse");
+
+        playUntilNextTurn(game);
+
+        AssertJUnit.assertEquals(round.log.toString(), 0, round.cast);
+    }
+
+    /** On its own turn the AI does not spend Gigadrowse on nothing. */
+    @Test
+    public void testGigadrowseIsNotCastOnItsOwnTurn() {
+        Game game = endOfTheirTurn(0);
+        Player ai = game.getPlayers().get(1);
+        addCard("Craw Wurm", game.getPlayers().get(0)).setSickness(false);
+        Round round = record(game, "Gigadrowse");
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertEquals(round.log.toString(), 0, round.cast);
+    }
+
+    /** Facing a lethal attack, the AI taps the attacker before it is declared. */
+    @Test
+    public void testGigadrowseTapsALethalAttacker() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCard("Island", ai);
+        addCardToZone("Gigadrowse", ai, ZoneType.Hand);
+        Card wurm = addCard("Craw Wurm", opponent);
+        wurm.setSickness(false);
+        ai.setLife(5, null);
+        fillLibrary(ai, 10);
+        fillLibrary(opponent, 10);
+        Round round = record(game, "Gigadrowse");
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, opponent);
+        game.getAction().checkStateEffects(true);
+
+        playUntilPhase(game, PhaseType.COMBAT_DECLARE_ATTACKERS);
+
+        AssertJUnit.assertEquals("Gigadrowse cast: " + round.log, 1, round.cast);
+        AssertJUnit.assertTrue("Craw Wurm tapped", wurm.isTapped());
+    }
 }

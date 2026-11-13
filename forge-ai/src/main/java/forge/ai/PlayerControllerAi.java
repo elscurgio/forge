@@ -1706,6 +1706,9 @@ public class PlayerControllerAi extends PlayerController {
         if (sa.hasOptionalKeywordAmount(keyword)) {
             return Math.min(sa.getOptionalKeywordAmount(keyword), max);
         }
+        if (keyword.getKeyword() == Keyword.REPLICATE && "TapLands".equals(sa.getParam("AILogic"))) {
+            max = Math.min(max, StormCombo.gigadrowseCopies(player)); // one copy per blue source to tap, not all the mana
+        }
         // TODO: improve the logic depending on the keyword and the playability of the cost-modified SA (enough targets present etc.)
         if (keyword.getKeyword() == Keyword.CASUALTY
                 && "true".equalsIgnoreCase(sa.getHostCard().getSVar("AINoCasualtyPayment"))) {

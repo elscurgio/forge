@@ -21,12 +21,37 @@ import forge.util.collect.FCollectionView;
 public class TapAi extends TapAiBase {
 
     @Override
+    protected AiAbilityDecision doTriggerNoCost(Player ai, SpellAbility sa, boolean mandatory) {
+        if ("TapLands".equals(sa.getParam("AILogic"))) {
+            // a copy of Gigadrowse: another blue source, not the one the others already tap
+            final Card target = StormCombo.gigadrowseCopyTarget(ai);
+            if (target == null || !sa.canTarget(target)) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            sa.resetTargets();
+            sa.getTargets().add(target);
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
+        return super.doTriggerNoCost(ai, sa, mandatory);
+    }
+
+    @Override
     protected AiAbilityDecision checkApiLogic(Player ai, SpellAbility sa) {
         final PhaseHandler phase = ai.getGame().getPhaseHandler();
         final Player turn = phase.getPlayerTurn();
 
         if ("TapBlockersForLethal".equals(sa.getParam("AILogic"))) {
             return tapBlockersForLethal(ai, sa);
+        }
+        if ("TapLands".equals(sa.getParam("AILogic"))) {
+            // Gigadrowse: open the window for the combo at their end of turn, or stop a lethal attack, nothing else
+            final Card target = StormCombo.gigadrowseTarget(ai);
+            if (target == null || !sa.canTarget(target)) {
+                return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+            }
+            sa.resetTargets();
+            sa.getTargets().add(target);
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
         }
 
         if (turn.isOpponentOf(ai) && phase.getPhase().isBefore(PhaseType.COMBAT_DECLARE_ATTACKERS)) {

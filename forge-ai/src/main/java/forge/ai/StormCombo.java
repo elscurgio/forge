@@ -9,6 +9,7 @@ import forge.game.ability.ApiType;
 import forge.game.card.Card;
 import forge.game.card.CounterEnumType;
 import forge.game.keyword.Keyword;
+import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
@@ -297,8 +298,9 @@ public final class StormCombo {
 
     // ---- the window
 
-    /** Whether an opponent has an untapped source of blue mana: the AI can't know it is not a counterspell. */
-    static boolean opponentHasOpenBlue(final Player ai) {
+    /** The opponents' untapped sources of blue mana: the AI can't know none of them is a counterspell. */
+    public static List<Card> openBlueSources(final Player ai) {
+        final List<Card> out = new ArrayList<>();
         for (final Player opp : ai.getOpponents()) {
             for (final Card c : opp.getCardsIn(ZoneType.Battlefield)) {
                 if (c.isTapped()) {
@@ -306,12 +308,17 @@ public final class StormCombo {
                 }
                 for (final SpellAbility ma : c.getManaAbilities()) {
                     if (ma.getManaPart() != null && ma.getManaPart().canProduce("U", ma)) {
-                        return true;
+                        out.add(c);
+                        break;
                     }
                 }
             }
         }
-        return false;
+        return out;
+    }
+
+    static boolean opponentHasOpenBlue(final Player ai) {
+        return !openBlueSources(ai).isEmpty();
     }
 
     /** The plan B: in danger of dying or late in the game, the AI goes whatever the opponent may hold. */
@@ -422,6 +429,92 @@ public final class StormCombo {
         }
         sa.setXManaCostPaid(counters);
         return true;
+    }
+
+    // ---- Gigadrowse
+
+    /**
+     * Whether the chain would reach a goal on the AI's next turn if no blue mana were open: the reason to tap the
+     * opponent's lands now. The AI's own mana untaps, so what it spends on this turn's Gigadrowse is free.
+     */
+    public static boolean readyNextTurn(final Player ai) {
+        final Card finisher = finisher(ai);
+        return search(rituals(ai, finisher), ComputerUtilMana.getAvailableManaEstimate(ai) + storedMana(ai), 0,
+                redNow(ai), goal(ai, finisher, dragonDamage(ai), opponentLife(ai)));
+    }
+
+    /** What Gigadrowse is for: tapping the blue sources that open the window. Null when it should stay in hand. */
+    public static Card gigadrowseTarget(final Player ai) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        final Player turn = ph.getPlayerTurn();
+        if (turn.isOpponentOf(ai) && ph.is(PhaseType.END_OF_TURN)) {
+            final List<Card> blue = openBlueSources(ai);
+            if (!blue.isEmpty() && readyNextTurn(ai)) {
+                final List<Card> claimed = new ArrayList<>();
+                claimed.add(blue.get(0));
+                CLAIMED.put(ai, claimed); // a new Gigadrowse: its copies take the other sources
+                return blue.get(0);
+            }
+            return null;
+        }
+        if (turn.isOpponentOf(ai) && ph.is(PhaseType.COMBAT_BEGIN) && facingLethalAttack(ai)) {
+            Card best = null;
+            for (final Card c : turn.getCreaturesInPlay()) {
+                if (!c.isTapped() && !c.isSick() && (best == null || c.getNetPower() > best.getNetPower())) {
+                    best = c;
+                }
+            }
+            return best;
+        }
+        return null;
+    }
+
+    /** The sources the Gigadrowse being cast has chosen so far: the copies are made before any is on the stack. */
+    private static final java.util.Map<Player, List<Card>> CLAIMED = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The blue source for a copy of Gigadrowse: one that the original and the other copies don't tap yet. */
+    public static Card gigadrowseCopyTarget(final Player ai) {
+        final List<Card> claimed = CLAIMED.computeIfAbsent(ai, p -> new ArrayList<>());
+        for (final Card c : openBlueSources(ai)) {
+            if (!claimed.contains(c)) {
+                claimed.add(c);
+                return c;
+            }
+        }
+        return null;
+    }
+
+    /** How many copies of Gigadrowse: one per blue source after the first at their end of turn, none otherwise. */
+    public static int gigadrowseCopies(final Player ai) {
+        final PhaseHandler ph = ai.getGame().getPhaseHandler();
+        if (ph.getPlayerTurn().isOpponentOf(ai) && ph.is(PhaseType.END_OF_TURN)) {
+            return Math.max(0, openBlueSources(ai).size() - 1);
+        }
+        return 0;
+    }
+
+    /** Whether the opponent's untapped creatures, less as many as the AI can block, kill it. */
+    private static boolean facingLethalAttack(final Player ai) {
+        int blockers = 0;
+        for (final Card c : ai.getCreaturesInPlay()) {
+            if (!c.isTapped()) {
+                blockers++;
+            }
+        }
+        final List<Integer> powers = new ArrayList<>();
+        for (final Player opp : ai.getOpponents()) {
+            for (final Card c : opp.getCreaturesInPlay()) {
+                if (!c.isTapped() && !c.isSick()) {
+                    powers.add(c.getNetPower());
+                }
+            }
+        }
+        powers.sort(Collections.reverseOrder());
+        int total = 0;
+        for (int i = blockers; i < powers.size(); i++) {
+            total += powers.get(i);
+        }
+        return total >= ai.getLife();
     }
 
     // ---- the cantrips
