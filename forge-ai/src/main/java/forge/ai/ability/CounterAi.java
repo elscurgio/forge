@@ -40,6 +40,11 @@ public class CounterAi extends SpellAbilityAi {
             return new AiAbilityDecision(0, AiPlayDecision.TargetingFailed);
         }
 
+        // in the middle of a combo turn the mana is for the chain
+        if (StormCombo.spellBreaksChain(ai, sa)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+
         if ("Force of Will".equals(sourceName)) {
             if (!SpecialCardAi.ForceOfWill.consider(ai, sa)) {
                 return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);

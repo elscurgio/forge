@@ -427,4 +427,48 @@ public class DragonstormAiTest extends PremodernAiTest {
         AssertJUnit.assertEquals("Gigadrowse cast: " + round.log, 1, round.cast);
         AssertJUnit.assertTrue("Craw Wurm tapped", wurm.isTapped());
     }
+
+    // ---- Remand ----
+
+    /** The opponent's Wrath of God on the stack during the AI's own turn, the chain ready and {@code mountains} Mountains. */
+    private boolean remandWillBeCast(int mountains) {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCards("Mountain", mountains, ai);
+        addCard("Island", ai);
+        addCard("Lotus Bloom", ai);
+        addCardToZone("Rite of Flame", ai, ZoneType.Hand);
+        addCardToZone("Seething Song", ai, ZoneType.Hand);
+        addCardToZone("Dragonstorm", ai, ZoneType.Hand);
+        Card remand = addCardToZone("Remand", ai, ZoneType.Hand);
+        stack(ai, 4);
+        fillLibrary(opponent, 10);
+        opponent.setLife(15, null);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
+        Card wrath = addCardToZone("Wrath of God", opponent, ZoneType.Hand);
+        forge.game.spellability.SpellAbility spell = wrath.getFirstSpellAbility();
+        spell.setActivatingPlayer(opponent);
+        game.getStackZone().add(wrath);
+        game.getStack().add(spell);
+        forge.game.spellability.SpellAbility sa = remand.getFirstSpellAbility();
+        sa.setActivatingPlayer(ai);
+        boolean will = false;
+        for (int i = 0; i < 20; i++) {
+            will |= forge.ai.SpellApiToAi.Converter.get(sa).canPlayWithSubs(ai, sa).willingToPlay();
+        }
+        return will;
+    }
+
+    /** Two mana for Remand would leave the chain nine mana short: the AI lets the Wrath resolve. */
+    @Test
+    public void testRemandDoesNotEatTheManaOfTheChain() {
+        AssertJUnit.assertFalse("Remand held back", remandWillBeCast(3));
+    }
+
+    /** With mana to spare the same Remand is fine. */
+    @Test
+    public void testRemandIsCastWhenTheChainHasManaToSpare() {
+        AssertJUnit.assertTrue("Remand cast", remandWillBeCast(6));
+    }
 }

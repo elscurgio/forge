@@ -580,6 +580,20 @@ public final class StormCombo {
         return cantrips(ai).contains(sa.getHostCard()) && cantripsNeeded(ai) > 0;
     }
 
+    /**
+     * On the AI's own turn, with a chain that reaches a goal: whether paying for this spell (a counterspell in response)
+     * would leave the chain short, so that the AI lets the other spell resolve.
+     */
+    public static boolean spellBreaksChain(final Player ai, final SpellAbility sa) {
+        if (!ai.getGame().getPhaseHandler().isPlayerTurn(ai) || !planActive(ai)) {
+            return false;
+        }
+        final Card finisher = finisher(ai);
+        final int cost = sa.getHostCard().getCMC();
+        return !search(rituals(ai, finisher), manaNow(ai) - cost, stormNow(ai) + 1, redNow(ai),
+                goal(ai, finisher, dragonDamage(ai), opponentLife(ai)));
+    }
+
     // ---- what the AI holds back
 
     /**
