@@ -8,6 +8,7 @@ import forge.game.Game;
 import forge.game.ability.AbilityUtils;
 import forge.game.ability.ApiType;
 import forge.game.card.Card;
+import forge.game.card.CounterEnumType;
 import forge.game.keyword.Keyword;
 import forge.game.player.Player;
 import forge.game.spellability.SpellAbility;
@@ -130,8 +131,8 @@ public final class StormCombo {
 
     /** Whether some order of the remaining rituals ends with mana for the finisher and enough copies to kill. */
     private static boolean search(final List<Ritual> left, final int mana, final int storm, final int finisherCost,
-            final List<Integer> dragons, final int life) {
-        if (mana >= finisherCost && damage(dragons, storm + 1) >= life) {
+            final List<Integer> dragons, final int life, final boolean red) {
+        if (red && mana >= finisherCost && damage(dragons, storm + 1) >= life) {
             return true;
         }
         for (int i = 0; i < left.size(); i++) {
@@ -141,7 +142,8 @@ public final class StormCombo {
             }
             final List<Ritual> rest = new ArrayList<>(left);
             rest.remove(i);
-            if (search(rest, mana - r.cost + r.gain, storm + 1, finisherCost, dragons, life)) {
+            // every ritual of the deck adds red
+            if (search(rest, mana - r.cost + r.gain, storm + 1, finisherCost, dragons, life, true)) {
                 return true;
             }
         }
@@ -175,6 +177,50 @@ public final class StormCombo {
         return !opponentHasOpenBlue(ai) || forced(ai);
     }
 
+    /** Storage counters on the AI's lands: each one is a mana for {1} (the activation), colors W/U or U/B. */
+    static int storedMana(final Player ai) {
+        int total = 0;
+        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
+            final int counters = c.getCounters(CounterEnumType.STORAGE);
+            if (c.isLand() && counters > 1) {
+                total += counters - 1;
+            }
+        }
+        return total;
+    }
+
+    /** All the mana the chain can start from: sources, the pool and the stored mana. */
+    private static int manaNow(final Player ai) {
+        return ComputerUtilMana.getAvailableManaEstimate(ai) + storedMana(ai);
+    }
+
+    /** Whether red mana is already there: in the pool or from an untapped source. */
+    private static boolean redNow(final Player ai) {
+        if (ai.getManaPool().getAmountOfColor((byte) forge.card.MagicColor.RED) > 0) {
+            return true;
+        }
+        for (final Card c : ai.getCardsIn(ZoneType.Battlefield)) {
+            for (final SpellAbility ma : c.getManaAbilities()) {
+                if (ma.getManaPart() != null && ma.getManaPart().canProduce("R", ma)
+                        && !(c.isTapped() && ma.getPayCosts().hasTapCost())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** A land of the AI with storage counters whose mana the chain can use (X = all the counters). */
+    public static boolean useStorage(final Player ai, final SpellAbility sa) {
+        final Card host = sa.getHostCard();
+        final int counters = host.getCounters(CounterEnumType.STORAGE);
+        if (!host.isLand() || counters < 2 || !planActive(ai)) {
+            return false;
+        }
+        sa.setXManaCostPaid(counters);
+        return true;
+    }
+
     private static int stormNow(final Player ai) {
         final Game game = ai.getGame();
         return game.getStack().getSpellsCastThisTurn().size();
@@ -189,7 +235,7 @@ public final class StormCombo {
         final List<Integer> dragons = dragonDamage(ai);
         final int life = opponentLife(ai);
         final List<Ritual> all = rituals(ai, finisher);
-        final int mana = ComputerUtilMana.getAvailableManaEstimate(ai);
+        final int mana = manaNow(ai);
         for (int i = 0; i < all.size(); i++) {
             final Ritual r = all.get(i);
             if (!r.card.equals(ritualSa.getHostCard()) || mana < r.cost) {
@@ -197,7 +243,7 @@ public final class StormCombo {
             }
             final List<Ritual> rest = new ArrayList<>(all);
             rest.remove(i);
-            return search(rest, mana - r.cost + r.gain, stormNow(ai) + 1, finisher.getCMC(), dragons, life);
+            return search(rest, mana - r.cost + r.gain, stormNow(ai) + 1, finisher.getCMC(), dragons, life, true);
         }
         return false;
     }
@@ -208,8 +254,8 @@ public final class StormCombo {
         if (finisher == null || !windowOpen(ai)) {
             return false;
         }
-        return search(rituals(ai, finisher), ComputerUtilMana.getAvailableManaEstimate(ai), stormNow(ai), finisher.getCMC(),
-                dragonDamage(ai), opponentLife(ai));
+        return search(rituals(ai, finisher), manaNow(ai), stormNow(ai), finisher.getCMC(),
+                dragonDamage(ai), opponentLife(ai), redNow(ai));
     }
 
     /**
@@ -236,7 +282,7 @@ public final class StormCombo {
         }
         final List<Integer> dragons = dragonDamage(ai);
         final int life = opponentLife(ai);
-        return search(all, ComputerUtilMana.getAvailableManaEstimate(ai), stormNow(ai), finisher.getCMC(), dragons, life);
+        return search(all, manaNow(ai), stormNow(ai), finisher.getCMC(), dragons, life, redNow(ai));
     }
 
     /**

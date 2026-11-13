@@ -139,6 +139,10 @@ public class ManaAi extends SpellAbilityAi {
         if (logic.startsWith("ManaRitual") && StormCombo.ritualFeedsKill(ai, sa)) {
             return true;
         }
+        // storage lands (Calciform Pools, Dreadship Reef): all the counters, as the chain needs them
+        if (logic.startsWith("ManaRitualBattery") && host.isLand() && StormCombo.useStorage(ai, sa)) {
+            return true;
+        }
         // Lotus Bloom and the like: their mana is part of the chain
         if (logic.startsWith("BlackLotus") && host.isInZone(ZoneType.Battlefield) && StormCombo.planActive(ai)) {
             return true;

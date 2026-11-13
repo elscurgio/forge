@@ -2,6 +2,7 @@ package forge.ai.strategy;
 
 import forge.ai.premodern.PremodernAiTest;
 import forge.game.Game;
+import forge.game.card.Card;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
 import forge.game.zone.ZoneType;
@@ -115,6 +116,29 @@ public class DragonstormAiTest extends PremodernAiTest {
     public void testAiGoesWhenTheBlueManaIsTapped() {
         Game game = comboTurn(15, 4, 4);
         addCard("Island", game.getPlayers().get(0)).setTapped(true);
+
+        playUntilPhase(game, PhaseType.END_OF_TURN);
+
+        AssertJUnit.assertTrue("the opponent is dead", game.isGameOver());
+    }
+
+    /** Four storage counters on Dreadship Reef are three more mana: Rite, Song and Dragonstorm without Lotus Bloom. */
+    @Test
+    public void testAiSpendsTheStoredMana() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1), opponent = game.getPlayers().get(0);
+        addCards("Mountain", 3, ai);
+        Card reef = addCard("Dreadship Reef", ai);
+        reef.addCounterInternal(forge.game.card.CounterEnumType.STORAGE, 4, ai, false,
+                new forge.game.GameEntityCounterTable(), null);
+        addCardToZone("Rite of Flame", ai, ZoneType.Hand);
+        addCardToZone("Seething Song", ai, ZoneType.Hand);
+        addCardToZone("Dragonstorm", ai, ZoneType.Hand);
+        stack(ai, 4);
+        fillLibrary(opponent, 10);
+        opponent.setLife(15, null);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getAction().checkStateEffects(true);
 
         playUntilPhase(game, PhaseType.END_OF_TURN);
 
