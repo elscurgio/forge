@@ -53,7 +53,7 @@ import forge.util.MyRandom;
 public final class CareerBench {
     private CareerBench() { }
 
-    private static final class CardStats {
+    static final class CardStats {
         int castable, cast, activatable, activated;
     }
 
@@ -127,13 +127,13 @@ public final class CareerBench {
         });
     }
 
-    private static RegisteredPlayer registered(OpponentDeck deck, int seat, String profile) {
+    static RegisteredPlayer registered(OpponentDeck deck, int seat, String profile) {
         RegisteredPlayer rp = new RegisteredPlayer(CareerSession.toDeck(deck.getName(), deck.getMain(), deck.getSideboard()));
         rp.setPlayer(GamePlayerUtil.createAiPlayer("Ai(" + (seat + 1) + ")-" + deck.getName(), seat, profile));
         return rp;
     }
 
-    private static void write(Path out, Map<String, CardStats> stats) {
+    static void write(Path out, Map<String, CardStats> stats) {
         try (PrintWriter w = new PrintWriter(Files.newBufferedWriter(out, StandardCharsets.UTF_8))) {
             w.println("name,castable,cast,activatable,activated");
             stats.forEach((name, s) -> w.printf("\"%s\",%d,%d,%d,%d%n", name, s.castable, s.cast, s.activatable, s.activated));
