@@ -50,6 +50,34 @@ public class CommanderOptionsTest extends AITest {
     }
 
     @Test
+    public void duelRulesUseTwentyLifeAndTheirOwnBanlist() {
+        Deck deck = new Deck("Duel test");
+        deck.getOrCreate(DeckSection.Commander).add(card("Azusa, Lost but Seeking"));
+        deck.getMain().add(card("Forest"), 99);
+        assertNull(DeckFormat.DuelCommander.getDeckConformanceProblem(deck));
+        assertEquals(forge.game.player.RegisteredPlayer.forVariants(2,
+                Collections.singleton(forge.game.GameType.DuelCommander), deck, null, false, null, null)
+                .getStartingLife(), 20);
+        deck.getMain().remove(card("Forest"));
+        deck.getMain().add(card("Sol Ring"));
+        assertNotNull(DeckFormat.DuelCommander.getDeckConformanceProblem(deck));
+        assertNull(DeckFormat.Commander.getDeckConformanceProblem(deck));
+        assertFalse(DeckFormat.DuelCommander.isLegalCommander(card("Derevi, Empyrial Tactician").getRules()));
+        assertTrue(DeckFormat.DuelCommander.isLegalCard(card("Derevi, Empyrial Tactician")));
+    }
+
+    @Test
+    public void duelSwapAllowsPartnersWithTheRegisteredColors() {
+        Deck deck = abzanDeck();
+        List<List<PaperCard>> choices = CommanderOptions.duelCommanderSwaps(deck);
+        assertEquals(choices.size(), 3);
+        assertEquals(choices.get(0), deck.getCommanders());
+        assertTrue(choices.contains(List.of(card("Anafenza, the Foremost"))));
+        assertTrue(choices.stream().anyMatch(choice -> choice.size() == 2
+                && choice.contains(card("Tymna the Weaver")) && choice.contains(card("Ikra Shidiqi, the Usurper"))));
+    }
+
+    @Test
     public void optionsListDefaultThenSuggestedThenOthers() {
         final Deck deck = abzanDeck();
         // A card that isn't in the deck and one that can't lead it are ignored

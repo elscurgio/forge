@@ -124,6 +124,38 @@ public final class CommanderOptions {
         return options;
     }
 
+    /** Complete legal commander configurations with the registered color identity (DC 407.4). */
+    public static List<List<PaperCard>> duelCommanderSwaps(final Deck deck) {
+        final int identity = colorIdentity(deck.getCommanders());
+        final List<List<PaperCard>> choices = new ArrayList<>();
+        choices.add(deck.getCommanders());
+        for (Option option : getOptions(deck, DeckFormat.DuelCommander)) {
+            if (option.getCommanders().size() != 1) {
+                continue;
+            }
+            PaperCard card = option.getCommanders().get(0);
+            if (colorIdentity(option.getCommanders()) == identity && canLeadAlone(deck, card, DeckFormat.DuelCommander)
+                    && !choices.contains(option.getCommanders())) {
+                choices.add(option.getCommanders());
+            }
+            for (PaperCard partner : getPartnerOptions(deck, card, DeckFormat.DuelCommander)) {
+                List<PaperCard> pair = Arrays.asList(card, partner);
+                if (colorIdentity(pair) == identity && choices.stream().noneMatch(choice -> choice.containsAll(pair))) {
+                    choices.add(pair);
+                }
+            }
+        }
+        return choices;
+    }
+
+    private static int colorIdentity(List<PaperCard> commanders) {
+        int colors = 0;
+        for (PaperCard card : commanders) {
+            colors |= card.getRules().getColorIdentity().getColor();
+        }
+        return colors;
+    }
+
     /** Lists the cards of the deck that can partner with the chosen commander, sorted by name. */
     public static List<PaperCard> getPartnerOptions(final Deck base, final PaperCard chosen, final DeckFormat format) {
         final List<PaperCard> partners = new ArrayList<>();

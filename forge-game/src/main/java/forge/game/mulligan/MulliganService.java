@@ -37,7 +37,8 @@ public class MulliganService {
         boolean firstMullFree = game.getPlayers().size() > 2 || game.getRules().hasAppliedVariant(GameType.Brawl);
 
         for (Player player : whoCanMulligan) {
-            MulliganDefs.MulliganRule rule = StaticData.instance().getMulliganRule();
+            MulliganDefs.MulliganRule rule = game.getRules().hasAppliedVariant(GameType.DuelCommander)
+                    ? MulliganDefs.MulliganRule.London : StaticData.instance().getMulliganRule();
             AbstractMulligan mulligan;
             switch (rule) {
                 case Original:

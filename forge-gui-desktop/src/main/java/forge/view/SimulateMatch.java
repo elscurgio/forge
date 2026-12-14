@@ -155,7 +155,9 @@ public class SimulateMatch {
 
                 RegisteredPlayer rp;
 
-                if (type.equals(GameType.Commander)) {
+                if (type == GameType.DuelCommander) {
+                    rp = RegisteredPlayer.forVariants(2, EnumSet.of(type), d, null, false, null, null);
+                } else if (type.equals(GameType.Commander)) {
                     rp = RegisteredPlayer.forCommander(d);
                 } else {
                     rp = new RegisteredPlayer(d);
@@ -166,6 +168,10 @@ public class SimulateMatch {
             }
         }
 
+        if (type == GameType.DuelCommander && pp.size() != 2) {
+            System.out.println("Duel Commander requires exactly two players.");
+            return;
+        }
         if (params.containsKey("c")) {
             rules.setSimTimeout(Integer.parseInt(params.get("c").get(0)));
         }
@@ -264,6 +270,10 @@ public class SimulateMatch {
         AbstractTournament tourney = null;
         int matchPlayers = params.containsKey("p") ? Integer.parseInt(params.get("p").get(0)) : 2;
 
+        if (rules.hasAppliedVariant(GameType.DuelCommander) && matchPlayers != 2) {
+            System.out.println("Duel Commander requires two players per pairing.");
+            return;
+        }
         DeckGroup deckGroup = new DeckGroup("SimulatedTournament");
         List<TournamentPlayer> players = new ArrayList<>();
         int numPlayers = 0;
@@ -342,6 +352,9 @@ public class SimulateMatch {
             TournamentPairing pairing = tourney.getNextPairing();
             List<RegisteredPlayer> regPlayers = AbstractTournament.registerTournamentPlayers(pairing, deckGroup);
 
+            if (rules.hasAppliedVariant(GameType.DuelCommander)) {
+                regPlayers.forEach(RegisteredPlayer::assignCommander);
+            }
             StringBuilder sb = new StringBuilder();
             sb.append("Round ").append(tourney.getActiveRound()).append(" - ");
             sb.append(pairing.outputHeader());
@@ -393,7 +406,7 @@ public class SimulateMatch {
     private static Deck deckFromCommandLineParameter(String deckname, GameType type, String deckDir) {
         int dotpos = deckname.lastIndexOf('.');
         if (dotpos > 0 && dotpos == deckname.length() - 4) {
-            String baseDir = deckDir != null ? deckDir : (type.equals(GameType.Commander) ?
+            String baseDir = deckDir != null ? deckDir : ((type == GameType.DuelCommander || type == GameType.Commander) ?
                     ForgeConstants.DECK_COMMANDER_DIR : ForgeConstants.DECK_CONSTRUCTED_DIR);
 
             if (!baseDir.endsWith(File.separator)) {
@@ -411,7 +424,7 @@ public class SimulateMatch {
         IStorage<Deck> deckStore = null;
 
         // Add other game types here...
-        if (type.equals(GameType.Commander)) {
+        if (type == GameType.DuelCommander || type == GameType.Commander) {
             deckStore = FModel.getDecks().getCommander();
         } else {
             deckStore = FModel.getDecks().getConstructed();

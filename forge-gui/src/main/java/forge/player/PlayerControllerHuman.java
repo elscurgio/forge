@@ -2702,6 +2702,20 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
     }
 
     @Override
+    public List<PaperCard> chooseDuelCommanders(Deck deck) {
+        List<List<PaperCard>> choices = forge.deck.CommanderOptions.duelCommanderSwaps(deck);
+        if (choices.size() == 1) {
+            return choices.get(0);
+        }
+        List<String> labels = new ArrayList<>();
+        for (List<PaperCard> choice : choices) {
+            labels.add(String.join(" + ", choice.stream().map(PaperCard::getName).toList()));
+        }
+        String selected = getGui().oneOrNone(Localizer.getInstance().getMessage("lblDuelSwap"), labels);
+        return selected == null ? choices.get(0) : choices.get(labels.indexOf(selected));
+    }
+
+    @Override
     public List<PaperCard> chooseCardsYouWonToAddToDeck(final List<PaperCard> losses) {
         return getGui().many(localizer.getMessage("lblSelectCardstoAddtoYourDeck"), localizer.getMessage("lblAddTheseToMyDeck"), 0, losses.size(), losses, null);
     }

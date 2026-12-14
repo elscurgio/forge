@@ -24,6 +24,7 @@ import forge.game.card.CardCopyService;
 
 import forge.card.CardStateName;
 import forge.game.Game;
+import forge.game.GameType;
 import forge.game.ability.AbilityKey;
 import forge.game.card.Card;
 import forge.game.card.CardFactory;
@@ -75,6 +76,11 @@ public abstract class Spell extends SpellAbility implements java.io.Serializable
 
     public Card canPlayFromHost() {
         Card card = this.getHostCard();
+        if (card.isCommander() && card.isInZone(ZoneType.Command)
+                && card.getGame().getRules().hasAppliedVariant(GameType.DuelCommander)
+                && card.getOwner().getTotalCommanderCast() > 0 && card.getOwner().getCommanderCast(card) == 0) {
+            return null;
+        }
         if (card.isInPlay()) {
             return null;
         }

@@ -120,6 +120,9 @@ public class HostedMatch {
 
         if (appliedVariants != null && !appliedVariants.isEmpty()) {
             gameRules.setAppliedVariants(appliedVariants);
+            if (appliedVariants.contains(GameType.DuelCommander)) {
+                gameRules.setPlayForAnte(false);
+            }
         }
 
         final List<RegisteredPlayer> sortedPlayers = Lists.newArrayList(players);

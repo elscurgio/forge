@@ -157,7 +157,7 @@ public class RegisteredPlayer {
             start.setStartingLife(start.getStartingLife() + 20); // 903.7: ...each player sets his or her life total to 40
 		                                                         // Modified for layering of variants to life +20
     	}
-        if (appliedVariants.contains(GameType.Oathbreaker)) {
+        if (appliedVariants.contains(GameType.DuelCommander) || appliedVariants.contains(GameType.Oathbreaker)) {
             start.commanders = deck.getCommanders();
         }
     	if (appliedVariants.contains(GameType.TinyLeaders)) {
@@ -193,6 +193,11 @@ public class RegisteredPlayer {
     public List<PaperCard> getCommanders() {
         return commanders;
     }
+    public void swapDuelCommanders(List<PaperCard> selection) {
+        currentDeck = forge.deck.CommanderOptions.withCommanders(currentDeck, selection);
+        assignCommander();
+    }
+
     public void assignCommander() {
     	commanders = currentDeck.getCommanders();
     }

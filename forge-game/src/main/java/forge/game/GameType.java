@@ -35,6 +35,7 @@ public enum GameType {
     Constructed         (DeckFormat.Constructed, false, true, true, "lblConstructed", ""),
     DeckManager         (DeckFormat.Constructed, false, true, true, "lblDeckManager", ""),
     Vanguard            (DeckFormat.Vanguard, true, true, true, "lblVanguard", "lblVanguardDesc"),
+    DuelCommander       (DeckFormat.DuelCommander, false, false, false, "lblDuelCommander", "lblDuelCommanderDesc"),
     Commander           (DeckFormat.Commander, false, false, false, "lblCommander", "lblCommanderDesc"),
     Oathbreaker         (DeckFormat.Oathbreaker, false, false, false, "lblOathbreaker", "lblOathbreakerDesc"),
     TinyLeaders         (DeckFormat.TinyLeaders, false, false, false, "lblTinyLeaders", "lblTinyLeadersDesc"),
@@ -156,6 +157,8 @@ public enum GameType {
      * @return the set of variant card sections that decks for this game type can include.
      */
     public EnumSet<DeckSection> getSupplimentalDeckSections() {
+        if (this == DuelCommander)
+            return EnumSet.of(DeckSection.Dungeon);
         if(!deckFormat.getPrimaryDeckSections().contains(DeckSection.Main))
             return EnumSet.noneOf(DeckSection.class); //Already an extra deck, like a dedicated Scheme or Planar deck.
         if(deckFormat == DeckFormat.Limited)

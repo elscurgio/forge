@@ -111,6 +111,9 @@ public class Match {
         gameOutcomes.clear();
         for (RegisteredPlayer p : players) {
             p.restoreDeck();
+            if (rules.hasAppliedVariant(GameType.DuelCommander)) {
+                p.assignCommander();
+            }
         }
     }
 
@@ -231,7 +234,7 @@ public class Match {
         final List<RegisteredPlayer> playersConditions = game.getMatch().getPlayers();
 
         boolean isFirstGame = gameOutcomes.isEmpty();
-        boolean canSideBoard = !isFirstGame && rules.getGameType().isSideboardingAllowed();
+        boolean canSideBoard = !isFirstGame && !rules.hasAppliedVariant(GameType.DuelCommander) && rules.getGameType().isSideboardingAllowed();
         // Only allow this if feature flag is on AND for certain match types
         boolean sideboardForAIs = rules.getSideboardForAI() &&
             rules.getGameType().getDeckFormat().equals(DeckFormat.Constructed);
@@ -244,6 +247,17 @@ public class Match {
                     sideboardProxy = player.getController();
                     break;
                 }
+            }
+        }
+
+        if (!isFirstGame && rules.hasAppliedVariant(GameType.DuelCommander)) {
+            // Collect every choice before any commander is revealed.
+            List<List<PaperCard>> choices = new ArrayList<>();
+            for (int i = 0; i < playersConditions.size(); i++) {
+                choices.add(players.get(i).getController().chooseDuelCommanders(playersConditions.get(i).getDeck()));
+            }
+            for (int i = 0; i < choices.size(); i++) {
+                playersConditions.get(i).swapDuelCommanders(choices.get(i));
             }
         }
 
@@ -314,13 +328,19 @@ public class Match {
             }
 
             preparePlayerZone(player, ZoneType.Library, myDeck.getLeft().getMain(), psc.useRandomFoil());
+            boolean duel = rules.hasAppliedVariant(GameType.DuelCommander);
+            if (duel) {
+                player.initVariantsZones(psc);
+            }
             if (myDeck.getLeft().has(DeckSection.Sideboard)) {
                 preparePlayerZone(player, ZoneType.Sideboard, myDeck.getLeft().get(DeckSection.Sideboard), psc.useRandomFoil());
 
                 player.assignCompanion(game, person);
             }
 
-            player.initVariantsZones(psc);
+            if (!duel) {
+                player.initVariantsZones(psc);
+            }
 
             player.shuffle(null);
 

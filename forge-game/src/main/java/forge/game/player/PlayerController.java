@@ -106,6 +106,8 @@ public abstract class PlayerController {
     public abstract boolean playSaFromPlayEffect(SpellAbility tgtSA);
 
     public abstract List<PaperCard> sideboard(final Deck deck, GameType gameType, String message);
+    public List<PaperCard> chooseDuelCommanders(Deck deck) { return deck.getCommanders(); }
+
     public abstract List<PaperCard> chooseCardsYouWonToAddToDeck(List<PaperCard> losses);
 
     public abstract Map<Card, Integer> assignCombatDamage(Card attacker, CardCollectionView blockers, CardCollectionView remaining, int damageDealt, GameEntity defender, boolean overrideOrder);

@@ -688,6 +688,7 @@ public class Player extends GameEntity implements Comparable<Player> {
         if (source.isCommander() && isCombat
                 && !this.getGame().getRules().hasAppliedVariant(GameType.Oathbreaker)
                 && !this.getGame().getRules().hasAppliedVariant(GameType.TinyLeaders)
+                && !this.getGame().getRules().hasAppliedVariant(GameType.DuelCommander)
                 && !this.getGame().getRules().hasAppliedVariant(GameType.Brawl)) {
             // In case that commander is merged permanent, get the real commander card
             final Card realCommander = source.getRealCommander();
@@ -3110,8 +3111,17 @@ public class Player extends GameEntity implements Comparable<Player> {
         }
     }
 
+    private CardCollectionView companionStartingDeck() {
+        if (!game.getRules().hasAppliedVariant(GameType.DuelCommander)) {
+            return getCardsIn(ZoneType.Library);
+        }
+        CardCollection cards = new CardCollection(getCardsIn(ZoneType.Library));
+        cards.addAll(getCommanders());
+        return cards;
+    }
+
     public boolean allCardsUniqueManaSymbols() {
-        for (final Card c : getCardsIn(ZoneType.Library)) {
+        for (final Card c : companionStartingDeck()) {
             Set<CardStateName> cardStateNames = c.isSplitCard() ?  EnumSet.of(CardStateName.LeftSplit, CardStateName.RightSplit) : EnumSet.of(CardStateName.Original);
             Set<ManaCostShard> coloredManaSymbols = new HashSet<>();
             Set<Integer> genericManaSymbols = new HashSet<>();
@@ -3140,7 +3150,7 @@ public class Player extends GameEntity implements Comparable<Player> {
         boolean uniqueNames = true;
         Set<String> cardNames = new HashSet<>();
         Set<CardType.CoreType> cardTypes = EnumSet.allOf(CardType.CoreType.class);
-        final CardCollection nonLandInDeck = CardLists.getNotType(getCardsIn(ZoneType.Library), "Land");
+        final CardCollection nonLandInDeck = CardLists.getNotType(companionStartingDeck(), "Land");
         for (final Card c : nonLandInDeck) {
             if (uniqueNames) {
                 if (cardNames.contains(c.getName())) {
@@ -3153,12 +3163,15 @@ public class Player extends GameEntity implements Comparable<Player> {
             cardTypes.retainAll(c.getPaperCard().getRules().getType().getCoreTypes());
         }
 
-        int deckSize = getCardsIn(ZoneType.Library).size();
-        int minSize = game.getMatch().getRules().getGameType().getDeckFormat().getMainRange().getMinimum();
+        int deckSize = companionStartingDeck().size();
+        int minSize = game.getRules().hasAppliedVariant(GameType.DuelCommander) ? 100 : game.getMatch().getRules().getGameType().getDeckFormat().getMainRange().getMinimum();
 
         game.getAction().checkStaticAbilities(false);
 
         for (final Card c : getCardsIn(ZoneType.Sideboard)) {
+            if (game.getRules().hasAppliedVariant(GameType.DuelCommander) && c.getName().equals("Lutri, the Spellchaser")) {
+                continue;
+            }
             for (KeywordInterface inst : c.getKeywords(Keyword.COMPANION)) {
                 if (!(inst instanceof Companion kwInstance)) {
                     continue;
@@ -3210,7 +3223,7 @@ public class Player extends GameEntity implements Comparable<Player> {
     }
 
     public boolean deckMatchesDeckRestriction(Card source, String restriction) {
-        for (final Card c : getCardsIn(ZoneType.Library)) {
+        for (final Card c : companionStartingDeck()) {
             if (!c.isValid(restriction.split(","), this, source, null)) {
                 return false;
             }

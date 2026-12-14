@@ -78,6 +78,42 @@ public enum DeckFormat {
     Commander      ( Range.is(99),                         Range.of(0, 10), 1, null,
             card -> StaticData.instance().getCommanderPredicate().test(card)
     ),
+    DuelCommander (Range.is(99), Range.of(0, 1), 1, null,
+            card -> StaticData.instance().getDuelCommanderPredicate().test(card)) {
+        // https://www.duelcommander.org/banlist/ (2026-11-30)
+        private final Set<String> bannedCommanders = ImmutableSet.of(
+                "Ajani, Nacatl Pariah",
+                "Arahbo, Roar of the World",
+                "Derevi, Empyrial Tactician",
+                "Dihada, Binder of Wills",
+                "Edgar Markov",
+                "Edric, Spymaster of Trest",
+                "Eris, Roar of the Storm",
+                "Ezio Auditore da Firenze",
+                "Hogaak, Arisen Necropolis",
+                "Inalla, Archmage Ritualist",
+                "Krark, the Thumbless",
+                "Lumra, Bellow of the Woods",
+                "Minsc & Boo, Timeless Heroes",
+                "Old Stickfingers",
+                "Oloro, Ageless Ascetic",
+                "Omnath, Locus of Creation",
+                "Prime Speaker Vannifar",
+                "Raffine, Scheming Seer",
+                "Rograkh, Son of Rohgahh",
+                "Shorikai, Genesis Engine",
+                "Spider-Man 2099",
+                "Tamiyo, Inquisitive Student",
+                "The Fantasticar",
+                "Urza, Lord High Artificer",
+                "Vial Smasher the Fierce",
+                "Yuriko, the Tiger's Shadow");
+
+        @Override
+        public boolean isLegalCommander(CardRules rules) {
+            return super.isLegalCommander(rules) && !bannedCommanders.contains(rules.getName());
+        }
+    },
     CommanderDraft ( Range.of(59, 99),                     Range.of(0, 15), Integer.MAX_VALUE),
     Oathbreaker      ( Range.is(58),                         Range.of(0, 10), 1, null,
             card -> StaticData.instance().getOathbreakerPredicate().test(card)
@@ -190,7 +226,7 @@ public enum DeckFormat {
     }
 
     public boolean hasCommander() {
-        return this == Commander || this == CommanderDraft || this == Oathbreaker || this == TinyLeaders || this == Brawl;
+        return this == Commander || this == DuelCommander || this == CommanderDraft || this == Oathbreaker || this == TinyLeaders || this == Brawl;
     }
 
     public boolean hasSignatureSpell() {
@@ -295,6 +331,21 @@ public enum DeckFormat {
         int max = getMainRange().getMaximum();
         // boolean noBasicLands = false;
 
+        if (this == DuelCommander) {
+            for (DeckSection section : DeckSection.NONTRADITIONAL_SECTIONS) {
+                if (section != DeckSection.Dungeon && deck.has(section)) {
+                    return "cannot contain " + section.getLocalizedName();
+                }
+            }
+            if (deck.has(DeckSection.Sideboard)) {
+                for (PaperCard card : deck.get(DeckSection.Sideboard).toFlatList()) {
+                    if (!card.getRules().hasStartOfKeyword("Companion:") || card.getName().equals("Lutri, the Spellchaser")) {
+                        return "can only list a legal companion outside the deck";
+                    }
+                }
+            }
+        }
+
         // Adjust minimum base on number of Advantageous Proclamation or similar cards
         CardPool conspiracies = deck.get(DeckSection.Conspiracy);
         if (conspiracies != null) {
@@ -366,10 +417,10 @@ public enum DeckFormat {
             }
         }
 
-        if (this == Commander && commanderPoolOverride != null) {
+        if (this == DuelCommander || (this == Commander && commanderPoolOverride != null)) {
             final List<String> illegal = new ArrayList<>();
             for (final Entry<PaperCard, Integer> cp : deck.getAllCardsInASinglePool()) {
-                if (!commanderPoolOverride.test(cp.getKey())) {
+                if (!getPaperCardPoolFilter().test(cp.getKey())) {
                     illegal.add(cp.getKey().getName());
                 }
             }

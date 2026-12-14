@@ -155,6 +155,7 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
         cbVariants.addItem(GameType.MomirBasic);
         cbVariants.addItem(GameType.MoJhoSto);
         cbVariants.addItem(GameType.Commander);
+        cbVariants.addItem(GameType.DuelCommander);
         cbVariants.addItem(GameType.Oathbreaker);
         cbVariants.addItem(GameType.TinyLeaders);
         cbVariants.addItem(GameType.Brawl);
@@ -463,6 +464,7 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
             lstVariants.addItem(new Variant(GameType.MomirBasic));
             lstVariants.addItem(new Variant(GameType.MoJhoSto));
             lstVariants.addItem(new Variant(GameType.Commander));
+            lstVariants.addItem(new Variant(GameType.DuelCommander));
             lstVariants.addItem(new Variant(GameType.Oathbreaker));
             lstVariants.addItem(new Variant(GameType.TinyLeaders));
             lstVariants.addItem(new Variant(GameType.Brawl));
@@ -719,7 +721,7 @@ public abstract class LobbyScreen extends LaunchScreen implements ILobbyView {
         String deckName = "";
 
         Deck deck;
-        if (hasVariant(GameType.Commander)) {
+        if (hasVariant(GameType.Commander) || hasVariant(GameType.DuelCommander)) {
             deck = playerPanel.getCommanderDeck();
             if (deck != null) {
                 playerPanel.getCommanderDeckChooser().saveState();

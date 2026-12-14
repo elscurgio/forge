@@ -133,6 +133,7 @@ public class GameRules {
         return appliedVariants.contains(GameType.Commander)
                 || appliedVariants.contains(GameType.Oathbreaker)
                 || appliedVariants.contains(GameType.TinyLeaders)
+                || appliedVariants.contains(GameType.DuelCommander)
                 || appliedVariants.contains(GameType.Brawl);
     }
 

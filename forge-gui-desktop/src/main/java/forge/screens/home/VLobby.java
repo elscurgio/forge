@@ -94,7 +94,7 @@ public class VLobby implements ILobbyView {
      * the end because they replace the deck outright rather than constrain it.
      */
     private static final ImmutableList<GameType> GAME_FORMATS = ImmutableList.of(
-            GameType.Constructed, GameType.Commander, GameType.Oathbreaker,
+            GameType.Constructed, GameType.Commander, GameType.DuelCommander, GameType.Oathbreaker,
             GameType.Brawl, GameType.TinyLeaders,
             GameType.MomirBasic, GameType.MoJhoSto);
 
@@ -912,6 +912,7 @@ public class VLobby implements ILobbyView {
                 populateDeckPanel(GameType.Constructed);
             }
             break;
+        case DuelCommander:
         case Commander:
         case Oathbreaker:
         case TinyLeaders:
@@ -1308,6 +1309,7 @@ public class VLobby implements ILobbyView {
         DeckType deckType;
         FPref prefKey;
         switch (type) {
+            case DuelCommander:
             case Commander:
                 forCommander = true;
                 deckType = iSlot == 0 ? DeckType.COMMANDER_DECK : DeckType.RANDOM_CARDGEN_COMMANDER_DECK;
@@ -1335,7 +1337,7 @@ public class VLobby implements ILobbyView {
                 break;
         }
         return cachedDeckChoosers.computeIfAbsent(prefKey, (key) -> {
-            final GameType gameType = forCommander ? type : GameType.Constructed;
+            final GameType gameType = type == GameType.DuelCommander ? GameType.Commander : forCommander ? type : GameType.Constructed;
             final FDeckChooser fdc = new FDeckChooser(null, ai, gameType, forCommander);
             fdc.initialize(prefKey, deckType);
             fdc.setDeckSelectionCommand(() -> selectMainDeck(fdc, iSlot, forCommander));

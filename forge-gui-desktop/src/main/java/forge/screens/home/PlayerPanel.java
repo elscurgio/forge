@@ -347,7 +347,7 @@ public class PlayerPanel extends FPanel {
 
     /** The selected game format puts the deck's leader in the command zone. */
     private boolean formatUsesCommandZone() {
-        return lobby.hasVariant(GameType.Commander) || lobby.hasVariant(GameType.Oathbreaker)
+        return lobby.hasVariant(GameType.DuelCommander) || lobby.hasVariant(GameType.Commander) || lobby.hasVariant(GameType.Oathbreaker)
                 || lobby.hasVariant(GameType.TinyLeaders) || lobby.hasVariant(GameType.Brawl);
     }
 
@@ -570,6 +570,7 @@ public class PlayerPanel extends FPanel {
                     lobby.hasVariant(GameType.Oathbreaker) ? GameType.Oathbreaker :
                     lobby.hasVariant(GameType.TinyLeaders) ? GameType.TinyLeaders :
                     lobby.hasVariant(GameType.Brawl) ? GameType.Brawl :
+                    lobby.hasVariant(GameType.DuelCommander) ? GameType.DuelCommander :
                     GameType.Commander);
             cmdDeckSelectorBtn.requestFocusInWindow();
             lobby.changePlayerFocus(index);

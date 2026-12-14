@@ -52,6 +52,10 @@ public class StaticData {
     private Predicate<PaperCard> brawlPredicate;
     private Predicate<PaperCard> pioneerPredicate;
     private Predicate<PaperCard> modernPredicate;
+    private Predicate<PaperCard> duelCommanderPredicate;
+    public Predicate<PaperCard> getDuelCommanderPredicate() { return duelCommanderPredicate; }
+    public void setDuelCommanderPredicate(Predicate<PaperCard> filter) { duelCommanderPredicate = filter; }
+
     private Predicate<PaperCard> commanderPredicate;
     private Predicate<PaperCard> oathbreakerPredicate;
 

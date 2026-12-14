@@ -757,6 +757,7 @@ public class PlayerPanel extends FContainer {
             case ArchenemyRumble:
                 archenemyVisiblity = true;
                 break;
+            case DuelCommander:
             case Commander:
                 isCommanderApplied = true;
                 isDeckBuildingAllowed = false; //Commander deck replaces basic deck, so hide that
@@ -867,7 +868,7 @@ public class PlayerPanel extends FContainer {
         }
 
         // The commander can be picked for local humans and AI players alike
-        btnCommanderPick.setVisible(isCommanderApplied && mayEdit && hasCommanderChoices
+        btnCommanderPick.setVisible(isCommanderApplied && !screen.getLobby().hasVariant(GameType.DuelCommander) && mayEdit && hasCommanderChoices
                 && (type == LobbySlotType.LOCAL || type == LobbySlotType.AI));
     }
 
@@ -993,7 +994,7 @@ public class PlayerPanel extends FContainer {
     // FComboBox fires its changed handler for programmatic selection too, so without these guards
     // every network lobby update that changes a team re-enters this handler on panels the local user
     // does not own. The wire listener drops the panel index and the server applies updates to the
-    // sender's own slot, so such an echo rewrites the SENDER's team — clients end up stomping their
+    // sender's own slot, so such an echo rewrites the SENDER's team â€” clients end up stomping their
     // own seats with other players' choices until the whole lobby converges onto one team.
     private boolean applyingTeamFromNetwork;
 
