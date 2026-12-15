@@ -1,0 +1,28 @@
+[metadata]
+Name=Premodern - Sligh
+Pilot=Alistair Gregorich
+Event=Alpenclash
+Source URL=https://mtgtop8.com/event?d=920848&e=94980&f=PREM
+[Main]
+17 Mountain|ONS
+4 Wasteland|TMP
+4 Ball Lightning|4ED
+2 Goblin Patrol|USG
+4 Grim Lavamancer|TOR
+4 Jackal Pup|TMP
+4 Mogg Fanatic|TMP
+4 Fireblast|VIS
+4 Incinerate|ICE
+4 Lightning Bolt|4ED
+1 Volcanic Hammer|7ED
+2 Cursed Scroll|TMP
+4 Seal of Fire|NMS
+2 Sulfuric Vortex|SCG
+[Sideboard]
+3 Anarchy|ICE
+2 Earthquake|4ED
+2 Goblin Cadets|USG
+3 Mogg Salvage|NMS
+1 Price of Progress|EXO
+3 Pyroblast|ICE
+1 Red Elemental Blast|4ED

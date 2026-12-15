@@ -1588,6 +1588,21 @@ public class PlayerControllerAi extends PlayerController {
             if (logic.equals("MostProminentInComputerDeck")) {
                 name = ComputerUtilCard.getMostProminentCardName(aiLibrary);
             } else if (logic.equals("MostProminentInHumanDeck")) {
+                // Cabal Therapy: prefer a guaranteed hit to a guess based on public permanents.
+                SpellAbility discard = sa.getSubAbility();
+                if (discard != null && "RevealDiscardAll".equals(discard.getParam("Mode"))) {
+                    Player target = discard.getTargets().getFirstTargetedPlayer();
+                    if (target != null && target.isOpponentOf(player)) {
+                        Set<Card> revealed = AiCardMemory.getMemorySet(player, AiCardMemory.MemorySet.REVEALED_CARDS);
+                        CardCollectionView known = CardLists.filter(target.getCardsIn(ZoneType.Hand),
+                                c -> c.getView().canBeShownTo(player.getView())
+                                        || (revealed != null && revealed.stream().anyMatch(seen -> seen == c)));
+                        known = CardLists.getValidCards(known, valid, player, source, sa);
+                        if (!known.isEmpty()) {
+                            return ComputerUtilCard.getMostProminentCardName(known);
+                        }
+                    }
+                }
                 name = ComputerUtilCard.getMostProminentCardName(oppLibrary);
             } else if (logic.equals("MostProminentCreatureInComputerDeck")) {
                 CardCollectionView cards = CardLists.getValidCards(aiLibrary, "Creature", player, sa.getHostCard(), sa);
