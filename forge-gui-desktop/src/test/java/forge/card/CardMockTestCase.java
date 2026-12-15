@@ -54,6 +54,9 @@ public class CardMockTestCase {
     protected MockedStatic<FModel> fModelMock;
     protected MockedStatic<ImageKeys> imageKeysMock;
 
+    private StaticData staticDataBeforeMocking;
+    private boolean hasSavedStaticData;
+
     /**
      * The {@link Localizer} that was installed when this class last replaced it with a mock,
      * put back after every method.
@@ -73,6 +76,10 @@ public class CardMockTestCase {
         // BaseGameSimulationTest.runGame() calls this again part-way through a test, and
         // Mockito refuses to open a second static mock for a class that already has one.
         releaseMocks();
+        // Creating a fixture database also replaces StaticData.instance(), so capture
+        // the current database before any part of setup can change it.
+        staticDataBeforeMocking = StaticData.instance();
+        hasSavedStaticData = true;
         initForgeSingletons();
         initCardImageMocks();
         initForgePreferences();
@@ -88,6 +95,11 @@ public class CardMockTestCase {
         if (fModelMock != null) {
             fModelMock.close();
             fModelMock = null;
+        }
+        if (hasSavedStaticData) {
+            setStaticDataInstance(staticDataBeforeMocking);
+            staticDataBeforeMocking = null;
+            hasSavedStaticData = false;
         }
         // Undo our own mock and nothing else. Leaving the mock in place, or clearing the
         // singleton outright, breaks every AITest-based class that runs later in this JVM.
@@ -197,8 +209,8 @@ public class CardMockTestCase {
 
     /**
      * Points both {@code FModel.getMagicDb()} and {@link StaticData#instance()} at this class's
-     * database. The singleton needs setting too because {@link StaticData}'s constructor assigns it,
-     * so a class that builds its own database leaves it pointing there for the rest of the JVM.
+     * database for the duration of the test. Cached databases do not run their
+     * constructor again, so they need to be installed explicitly.
      */
     protected void useStaticData(StaticData data) {
         fModelMock.when(FModel::getMagicDb).thenReturn(data);
