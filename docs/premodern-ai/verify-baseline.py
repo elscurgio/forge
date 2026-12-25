@@ -17,6 +17,7 @@ REQUIRED_SUITES = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report_directory", type=Path)
+    parser.add_argument("--require-contracts", action="store_true", help="Require the T01 suite in addition to T00")
     args = parser.parse_args()
 
     reports = sorted(args.report_directory.glob("TEST-*.xml"))
@@ -45,7 +46,10 @@ def main():
         f"Total: {sum(totals.values())} tests, {totals['passed']} passed, "
         f"{totals['failure']} failed, {totals['error']} errors, {totals['skipped']} skipped"
     )
-    missing = [suite for suite in REQUIRED_SUITES if not counts_by_class.get(suite)]
+    required = list(REQUIRED_SUITES)
+    if args.require_contracts:
+        required.append("forge.ai.premodern.PremodernContractsTest")
+    missing = [suite for suite in required if not counts_by_class.get(suite)]
     if missing:
         parser.exit(1, f"Missing test cases for: {', '.join(missing)}\n")
     return int(any(totals[status] for status in ("failure", "error", "skipped")))
