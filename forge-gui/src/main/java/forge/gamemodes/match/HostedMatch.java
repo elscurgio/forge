@@ -7,8 +7,11 @@ import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
 import com.google.common.eventbus.Subscribe;
 import forge.LobbyPlayer;
+import forge.MulliganDefs.MulliganRule;
 import forge.StaticData;
 import forge.ai.AiProfileUtil;
+import forge.ai.PlayerControllerAi;
+import forge.ai.premodern.Registration;
 import forge.game.*;
 import forge.game.event.GameEvent;
 import forge.game.event.GameEventSubgameEnd;
@@ -18,6 +21,7 @@ import forge.game.event.IGameEventVisitor;
 import forge.game.player.Player;
 import forge.game.player.PlayerView;
 import forge.game.player.RegisteredPlayer;
+import forge.gamemodes.match.premodern.PremodernMatchPreparation;
 import forge.gamemodes.net.NetworkGameEventListener;
 import forge.gamemodes.net.server.HostingServer;
 import forge.gamemodes.replay.ReplaySession;
@@ -44,11 +48,12 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.util.*;
 import java.util.Map.Entry;
+import java.util.function.Consumer;
 
 public class HostedMatch {
     private Match match;
     private Game game;
-    private String title;
+    private PremodernMatchPreparation premodern;
     private MusicPlaylist matchPlaylist = null;
     public HashMap<LobbySlot, IGameController> gameControllers = null;
     private Runnable startGameHook = null;
@@ -108,6 +113,7 @@ public class HostedMatch {
         startMatch(gameRules, appliedVariants, players, human == null || gui == null ? null : ImmutableMap.of(human, gui), null);
     }
     public void startMatch(final GameRules gameRules, final Set<GameType> appliedVariants, final List<RegisteredPlayer> players, final Map<RegisteredPlayer, IGuiGame> guis, final MusicPlaylist playlist) {
+        requireStandardStart();
         if (gameRules == null || gameRules.getGameType() == null || players == null || players.isEmpty()) {
             throw new IllegalArgumentException();
         }
@@ -125,20 +131,8 @@ public class HostedMatch {
             }
         }
 
-        final List<RegisteredPlayer> sortedPlayers = Lists.newArrayList(players);
-        sortedPlayers.sort((p1, p2) -> {
-
-            final int v1 = p1.getPlayer() instanceof LobbyPlayerHuman ? 0 : 1;
-            final int v2 = p2.getPlayer() instanceof LobbyPlayerHuman ? 0 : 1;
-            return Integer.compare(v1, v2);
-        });
-
-        if (sortedPlayers.size() == 2) {
-            title = TextUtil.concatNoSpace(sortedPlayers.get(0).getPlayer().getName(), " vs ", sortedPlayers.get(1).getPlayer().getName());
-        } else {
-            title = TextUtil.concatNoSpace("Multiplayer Game (", String.valueOf(sortedPlayers.size()), " players)");
-        }
-        this.match = new Match(gameRules, sortedPlayers, title);
+        final List<RegisteredPlayer> sortedPlayers = sortPlayers(players);
+        this.match = new Match(gameRules, sortedPlayers, matchTitle(sortedPlayers));
         this.match.subscribeToEvents(SoundSystem.instance);
         this.match.subscribeToEvents(HapticEngine.instance);
         this.match.subscribeToEvents(visitor);
@@ -146,17 +140,96 @@ public class HostedMatch {
         startGame();
     }
 
+    private static List<RegisteredPlayer> sortPlayers(final List<RegisteredPlayer> players) {
+        final List<RegisteredPlayer> sortedPlayers = Lists.newArrayList(players);
+        sortedPlayers.sort((p1, p2) -> {
+
+            final int v1 = p1.getPlayer() instanceof LobbyPlayerHuman ? 0 : 1;
+            final int v2 = p2.getPlayer() instanceof LobbyPlayerHuman ? 0 : 1;
+            return Integer.compare(v1, v2);
+        });
+        return sortedPlayers;
+    }
+
+    private static String matchTitle(final List<RegisteredPlayer> sortedPlayers) {
+        if (sortedPlayers.size() == 2) {
+            return TextUtil.concatNoSpace(sortedPlayers.get(0).getPlayer().getName(), " vs ", sortedPlayers.get(1).getPlayer().getName());
+        }
+        return TextUtil.concatNoSpace("Multiplayer Game (", String.valueOf(sortedPlayers.size()), " players)");
+    }
+
+    /** Publish the registrations, then prepare G1 before opening any zones or attaching live UI. */
+    public Game preparePremodernMatch(final PremodernMatchPreparation preparation,
+                                      final Consumer<List<Registration>> publish) {
+        if (match != null) {
+            throw new IllegalStateException("A new host is required to prepare a Premodern match");
+        }
+        if (GuiBase.getInterface().isLibgdxPort()) {
+            throw new IllegalArgumentException("Premodern preparation requires the desktop client");
+        }
+        final GameRules rules = getDefaultRules(GameType.Constructed);
+        preparation.validateScope(rules);
+        rules.setGamesPerMatch(3);
+        rules.setAISideboardingEnabled(true);
+        rules.setSideboardForAI(false);
+        rules.setAllowCheatShuffle(false);
+        rules.setMulliganRuleOverride(MulliganRule.London);
+        rules.setUnfilteredOpeningHands(true);
+
+        preparation.publish(publish);
+        premodern = preparation;
+        final List<RegisteredPlayer> players = sortPlayers(premodern.seats().stream()
+                .map(PremodernMatchPreparation.SeatRegistration::player).toList());
+        match = Match.forPreparation(rules, players, matchTitle(players));
+        return preparePremodernGame();
+    }
+
+    public boolean isPremodernPreparation() {
+        return premodern != null;
+    }
+
+    /** Attach fresh perspectives to a new game. This method stops before zone preparation. */
+    public Game preparePremodernGame() {
+        if (!isPremodernPreparation() || match.isMatchOver() || (game != null && !game.isGameOver())) {
+            throw new IllegalStateException("Premodern preparation requires a new game in an active match");
+        }
+        endCurrentGame();
+        final Game preparedGame = match.createGame();
+        premodern.attachTo(preparedGame);
+        game = preparedGame;
+        return preparedGame;
+    }
+
+    private void requireStandardStart() {
+        if (isPremodernPreparation()) {
+            throw new IllegalStateException("Premodern preparation cannot enter the standard game path");
+        }
+    }
+
     public void continueMatch() {
+        if (isPremodernPreparation()) {
+            preparePremodernGame();
+            return;
+        }
         endCurrentGame();
         startGame();
     }
 
     public void restartMatch() {
         endCurrentGame();
+        if (isPremodernPreparation()) {
+            for (final RegisteredPlayer player : match.getPlayers()) {
+                player.restoreDeck();
+            }
+            match = Match.forPreparation(match.getRules(), match.getPlayers(), matchTitle(match.getPlayers()));
+            preparePremodernGame();
+            return;
+        }
         startMatch(match.getRules(), null, match.getPlayers(), this.guis, this.matchPlaylist);
     }
 
     public void startGame() {
+        requireStandardStart();
         nextGameDecisions.clear();
         SoundSystem.instance.setBackgroundMusic(this.matchPlaylist == null ? MusicPlaylist.MATCH : this.matchPlaylist);
 
@@ -365,6 +438,7 @@ public class HostedMatch {
         registerSpectator(gui, humanController);
     }
     public void registerSpectator(final IGuiGame gui, final PlayerControllerHuman humanController) {
+        requireStandardStart();
         gui.setSpectator(humanController);
         gui.openView(null);
         game.subscribeToEvents(new FControlGameEventHandler(humanController));
@@ -383,6 +457,15 @@ public class HostedMatch {
 
     public void endCurrentGame() {
         if (game == null) { return; }
+        if (isPremodernPreparation()) {
+            for (final Player player : game.getRegisteredPlayers()) {
+                if (player.getController() instanceof PlayerControllerAi controller) {
+                    controller.clearPremodernSeatContext();
+                }
+            }
+            game = null;
+            return;
+        }
         boolean isMatchOver = game.getView().isMatchOver();
 
         game = null;
@@ -436,7 +519,7 @@ public class HostedMatch {
     }
 
     public boolean isMatchOver() {
-        return isMatchOver;
+        return isPremodernPreparation() ? match.isMatchOver() : isMatchOver;
     }
 
     public GameOutcome.AnteResult getAnteResult(RegisteredPlayer player) {
