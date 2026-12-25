@@ -12,6 +12,8 @@ import org.testng.AssertJUnit;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+import forge.game.Game;
+
 /**
  * Smoke tests for the Premodern cards that lost AI:RemoveDeck:All: on the board of {@link #boardFor}, the AI casts (or
  * plays, for a land, or cycles) each card of smoke-cast.txt from its hand, and uses each card of smoke-activate.txt from its
@@ -45,6 +47,16 @@ public class PremodernSmokeTest extends PremodernAiTest {
             throw new UncheckedIOException(e);
         }
         return rows.toArray(new Object[0][]);
+    }
+
+    @Override
+    protected Game boardFor(String name, boolean onBattlefield, Variant variant) {
+        Game game = super.boardFor(name, onBattlefield, variant);
+        if (!onBattlefield && variant == Variant.DEFENSE && "Fog Patch".equals(name)) {
+            // Fog Patch needs a declare blockers step, so give the opponent a creature that must attack.
+            addCard("Juggernaut", game.getPlayers().get(0)).setSickness(false);
+        }
+        return game;
     }
 
     @Test(dataProvider = "cast")
