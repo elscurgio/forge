@@ -15,6 +15,11 @@ public record SideboardPlan(Map<String, Integer> in, Map<String, Integer> out) {
         }
     }
 
+    @Override
+    public String toString() {
+        return "SideboardPlan[private]";
+    }
+
     @FunctionalInterface
     public interface Policy {
         /** Empty means no safe swap. Invalid data must fail, never become an empty plan. */

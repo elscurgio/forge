@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 import org.testng.annotations.Test;
 
@@ -110,8 +111,9 @@ public class PremodernContractsTest {
 
     @Test
     public void visibleObjectDoesNotRequireAKnownFace() {
-        var other = new SeenObject(0, Seat.SECOND, Zone.BATTLEFIELD, Optional.empty());
-        var own = new SeenObject(1, Seat.FIRST, Zone.BATTLEFIELD, Optional.of(new Face("Exalted Angel", Access.OWN)));
+        var other = new SeenObject(0, Seat.SECOND, Zone.BATTLEFIELD, Optional.empty(), false, true, OptionalInt.empty());
+        var own = new SeenObject(1, Seat.FIRST, Zone.BATTLEFIELD,
+                Optional.of(new Face("Exalted Angel", Access.OWN)), false, true, OptionalInt.empty());
         var objects = new ArrayList<>(List.of(other, own));
         var snapshot = view(mirror(Seat.FIRST, 1), 2, objects);
         objects.clear();
@@ -126,20 +128,42 @@ public class PremodernContractsTest {
         var context = mirror(Seat.FIRST, 1);
         var own = Optional.of(new Face("Mountain", Access.OWN));
         assertThrows(IllegalArgumentException.class,
-                () -> view(context, 1, List.of(new SeenObject(0, Seat.FIRST, Zone.LIBRARY, own))));
+                () -> view(context, 1, List.of(new SeenObject(0, Seat.FIRST, Zone.LIBRARY, own, false, false, OptionalInt.empty()))));
         assertThrows(IllegalArgumentException.class,
-                () -> view(context, 1, List.of(new SeenObject(0, Seat.SECOND, Zone.HAND, own))));
-        assertThrows(IllegalArgumentException.class, () -> new SeenObject(0, Seat.SECOND, Zone.HAND, Optional.empty()));
+                () -> view(context, 1, List.of(new SeenObject(0, Seat.SECOND, Zone.HAND, own, false, false, OptionalInt.empty()))));
+        assertThrows(IllegalArgumentException.class, () -> new SeenObject(0, Seat.SECOND, Zone.HAND, Optional.empty(), false, false, OptionalInt.empty()));
     }
 
     @Test
     public void knownCopiesHaveDistinctObservableRanks() {
         var face = Optional.of(new Face("Counterspell", Access.REVEALED));
-        var first = new SeenObject(0, Seat.SECOND, Zone.HAND, face);
-        var second = new SeenObject(1, Seat.SECOND, Zone.HAND, face);
+        var first = new SeenObject(0, Seat.SECOND, Zone.HAND, face, false, false, OptionalInt.empty());
+        var second = new SeenObject(1, Seat.SECOND, Zone.HAND, face, false, false, OptionalInt.empty());
         var context = mirror(Seat.FIRST, 1);
         assertEquals(view(context, 3, List.of(first, second)).objects().size(), 2);
         assertThrows(IllegalArgumentException.class, () -> view(context, 3, List.of(first, first)));
+    }
+
+    @Test
+    public void preservePublicOrientationEvenWhenTheFaceIsKnown() {
+        var context = mirror(Seat.FIRST, 1);
+        var face = Optional.of(new Face("Island", Access.PUBLIC));
+        var tapped = new SeenObject(0, Seat.SECOND, Zone.BATTLEFIELD, face, true, false, OptionalInt.empty());
+        var untapped = new SeenObject(0, Seat.SECOND, Zone.BATTLEFIELD, face, false, false, OptionalInt.empty());
+        assertNotEquals(view(context, 1, List.of(tapped)), view(context, 1, List.of(untapped)));
+    }
+
+    @Test
+    public void aKnownIdentityDoesNotImplyAPosition() {
+        var context = mirror(Seat.FIRST, 1);
+        var face = Optional.of(new Face("Island", Access.REVEALED));
+        var top = new SeenObject(0, Seat.SECOND, Zone.LIBRARY, face, false, false, OptionalInt.of(0));
+        var other = new SeenObject(1, Seat.SECOND, Zone.LIBRARY, face, false, false, OptionalInt.empty());
+        assertTrue(view(context, 1, List.of(top, other)).objects().get(1).libraryIndex().isEmpty());
+        var duplicate = new SeenObject(1, Seat.SECOND, Zone.LIBRARY, face, false, false, OptionalInt.of(0));
+        assertThrows(IllegalArgumentException.class, () -> view(context, 1, List.of(top, duplicate)));
+        var invalid = new SeenObject(2, Seat.SECOND, Zone.LIBRARY, face, false, false, OptionalInt.of(53));
+        assertThrows(IllegalArgumentException.class, () -> view(context, 1, List.of(invalid)));
     }
 
     @Test
@@ -190,15 +214,59 @@ public class PremodernContractsTest {
     }
 
     @Test
+    public void identicalMirrorMatchesCannotExchangeSelections() {
+        var pass = action("pass", 0, Action.Kind.PASS);
+        var play = action("land", 0, Action.Kind.PLAY);
+        var first = decision(pass, play);
+        var second = decision(pass, play);
+        assertEquals(first, second); // The replay inputs must stay identical.
+        var selected = first.select(pass);
+        assertEquals(first.resolve(selected), pass);
+        assertThrows(IllegalArgumentException.class, () -> second.resolve(selected));
+        assertThrows(IllegalArgumentException.class,
+                () -> second.fallback(ignored -> Optional.of(selected), ABSTAIN, ABSTAIN));
+    }
+
+    @Test
+    public void diagnosticsDoNotPrintPrivateFacesPlansOrActions() {
+        String privateName = "Exalted Angel";
+        var face = new Face(privateName, Access.OWN);
+        var plan = new SideboardPlan(Map.of(privateName, 1), Map.of("Plains", 1));
+        var spell = new Action(new Action.Key(privateName, 0), Action.Kind.PLAY, List.of(privateName),
+                0, List.of(privateName), List.of(privateName));
+        var request = new Simulator.Request(decision(spell), Simulator.Mode.ALL_CHOICES, 1, 1);
+        for (Object value : List.of(face, plan, spell, spell.key(), decision(spell), request,
+                request.result(Map.of(spell.key(), 1), 1, true))) {
+            assertFalse(value.toString().contains(privateName), value.getClass().getName());
+        }
+    }
+
+    @Test
+    public void rejectScoresFromOtherOrRepeatedRequests() {
+        var play = action("land", 0, Action.Kind.PLAY);
+        var request = new Simulator.Request(decision(play), Simulator.Mode.ALL_CHOICES, 10, 2);
+        var scores = Map.of(play.key(), 5);
+        var result = request.result(scores, 1, true);
+        assertEquals(result.scoresFor(request), scores);
+        for (long seed : List.of(10L, 23L)) {
+            var other = new Simulator.Request(decision(play), Simulator.Mode.ALL_CHOICES, seed, 2);
+            assertThrows(IllegalArgumentException.class, () -> result.scoresFor(other));
+        }
+    }
+
+    @Test
     public void checkSimulationBudgetAndCoverageAgainstTheBatch() {
         var a = action("attack", 0, Action.Kind.ATTACK);
         var b = action("attack", 1, Action.Kind.ATTACK);
         var request = new Simulator.Request(decision(a, b), Simulator.Mode.ALL_CHOICES, 42L, 32);
         var scores = Map.of(a.key(), 5);
-        new Simulator.Evaluation(scores, 32, false).validate(request);
-        assertThrows(IllegalArgumentException.class, () -> new Simulator.Evaluation(scores, 33, false).validate(request));
-        assertThrows(IllegalArgumentException.class, () -> new Simulator.Evaluation(scores, 2, true).validate(request));
+        var partial = request.result(scores, 32, false);
+        assertEquals(partial.scoresFor(request), scores);
+        assertFalse(partial.complete());
+        assertEquals(partial.successors(), 32);
+        assertThrows(IllegalArgumentException.class, () -> request.result(scores, 33, false));
+        assertThrows(IllegalArgumentException.class, () -> request.result(scores, 2, true));
         var foreign = Map.of(new Action.Key("unknown", 0), 5);
-        assertThrows(IllegalArgumentException.class, () -> new Simulator.Evaluation(foreign, 1, false).validate(request));
+        assertThrows(IllegalArgumentException.class, () -> request.result(foreign, 1, false));
     }
 }

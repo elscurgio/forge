@@ -17,10 +17,20 @@ public record Action(Key key, Kind kind, List<String> modes, int x,
         }
 
         @Override
+        public String toString() {
+            return "Key[rank=" + rank + "]";
+        }
+
+        @Override
         public int compareTo(Key other) {
             int byValue = value.compareTo(other.value);
             return byValue == 0 ? Integer.compare(rank, other.rank) : byValue;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Action[" + kind + ", rank=" + key.rank() + "]";
     }
 
     public Action {

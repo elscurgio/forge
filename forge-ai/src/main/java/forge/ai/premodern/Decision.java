@@ -5,8 +5,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import forge.ai.premodern.SeatContext.Seat;
-
 /** One nonempty set of legal options for a single seat, game and priority window. */
 public record Decision(AuthorizedView view, List<Action> options) {
     @FunctionalInterface
@@ -20,11 +18,24 @@ public record Decision(AuthorizedView view, List<Action> options) {
         Optional<Selection> choose(Decision decision);
     }
 
-    public record Selection(Seat seat, int game, long window, Action.Key key) {
-        public Selection {
-            Objects.requireNonNull(seat);
-            Objects.requireNonNull(key);
+    /** Local capability. Only stable keys, never this token, travel to a simulator or replay. */
+    public static final class Selection {
+        private final Decision issuer;
+        private final Action action;
+
+        private Selection(Decision issuer, Action action) {
+            this.issuer = issuer;
+            this.action = action;
         }
+
+        public Action.Key key() {
+            return action.key();
+        }
+    }
+
+    @Override
+    public String toString() {
+        return "Decision[" + view + ", options=" + options.size() + "]";
     }
 
     public Decision {
@@ -39,17 +50,15 @@ public record Decision(AuthorizedView view, List<Action> options) {
         if (!options.contains(action)) {
             throw new IllegalArgumentException("Action not offered");
         }
-        return new Selection(view.context().seat(), view.context().gameNumber(), view.window(), action.key());
+        return new Selection(this, action);
     }
 
     /** This check precedes, and does not replace, revalidation by Forge. */
     public Action resolve(Selection selection) {
-        if (selection.seat() != view.context().seat() || selection.game() != view.context().gameNumber()
-                || selection.window() != view.window()) {
+        if (selection.issuer != this) {
             throw new IllegalArgumentException("Stale or foreign selection");
         }
-        return options.stream().filter(action -> action.key().equals(selection.key())).findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown option"));
+        return selection.action;
     }
 
     /** Compute before exploration. Never use a timeout or a partial evaluation as a tie breaker. */

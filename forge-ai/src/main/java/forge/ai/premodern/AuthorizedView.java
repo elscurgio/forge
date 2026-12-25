@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 import forge.ai.premodern.SeatContext.Seat;
 
@@ -26,6 +27,11 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
 
     /** EFFECT is scoped to this window. REVEALED requires unbroken legal tracking. */
     public record Face(String name, Access access) {
+        @Override
+        public String toString() {
+            return "Face[access=" + access + "]";
+        }
+
         public Face {
             Objects.requireNonNull(access);
             if (name.isBlank()) {
@@ -34,15 +40,27 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
         }
     }
 
-    /** Rank is local to this view and unique across objects, including duplicates. */
-    public record SeenObject(int rank, Seat controller, Zone zone, Optional<Face> face) {
+    /**
+     * Rank is local to this view, including duplicates. In a private zone controller
+     * denotes the zone owner. A known face implies no knowledge of library order.
+     * A legally tracked position is zero-based from the top and expires on shuffle.
+     */
+    public record SeenObject(int rank, Seat controller, Zone zone, Optional<Face> face,
+                             boolean tapped, boolean faceDown, OptionalInt libraryIndex) {
         public SeenObject {
             Objects.requireNonNull(controller);
             Objects.requireNonNull(zone);
             Objects.requireNonNull(face);
-            if (rank < 0 || (face.isEmpty() && (zone == Zone.HAND || zone == Zone.LIBRARY))) {
+            if (rank < 0 || (face.isEmpty() && (!faceDown || zone == Zone.HAND || zone == Zone.LIBRARY))
+                    || (tapped && zone != Zone.BATTLEFIELD)
+                    || (libraryIndex.isPresent() && (zone != Zone.LIBRARY || libraryIndex.getAsInt() < 0))) {
                 throw new IllegalArgumentException("Invalid observable object");
             }
+        }
+
+        @Override
+        public String toString() {
+            return "SeenObject[rank=" + rank + "]";
         }
     }
 
@@ -56,9 +74,19 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
         }
         objects = List.copyOf(objects);
         var ranks = new HashSet<Integer>();
+        var ownPositions = new HashSet<Integer>();
+        var otherPositions = new HashSet<Integer>();
         for (SeenObject object : objects) {
             if (!ranks.add(object.rank())) {
                 throw new IllegalArgumentException("Duplicate observable rank");
+            }
+            if (object.libraryIndex().isPresent()) {
+                int index = object.libraryIndex().getAsInt();
+                boolean self = object.controller() == context.seat();
+                if (index >= (self ? own : opponent).librarySize()
+                        || !(self ? ownPositions : otherPositions).add(index)) {
+                    throw new IllegalArgumentException("Invalid or duplicate known library position");
+                }
             }
             object.face().ifPresent(face -> {
                 if (face.access() == Access.OWN
