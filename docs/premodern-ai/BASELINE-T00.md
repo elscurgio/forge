@@ -36,10 +36,12 @@ Dans cette instance Cloud, Maven a utilisé `-s /workspace/forge-tools/settings.
 
 `AITest` initialise Forge pour les sous-classes TestNG, notamment les suites Premodern et les régressions sélectionnées. Il ne contient aucune méthode annotée `@Test`. Le rapport XML desktop doit contenir des cas de `PremodernSparringTest`, `PremodernSmokeTest`, `DragonstormAiTest` et `CommanderDamageRuleTest`.
 
-Le workflow [Premodern AI V3 baseline](../../.github/workflows/premodern-ai-v3.yml) cible les pushes et les PR visant la branche d’intégration. Il publie les rapports Surefire desktop comme artefact de l’exécution.
+Le workflow [Premodern AI V3 baseline](../../.github/workflows/premodern-ai-v3.yml) lance `lot.py check` et la suite TestNG sur les pushes et les PR visant la branche d’intégration. Il publie les rapports Surefire desktop comme artefact de l’exécution.
 
-## BLOCAGE T00
+## Import et vérification des données V3
 
-L’archive attendue est `Forge_Premodern_IA_v3.zip`. La pièce jointe disponible, `Forge_Premodern_IA_v2.zip`, contient le plan V2 et son propre `lot.py`. L’import V3 et la validation des données attendent l’archive V3.
+L’archive `Forge_Premodern_IA_v3.zip` a pour SHA-256 `bad3d41b632b41e243ec118d7e82651dd19498a52592be8683a504532bc8a64d`. Les 30 fichiers correspondent octet pour octet au commit d’import `a0de0a991a2`. Le seul chemin déjà présent contenait un exemplaire identique du plan V3.
 
-Depuis la racine, `python3 docs/premodern-ai/lot.py check` et `python3 docs/premodern-ai/lot.py next` renvoient chacun le code 2 et `[Errno 2] No such file or directory`. Une fois l’archive V3 disponible, inspecter ses entrées et comparer tout chemin déjà présent avant extraction. Exécuter les deux commandes puis consigner les preuves dans `SUIVI.md`. T01 dépend de la validation de T00.
+`python3 docs/premodern-ai/lot.py check` valide 10 listes de 60+15 cartes, 9 plans MWC, 2 vecteurs Goblins, 100 scénarios décrits et 183 impressions vérifiées sur les éditions du fork.
+
+`python3 docs/premodern-ai/lot.py next` affiche le lot 1, « Préparer le match et protéger l’information », avec les cas G01, G07, G08, G09 et C01 à C06. La première tâche du découpage Cloud est T01 Architecture, sur `premodern/01-architecture`.

@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validate the V3 reference data
+        run: python3 docs/premodern-ai/lot.py check
       - name: Compile desktop and run TestNG
         id: tests
         run: >
