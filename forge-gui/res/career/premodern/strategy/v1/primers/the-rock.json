@@ -1,0 +1,43 @@
+{
+  "id": "the-rock",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Obtenir les deux couleurs tôt, de la défausse ou une accélération et une carte à fort impact.",
+  "opening": "Développer les murs et la défausse. Préparer un échange favorable avec Pernicious Deed.",
+  "finish": "Profiter du cimetière et de menaces résistantes. Récupérer une créature depuis le cimetière permet de prolonger la partie.",
+  "weakness": "La défausse et la destruction groupée sont sensibles au séquençage. La stratégie vise la variante classique de 2501.",
+  "mainSignals": {
+    "DISCARD": [
+      "Duress",
+      "Cabal Therapy"
+    ],
+    "SWEEP": [
+      "Pernicious Deed"
+    ],
+    "RELOAD": [
+      "Volrath's Stronghold",
+      "Genesis",
+      "Buried Alive"
+    ],
+    "THREAT": [
+      "Ravenous Baloth",
+      "Treetop Village"
+    ],
+    "MORPH": [
+      "Nantuko Vigilante",
+      "Bane of the Living"
+    ]
+  },
+  "sideRisks": {
+    "BREAK_LOCK": [
+      "Naturalize",
+      "Tranquil Domain"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Éviter d’exposer tous les artefacts. Poser les enchantements utiles avant Presence. Anticiper une activation en réponse à Seal.",
+    "caveat": "Profil adapté à la liste 2501. La référence Gattone à 61 cartes a un plan de réserve différent, non transposé."
+  }
+}

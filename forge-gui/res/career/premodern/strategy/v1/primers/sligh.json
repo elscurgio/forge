@@ -1,0 +1,47 @@
+{
+  "id": "sligh",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Deux terrains suffisent souvent avec des sorts peu coûteux et des dégâts dès les premiers tours.",
+  "opening": "Poser une menace rapide et optimiser les attaques. Les sorts de dégâts peuvent libérer une attaque.",
+  "finish": "Terminer au moyen de dégâts directs ou répétés. Vortex compromet le gain de vie. Fireblast peut utiliser deux montagnes.",
+  "weakness": "Une fois la main vidée, les permanents qui infligent des dégâts et les blessures résiduelles prennent de la valeur.",
+  "mainSignals": {
+    "FAST": [
+      "Jackal Pup",
+      "Ball Lightning"
+    ],
+    "REACH": [
+      "Fireblast",
+      "Lightning Bolt",
+      "Incinerate"
+    ],
+    "NONBASIC": [
+      "Price of Progress"
+    ],
+    "NO_GAIN": [
+      "Sulfuric Vortex"
+    ],
+    "REPEAT": [
+      "Grim Lavamancer",
+      "Cursed Scroll"
+    ]
+  },
+  "sideRisks": {
+    "WHITE_SWEEP": [
+      "Anarchy"
+    ],
+    "BYPASS": [
+      "Flaring Pain"
+    ],
+    "NONBASIC": [
+      "Price of Progress"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Minimiser Tomb et les terrains non-base. Garder Seal pour Vortex ou Scroll. Distinguer le linceul de la prévention.",
+    "caveat": "Le principal contient déjà Price of Progress. Le mana de Fireblast reste soumis aux taxes applicables."
+  }
+}

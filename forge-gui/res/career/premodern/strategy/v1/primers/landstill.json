@@ -1,0 +1,46 @@
+{
+  "id": "landstill",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Trois à cinq terrains, blanc et bleu, interaction rapide ou accès au moteur de pioche.",
+  "opening": "Répondre aux permanents qui forcent à agir puis installer Standstill avec une avance sur table.",
+  "finish": "Utiliser les terrains animables et le recyclage de Decree. Conserver les contres pour l’action décisive.",
+  "weakness": "Le plan repose sur les terrains, les couleurs disponibles et la capacité à ne pas briser Standstill soi-même.",
+  "mainSignals": {
+    "DRAW": [
+      "Standstill",
+      "Fact or Fiction"
+    ],
+    "COUNTER": [
+      "Counterspell",
+      "Mana Leak",
+      "Prohibit"
+    ],
+    "ANIMATE": [
+      "Mishra's Factory",
+      "Faerie Conclave"
+    ],
+    "CYCLE": [
+      "Decree of Justice"
+    ],
+    "SWEEP": [
+      "Powder Keg",
+      "Wrath of God"
+    ]
+  },
+  "sideRisks": {
+    "PROTECT": [
+      "Teferi's Response"
+    ],
+    "PRESSURE": [
+      "Meddling Mage",
+      "Exalted Angel"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Développer les capacités sans lancer de sort sous Standstill. Utiliser Port ou Helix, protéger Armageddon avec Grid.",
+    "caveat": "Une Factory animée peut être ciblée par Swords. Angel est aussi présent dans le principal."
+  }
+}

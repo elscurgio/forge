@@ -1,0 +1,73 @@
+{
+  "fork": "cb6d51e3bea7909b24449916603e688f97bbd4d1",
+  "edition_files": {
+    "TMP": "Tempest.txt",
+    "EXO": "Exodus.txt",
+    "4ED": "Fourth Edition.txt",
+    "ONS": "Onslaught.txt",
+    "MMQ": "Mercadian Masques.txt",
+    "SCG": "Scourge.txt",
+    "MIR": "Mirage.txt",
+    "WTH": "Weatherlight.txt",
+    "NMS": "Nemesis.txt",
+    "UDS": "Urza's Destiny.txt",
+    "ULG": "Urza's Legacy.txt",
+    "USG": "Urza's Saga.txt",
+    "ODY": "Odyssey.txt",
+    "CHR": "Chronicles.txt",
+    "ICE": "Ice Age.txt",
+    "LGN": "Legions.txt",
+    "APC": "Apocalypse.txt",
+    "ALL": "Alliances.txt",
+    "JUD": "Judgment.txt",
+    "PCY": "Prophecy.txt",
+    "VIS": "Visions.txt",
+    "INV": "Invasion.txt",
+    "STH": "Stronghold.txt",
+    "TOR": "Torment.txt",
+    "PLS": "Planeshift.txt"
+  },
+  "source_files": {
+    "mono-white-control": "5806c0ba2e6fa1bacea3131ce93abc47de5d913511f751dd50607fb1766175af",
+    "goblins": "16698c69bfbbe1472d09d2f664b0bfcfebc189066e866c8c13ef4ff3125fc025",
+    "stiflenought": "9bcfaa1341f121c58a22f8fed32178fdf1c547855d242179adb12745a949d336",
+    "enchantress": "bbe6342a841fa08e4e63dcfabe25f3877e85747c9c784c1b76d3936533fbe510",
+    "sligh": "7dd3362aee71956a2a0c76705c4c19c9f1c240cd8bb3bd4c1da377b6a62f791c",
+    "landstill": "0e87f035f63e4d9a6ae0e573bcdd47ed0dc0011318cc069802c5f089e4ff341e",
+    "replenish": "794d4368ed61a9be5a975a3b3c00e40bd5a55e18b2aa68e0d0154ab04aa6b407",
+    "terrageddon": "c1771b46432da913db28557613823c81b52ddcdb9ac43345f62434720febef35",
+    "moneyball-black": "3391807434abbd80915fae892261f9dc5d07ea5f389bb732529ba19ea9cd8241",
+    "the-rock": "9111d0e0dcb0a5169803a8916b6bb7c28badc5ef96ea4e7ff64efd2fecb6ca59"
+  },
+  "postboard": {
+    "stiflenought": "ba0211350d1081989362c0506f9fdf19a8c68aee35275d15f9d3010be4bf0d96",
+    "enchantress": "b6edf52011821d6d5971b70933a23eef908403eeac7a84d201d4a1e8c3dd9216",
+    "goblins": "e6fe3e522d953e7031fac06eda41a18958922c9fcf863680720ce7aa6265cf9b",
+    "sligh": "f2a57a727321e285b473e56f2d8bc28014ff890f0b9addf6f4261044c5ccbd68",
+    "replenish": "2854916cf6341935e8757bc664445164f480bcc345c755c675f326b082ffed46",
+    "landstill": "a1fcb88add27af1ac6be990ebe55544ed21fba5bd6e0de0670df01424c3e41d2",
+    "terrageddon": "156828a57e973e052a94e294a2a5adda7b7aed9b41a781d8171538d21ab2cc4b",
+    "moneyball-black": "1b8216504404e2ffb1d6a99751613456a37c96b0e2d4bff735bd35687c6dd9e7",
+    "the-rock": "9bf813b2b59cf921951f7336c0314622995d796e9157a1bb90e3cc37ba72e11d"
+  },
+  "random_only": {
+    "mono-white-control": [
+      "Ancient Tomb",
+      "Circle of Protection: Red",
+      "Cursed Totem",
+      "Decree of Justice",
+      "Defense Grid",
+      "Enlightened Tutor",
+      "Presence of the Master",
+      "Sphere of Law",
+      "Sphere of Resistance",
+      "Tormod's Crypt"
+    ],
+    "goblins": [
+      "Anarchy",
+      "Pyroblast",
+      "Red Elemental Blast",
+      "Tormod's Crypt"
+    ]
+  }
+}

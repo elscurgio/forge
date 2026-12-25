@@ -1,0 +1,41 @@
+{
+  "id": "stiflenought",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Deux ou trois îles, une partie de la combinaison et de quoi trouver le reste, idéalement avec une protection.",
+  "opening": "Filtrer les pioches. Jouer Dreadnought en pouvant neutraliser son déclenchement ou le faire passer hors phase.",
+  "finish": "Protéger le 12/12 et exploiter le piétinement. Garder les contres gratuits en tête même à zéro mana dégagé.",
+  "weakness": "Le coût en cartes rend la première réponse décisive. La disparition temporaire peut protéger un Dreadnought ciblé.",
+  "mainSignals": {
+    "COMBO": [
+      "Phyrexian Dreadnought",
+      "Stifle",
+      "Vision Charm"
+    ],
+    "FREE_COUNTER": [
+      "Daze",
+      "Foil",
+      "Thwart"
+    ],
+    "COUNTER": [
+      "Counterspell"
+    ],
+    "SWEEP": [
+      "Powder Keg"
+    ]
+  },
+  "sideRisks": {
+    "DENY": [
+      "Back to Basics"
+    ],
+    "COUNTER": [
+      "Annul"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Garder Swords et Seal. Poser Grid avant le verrou lorsque c’est possible. Éviter de surexposer les artefacts à Keg.",
+    "caveat": "Stifle peut viser une capacité de Seal. Il ne contre pas directement Armageddon."
+  }
+}

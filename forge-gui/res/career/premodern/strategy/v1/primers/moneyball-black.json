@@ -1,0 +1,44 @@
+{
+  "id": "moneyball-black",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Deux ou trois marais, une interaction rapide et une menace. Favoriser la défausse contre les jeux lents.",
+  "opening": "Ritual accélère Specter. Duress prépare Therapy. Évaluer la défausse et la pression ensemble.",
+  "finish": "Transformer le mana disponible en dégâts et faire durer la pression avec Factory, Scroll et les créatures.",
+  "weakness": "La défausse ciblée et certaines activations peuvent être neutralisées. La pression de Specter relève du combat.",
+  "mainSignals": {
+    "DISCARD": [
+      "Duress",
+      "Cabal Therapy"
+    ],
+    "FAST": [
+      "Dark Ritual",
+      "Hypnotic Specter"
+    ],
+    "ACTIVATE": [
+      "Withered Wretch",
+      "Nantuko Shade"
+    ],
+    "KILL": [
+      "Smother",
+      "Diabolic Edict"
+    ],
+    "REPEAT": [
+      "Cursed Scroll"
+    ]
+  },
+  "sideRisks": {
+    "WHITE_TAX": [
+      "Gloom"
+    ],
+    "WHITE_EDICT": [
+      "Dystopia"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Protéger la main avec Mask et couper les activations pertinentes. Garder Seal. Surveiller l’exposition d’Angel en mue.",
+    "caveat": "Bloquer Specter empêche ses blessures. Mask seul n’empêche pas le déclenchement lié aux blessures."
+  }
+}

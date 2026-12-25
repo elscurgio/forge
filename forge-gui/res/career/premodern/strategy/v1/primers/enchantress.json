@@ -1,0 +1,46 @@
+{
+  "id": "enchantress",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Du vert, une base de mana autonome et un moteur ou de la sélection. Sanctum seul est fragile.",
+  "opening": "Accélérer, installer un moteur de pioche et protéger les enchantements avec Grove.",
+  "finish": "Solitary Confinement protège pendant le développement. Replenish, Opalescence et Wave permettent de repartir et d’attaquer.",
+  "weakness": "Le moteur, la protection des permanents et la récursion demandent des réponses distinctes.",
+  "mainSignals": {
+    "DRAW": [
+      "Argothian Enchantress",
+      "Enchantress's Presence"
+    ],
+    "MANA": [
+      "Serra's Sanctum",
+      "Wild Growth"
+    ],
+    "PROTECT": [
+      "Sterling Grove",
+      "Solitary Confinement"
+    ],
+    "RETURN": [
+      "Replenish"
+    ],
+    "ANIMATE": [
+      "Opalescence",
+      "Parallax Wave"
+    ]
+  },
+  "sideRisks": {
+    "PROTECT": [
+      "Karmic Justice",
+      "Sacred Ground"
+    ],
+    "BREAK_LOCK": [
+      "Aura of Silence",
+      "Ray of Revelation"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Installer ses propres enchantements avant Presence of the Master. Vérifier la cible de Seal et garder Crypt pour la récursion.",
+    "caveat": "Argothian a le linceul. Éviter de cibler le joueur sous Confinement."
+  }
+}

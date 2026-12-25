@@ -1,0 +1,222 @@
+{
+  "id": "goblins",
+  "revision": 2,
+  "role": "pilot",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Deux ou trois terrains, du rouge et plusieurs Gobelins jouables tôt. À six, garder deux terrains dont une source rouge et deux premières menaces. Ne pas chercher Lackey à tout prix.",
+  "opening": "Ouvrir sur une source rouge. Avec Lackey, attaquer avant de vider la main, sauf pour dégager la voie ou améliorer le combat. Utiliser Port à l’entretien et Wasteland pour freiner les réponses.",
+  "finish": "Combiner célérité et attaques en nombre. Convertir le mana et les Gobelins excédentaires en blessures. Garder de quoi repartir après Wrath.",
+  "weakness": "Moins de pression sans rouge. Les réponses de masse, la prévention et les verrous sur les activations exigent des plans différents.",
+  "mainSignals": {
+    "CONNECT": [
+      "Goblin Lackey",
+      "Siege-Gang Commander"
+    ],
+    "HASTE": [
+      "Goblin Warchief",
+      "Goblin Piledriver"
+    ],
+    "RELOAD": [
+      "Goblin Matron",
+      "Goblin Ringleader"
+    ],
+    "REACH": [
+      "Siege-Gang Commander",
+      "Mogg Fanatic",
+      "Goblin Sharpshooter"
+    ],
+    "DENY": [
+      "Wasteland",
+      "Rishadan Port"
+    ],
+    "CYCLE": [
+      "Gempalm Incinerator"
+    ],
+    "BREAK_LOCK": [
+      "Naturalize"
+    ]
+  },
+  "sideRisks": {
+    "WHITE_SWEEP": [
+      "Anarchy"
+    ],
+    "BREAK_LOCK": [
+      "Mogg Salvage",
+      "Reverent Silence",
+      "Tranquil Domain"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Empêcher Lackey de toucher. Compter les autres Gobelins attaquants et le mana {1}{R} de chaque activation possible. Conserver une réponse à la relance. Naturalize figure déjà dans le principal.",
+    "caveat": "Si une carte est révélée par Matron ou Ringleader, mettre à jour la menace jusqu’à perte du suivi. Une simple possibilité de réserve ne garantit ni inclusion ni pioche."
+  },
+  "first": "PLAY",
+  "strategies": [
+    "CONNECT",
+    "HASTE",
+    "PRESSURE",
+    "RELOAD",
+    "REACH"
+  ],
+  "versus": {
+    "mono-white-control": "PRESSURE_THEN_RELOAD"
+  },
+  "binding": {
+    "mainMin": {
+      "Goblin Lackey": 1,
+      "Goblin Matron": 1,
+      "Goblin Warchief": 1,
+      "Goblin Ringleader": 1,
+      "Siege-Gang Commander": 1
+    },
+    "needSignals": [
+      "CONNECT",
+      "HASTE",
+      "RELOAD",
+      "REACH"
+    ]
+  },
+  "ruleSource": {
+    "general": "PRIMER",
+    "versusMwc": "PROJECT_POLICY",
+    "sideboard": "ROLE_DERIVED"
+  },
+  "rules": {
+    "GOB-01": "Sur le play, chercher du rouge utilisable et une courbe. Une main jouable sans Lackey reste valable.",
+    "GOB-02": "Placer Lackey tôt. Avant son attaque, lancer ce qui améliore réellement le combat, puis conserver les options de son déclenchement.",
+    "GOB-03": "Sur connexion, mettre un permanent Gobelin depuis sa propre main. Prioriser la victoire, la valeur face aux réponses ou le développement.",
+    "GOB-04": "Employer Matron pour la pièce utile et Ringleader pour reconstituer la main. Respecter les révélations et l’ordre non public du dessous.",
+    "GOB-05": "Évaluer Warchief, les autres attaquants de Piledriver, la légalité de Goon et le nombre de Gobelins pour Gempalm.",
+    "GOB-06": "Compter les activations de Siege-Gang avec les Gobelins et le mana encore disponibles. Vérifier Totem et les préventions.",
+    "GOB-07": "Avec une pression déjà suffisante, conserver une relance face à Wrath. Réserver Naturalize à un obstacle concret.",
+    "GOB-08": "Comparer la restriction de mana via Port ou Wasteland à une menace supplémentaire. Conserver assez de rouge."
+  },
+  "derivedBoard": {
+    "source": "PROJECT_POLICY",
+    "minGoblinsMain": 29,
+    "maxSwaps": 4,
+    "answers": [
+      {
+        "card": "Anarchy",
+        "covers": [
+          "WHITE_PERMANENT"
+        ],
+        "limit": 2
+      },
+      {
+        "card": "Mogg Salvage",
+        "covers": [
+          "ARTIFACT_LOCK"
+        ],
+        "limit": 2
+      },
+      {
+        "card": "Tranquil Domain",
+        "covers": [
+          "NONAURA_LOCK"
+        ],
+        "limit": 1
+      },
+      {
+        "card": "Reverent Silence",
+        "covers": [
+          "ENCHANTMENT_LOCK"
+        ],
+        "limit": 1
+      },
+      {
+        "card": "Pyrokinesis",
+        "covers": [
+          "SMALL_CREATURE_SWARM"
+        ],
+        "limit": 3
+      },
+      {
+        "card": "Tormod's Crypt",
+        "covers": [
+          "GRAVEYARD_ENGINE"
+        ],
+        "limit": 3
+      },
+      {
+        "card": "Pyroblast",
+        "covers": [
+          "BLUE_SPELL"
+        ],
+        "limit": 2
+      },
+      {
+        "card": "Red Elemental Blast",
+        "covers": [
+          "BLUE_SPELL"
+        ],
+        "limit": 1
+      }
+    ],
+    "cuts": [
+      {
+        "card": "Goblin Sharpshooter",
+        "keepAgainst": [
+          "SMALL_CREATURE_SWARM"
+        ],
+        "limit": 1
+      },
+      {
+        "card": "Gempalm Incinerator",
+        "keepAgainst": [
+          "CREATURE_PRESSURE"
+        ],
+        "limit": 2
+      },
+      {
+        "card": "Goblin Goon",
+        "keepAgainst": [
+          "LOW_CREATURE_COUNT"
+        ],
+        "limit": 2
+      },
+      {
+        "card": "Mogg Fanatic",
+        "keepAgainst": [
+          "SMALL_CREATURE_SWARM"
+        ],
+        "limit": 1
+      }
+    ],
+    "preserve": [
+      "Goblin Lackey",
+      "Goblin Matron",
+      "Goblin Ringleader",
+      "Goblin Warchief",
+      "Siege-Gang Commander"
+    ],
+    "goblinNames": [
+      "Gempalm Incinerator",
+      "Goblin Goon",
+      "Goblin Lackey",
+      "Goblin Matron",
+      "Goblin Piledriver",
+      "Goblin Ringleader",
+      "Goblin Sharpshooter",
+      "Goblin Warchief",
+      "Mogg Fanatic",
+      "Siege-Gang Commander"
+    ]
+  },
+  "boardTags": {
+    "main": {
+      "CREATURE_PRESSURE": [
+        "Goblin Piledriver",
+        "Goblin Warchief"
+      ],
+      "SMALL_CREATURE_SWARM": [
+        "Goblin Lackey",
+        "Mogg Fanatic",
+        "Siege-Gang Commander"
+      ]
+    },
+    "side": {},
+    "context": []
+  }
+}

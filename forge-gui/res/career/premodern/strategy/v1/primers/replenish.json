@@ -1,0 +1,43 @@
+{
+  "id": "replenish",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Prévoir le bleu, un moyen d’alimenter le cimetière et un accès à la condition de victoire.",
+  "opening": "Préparer le cimetière avec sélection et défausse. Lancer certains enchantements à la main si nécessaire.",
+  "finish": "Résoudre Replenish pour rétablir les enchantements. Exploiter Wave, Opalescence et Decree of Silence.",
+  "weakness": "Une interaction avec le cimetière dans la bonne fenêtre affaiblit la ligne de réanimation.",
+  "mainSignals": {
+    "SETUP": [
+      "Attunement",
+      "Frantic Search",
+      "Intuition"
+    ],
+    "RETURN": [
+      "Replenish"
+    ],
+    "ANIMATE": [
+      "Parallax Wave",
+      "Opalescence"
+    ],
+    "LOCK": [
+      "Decree of Silence",
+      "Abeyance"
+    ]
+  },
+  "sideRisks": {
+    "PRESSURE": [
+      "Exalted Angel",
+      "Meddling Mage"
+    ],
+    "TAX": [
+      "Defense Grid",
+      "Tsabo's Web"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Activer Crypt avant la résolution de Replenish si le cimetière importe. Garder des réponses aux créatures post-réserve.",
+    "caveat": "Un enchantement mis directement en jeu ne déclenche pas Presence of the Master."
+  }
+}

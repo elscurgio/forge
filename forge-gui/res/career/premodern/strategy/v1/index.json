@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "format": "Premodern",
+  "revision": 2,
+  "decks": {
+    "mono-white-control": {
+      "name": "Mono White Control",
+      "pilot": "Brian Torboli",
+      "list": "https://www.mtgtop8.com/event?d=900211&e=92178&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/mono-white-control/",
+      "revision": 2,
+      "sha256": "3276cd9788528fe10539d0ad4484398a532e4a254fdd6c28e376931e492e26fb",
+      "state": "pilot_candidate"
+    },
+    "goblins": {
+      "name": "Goblins",
+      "pilot": "Simone Fumagalli",
+      "list": "https://www.mtgtop8.com/event?d=912799&e=93868&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/goblins/",
+      "revision": 2,
+      "sha256": "a17bdcc0a86fee38622ec20822dbb24f22a5e951142c74454cd03b132084ddca",
+      "state": "pilot_candidate"
+    },
+    "stiflenought": {
+      "name": "Stiflenought",
+      "pilot": "Nicolas Diaz",
+      "list": "https://www.mtgtop8.com/event?d=913421&e=93953&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/stiflenought/",
+      "revision": 1,
+      "sha256": "815be413d60b6a8318c950cedc87c6727cf9e19ae4475a8905aa5ef8c7bfb95d",
+      "state": "opponent_draft"
+    },
+    "enchantress": {
+      "name": "Enchantress",
+      "pilot": "Brian Siu",
+      "list": "https://www.mtgtop8.com/event?d=912271&e=93786&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/enchantress/",
+      "revision": 1,
+      "sha256": "a9676dd7d031fe305e75f16701633bdfbd2f6ff5839b9711b3a96af6f8cf33a9",
+      "state": "opponent_draft"
+    },
+    "sligh": {
+      "name": "Sligh (RDW)",
+      "pilot": "Blitz1534",
+      "list": "https://www.mtgtop8.com/event?d=911576&e=93690&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/sligh/",
+      "revision": 1,
+      "sha256": "206472efa8265d93b025a7939be962091809c3af2a0d967a1d6122d3c6bffda1",
+      "state": "opponent_draft"
+    },
+    "landstill": {
+      "name": "Landstill",
+      "pilot": "Antonio Navas",
+      "list": "https://www.mtgtop8.com/event?d=911558&e=93689&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/landstill/",
+      "revision": 1,
+      "sha256": "4cfdc7951ebe88452ecc787896a091d5b10f26b34fe04ff3ce385f595d81d2f0",
+      "state": "opponent_draft"
+    },
+    "replenish": {
+      "name": "Parallax Replenish",
+      "pilot": "Alessandro Galli",
+      "list": "https://www.mtgtop8.com/event?d=912260&e=93784&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/replenish/",
+      "revision": 1,
+      "sha256": "068509dd7db31ec77b3db5d2c481cd488ce0062767f308f457eb4c2db671c4e2",
+      "state": "opponent_draft"
+    },
+    "terrageddon": {
+      "name": "Terrageddon",
+      "pilot": "Federico Bigalli",
+      "list": "https://www.mtgtop8.com/event?d=913415&e=93953&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/terrageddon/",
+      "revision": 1,
+      "sha256": "d3bf7ffd246a0a0558001123256fb466ea333bf4f2f41760821431453bc07f27",
+      "state": "opponent_draft"
+    },
+    "moneyball-black": {
+      "name": "Moneyball Black",
+      "pilot": "Lechasseur",
+      "list": "https://www.mtgtop8.com/event?d=913426&e=93955&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/moneyball-black/",
+      "revision": 1,
+      "sha256": "eafbd91b0a97bf1e3a71e9b47468ffff7378a1039e80f807630f0e3f27e765d2",
+      "state": "opponent_draft"
+    },
+    "the-rock": {
+      "name": "The Rock",
+      "pilot": "2501",
+      "list": "https://www.mtgtop8.com/event?d=912111&e=93779&f=PREM",
+      "guide": "https://mtgcommand.app/primer/premodern/the-rock/",
+      "revision": 1,
+      "sha256": "7db9a8406487c1cf623c9e4c432708286f0308f8225f404e0dc8c1e67c6fb7ad",
+      "state": "opponent_draft"
+    }
+  }
+}

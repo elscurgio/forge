@@ -1,0 +1,31 @@
+[
+  {
+    "id": "H01-2",
+    "seen": [],
+    "in": {
+      "Anarchy": 2,
+      "Mogg Salvage": 2
+    },
+    "out": {
+      "Goblin Sharpshooter": 1,
+      "Gempalm Incinerator": 2,
+      "Mogg Fanatic": 1
+    }
+  },
+  {
+    "id": "H02-3",
+    "seen": [
+      "Sphere of Law"
+    ],
+    "in": {
+      "Anarchy": 2,
+      "Mogg Salvage": 1,
+      "Tranquil Domain": 1
+    },
+    "out": {
+      "Goblin Sharpshooter": 1,
+      "Gempalm Incinerator": 2,
+      "Mogg Fanatic": 1
+    }
+  }
+]

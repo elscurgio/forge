@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "version": 1,
+  "scope": [
+    "constructed-local",
+    "ai-vs-ai"
+  ],
+  "pilotOrder": [
+    "mono-white-control",
+    "goblins"
+  ],
+  "simulation": {
+    "default": "ALL_CHOICES",
+    "fallback": "CRITICAL_ONLY",
+    "depth": "VARIABLE",
+    "ordinaryTargetP95ms": 3000,
+    "criticalMayExceedMs": 10000,
+    "watchdogSeconds": 30,
+    "budgetUnit": "successor",
+    "budgets": {
+      "ordinary": 32,
+      "critical": 256
+    },
+    "privateRng": "LOCAL_ONLY",
+    "changeMode": "BETWEEN_MATCHES"
+  },
+  "sideboard": {
+    "g2": [
+      "PRIMER",
+      "ROLE_DERIVED",
+      "NO_SAFE_SWAP"
+    ],
+    "g3": "ADAPT_OBSERVED",
+    "fallback": "REPEAT_G2",
+    "maxExtraPairs": 1
+  },
+  "adaptation": {
+    "betweenGames": "PUBLIC_OBSERVATIONS",
+    "betweenMatches": "SAME_DECK_AGGREGATES",
+    "opponent": "REWEIGHT",
+    "fallback": "REGISTERED_ONLY"
+  },
+  "bench": {
+    "pairedSeeds": 10,
+    "startsPerSeed": 2,
+    "repeatable": true,
+    "betweenMatches": "OFF"
+  },
+  "pendingCalibration": [
+    "simulation.budgets",
+    "simulation.watchdogSeconds",
+    "sideboard.maxExtraPairs",
+    "bench.pairedSeeds"
+  ]
+}

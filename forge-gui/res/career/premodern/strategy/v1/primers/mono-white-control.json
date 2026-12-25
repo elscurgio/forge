@@ -1,0 +1,178 @@
+{
+  "id": "mono-white-control",
+  "revision": 2,
+  "role": "pilot",
+  "scope": "Game plan · Combo · Key lines · Against the meta · Sideboard",
+  "first": "PLAY",
+  "strategies": [
+    "ACCELERATE",
+    "TAX",
+    "DEPLOY_THREAT",
+    "DENY_LANDS",
+    "CLOSE"
+  ],
+  "keep": "Deux ou trois sources et un plan de développement. Distinguer nombre de sources, mana accessible et couleur. Voir les quatre mains de référence et les contraintes à six et cinq cartes.",
+  "opening": "Jouer Sphere ou accélérer, puis développer le mana d’artefacts et une menace. Préserver le blanc et la vie.",
+  "finish": "Gagner avec Angel, Scroll ou les jetons de Decree. Factory peut attaquer en l’absence de destruction des terrains.",
+  "weakness": "Pression rouge, perte de vie, destruction groupée des artefacts et manque de blanc après Armageddon.",
+  "rules": {
+    "MWC-GEN-001": "Évaluer la main et les réponses à deux tours. Sur le play, préférer Sphere T1 si aucune ligne de survie supérieure.",
+    "MWC-GEN-002": "Deux manas non-terrain sont la référence. Angel et une Mind Stone peuvent suffire si le verrou crée un avantage tactique net vérifiable.",
+    "MWC-GEN-003": "Attaquer avant Armageddon, réévaluer la menace en seconde phase principale.",
+    "MWC-GEN-004": "Factory reste un terrain, même animée.",
+    "MWC-GEN-005": "Garder City si le terrain suivant ne débloque rien. Produire son mana avant de la sacrifier si ce mana sert dans la phase.",
+    "MWC-GEN-006": "Réserver Port pour l’entretien adverse si les réponses restent financées.",
+    "MWC-GEN-007": "Jouer Angel en mue tôt. La retourner si utile. Éviter le lancement face visible contre les contres.",
+    "MWC-GEN-008": "Préférer Wrath avant Angel. Sauver la partie prime sur la préservation d’Angel.",
+    "MWC-GEN-009": "Scroll devient fiable avec une carte, ou si toute la main a le même nom.",
+    "MWC-GEN-010": "Cycler Decree à la fin du tour adverse. Garder du blanc et prévoir X.",
+    "MWC-GEN-011": "Intégrer les taxes aux sorts, y compris au sort en mue.",
+    "MWC-GEN-012": "Diamond entre engagé. Tomb inflige deux blessures par activation de mana.",
+    "MWC-SEAL": "Préparer Seal de Cleansing et le réserver pour un permanent décisif."
+  },
+  "versus": {
+    "goblins": "SURVIVE",
+    "stiflenought": "PROTECT_LOCK",
+    "enchantress": "BREAK_ENGINE",
+    "sligh": "PRESERVE_LIFE",
+    "replenish": "STOP_RETURN",
+    "landstill": "DENY_MANA",
+    "terrageddon": "PROTECT_ROCKS",
+    "moneyball-black": "PROTECT_HAND",
+    "the-rock": "LIMIT_DEED"
+  },
+  "goblins": {
+    "MWC-GOB-001": "SURVIVE dès le mulligan. Garder une ligne de défense.",
+    "MWC-GOB-002": "Éviter les blessures de Lackey lorsque cela reste compatible avec la survie.",
+    "MWC-GOB-003": "Utiliser Wrath pour reprendre le contrôle du combat.",
+    "MWC-GOB-004": "Séparer les dégâts rouges, les activations et les déclenchements.",
+    "MWC-GOB-005": "Éviter les blessures de Tomb si un paiement équivalent existe.",
+    "MWC-GOB-006": "En G2, la cible publiée conserve un Armageddon pour finir avec Angel. Vérifier la cible effective si le plan change en G3.",
+    "MWC-GOB-007": "Exploiter les moteurs, la célérité et le mana du profil adverse en tenant compte des révélations.",
+    "MWC-GOB-008": "Réévaluer le danger à chaque priorité. En situation stable, reprendre le plan général."
+  },
+  "mainSignals": {
+    "FAST_MANA": [
+      "Ancient Tomb",
+      "City of Traitors"
+    ],
+    "DENY": [
+      "Armageddon",
+      "Rishadan Port"
+    ],
+    "TAX": [
+      "Sphere of Resistance"
+    ],
+    "RAMP": [
+      "Mind Stone",
+      "Marble Diamond",
+      "Thran Dynamo"
+    ],
+    "SWEEP": [
+      "Wrath of God"
+    ],
+    "SPOT": [
+      "Swords to Plowshares"
+    ],
+    "LIFE": [
+      "Exalted Angel"
+    ],
+    "PRESSURE": [
+      "Mishra's Factory",
+      "Cursed Scroll",
+      "Decree of Justice"
+    ],
+    "BREAK_LOCK": [
+      "Seal of Cleansing"
+    ]
+  },
+  "sideRisks": {
+    "SWEEP": [
+      "Wrath of God"
+    ],
+    "STOP_ACTIVATIONS": [
+      "Cursed Totem"
+    ],
+    "PREVENT_RED": [
+      "Sphere of Law",
+      "Circle of Protection: Red"
+    ],
+    "TAX_COUNTERS": [
+      "Defense Grid"
+    ],
+    "DENY": [
+      "Mishra's Helix"
+    ],
+    "SHROUD": [
+      "Ivory Mask"
+    ],
+    "GRAVEYARD": [
+      "Tormod's Crypt"
+    ],
+    "ENCHANTMENTS": [
+      "Presence of the Master",
+      "Aura of Silence"
+    ],
+    "TUTOR": [
+      "Enlightened Tutor"
+    ]
+  },
+  "binding": {
+    "mainMin": {
+      "Armageddon": 1,
+      "Sphere of Resistance": 1,
+      "Exalted Angel": 1,
+      "Swords to Plowshares": 1,
+      "Wrath of God": 1
+    },
+    "needSignals": [
+      "FAST_MANA",
+      "RAMP",
+      "DENY",
+      "TAX",
+      "LIFE"
+    ],
+    "fixedPlanFile": "mono-white-control.sideboard.json"
+  },
+  "ruleSource": {
+    "general": "PRIMER",
+    "exceptions": "PROJECT_POLICY",
+    "safety": "FORGE",
+    "sideboard": "PRIMER"
+  },
+  "boardTags": {
+    "main": {
+      "WHITE_PERMANENT": [
+        "Exalted Angel",
+        "Seal of Cleansing"
+      ],
+      "ARTIFACT_LOCK": [
+        "Sphere of Resistance"
+      ]
+    },
+    "side": {
+      "WHITE_PERMANENT": [
+        "Sphere of Law",
+        "Circle of Protection: Red",
+        "Ivory Mask",
+        "Aura of Silence",
+        "Presence of the Master"
+      ],
+      "ARTIFACT_LOCK": [
+        "Cursed Totem",
+        "Defense Grid"
+      ],
+      "NONAURA_LOCK": [
+        "Sphere of Law",
+        "Circle of Protection: Red"
+      ],
+      "ENCHANTMENT_LOCK": [
+        "Sphere of Law",
+        "Circle of Protection: Red"
+      ]
+    },
+    "context": [
+      "LOW_CREATURE_COUNT"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "stiflenought": {
+    "in": {
+      "Defense Grid": 3
+    },
+    "out": {
+      "Wrath of God": 2,
+      "Cursed Scroll": 1
+    }
+  },
+  "enchantress": {
+    "in": {
+      "Aura of Silence": 1,
+      "Presence of the Master": 1,
+      "Tormod's Crypt": 2
+    },
+    "out": {
+      "Swords to Plowshares": 3,
+      "Cursed Scroll": 1
+    }
+  },
+  "goblins": {
+    "in": {
+      "Wrath of God": 1,
+      "Sphere of Law": 1,
+      "Circle of Protection: Red": 1,
+      "Cursed Totem": 1
+    },
+    "out": {
+      "Armageddon": 2,
+      "Decree of Justice": 1,
+      "Seal of Cleansing": 1
+    }
+  },
+  "sligh": {
+    "in": {
+      "Sphere of Law": 1,
+      "Circle of Protection: Red": 1,
+      "Ivory Mask": 1,
+      "Wrath of God": 1
+    },
+    "out": {
+      "Armageddon": 1,
+      "Seal of Cleansing": 1,
+      "Decree of Justice": 1,
+      "Ancient Tomb": 1
+    }
+  },
+  "replenish": {
+    "in": {
+      "Tormod's Crypt": 2,
+      "Presence of the Master": 1,
+      "Aura of Silence": 1
+    },
+    "out": {
+      "Swords to Plowshares": 2,
+      "Cursed Scroll": 1,
+      "Wrath of God": 1
+    }
+  },
+  "landstill": {
+    "in": {
+      "Defense Grid": 3,
+      "Mishra's Helix": 1
+    },
+    "out": {
+      "Wrath of God": 2,
+      "Swords to Plowshares": 2
+    }
+  },
+  "terrageddon": {
+    "in": {
+      "Wrath of God": 1,
+      "Tormod's Crypt": 2
+    },
+    "out": {
+      "Seal of Cleansing": 2,
+      "Cursed Scroll": 1
+    }
+  },
+  "moneyball-black": {
+    "in": {
+      "Ivory Mask": 1,
+      "Cursed Totem": 1,
+      "Wrath of God": 1
+    },
+    "out": {
+      "Seal of Cleansing": 1,
+      "Decree of Justice": 1,
+      "Thran Dynamo": 1
+    }
+  },
+  "the-rock": {
+    "in": {
+      "Presence of the Master": 1,
+      "Aura of Silence": 1,
+      "Ivory Mask": 1
+    },
+    "out": {
+      "Swords to Plowshares": 1,
+      "Cursed Scroll": 1,
+      "Thran Dynamo": 1
+    }
+  }
+}

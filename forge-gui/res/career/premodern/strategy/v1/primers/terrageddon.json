@@ -1,0 +1,40 @@
+{
+  "id": "terrageddon",
+  "revision": 1,
+  "role": "opponent",
+  "scope": "Game plan · Key lines · Sideboard",
+  "keep": "Deux ou trois terrains, une menace précoce et idéalement Armageddon ou Sylvan Library.",
+  "opening": "Accélérer avec Mox Diamond, poser une menace et empêcher la reprise de mana adverse.",
+  "finish": "Transformer la destruction des terrains en avantage avec Terravore et les créatures déjà présentes.",
+  "weakness": "La taille de Terravore dépend des deux cimetières. Les sources non-terrain survivent à la destruction des terrains.",
+  "mainSignals": {
+    "THREAT": [
+      "Terravore",
+      "Nimble Mongoose"
+    ],
+    "DENY": [
+      "Armageddon",
+      "Wasteland",
+      "Rishadan Port"
+    ],
+    "MANA": [
+      "Mox Diamond",
+      "Weathered Wayfarer"
+    ],
+    "RELOAD": [
+      "Sylvan Library",
+      "Call of the Herd"
+    ]
+  },
+  "sideRisks": {
+    "BREAK_LOCK": [
+      "Aura of Silence",
+      "Ray of Revelation"
+    ]
+  },
+  "versusMwc": "UNSPECIFIED",
+  "mwcPolicy": {
+    "response": "Garder Swords pour Terravore et les artefacts de mana en jeu. Choisir le cimetière pertinent pour Crypt.",
+    "caveat": "Avant Armageddon, recalculer la taille de Terravore après les destructions prévues."
+  }
+}
