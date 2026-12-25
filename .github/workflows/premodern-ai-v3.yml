@@ -1,0 +1,45 @@
+name: Premodern AI V3 baseline
+
+on:
+  push:
+    branches: [feature/premodern-ai-v3]
+  pull_request:
+    branches: [feature/premodern-ai-v3]
+
+permissions:
+  contents: read
+
+jobs:
+  desktop-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile desktop and run TestNG
+        id: tests
+        run: >
+          mvn -B -ntp -pl forge-gui-desktop -am
+          '-Dtest=Premodern*Test,DragonstormAiTest,CommanderDamageRuleTest'
+          '-Dsurefire.failIfNoSpecifiedTests=false' test
+      - name: Verify desktop test reports
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        run: python3 docs/premodern-ai/verify-baseline.py forge-gui-desktop/target/surefire-reports
+      - name: Upload desktop Surefire reports
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: premodern-ai-v3-surefire
+          path: forge-gui-desktop/target/surefire-reports/
+          if-no-files-found: error
