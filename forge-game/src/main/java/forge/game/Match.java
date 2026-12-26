@@ -34,6 +34,7 @@ public class Match {
     private final List<RegisteredPlayer> players;
     private final GameRules rules;
     private final String title;
+    private final Map<RegisteredPlayer, Deck> publicSubmissions;
 
     private final EventBus events = new EventBus("match events");
     private final Map<Integer, GameOutcome> gameOutcomes = Maps.newHashMap();
@@ -41,9 +42,43 @@ public class Match {
     private GameOutcome lastOutcome = null;
 
     public Match(final GameRules rules0, final List<RegisteredPlayer> players0, final String title) {
+        this(rules0, players0, title, null);
+    }
+
+    private Match(final GameRules rules0, final List<RegisteredPlayer> players0, final String title,
+                  final Map<RegisteredPlayer, Deck> publicSubmissions) {
         players = Collections.unmodifiableList(Lists.newArrayList(players0));
         rules = rules0;
         this.title = title;
+        this.publicSubmissions = publicSubmissions;
+    }
+
+    /** Freeze the submitted Main and Sideboard for public display. Live play is unavailable during preparation. */
+    public static Match forPreparation(final GameRules rules, final List<RegisteredPlayer> players, final String title) {
+        final Map<RegisteredPlayer, Deck> submissions = new IdentityHashMap<>();
+        for (final RegisteredPlayer player : players) {
+            final Deck submitted = player.getDeck();
+            final Deck published = new Deck(submitted.getName());
+            published.getMain().addAll(submitted.getMain());
+            published.getOrCreate(DeckSection.Sideboard).addAll(submitted.get(DeckSection.Sideboard));
+            submissions.put(player, published);
+        }
+        return new Match(rules, players, title, submissions);
+    }
+
+    public boolean hasPublicSubmissions() {
+        return publicSubmissions != null;
+    }
+
+    public Deck getPublicSubmission(final RegisteredPlayer player) {
+        final Deck submitted = publicSubmissions == null ? null : publicSubmissions.get(player);
+        return submitted == null ? null : new Deck(submitted, submitted.getName());
+    }
+
+    void requireReadyToPlay() {
+        if (hasPublicSubmissions()) {
+            throw new IllegalStateException("The match is prepared but its decision path is unavailable");
+        }
     }
 
     public GameRules getRules() {
@@ -78,6 +113,8 @@ public class Match {
     }
 
     public void startGame(final Game game, Runnable startGameHook) {
+        requireReadyToPlay();
+        game.getMatch().requireReadyToPlay();
         prepareAllZones(game);
         if (rules.useAnte()) {  // Deciding which cards go to ante
             Multimap<Player, Card> list = game.chooseCardsForAnte(rules.getMatchAnteRarity(), rules.getAnteIncludeBasicLands());
@@ -126,6 +163,9 @@ public class Match {
     }
 
     public boolean isMatchOver() {
+        if (hasPublicSubmissions()) {
+            return getGamesWon().entrySet().stream().anyMatch(wins -> wins.getCount() >= rules.getGamesToWinMatch());
+        }
         int[] victories = new int[players.size()];
         for (GameOutcome go : getOutcomes()) {
             LobbyPlayer winner = go.getWinningLobbyPlayer();
@@ -158,6 +198,9 @@ public class Match {
         final Multiset<RegisteredPlayer> won = HashMultiset.create(players.size());
         for (final GameOutcome go : getOutcomes()) {
             if (go.getWinningPlayer() == null) {
+                if (hasPublicSubmissions()) {
+                    continue; // A drawn game counts as a game played and awards no victory.
+                }
                 // Game hasn't finished yet. Exit early.
                 return won;
             }

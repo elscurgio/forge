@@ -7,6 +7,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import forge.LobbyPlayer;
 import forge.ai.AIOption;
+import forge.ai.LobbyPlayerAi;
 import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.deck.DeckFormat;
@@ -16,10 +17,13 @@ import forge.game.GameView;
 import forge.game.IHasGameType;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
+import forge.gamemodes.match.premodern.PremodernCatalog;
+import forge.gamemodes.match.premodern.PremodernMatchPreparation;
 import forge.gamemodes.net.NetworkEventView;
 import forge.gamemodes.net.event.UpdateLobbyPlayerEvent;
 import forge.gui.GuiBase;
 import forge.gui.interfaces.IGuiGame;
+import forge.gui.util.SGuiChoose;
 import forge.gui.util.SOptionPane;
 import forge.interfaces.IGameController;
 import forge.interfaces.IUpdateable;
@@ -27,11 +31,13 @@ import forge.item.PaperCard;
 import forge.localinstance.properties.ForgePreferences.FPref;
 import forge.model.FModel;
 import forge.player.GamePlayerUtil;
+import forge.player.LobbyPlayerHuman;
 import forge.util.Localizer;
 import forge.util.NameGenerator;
 
 import java.io.Serializable;
 import java.util.*;
+import java.util.function.Supplier;
 
 public abstract class GameLobby implements IHasGameType {
     private final static int MAX_PLAYERS = 8;
@@ -50,7 +56,7 @@ public abstract class GameLobby implements IHasGameType {
     }
 
     public final boolean isMatchActive() {
-        return hostedMatch != null && hostedMatch.isMatchOver() == false;
+        return hostedMatch != null && !hostedMatch.isPremodernPreparation() && hostedMatch.isMatchOver() == false;
     }
 
     public HostedMatch getHostedMatch() {
@@ -447,6 +453,24 @@ public abstract class GameLobby implements IHasGameType {
             }
         }
 
+        if (this instanceof LocalLobby local && local.getPremodernCatalog() != null
+                && !GuiBase.getInterface().isLibgdxPort() && !data.isLimitedMode()
+                && PremodernMatchPreparation.supports(getGameType(), !variantTypes.isEmpty(),
+                    FModel.getPreferences().getPrefBoolean(FPref.UI_ANTE), activeSlots.size(),
+                    activeSlots.stream().anyMatch(slot -> slot.getType() == LobbySlotType.AI))
+                && activeSlots.stream().allMatch(slot -> slot.getType() == LobbySlotType.LOCAL || slot.getType() == LobbySlotType.AI)
+                && activeSlots.get(0).getTeam() != activeSlots.get(1).getTeam()) {
+            final String declaration = System.getProperty("forge.premodern.match");
+            if (declaration != null) {
+                try {
+                    return preparePremodernMatch(activeSlots, declaration, local.getPremodernCatalog());
+                } catch (final IllegalArgumentException ex) {
+                    SOptionPane.showErrorDialog(ex.getMessage(), "Premodern");
+                    return null;
+                }
+            }
+        }
+
         final boolean checkLegality = FModel.getPreferences().getPrefBoolean(FPref.ENFORCE_DECK_LEGALITY);
         final List<String> legalityProblems = new ArrayList<>();
 
@@ -593,6 +617,32 @@ public abstract class GameLobby implements IHasGameType {
             hostedMatch.gameControllers = gameControllers;
 
             onGameStarted();
+        };
+    }
+
+    private Runnable preparePremodernMatch(final List<LobbySlot> slots, final String declaration,
+                                            final Supplier<? extends PremodernCatalog> catalog) {
+        final List<RegisteredPlayer> players = new ArrayList<>(2);
+        for (final LobbySlot slot : slots) {
+            final LobbyPlayer player;
+            if (slot.getType() == LobbySlotType.AI) {
+                player = new LobbyPlayerAi(slot.getName(), Set.of());
+                player.setAvatarIndex(slot.getAvatarIndex());
+                player.setSleeveIndex(slot.getSleeveIndex());
+            } else {
+                player = new LobbyPlayerHuman(slot.getName(), slot.getAvatarIndex(), slot.getSleeveIndex());
+            }
+            final Deck submitted = slot.getDeck();
+            final RegisteredPlayer registered = new RegisteredPlayer(new Deck(submitted, submitted.getName()));
+            registered.setTeamNumber(slot.getTeam());
+            players.add(registered.setPlayer(player));
+        }
+        final PremodernMatchPreparation preparation = PremodernMatchPreparation.bind(declaration, players, catalog);
+        return () -> {
+            final HostedMatch host = new HostedMatch();
+            host.preparePremodernMatch(preparation, registrations -> SGuiChoose.reveal("Premodern · G1 declarations",
+                    PremodernMatchPreparation.declarationLines(registrations)));
+            hostedMatch = host;
         };
     }
 

@@ -5,6 +5,7 @@ import forge.LobbyPlayer;
 import forge.StaticData;
 import forge.ai.ability.ProtectAi;
 import forge.ai.ability.PutStickerAi;
+import forge.ai.premodern.SeatContext;
 import forge.card.CardStateName;
 import forge.card.ColorSet;
 import forge.card.ICardFace;
@@ -59,6 +60,7 @@ import java.util.stream.Collectors;
  */
 public class PlayerControllerAi extends PlayerController {
     private final AiController brains;
+    private SeatContext premodernSeatContext;
 
     private boolean pilotsNonAggroDeck = false;
 
@@ -86,6 +88,21 @@ public class PlayerControllerAi extends PlayerController {
 
     public AiController getAi() {
         return brains;
+    }
+
+    public void attachPremodernSeatContext(final SeatContext context) {
+        if (premodernSeatContext != null) {
+            throw new IllegalStateException("Premodern context already attached");
+        }
+        premodernSeatContext = Objects.requireNonNull(context);
+    }
+
+    public Optional<SeatContext> getPremodernSeatContext() {
+        return Optional.ofNullable(premodernSeatContext);
+    }
+
+    public void clearPremodernSeatContext() {
+        premodernSeatContext = null;
     }
 
     @Override

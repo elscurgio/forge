@@ -1,14 +1,24 @@
 package forge.gamemodes.match;
 
+import forge.gamemodes.match.premodern.PremodernCatalog;
 import forge.gui.GuiBase;
 import forge.gui.interfaces.IGuiGame;
 
 import java.util.Collections;
+import java.util.function.Supplier;
 
 public final class LocalLobby extends GameLobby {
 
     private IGuiGame gui = null;
+    private final Supplier<? extends PremodernCatalog> premodernCatalog;
+
     public LocalLobby() {
+        this(null);
+    }
+
+    /** Development entry point. Loading the catalogue waits for an explicit match declaration. */
+    public LocalLobby(final Supplier<? extends PremodernCatalog> premodernCatalog) {
+        this.premodernCatalog = premodernCatalog;
         final String humanName = localName();
         final int[] avatarIndices = localAvatarIndices();
         final int[] sleeveIndices = localSleeveIndices();
@@ -18,6 +28,10 @@ public final class LocalLobby extends GameLobby {
 
         final LobbySlot slot1 = new LobbySlot(LobbySlotType.AI, null, avatarIndices[1], sleeveIndices[1],1, false, true, Collections.emptySet());
         addSlot(slot1);
+    }
+
+    Supplier<? extends PremodernCatalog> getPremodernCatalog() {
+        return premodernCatalog;
     }
 
     @Override

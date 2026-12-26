@@ -1,5 +1,8 @@
 package forge.game;
 
+import forge.MulliganDefs.MulliganRule;
+import forge.StaticData;
+
 import java.util.EnumSet;
 import java.util.Set;
 
@@ -17,6 +20,8 @@ public class GameRules {
     private boolean AISideboardingEnabled = false;
     private boolean sideboardForAI = false;
     private boolean allowCheatShuffle = false;
+    private MulliganRule mulliganRuleOverride;
+    private boolean unfilteredOpeningHands;
     private final Set<GameType> appliedVariants = EnumSet.noneOf(GameType.class);
     private int simTimeout = 120;
 
@@ -112,6 +117,25 @@ public class GameRules {
         this.allowCheatShuffle = allowCheatShuffle;
     }
 
+    public MulliganRule getMulliganRule() {
+        if (hasAppliedVariant(GameType.DuelCommander)) {
+            return MulliganRule.London;
+        }
+        return mulliganRuleOverride == null ? StaticData.instance().getMulliganRule() : mulliganRuleOverride;
+    }
+
+    public void setMulliganRuleOverride(MulliganRule rule) {
+        mulliganRuleOverride = rule;
+    }
+
+    public boolean useFilteredOpeningHands() {
+        return !unfilteredOpeningHands && StaticData.instance().getFilteredHandsEnabled();
+    }
+
+    public void setUnfilteredOpeningHands(boolean unfiltered) {
+        unfilteredOpeningHands = unfiltered;
+    }
+
     public int getGamesToWinMatch() {
         return gamesToWinMatch;
     }
@@ -127,6 +151,10 @@ public class GameRules {
 
     public boolean hasAppliedVariant(final GameType variant) {
         return appliedVariants.contains(variant);
+    }
+
+    public boolean hasAppliedVariants() {
+        return !appliedVariants.isEmpty();
     }
 
     public boolean hasCommander() {

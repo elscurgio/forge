@@ -18,6 +18,7 @@ import forge.game.combat.Combat;
 import forge.game.combat.CombatView;
 import forge.game.phase.PhaseHandler;
 import forge.game.phase.PhaseType;
+import forge.game.player.Player;
 import forge.game.player.PlayerView;
 import forge.game.player.RegisteredPlayer;
 import forge.game.spellability.StackItemView;
@@ -254,6 +255,14 @@ public class GameView extends TrackableObject {
 
     public Deck getDeck(final PlayerView pv) {
         if (getMatch() == null) { // transient, null on network clients after deserialization
+            return null;
+        }
+        if (getMatch().hasPublicSubmissions()) {
+            for (final Player player : getGame().getRegisteredPlayers()) {
+                if (player.getView().equals(pv)) {
+                    return getMatch().getPublicSubmission(player.getRegisteredPlayer());
+                }
+            }
             return null;
         }
         for (final RegisteredPlayer rp : getMatch().getPlayers()) {

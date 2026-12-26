@@ -2344,6 +2344,7 @@ public class GameAction {
         startGame(lastGameOutcome, null);
     }
     public void startGame(GameOutcome lastGameOutcome, Runnable startGameHook) {
+        game.getMatch().requireReadyToPlay();
         Player first = determineFirstTurnPlayer(lastGameOutcome);
 
         GameType gameType = game.getRules().getGameType();
@@ -2359,7 +2360,7 @@ public class GameAction {
             game.setAge(GameStage.Mulligan);
             for (final Player p1 : game.getPlayers()) {
                 // Choose starting hand for each player with multiple hands
-                if (StaticData.instance().getFilteredHandsEnabled() ) {
+                if (game.getRules().useFilteredOpeningHands()) {
                     drawStartingHand(p1);
                 } else {
                     p1.drawCards(p1.getStartingHandSize());
