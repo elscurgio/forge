@@ -18,6 +18,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.MatchResult;
@@ -29,6 +30,7 @@ public final class PremodernMatchPreparation {
 
     private static final Pattern GUIDE_LINE = Pattern.compile(".{1,90}(?:\\s|$)|.{1,90}");
     private final List<SeatRegistration> seats;
+    private final AtomicBoolean claimed = new AtomicBoolean();
 
     private PremodernMatchPreparation(final List<SeatRegistration> seats) {
         this.seats = List.copyOf(seats);
@@ -87,6 +89,9 @@ public final class PremodernMatchPreparation {
     }
 
     public void publish(final Consumer<List<Registration>> publish) {
+        if (!claimed.compareAndSet(false, true)) {
+            throw new IllegalStateException("This Premodern registration already belongs to a match");
+        }
         publish.accept(seats.stream().map(SeatRegistration::registration).toList());
     }
 

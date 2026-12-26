@@ -250,6 +250,27 @@ public class PremodernMatchTest extends AITest {
     }
 
     @Test
+    public void registrationCannotBeReusedAfterSideboarding() {
+        final RegisteredPlayer goblins = goblins();
+        final var preparation = PremodernMatchPreparation.bind(DECLARATION, List.of(white(), goblins), FakeCatalog::new);
+        final HostedMatch firstHost = new HostedMatch();
+        final Game g1 = firstHost.preparePremodernMatch(preparation, registrations -> assertEquals(registrations.size(), 2));
+        recordDraw(g1);
+        firstHost.continueMatch();
+        swapOne(goblins.getDeck(), "Mountain", "Forest");
+        assertEquals(counts(goblins.getDeck(), DeckSection.Main), Map.of("Mountain", 59, "Forest", 1));
+
+        final HostedMatch secondHost = new HostedMatch();
+        final AtomicInteger publications = new AtomicInteger();
+        final IllegalStateException failure = expectThrows(IllegalStateException.class,
+                () -> secondHost.preparePremodernMatch(preparation, registrations -> publications.incrementAndGet()));
+        assertEquals(failure.getMessage(), "This Premodern registration already belongs to a match");
+        assertEquals(publications.get(), 0);
+        assertNull(secondHost.getMatch());
+        assertNull(secondHost.getGame());
+    }
+
+    @Test
     public void onlyEligibleConstructedLocalScopeCanPrepare() {
         assertTrue(PremodernMatchPreparation.supports(GameType.Constructed, false, false, 2, true));
         for (final GameType type : List.of(GameType.DuelCommander, GameType.Quest, GameType.Career, GameType.Draft)) {
