@@ -5,16 +5,19 @@ import forge.ai.PlayerControllerAi;
 import forge.ai.premodern.Registration;
 import forge.ai.premodern.SeatContext;
 import forge.ai.premodern.SeatContext.Seat;
+import forge.ai.premodern.sideboard.PremodernSideboard;
 import forge.deck.Deck;
 import forge.game.Game;
 import forge.game.GameRules;
 import forge.game.GameType;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
+import forge.model.FModel;
 import forge.player.LobbyPlayerHuman;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -31,9 +34,23 @@ public final class PremodernMatchPreparation {
     private static final Pattern GUIDE_LINE = Pattern.compile(".{1,90}(?:\\s|$)|.{1,90}");
     private final List<SeatRegistration> seats;
     private final AtomicBoolean claimed = new AtomicBoolean();
+    private final Map<Seat, PremodernSideboard> sideboards = new EnumMap<>(Seat.class);
 
     private PremodernMatchPreparation(final List<SeatRegistration> seats) {
         this.seats = List.copyOf(seats);
+        for (final SeatRegistration seat : seats) {
+            if (seat.player().getPlayer() instanceof LobbyPlayerAi) {
+                sideboards.put(seat.seat(), new PremodernSideboard(seat.seat(), seat.registration(), seat.player(),
+                        PremodernMatchPreparation::validateTarget));
+            }
+        }
+    }
+
+    private static void validateTarget(final Deck target) {
+        final var format = FModel.getFormats().get("Premodern");
+        if (format == null || !format.isDeckLegal(target)) {
+            throw new IllegalArgumentException("Illegal Premodern sideboard target");
+        }
     }
 
     public static boolean supports(final GameType type, final boolean hasVariants, final boolean ante,
@@ -89,6 +106,7 @@ public final class PremodernMatchPreparation {
     }
 
     public void publish(final Consumer<List<Registration>> publish) {
+        // Only restartMatch may reuse these players, after restoring both original decks.
         if (!claimed.compareAndSet(false, true)) {
             throw new IllegalStateException("This Premodern registration already belongs to a match");
         }
@@ -136,7 +154,7 @@ public final class PremodernMatchPreparation {
                         .filter(seat -> seat.player() == player.getRegisteredPlayer()).findFirst().orElseThrow();
                 final SeatRegistration opponent = seats.get(1 - own.seat().ordinal());
                 controller.attachPremodernSeatContext(new SeatContext(own.seat(), own.registration(),
-                        opponent.registration(), gameNumber, List.of()));
+                        opponent.registration(), gameNumber, List.of()), sideboards.get(own.seat()));
             }
         }
     }

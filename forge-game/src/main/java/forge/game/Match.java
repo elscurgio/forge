@@ -263,6 +263,39 @@ public class Match {
         library.setCards(newLibrary);
     }
 
+    /** Exercise only the AI sideboard step in a prepared match. No human prompts or zone setup. */
+    public void prepareAiSideboards(final Game game) {
+        if (!hasPublicSubmissions() || game.getMatch() != this || game.isGameOver()) {
+            throw new IllegalStateException("Expected the active game of a prepared match");
+        }
+        if (gameOutcomes.isEmpty()) {
+            return;
+        }
+        for (final Player player : game.getRegisteredPlayers()) {
+            final PlayerController controller = player.getController();
+            if (controller.isAI()) {
+                applySideboard(controller, player.getRegisteredPlayer().getDeck(), rules.getGameType(), player.getName());
+            }
+        }
+    }
+
+    private static void applySideboard(final PlayerController person, final Deck toChange,
+                                       final GameType gameType, final String playerName) {
+        List<PaperCard> newMain = person.sideboard(toChange, gameType, playerName);
+        if (null != newMain) {
+            CardPool allCards = new CardPool();
+            allCards.addAll(toChange.get(DeckSection.Main));
+            allCards.addAll(toChange.getOrCreate(DeckSection.Sideboard));
+            for (PaperCard c : newMain) {
+                allCards.remove(c);
+            }
+            toChange.getMain().clear();
+            toChange.getMain().add(newMain);
+            toChange.get(DeckSection.Sideboard).clear();
+            toChange.get(DeckSection.Sideboard).addAll(allCards);
+        }
+    }
+
     private void prepareAllZones(final Game game) {
         // need this code here, otherwise observables fail
         Trigger.resetIDs();
@@ -332,19 +365,7 @@ public class Match {
                     toChange.get(DeckSection.Sideboard).clear();
                     toChange.get(DeckSection.Sideboard).addAll(sideboard);
                 }
-                List<PaperCard> newMain = person.sideboard(toChange, rules.getGameType(), player.getName());
-                if (null != newMain) {
-                    CardPool allCards = new CardPool();
-                    allCards.addAll(toChange.get(DeckSection.Main));
-                    allCards.addAll(toChange.getOrCreate(DeckSection.Sideboard));
-                    for (PaperCard c : newMain) {
-                        allCards.remove(c);
-                    }
-                    toChange.getMain().clear();
-                    toChange.getMain().add(newMain);
-                    toChange.get(DeckSection.Sideboard).clear();
-                    toChange.get(DeckSection.Sideboard).addAll(allCards);
-                }
+                applySideboard(person, toChange, rules.getGameType(), player.getName());
             }
 
             Deck toCheck = psc.getDeck();

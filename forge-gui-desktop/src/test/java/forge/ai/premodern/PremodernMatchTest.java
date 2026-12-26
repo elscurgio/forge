@@ -19,6 +19,7 @@ import forge.game.player.RegisteredPlayer;
 import forge.game.zone.ZoneType;
 import forge.gamemodes.match.HostedMatch;
 import forge.gamemodes.match.LocalLobby;
+import forge.gamemodes.match.premodern.JsonPremodernCatalog;
 import forge.gamemodes.match.premodern.PremodernCatalog;
 import forge.gamemodes.match.premodern.PremodernMatchPreparation;
 import forge.gui.GuiBase;
@@ -307,6 +308,47 @@ public class PremodernMatchTest extends AITest {
             assertTrue(lobby.getHostedMatch().isPremodernPreparation());
             assertFalse(lobby.isMatchActive());
             assertEquals(context(lobby.getHostedMatch().getGame().getPlayers().get(1)).own().profile().id(), GOBLINS);
+        } finally {
+            GuiBase.setInterface(previousGui);
+            restoreProperty(previous);
+        }
+    }
+
+    @Test
+    public void desktopDeclarationLoadsRealGuidesBeforePreparingTheAiSeat() {
+        final String previous = System.getProperty(PROPERTY);
+        final var previousGui = GuiBase.getInterface();
+        final RecordingGui gui = new RecordingGui();
+        GuiBase.setInterface(gui);
+        try {
+            final var catalog = JsonPremodernCatalog.load();
+            final LocalLobby lobby = new LocalLobby(JsonPremodernCatalog::load);
+            lobby.getSlot(0).setDeck(catalog.referenceDeck(GOBLINS));
+            lobby.getSlot(1).setDeck(catalog.referenceDeck(MWC));
+            System.setProperty(PROPERTY, GOBLINS + "," + MWC);
+            final Runnable prepare = lobby.startGame();
+            assertNotNull(prepare, gui.error);
+            assertNull(lobby.getHostedMatch());
+            prepare.run();
+            final Game game = lobby.getHostedMatch().getGame();
+            final var white = context(game.getPlayers().get(1));
+            assertEquals(white.initialRole().orElseThrow(), "SURVIVE");
+            assertEquals(white.seat(), Seat.SECOND);
+            assertEquals(gui.lines, PremodernMatchPreparation.declarationLines(List.of(white.opponent(), white.own())));
+            assertTrue(gui.lines.containsAll(List.of("4 Goblin Lackey", "2 Anarchy", "2 Wrath of God", "1 Sphere of Law")));
+            final String text = String.join(" ", gui.lines);
+            assertTrue(text.contains("MWC-GOB-001"));
+            assertTrue(text.contains("PRESSURE_THEN_RELOAD"));
+            assertEquals(white.own().profile().plans().get(GOBLINS).out().get("Armageddon"), Integer.valueOf(2));
+            assertTrue(gui.lines.contains("2 Armageddon"), "Missing public MWC plan against Goblins");
+            assertEquals(gui.lines.stream().filter(line -> line.startsWith("Published sideboard plan vs ")).count(), 9L);
+            final int plan = gui.lines.indexOf("Published sideboard plan vs goblins");
+            assertTrue(plan >= 0);
+            assertEquals(gui.lines.subList(plan + 1, plan + 10), List.of(
+                    "In", "1 Circle of Protection: Red", "1 Cursed Totem", "1 Sphere of Law", "1 Wrath of God",
+                    "Out", "2 Armageddon", "1 Decree of Justice", "1 Seal of Cleansing"));
+            assertBeforeZones(game);
+            assertThrows(IllegalStateException.class, lobby.getHostedMatch()::startGame);
         } finally {
             GuiBase.setInterface(previousGui);
             restoreProperty(previous);

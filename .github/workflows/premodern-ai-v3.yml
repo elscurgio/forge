@@ -37,7 +37,7 @@ jobs:
           '-Dsurefire.failIfNoSpecifiedTests=false' test
       - name: Verify desktop test reports
         if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
-        run: python3 docs/premodern-ai/verify-baseline.py --require-contracts forge-gui-desktop/target/surefire-reports
+        run: python3 docs/premodern-ai/verify-baseline.py --require-lot1 forge-gui-desktop/target/surefire-reports
       - name: Upload desktop Surefire reports
         if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
         uses: actions/upload-artifact@v4

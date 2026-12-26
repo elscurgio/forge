@@ -24,7 +24,7 @@ import forge.game.zone.ZoneType;
 
 /**
  * Forge-side adapter for one initial deal. Subscribe before drawing. The first
- * snapshot permanently closes the event collector. Only the snapshot can enter a policy.
+ * mulligan snapshot permanently closes the event collector. Only snapshots can enter a policy.
  */
 public final class OpeningObservation {
     private final SeatContext context;
@@ -59,6 +59,15 @@ public final class OpeningObservation {
             return;
         }
         received.add(card.getCurrentState().getName());
+    }
+
+    public AuthorizedView beforeDeal(Seat first, long window) {
+        Totals self = totals(viewer);
+        Totals other = totals(opponent);
+        if (closed || !received.isEmpty() || self.handSize() != 0 || other.handSize() != 0) {
+            throw new IllegalStateException("Opening deal has already started");
+        }
+        return new AuthorizedView(context, window, 0, "BEFORE_DEAL", first, self, other, List.of());
     }
 
     public AuthorizedView beforeMulligan(Seat first, long window) {

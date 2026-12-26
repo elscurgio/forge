@@ -196,6 +196,7 @@ public class HostedMatch {
         endCurrentGame();
         final Game preparedGame = match.createGame();
         premodern.attachTo(preparedGame);
+        match.prepareAiSideboards(preparedGame);
         game = preparedGame;
         return preparedGame;
     }

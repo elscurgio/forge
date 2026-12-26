@@ -6,6 +6,7 @@ import forge.StaticData;
 import forge.ai.ability.ProtectAi;
 import forge.ai.ability.PutStickerAi;
 import forge.ai.premodern.SeatContext;
+import forge.ai.premodern.sideboard.PremodernSideboard;
 import forge.card.CardStateName;
 import forge.card.ColorSet;
 import forge.card.ICardFace;
@@ -61,6 +62,7 @@ import java.util.stream.Collectors;
 public class PlayerControllerAi extends PlayerController {
     private final AiController brains;
     private SeatContext premodernSeatContext;
+    private PremodernSideboard premodernSideboard;
 
     private boolean pilotsNonAggroDeck = false;
 
@@ -90,10 +92,15 @@ public class PlayerControllerAi extends PlayerController {
         return brains;
     }
 
-    public void attachPremodernSeatContext(final SeatContext context) {
+    public void attachPremodernSeatContext(final SeatContext context, final PremodernSideboard sideboard) {
         if (premodernSeatContext != null) {
             throw new IllegalStateException("Premodern context already attached");
         }
+        final var match = brains.getGame().getMatch();
+        if (match == null || !match.hasPublicSubmissions()) {
+            throw new IllegalStateException("Expected a prepared Premodern match");
+        }
+        premodernSideboard = Objects.requireNonNull(sideboard);
         premodernSeatContext = Objects.requireNonNull(context);
     }
 
@@ -103,6 +110,7 @@ public class PlayerControllerAi extends PlayerController {
 
     public void clearPremodernSeatContext() {
         premodernSeatContext = null;
+        premodernSideboard = null;
     }
 
     @Override
@@ -112,6 +120,13 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public List<PaperCard> sideboard(Deck deck, GameType gameType, String message) {
+        final var match = brains.getGame().getMatch();
+        if (match != null && match.hasPublicSubmissions()) {
+            if (gameType != GameType.Constructed || premodernSeatContext == null || premodernSideboard == null) {
+                throw new IllegalStateException("Missing active Premodern seat for sideboarding");
+            }
+            return premodernSideboard.sideboard(premodernSeatContext, deck);
+        }
         if (!brains.getGame().getRules().getAISideboardingEnabled() || !deck.has(DeckSection.Sideboard)) {
             return null;
         }
