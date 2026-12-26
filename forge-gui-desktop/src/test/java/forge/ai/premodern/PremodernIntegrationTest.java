@@ -1,0 +1,257 @@
+package forge.ai.premodern;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+
+import forge.ai.AITest;
+import forge.ai.LobbyPlayerAi;
+import forge.ai.PlayerControllerAi;
+import forge.ai.premodern.SeatContext.Seat;
+import forge.ai.premodern.observation.OpeningObservation;
+import forge.deck.CardPool;
+import forge.deck.DeckSection;
+import forge.game.Game;
+import forge.game.GameEndReason;
+import forge.game.GameType;
+import forge.game.player.Player;
+import forge.game.player.RegisteredPlayer;
+import forge.game.zone.ZoneType;
+import forge.gamemodes.match.HostedMatch;
+import forge.gamemodes.match.premodern.JsonPremodernCatalog;
+import forge.gamemodes.match.premodern.PremodernMatchPreparation;
+import forge.item.PaperCard;
+import forge.player.LobbyPlayerHuman;
+
+import static forge.ai.premodern.PremodernSideboardTest.fingerprint;
+import static org.testng.Assert.*;
+
+/** Real registrations and controllers. Supply the outcomes without starting unaudited game play. */
+public class PremodernIntegrationTest extends AITest {
+    private static final String WHITE = "mono-white-control";
+    private static final String RED = "goblins";
+    private JsonPremodernCatalog catalog;
+
+    private JsonPremodernCatalog catalog() {
+        if (catalog == null) {
+            catalog = JsonPremodernCatalog.load();
+        }
+        return catalog;
+    }
+
+    private RegisteredPlayer ai(String id, String name) {
+        return new RegisteredPlayer(catalog().referenceDeck(id)).setPlayer(new LobbyPlayerAi(name, Set.of()));
+    }
+
+    private HostedMatch prepare(String first, RegisteredPlayer one, String second, RegisteredPlayer two) {
+        var prep = PremodernMatchPreparation.bind(first + "," + second, List.of(one, two), this::catalog);
+        var host = new HostedMatch();
+        var published = new ArrayList<Registration>();
+        host.preparePremodernMatch(prep, registrations -> {
+            assertNull(host.getMatch());
+            assertEquals(registrations.stream().map(r -> r.profile().id()).toList(), List.of(first, second));
+            published.addAll(registrations);
+        });
+        assertEquals(published.size(), 2);
+        var lines = PremodernMatchPreparation.declarationLines(published);
+        assertEquals(Collections.frequency(lines, "Main (60)"), 2);
+        assertEquals(Collections.frequency(lines, "Sideboard (15)"), 2);
+        assertEquals(Collections.frequency(lines, "Guide"), 2);
+        assertEquals(published.get(0).sha256(), fingerprint(one.getDeck()));
+        assertEquals(published.get(1).sha256(), fingerprint(two.getDeck()));
+        return host;
+    }
+
+    private static Player player(Game game, RegisteredPlayer seat) {
+        return game.getRegisteredPlayers().stream()
+                .filter(p -> p.getRegisteredPlayer() == seat).findFirst().orElseThrow();
+    }
+
+    private static PlayerControllerAi controller(Game game, RegisteredPlayer seat) {
+        return (PlayerControllerAi) player(game, seat).getController();
+    }
+
+    private static SeatContext context(Game game, RegisteredPlayer seat) {
+        return controller(game, seat).getPremodernSeatContext().orElseThrow();
+    }
+
+    private static void finish(Game game, RegisteredPlayer winner) {
+        for (Player current : game.getRegisteredPlayers()) {
+            if (winner == null) {
+                current.intentionalDraw();
+            } else if (current.getRegisteredPlayer() != winner) {
+                current.concede();
+            }
+        }
+        game.setGameOver(winner == null ? GameEndReason.Draw : GameEndReason.AllOpponentsLost);
+    }
+
+    @DataProvider
+    public Object[][] seatOrders() {
+        return new Object[][] {{false}, {true}};
+    }
+
+    @Test(dataProvider = "seatOrders")
+    public void g01AndG08BothSeatsSplitDrawAndRestart(boolean reversed) {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var host = reversed ? prepare(RED, red, WHITE, white) : prepare(WHITE, white, RED, red);
+        var first = context(host.getGame(), white);
+        assertEquals(first.seat(), reversed ? Seat.SECOND : Seat.FIRST);
+        assertEquals(first.initialRole().orElseThrow(), "SURVIVE");
+        assertEquals(context(host.getGame(), red).initialRole().orElseThrow(), "PRESSURE_THEN_RELOAD");
+        var stale = controller(host.getGame(), white);
+        finish(host.getGame(), white);
+        String target = null;
+        for (int number = 2; number <= 4; number++) {
+            var game = host.preparePremodernGame();
+            assertEquals(context(game, white).gameNumber(), number);
+            assertSame(context(game, red).opponent(), first.own());
+            assertEquals(fingerprint(game.getView().getDeck(player(game, white).getView())), first.own().sha256());
+            assertEquals(fingerprint(red.getDeck()), first.opponent().sha256());
+            assertEquals(white.getDeck().getMain().countByName("Wrath of God"), 3);
+            assertEquals(white.getDeck().getMain().countByName("Armageddon"), 1);
+            if (number == 2) {
+                target = fingerprint(white.getDeck());
+            }
+            assertEquals(fingerprint(white.getDeck()), target);
+            assertNull(controller(game, white).sideboard(white.getDeck(), GameType.Constructed, ""));
+            assertThrows(IllegalStateException.class, () -> stale.sideboard(white.getDeck(), GameType.Constructed, ""));
+            finish(game, number == 2 ? red : number == 3 ? null : white);
+        }
+        assertTrue(host.isMatchOver());
+        assertSame(host.getMatch().getWinner(), white);
+        assertThrows(IllegalStateException.class, host::continueMatch);
+        host.restartMatch();
+        assertEquals(context(host.getGame(), white).gameNumber(), 1);
+        assertEquals(fingerprint(white.getDeck()), first.own().sha256());
+        assertEquals(white.getDeck().getMain().countByName("Wrath of God"), 2);
+        assertEquals(white.getDeck().getMain().countByName("Armageddon"), 3);
+    }
+
+    @Test(dataProvider = "postboardFingerprints", dataProviderClass = PremodernSideboardTest.class)
+    public void g07AllNinePlansThroughTheRealControllerEndTwoZero(String opponent, String expected) {
+        var white = ai(WHITE, "White");
+        var other = ai(opponent, "Opponent");
+        var host = prepare(WHITE, white, opponent, other);
+        var copies = white.getDeck().getAllCardsInASinglePool();
+        finish(host.getGame(), white);
+        host.continueMatch();
+        assertEquals(fingerprint(white.getDeck()), expected);
+        assertTrue(copies.equals(white.getDeck().getAllCardsInASinglePool()));
+        assertEquals(white.getDeck().getMain().countAll(), 60);
+        assertEquals(white.getDeck().get(DeckSection.Sideboard).countAll(), 15);
+        finish(host.getGame(), white);
+        assertTrue(host.isMatchOver());
+        assertEquals(host.getMatch().getOutcomes().size(), 2);
+        assertThrows(IllegalStateException.class, host::continueMatch);
+    }
+
+    @Test
+    public void c01MirrorCannotRequestTheOtherSeatsReserve() {
+        var one = ai(WHITE, "One");
+        var two = ai(WHITE, "Two");
+        var host = prepare(WHITE, one, WHITE, two);
+        finish(host.getGame(), null);
+        var game = host.preparePremodernGame();
+        assertEquals(context(game, one).seat(), Seat.FIRST);
+        assertEquals(context(game, two).seat(), Seat.SECOND);
+        assertEquals(context(game, one).gameNumber(), 2);
+        assertNull(controller(game, one).sideboard(one.getDeck(), GameType.Constructed, ""));
+        assertThrows(IllegalArgumentException.class, () ->
+                controller(game, one).sideboard(two.getDeck(), GameType.Constructed, ""));
+    }
+
+    private static PaperCard printing(CardPool pool, String name) {
+        return pool.toFlatList().stream().filter(c -> c.getName().equals(name)).findFirst().orElseThrow();
+    }
+
+    private AuthorizedView versusHuman(String incoming) {
+        var white = ai(WHITE, "White");
+        var human = new RegisteredPlayer(catalog().referenceDeck(RED)).setPlayer(new LobbyPlayerHuman("Red"));
+        var host = prepare(WHITE, white, RED, human);
+        assertSame(host.getGame().getPlayers().get(0).getRegisteredPlayer(), human);
+        var original = context(host.getGame(), white).opponent();
+        finish(host.getGame(), null);
+
+        // The human fixture makes one private swap before G2. No player zones are queried.
+        var deck = human.getDeck();
+        var side = deck.get(DeckSection.Sideboard);
+        var in = printing(side, incoming);
+        var out = printing(deck.getMain(), "Naturalize");
+        assertTrue(deck.getMain().remove(out));
+        assertTrue(side.remove(in));
+        deck.getMain().add(in);
+        side.add(out);
+        assertNotEquals(fingerprint(deck), original.sha256());
+        var game = host.preparePremodernGame();
+        assertEquals(deck.getMain().countByName(incoming), 1);
+        assertSame(context(game, white).opponent(), original);
+        var humanView = player(game, human).getView();
+        assertEquals(fingerprint(game.getView().getDeck(humanView)), original.sha256());
+        return new OpeningObservation(context(game, white), player(game, white).getView(), humanView)
+                .beforeDeal(Seat.FIRST, 0);
+    }
+
+    @Test
+    public void c04HumanSwapsArePrivateBeforeTheDeal() {
+        assertEquals(versusHuman("Anarchy"), versusHuman("Pyroblast"));
+    }
+
+    @Test
+    public void c04ASecondHostCannotPublishAnActiveReserveAsANewSubmission() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var prep = PremodernMatchPreparation.bind(WHITE + "," + RED, List.of(white, red), this::catalog);
+        var parallel = PremodernMatchPreparation.bind(WHITE + "," + RED, List.of(white, red), this::catalog);
+        var host = new HostedMatch();
+        var first = host.preparePremodernMatch(prep, registrations -> assertEquals(registrations.size(), 2));
+        finish(first, red);
+        host.continueMatch();
+        assertEquals(white.getDeck().getMain().countByName("Armageddon"), 1);
+        var second = new HostedMatch();
+        assertThrows(IllegalStateException.class, () -> second.preparePremodernMatch(prep, registrations -> {}));
+        assertNull(second.getMatch());
+        assertThrows(IllegalStateException.class, () -> second.preparePremodernMatch(parallel, registrations -> {}));
+        assertNull(second.getMatch());
+        assertThrows(IllegalStateException.class, () ->
+                PremodernMatchPreparation.bind(WHITE + "," + RED, List.of(white, red), this::catalog));
+    }
+
+    private AuthorizedView opening(boolean changeHidden) {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var observer = new OpeningObservation(context(game, white),
+                player(game, white).getView(), player(game, red).getView());
+        game.subscribeToEvents(observer);
+        for (var seat : List.of(white, red)) {
+            // Deal from a public reference in the fixture. Only the observer sees events.
+            var cards = new ArrayList<>(catalog().referenceDeck(seat == white ? WHITE : RED).getMain().toFlatList());
+            cards.sort(java.util.Comparator.comparing(PaperCard::getName));
+            if (changeHidden) {
+                Collections.reverse(cards.subList(seat == white ? 7 : 0, cards.size()));
+            }
+            for (int i = 0; i < cards.size(); i++) {
+                addCardToZone(cards.get(i).getName(), player(game, seat), i < 7 ? ZoneType.Hand : ZoneType.Library);
+            }
+        }
+        assertThrows(IllegalStateException.class, () -> observer.beforeDeal(Seat.FIRST, 0));
+        var view = observer.beforeMulligan(Seat.FIRST, 1);
+        assertEquals(view.context().initialRole().orElseThrow(), "SURVIVE");
+        assertEquals(view.objects().size(), 7);
+        assertEquals(view.own().librarySize(), 53);
+        assertEquals(view.opponent().librarySize(), 53);
+        assertEquals(view.opponent().handSize(), 7);
+        return view;
+    }
+
+    @Test
+    public void g09SameOpeningViewWithDifferentPrivateDeals() {
+        assertEquals(opening(true), opening(false));
+    }
+}

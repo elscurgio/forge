@@ -397,7 +397,7 @@ public class PremodernSideboardTest extends AITest {
         }
     }
 
-    private static String fingerprint(Deck deck) {
+    static String fingerprint(Deck deck) {
         StringBuilder canonical = new StringBuilder();
         for (DeckSection section : List.of(DeckSection.Main, DeckSection.Sideboard)) {
             canonical.append('[').append(section.name()).append("]\n");
