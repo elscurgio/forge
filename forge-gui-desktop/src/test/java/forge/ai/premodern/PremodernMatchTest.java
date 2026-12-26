@@ -93,6 +93,25 @@ public class PremodernMatchTest extends AITest {
     }
 
     @Test
+    public void publishesAllSideboardPlansByOpponentEvenOutsideTheMatchup() {
+        final SideboardPlan againstGoblins = new SideboardPlan(Map.of("Seal of Cleansing", 1, "Wrath of God", 1),
+                Map.of("Armageddon", 2));
+        final SideboardPlan againstLandstill = new SideboardPlan(Map.of("Disenchant", 1), Map.of("Wrath of God", 1));
+        final DeckProfile white = new DeckProfile(MWC, 1, DeckProfile.Status.PILOT_CANDIDATE, SHA,
+                "White guide", List.of("TAX"), Map.of(), Map.of(), Map.of(),
+                Map.of("landstill", againstLandstill, GOBLINS, againstGoblins));
+        final Registration own = new Registration(white, Map.of("Plains", 57, "Armageddon", 2, "Wrath of God", 1),
+                Map.of("Island", 12, "Seal of Cleansing", 1, "Wrath of God", 1, "Disenchant", 1), SHA);
+        final Registration opponent = new FakeCatalog().bind(GOBLINS, deck("Mountain", "Forest"));
+        final List<String> lines = PremodernMatchPreparation.declarationLines(List.of(own, opponent));
+        assertEquals(lines.subList(lines.indexOf("White guide") + 1, lines.indexOf("Seat 2 · goblins")), List.of(
+                "",
+                "Published sideboard plan vs goblins", "In", "1 Seal of Cleansing", "1 Wrath of God",
+                "Out", "2 Armageddon", "",
+                "Published sideboard plan vs landstill", "In", "1 Disenchant", "Out", "1 Wrath of God", ""));
+    }
+
+    @Test
     public void mirrorsHaveTwoIndependentSeatsAndPublicSubmissions() {
         final RegisteredPlayer first = registered(new LobbyPlayerAi("Mirror", Set.of()), "Plains", "Forest");
         final RegisteredPlayer second = registered(new LobbyPlayerAi("Mirror", Set.of()), "Island", "Mountain");

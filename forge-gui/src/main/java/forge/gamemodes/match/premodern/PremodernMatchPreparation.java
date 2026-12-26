@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.MatchResult;
@@ -107,6 +108,12 @@ public final class PremodernMatchPreparation {
                 }
             });
             lines.add("");
+            new TreeMap<>(registration.profile().plans()).forEach((opponent, plan) -> {
+                lines.add("Published sideboard plan vs " + opponent);
+                appendCards(lines, "In", plan.in());
+                appendCards(lines, "Out", plan.out());
+                lines.add("");
+            });
         }
         return List.copyOf(lines);
     }
