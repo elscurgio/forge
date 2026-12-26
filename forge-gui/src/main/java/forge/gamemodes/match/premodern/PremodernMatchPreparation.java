@@ -17,11 +17,13 @@ import forge.player.LobbyPlayerHuman;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.MatchResult;
@@ -33,7 +35,8 @@ public final class PremodernMatchPreparation {
 
     private static final Pattern GUIDE_LINE = Pattern.compile(".{1,90}(?:\\s|$)|.{1,90}");
     private final List<SeatRegistration> seats;
-    private final AtomicBoolean claimed = new AtomicBoolean();
+    // RegisteredPlayer uses object identity. Weak keys release finished matches when their seats are collected.
+    private static final Set<RegisteredPlayer> CLAIMED_SEATS = Collections.newSetFromMap(new WeakHashMap<>());
     private final Map<Seat, PremodernSideboard> sideboards = new EnumMap<>(Seat.class);
 
     private PremodernMatchPreparation(final List<SeatRegistration> seats) {
@@ -58,7 +61,7 @@ public final class PremodernMatchPreparation {
         return type == GameType.Constructed && !hasVariants && !ante && seats == 2 && hasAi;
     }
 
-    public static PremodernMatchPreparation bind(final String declaration, final List<RegisteredPlayer> players,
+    public static synchronized PremodernMatchPreparation bind(final String declaration, final List<RegisteredPlayer> players,
                                                  final Supplier<? extends PremodernCatalog> catalogSource) {
         if (players.size() != 2 || players.get(0) == players.get(1)
                 || players.stream().noneMatch(player -> player.getPlayer() instanceof LobbyPlayerAi)
@@ -74,6 +77,7 @@ public final class PremodernMatchPreparation {
         if (ids.size() != 2 || ids.stream().anyMatch(id -> !id.matches("[a-z0-9-]+"))) {
             throw new IllegalArgumentException("forge.premodern.match requires two comma-separated profile identifiers");
         }
+        requireUnclaimedSeats(players);
         final PremodernCatalog catalog = catalogSource.get();
         final List<SeatRegistration> seats = new ArrayList<>(2);
         for (final Seat seat : Seat.values()) {
@@ -107,10 +111,19 @@ public final class PremodernMatchPreparation {
 
     public void publish(final Consumer<List<Registration>> publish) {
         // Only restartMatch may reuse these players, after restoring both original decks.
-        if (!claimed.compareAndSet(false, true)) {
+        claimSeats(seats.stream().map(SeatRegistration::player).toList());
+        publish.accept(seats.stream().map(SeatRegistration::registration).toList());
+    }
+
+    private static synchronized void claimSeats(final List<RegisteredPlayer> players) {
+        requireUnclaimedSeats(players);
+        CLAIMED_SEATS.addAll(players);
+    }
+
+    private static void requireUnclaimedSeats(final List<RegisteredPlayer> players) {
+        if (players.stream().anyMatch(CLAIMED_SEATS::contains)) {
             throw new IllegalStateException("This Premodern registration already belongs to a match");
         }
-        publish.accept(seats.stream().map(SeatRegistration::registration).toList());
     }
 
     /** Format both declarations for the scrollable lobby view. No live game is needed. */

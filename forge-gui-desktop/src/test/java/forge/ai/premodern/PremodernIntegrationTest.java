@@ -14,7 +14,6 @@ import forge.ai.PlayerControllerAi;
 import forge.ai.premodern.SeatContext.Seat;
 import forge.ai.premodern.observation.OpeningObservation;
 import forge.deck.CardPool;
-import forge.deck.Deck;
 import forge.deck.DeckSection;
 import forge.game.Game;
 import forge.game.GameEndReason;
@@ -208,6 +207,7 @@ public class PremodernIntegrationTest extends AITest {
         var white = ai(WHITE, "White");
         var red = ai(RED, "Red");
         var prep = PremodernMatchPreparation.bind(WHITE + "," + RED, List.of(white, red), this::catalog);
+        var parallel = PremodernMatchPreparation.bind(WHITE + "," + RED, List.of(white, red), this::catalog);
         var host = new HostedMatch();
         var first = host.preparePremodernMatch(prep, registrations -> assertEquals(registrations.size(), 2));
         finish(first, red);
@@ -216,6 +216,10 @@ public class PremodernIntegrationTest extends AITest {
         var second = new HostedMatch();
         assertThrows(IllegalStateException.class, () -> second.preparePremodernMatch(prep, registrations -> {}));
         assertNull(second.getMatch());
+        assertThrows(IllegalStateException.class, () -> second.preparePremodernMatch(parallel, registrations -> {}));
+        assertNull(second.getMatch());
+        assertThrows(IllegalStateException.class, () ->
+                PremodernMatchPreparation.bind(WHITE + "," + RED, List.of(white, red), this::catalog));
     }
 
     private AuthorizedView opening(boolean changeHidden) {
