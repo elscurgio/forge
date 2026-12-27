@@ -33,6 +33,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertSame;
+import static org.testng.Assert.assertThrows;
 import static org.testng.Assert.assertTrue;
 
 /** T03A proof of concept for a G1 main phase with two legal land plays. */
@@ -45,6 +46,8 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
     public void equalViewsProduceEqualForgeTransitionsWithoutTouchingEitherGame() throws Exception {
         Game first = twin(false);
         Game second = twin(true);
+        List<Game> gamesUnderTest = List.of(first, second);
+        var undoBefore = gamesUnderTest.stream().map(PremodernTwinIsolationTest::prepareUndo).toList();
         Simulator.Request a = request(first, 2);
         Simulator.Request b = request(second, 2);
         assertEquals(a, b);
@@ -54,7 +57,7 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
         assertEquals(inputA, inputB);
 
         AtomicInteger callbacks = new AtomicInteger();
-        for (Game game : List.of(first, second)) {
+        for (Game game : gamesUnderTest) {
             game.subscribeToEvents(new Object() {
                 @Subscribe public void receive(GameEvent event) { callbacks.incrementAndGet(); }
             });
@@ -67,16 +70,24 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
             int games = idCounter(Game.class);
             int abilities = idCounter(SpellAbility.class);
             Simulator.Request limited = request(first, 1);
-            List<Reply> replies = runWorker(List.of(inputA, inputB, inputA, JSON.toJson(project(limited))));
+            var firstCall = new WorkerRequest(1, project(a));
+            var secondCall = new WorkerRequest(2, project(b));
+            var replay = new WorkerRequest(3, project(a));
+            var limitedCall = new WorkerRequest(4, project(limited));
+            List<Reply> replies = runWorker(List.of(firstCall, secondCall, replay, limitedCall));
             assertEquals(replies.size(), 4);
-            var resultA = bind(a, replies.get(0));
-            var resultB = bind(b, replies.get(1));
+            assertThrows(IllegalArgumentException.class, () -> bind(firstCall, a, replies.get(1)));
+            assertThrows(IllegalArgumentException.class, () -> bind(replay, a, replies.get(0)));
+            assertThrows(IllegalArgumentException.class, () -> bind(firstCall, a,
+                    new Reply(firstCall.id(), List.of(new Score(new Action.Key("foreign", 0), 1)))));
+            var resultA = bind(firstCall, a, replies.get(0));
+            var resultB = bind(secondCall, b, replies.get(1));
             assertEquals(resultA.scoresFor(a), resultB.scoresFor(b));
-            assertEquals(replies.get(0), replies.get(2));
+            assertEquals(bind(replay, a, replies.get(2)).scoresFor(a), resultA.scoresFor(a));
             assertTrue(resultA.complete());
             assertEquals(resultA.successors(), 2);
             assertEquals(resultA.scoresFor(a).size(), 2);
-            var partial = bind(limited, replies.get(3));
+            var partial = bind(limitedCall, limited, replies.get(3));
             assertEquals(partial.successors(), 1);
             assertEquals(partial.complete(), false);
 
@@ -88,9 +99,34 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
             assertEquals(callbacks.get(), 0);
             assertEquals(request(first, 2), a);
             assertEquals(request(second, 2), b);
+            assertEquals(gamesUnderTest.stream().map(PremodernTwinIsolationTest::undoState).toList(), undoBefore);
+            // Demonstrate that the saved entry still restores its original state.
+            for (Game game : gamesUnderTest) {
+                assertTrue(game.getUndoManager().undo(game));
+                assertEquals(game.getPlayers().get(1).getLife(), 19);
+            }
         } finally {
             MyRandom.setRandom(original);
         }
+    }
+
+    private record UndoState(int depth, boolean available, String reason) {}
+
+    private static UndoState undoState(Game game) {
+        var undo = game.getUndoManager();
+        return new UndoState(undo.depth(), undo.canUndo(game.getPlayers().get(1)), undo.whyNot());
+    }
+
+    private static UndoState prepareUndo(Game game) {
+        Player owner = game.getPlayers().get(1);
+        var undo = game.getUndoManager();
+        owner.setLife(19, null);
+        undo.checkpoint(game, owner);
+        owner.setLife(20, null);
+        undo.checkpoint(game, owner);
+        var state = undoState(game);
+        assertTrue(state.available() && state.depth() > 0, "Fixture must have usable undo history");
+        return state;
     }
 
     private Game twin(boolean reverse) {
@@ -139,7 +175,9 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
 
     private record Input(List<String> hand, Totals own, Totals opponent, Map<String, Integer> ownMain,
                          Map<String, Integer> opponentMain, List<Action.Key> actions, long seed, int budget) {}
-    private record Reply(List<Integer> scores) {}
+    private record WorkerRequest(long id, Input input) {}
+    private record Score(Action.Key action, int value) {}
+    private record Reply(long id, List<Score> scores) {}
 
     private static Input project(Simulator.Request request) {
         var view = request.decision().view();
@@ -149,22 +187,26 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
                 request.successorBudget());
     }
 
-    private static Simulator.Evaluation bind(Simulator.Request request, Reply reply) {
-        var options = request.decision().options();
-        Map<Action.Key, Integer> scores = new LinkedHashMap<>();
-        for (int i = 0; i < reply.scores().size(); i++) {
-            scores.put(options.get(i).key(), reply.scores().get(i));
+    private static Simulator.Evaluation bind(WorkerRequest sent, Simulator.Request request, Reply reply) {
+        if (reply.id() != sent.id() || !sent.input().equals(project(request))) {
+            throw new IllegalArgumentException("Reply does not belong to this request");
         }
-        return request.result(scores, scores.size(), scores.size() == options.size());
+        Map<Action.Key, Integer> scores = new LinkedHashMap<>();
+        for (Score score : reply.scores()) {
+            if (scores.putIfAbsent(score.action(), score.value()) != null) {
+                throw new IllegalArgumentException("Duplicate action score");
+            }
+        }
+        return request.result(scores, scores.size(), scores.size() == request.decision().options().size());
     }
 
-    private static List<Reply> runWorker(List<String> requests) throws Exception {
+    private static List<Reply> runWorker(List<WorkerRequest> requests) throws Exception {
         Path dir = Files.createTempDirectory("forge-t03a");
         Path input = dir.resolve("requests.jsonl");
         Path output = dir.resolve("replies.jsonl");
         Path log = dir.resolve("worker.log");
         try {
-            Files.write(input, requests);
+            Files.write(input, requests.stream().map(JSON::toJson).toList());
             Path java = Path.of(System.getProperty("java.home"), "bin", "java");
             String classpath = System.getProperty("surefire.test.class.path", System.getProperty("java.class.path"));
             Process worker = new ProcessBuilder(java.toString(), "-Djava.awt.headless=true", "-cp", classpath,
@@ -192,13 +234,14 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
         worker.initializeModel();
         List<String> replies = new ArrayList<>();
         for (String line : Files.readAllLines(Path.of(args[0]))) {
-            replies.add(JSON.toJson(worker.simulate(JSON.fromJson(line, Input.class))));
+            var request = JSON.fromJson(line, WorkerRequest.class);
+            replies.add(JSON.toJson(new Reply(request.id(), worker.simulate(request.input()))));
         }
         Files.write(Path.of(args[1]), replies);
         System.exit(0);
     }
 
-    private Reply simulate(Input input) {
+    private List<Score> simulate(Input input) {
         Random random = new Random(input.seed());
         List<String> ownUnknown = sample(input.ownMain(), input.hand(), random);
         List<String> opponentUnknown = sample(input.opponentMain(), List.of(), random);
@@ -208,7 +251,7 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
         // Exercise an engine RNG draw on a hypothetical world without returning its identity.
         assertTrue(input.opponentMain().containsKey(
                 opponentUnknown.get(MyRandom.getRandom().nextInt(opponentUnknown.size()))));
-        List<Integer> scores = new ArrayList<>();
+        List<Score> scores = new ArrayList<>();
         for (Action.Key action : input.actions().stream().limit(input.budget()).toList()) {
             Game game = initAndCreateGame();
             Player own = game.getPlayers().get(1);
@@ -235,9 +278,9 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
             assertEquals(own.getLandsPlayedThisTurn(), 1);
             assertEquals(own.getZone(ZoneType.Hand).size(), input.own().handSize() - 1);
             assertTrue(land.isInZone(ZoneType.Battlefield));
-            scores.add(own.getZone(ZoneType.Battlefield).size());
+            scores.add(new Score(action, own.getZone(ZoneType.Battlefield).size()));
         }
-        return new Reply(scores);
+        return scores;
     }
 
     private static List<String> sample(Map<String, Integer> main, List<String> known, Random random) {
