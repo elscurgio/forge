@@ -70,24 +70,26 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
             int games = idCounter(Game.class);
             int abilities = idCounter(SpellAbility.class);
             Simulator.Request limited = request(first, 1);
-            var firstCall = new WorkerRequest(1, project(a));
-            var secondCall = new WorkerRequest(2, project(b));
-            var replay = new WorkerRequest(3, project(a));
-            var limitedCall = new WorkerRequest(4, project(limited));
-            List<Reply> replies = runWorker(List.of(firstCall, secondCall, replay, limitedCall));
+            var firstCall = new PendingRequest(1, a);
+            var secondCall = new PendingRequest(2, b);
+            var replay = new PendingRequest(3, a);
+            var limitedCall = new PendingRequest(4, limited);
+            List<Reply> replies = runWorker(List.of(firstCall, secondCall, replay, limitedCall).stream()
+                    .map(PendingRequest::toWorkerRequest).toList());
             assertEquals(replies.size(), 4);
-            assertThrows(IllegalArgumentException.class, () -> bind(firstCall, a, replies.get(1)));
-            assertThrows(IllegalArgumentException.class, () -> bind(replay, a, replies.get(0)));
-            assertThrows(IllegalArgumentException.class, () -> bind(firstCall, a,
+            assertThrows(IllegalArgumentException.class, () -> bind(firstCall, replies.get(1)));
+            assertThrows(IllegalArgumentException.class, () -> bind(replay, replies.get(0)));
+            assertThrows(IllegalArgumentException.class, () -> bind(firstCall,
                     new Reply(firstCall.id(), List.of(new Score(new Action.Key("foreign", 0), 1)))));
-            var resultA = bind(firstCall, a, replies.get(0));
-            var resultB = bind(secondCall, b, replies.get(1));
+            var resultA = bind(firstCall, replies.get(0));
+            var resultB = bind(secondCall, replies.get(1));
+            assertThrows(IllegalArgumentException.class, () -> resultB.scoresFor(a));
             assertEquals(resultA.scoresFor(a), resultB.scoresFor(b));
-            assertEquals(bind(replay, a, replies.get(2)).scoresFor(a), resultA.scoresFor(a));
+            assertEquals(bind(replay, replies.get(2)).scoresFor(a), resultA.scoresFor(a));
             assertTrue(resultA.complete());
             assertEquals(resultA.successors(), 2);
             assertEquals(resultA.scoresFor(a).size(), 2);
-            var partial = bind(limitedCall, limited, replies.get(3));
+            var partial = bind(limitedCall, replies.get(3));
             assertEquals(partial.successors(), 1);
             assertEquals(partial.complete(), false);
 
@@ -176,6 +178,12 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
     private record Input(List<String> hand, Totals own, Totals opponent, Map<String, Integer> ownMain,
                          Map<String, Integer> opponentMain, List<Action.Key> actions, long seed, int budget) {}
     private record WorkerRequest(long id, Input input) {}
+    /** Kept in the parent JVM so an equal view cannot substitute for the issuing request. */
+    private record PendingRequest(long id, Simulator.Request issuer) {
+        WorkerRequest toWorkerRequest() {
+            return new WorkerRequest(id, project(issuer));
+        }
+    }
     private record Score(Action.Key action, int value) {}
     private record Reply(long id, List<Score> scores) {}
 
@@ -187,10 +195,11 @@ public class PremodernTwinIsolationTest extends PremodernAiTest {
                 request.successorBudget());
     }
 
-    private static Simulator.Evaluation bind(WorkerRequest sent, Simulator.Request request, Reply reply) {
-        if (reply.id() != sent.id() || !sent.input().equals(project(request))) {
+    private static Simulator.Evaluation bind(PendingRequest sent, Reply reply) {
+        if (reply.id() != sent.id()) {
             throw new IllegalArgumentException("Reply does not belong to this request");
         }
+        var request = sent.issuer();
         Map<Action.Key, Integer> scores = new LinkedHashMap<>();
         for (Score score : reply.scores()) {
             if (scores.putIfAbsent(score.action(), score.value()) != null) {
