@@ -3,6 +3,7 @@ package forge.ai.premodern;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.Set;
 
 import org.testng.annotations.DataProvider;
@@ -18,6 +19,9 @@ import forge.deck.DeckSection;
 import forge.game.Game;
 import forge.game.GameEndReason;
 import forge.game.GameType;
+import forge.game.card.CardCollection;
+import forge.game.event.GameEventSpellResolved;
+import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
 import forge.game.zone.ZoneType;
@@ -77,6 +81,57 @@ public class PremodernIntegrationTest extends AITest {
 
     private static SeatContext context(Game game, RegisteredPlayer seat) {
         return controller(game, seat).getPremodernSeatContext().orElseThrow();
+    }
+
+    @Test
+    public void libraryRevealsAreScopedToTheRecipientAndCurrentLibrary() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var recipient = player(game, white);
+        var owner = player(game, red);
+        var first = addCardToZone("Mountain", owner, ZoneType.Library);
+        var second = addCardToZone("Mountain", owner, ZoneType.Library);
+        var observing = controller(game, white);
+        var other = controller(game, red);
+
+        game.getAction().revealTo(new CardCollection(first), recipient);
+        var temporary = libraryView(observing);
+        assertEquals(temporary.objects().get(0).face().orElseThrow().access(), AuthorizedView.Access.EFFECT);
+        assertEquals(temporary.objects().get(0).libraryIndex(), OptionalInt.empty());
+        assertTrue(libraryView(other).objects().isEmpty());
+        game.fireEvent(new GameEventSpellResolved(null, false, ""));
+        assertTrue(libraryView(observing).objects().isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> observing.addPremodernLibraryObservations(temporary));
+
+        observing.revealLibraryTop(new CardCollection(List.of(first, second)), owner, "");
+        var known = libraryView(observing).objects();
+        assertEquals(known.stream().map(AuthorizedView.SeenObject::libraryIndex).toList(),
+                List.of(OptionalInt.of(0), OptionalInt.of(1)));
+        assertEquals(known.stream().map(card -> card.face().orElseThrow().name()).toList(),
+                List.of("Mountain", "Mountain"));
+
+        // A delayed search reveal must not acquire a position or erase prior tracked facts.
+        observing.reveal(new DelayedReveal(List.of(first), ZoneType.Library, owner.getView()));
+        var lookup = libraryView(observing).objects();
+        assertTrue(lookup.stream().anyMatch(card -> card.face().orElseThrow().access() == AuthorizedView.Access.EFFECT
+                && card.libraryIndex().isEmpty()));
+        game.fireEvent(new GameEventSpellResolved(null, false, ""));
+        assertEquals(libraryView(observing).objects(), known);
+        recipient.shuffle(null);
+        assertEquals(libraryView(observing).objects(), known);
+        owner.shuffle(null);
+        assertTrue(libraryView(observing).objects().isEmpty());
+        assertTrue(libraryView(other).objects().isEmpty());
+    }
+
+    private static AuthorizedView libraryView(PlayerControllerAi controller) {
+        var context = controller.getPremodernSeatContext().orElseThrow();
+        long window = controller.getPremodernObservationWindow().orElseThrow();
+        // These fixtures only insert the two revealed cards into the opponent's library.
+        return controller.addPremodernLibraryObservations(new AuthorizedView(context, window, 1,
+                "MAIN1", Seat.FIRST, new AuthorizedView.Totals(20, 0, 2),
+                new AuthorizedView.Totals(20, 0, 2), List.of()));
     }
 
     private static void finish(Game game, RegisteredPlayer winner) {
