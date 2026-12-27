@@ -25,3 +25,13 @@ OK 1 83bbc90803bb8f17313f35fe1bb4abf492f2ef7e | [Préparation T02](PREPARATION-T
 Le SHA de fusion et le candidat compilé ont le même arbre Git, `db92790fca4ded5012389aac9f23a3822727e278`. Les commandes de la CI V3 ont été exécutées dans Codex Cloud. Maven a terminé en 3 min 14 s. SHA-256 des rapports du candidat et du rejeu intégré, respectivement `c7a9f4ab1a661011b41366163a418c5241917b0fedfbf879cef02c6a0c567c01` et `8682b670bc101d094126fc474f79a2b900d44a8c96fccb806fc7269e825b1c49`. Aucun résultat GitHub Actions ou iOS sur la révision finale.
 
 Le BO3 est vérifié par des résultats imposés dans les fixtures. L’exécution des pilotes et l’isolation du simulateur restent aux jalons suivants. T03A et T03B sont prêts.
+
+## Lot 2 · Prototype d’isolation T03A
+
+OK T03A 2377a6219ee27de4836ef5e83dcf1c8d02dd5c46 | [Contrat du prototype](T03A-ISOLATION-SPIKE.md), `PremodernTwinIsolationTest`, `PremodernIsolationSpikeTest` | Java 17, trois cas réussis sur le candidat puis sur le commit intégré, zéro échec, erreur ou cas ignoré | [PR nº 11 et rapport](https://github.com/elscurgio/forge/pull/11)
+
+La [CI V3 du candidat](https://github.com/elscurgio/forge/actions/runs/52056397997) a exécuté 830 cas sans échec, erreur ni cas ignoré. Le candidat `02bf1988379364e60d872c826a6c35c635f3639f` et le commit intégré ont le même arbre, `829f1a5097b97c236bf9f422d59f28be31cc0a0c`. Le rapport Surefire du rejeu intégré a pour SHA-256 `1955558702bcd50e0c47af10e69cfa8f1ceed0f1aac4a50a6dd71293c1c7bbfd`. [CI du commit intégré](https://github.com/elscurgio/forge/actions/runs/52057555634).
+
+Les deux échecs de la [suite générale Java 17](https://github.com/elscurgio/forge/actions/runs/52056397989) sont reproductibles sur la base `b4f39398cc31ee9da8f3dc3cf25326f68e49278d` et sur le candidat. Urza échoue aux mêmes neuf graines sur cent. Commander échoue après remplacement de la base de cartes dans la même JVM. La sélection des deux méthodes seules passe sur les deux SHA. Les conditions et commandes sont consignées dans la PR.
+
+T03A couvre la reconstruction de deux poses de terrain en JVM séparée, la corrélation des réponses et la préservation de l’état réel observé, y compris le RNG et l’annulation. T04A peut démarrer. Le lot 2 et G2 restent à valider.
