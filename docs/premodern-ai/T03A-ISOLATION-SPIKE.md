@@ -27,4 +27,3 @@ $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot'
 $env:Path = "$env:JAVA_HOME\bin;$env:LOCALAPPDATA\Programs\Apache\Maven\apache-maven-3.10.3\bin;$env:Path"
 mvn -pl forge-gui-desktop -am '-Dtest=PremodernIsolationSpikeTest' '-Dsurefire.failIfNoSpecifiedTests=false' test
 ```
-
