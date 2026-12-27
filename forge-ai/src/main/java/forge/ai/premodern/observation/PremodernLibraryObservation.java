@@ -13,6 +13,7 @@ import forge.ai.premodern.observation.LibraryRevelations.Lifetime;
 import forge.game.card.CardView;
 import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventShuffle;
+import forge.game.event.GameEventSnapshotRestored;
 import forge.game.event.GameEventSpellResolved;
 import forge.game.event.GameEventTurnPhase;
 import forge.game.event.GameEventZone;
@@ -27,6 +28,7 @@ public final class PremodernLibraryObservation {
     private final LibraryRevelations memory;
     private long window;
     private boolean closed;
+    private boolean restoring;
 
     public PremodernLibraryObservation(SeatContext context, PlayerView self, PlayerView opponent) {
         this.context = Objects.requireNonNull(context);
@@ -47,7 +49,7 @@ public final class PremodernLibraryObservation {
     public void reveal(ZoneType zone, PlayerView owner, Iterable<CardView> cards,
                        Lifetime lifetime, boolean orderedTop) {
         Seat library = seatOf(owner);
-        if (closed || zone != ZoneType.Library || library == null) {
+        if (closed || restoring || zone != ZoneType.Library || library == null) {
             return;
         }
         int index = 0;
@@ -63,7 +65,7 @@ public final class PremodernLibraryObservation {
 
     /** Augment an existing authorized snapshot without inspecting a live zone. */
     public AuthorizedView appendTo(AuthorizedView base) {
-        if (closed || base.context() != context || base.window() != window) {
+        if (closed || restoring || base.context() != context || base.window() != window) {
             throw new IllegalArgumentException("Foreign or stale observation window");
         }
         var objects = new ArrayList<>(base.objects());
@@ -104,10 +106,26 @@ public final class PremodernLibraryObservation {
         advance();
     }
 
+    @Subscribe
+    public void snapshotRestored(GameEventSnapshotRestored event) {
+        if (closed) {
+            return;
+        }
+        if (event.start()) {
+            clearLibraries();
+            advance();
+        }
+        restoring = event.start();
+    }
+
     public void close() {
+        clearLibraries();
+        closed = true;
+    }
+
+    private void clearLibraries() {
         memory.invalidateLibrary(Seat.FIRST);
         memory.invalidateLibrary(Seat.SECOND);
-        closed = true;
     }
 
     private void advance() {

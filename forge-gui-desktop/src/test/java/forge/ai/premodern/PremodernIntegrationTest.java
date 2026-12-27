@@ -20,6 +20,7 @@ import forge.game.Game;
 import forge.game.GameEndReason;
 import forge.game.GameType;
 import forge.game.card.CardCollection;
+import forge.game.event.GameEventSnapshotRestored;
 import forge.game.event.GameEventSpellResolved;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
@@ -123,6 +124,33 @@ public class PremodernIntegrationTest extends AITest {
         owner.shuffle(null);
         assertTrue(libraryView(observing).objects().isEmpty());
         assertTrue(libraryView(other).objects().isEmpty());
+    }
+
+    @Test
+    public void restoredSnapshotInvalidatesKnowledgeOfBothLibraries() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var observing = controller(game, white);
+        var own = player(game, white);
+        var opponent = player(game, red);
+        var ownTop = new CardCollection(addCardToZone("Plains", own, ZoneType.Library));
+        var otherTop = new CardCollection(addCardToZone("Mountain", opponent, ZoneType.Library));
+        observing.revealLibraryTop(ownTop, own, "");
+        observing.revealLibraryTop(otherTop, opponent, "");
+        var before = libraryView(observing);
+        assertEquals(before.objects().size(), 2);
+
+        game.fireEvent(new GameEventSnapshotRestored(true));
+        assertThrows(IllegalArgumentException.class, () -> libraryView(observing));
+        observing.revealLibraryTop(otherTop, opponent, "");
+        game.fireEvent(new GameEventSnapshotRestored(false));
+
+        var after = libraryView(observing);
+        assertTrue(after.window() > before.window());
+        assertTrue(after.objects().isEmpty());
+        observing.revealLibraryTop(ownTop, own, "");
+        assertEquals(libraryView(observing).objects().size(), 1);
     }
 
     private static AuthorizedView libraryView(PlayerControllerAi controller) {
