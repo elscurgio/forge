@@ -179,6 +179,10 @@ public abstract class PlayerController {
         reveal(cards, zone, owner, null, true);
     }
     public abstract void reveal(CardCollectionView cards, ZoneType zone, Player owner, String messagePrefix, boolean addMsgSuffix);
+    /** The rules engine has provided an unfiltered, ordered slice starting at the top of the library. */
+    public void revealLibraryTop(CardCollectionView cards, Player owner, String messagePrefix) {
+        reveal(cards, ZoneType.Library, owner, messagePrefix);
+    }
     public final void reveal(List<CardView> cards, ZoneType zone, PlayerView owner, String messagePrefix) {
         reveal(cards, zone, owner, null, true);
     }

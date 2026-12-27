@@ -76,9 +76,13 @@ public class PeekAndRevealEffect extends SpellAbilityEffect {
             CardCollectionView revealableCards = CardLists.getValidCards(peekCards, revealValid, peekingPlayer, source, sa);
             boolean doReveal = !sa.hasParam("NoReveal") && !revealableCards.isEmpty();
             if (!noPeek) {
-                peekingPlayer.getController().reveal(peekCards, srcZone, zoneToPeek,
-                        source.getTranslatedName() + " - " +
-                                Localizer.getInstance().getMessage("lblLookingCardFrom"));
+                String message = source.getTranslatedName() + " - "
+                        + Localizer.getInstance().getMessage("lblLookingCardFrom");
+                if (srcZone == ZoneType.Library) {
+                    peekingPlayer.getController().revealLibraryTop(peekCards, zoneToPeek, message);
+                } else {
+                    peekingPlayer.getController().reveal(peekCards, srcZone, zoneToPeek, message);
+                }
             }
 
             if (doReveal && sa.hasParam("RevealOptional"))
