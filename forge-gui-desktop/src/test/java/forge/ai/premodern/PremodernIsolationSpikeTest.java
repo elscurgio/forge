@@ -101,4 +101,3 @@ public class PremodernIsolationSpikeTest extends PremodernAiTest {
         }
     }
 }
-
