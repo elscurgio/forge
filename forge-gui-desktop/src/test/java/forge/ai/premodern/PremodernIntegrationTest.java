@@ -400,6 +400,18 @@ public class PremodernIntegrationTest extends AITest {
         removal.setActivatingPlayer(own);
         removal.getTargets().add(bear);
         game.getStack().add(removal);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, own);
+        game.getPhaseHandler().setPriority(other);
+        addCardToZone("Island", other, ZoneType.Battlefield);
+        addCardToZone("Island", other, ZoneType.Battlefield);
+        var heldCounter = addCardToZone("Counterspell", other, ZoneType.Hand);
+        var reply = PremodernStackPriority.prepare(controller(game, red)).orElseThrow();
+        var counterChoice = reply.decision().options().stream().filter(option -> option.kind() == Action.Kind.PLAY)
+                .findFirst().orElseThrow();
+        var selected = reply.decision().select(counterChoice);
+        var bound = reply.revalidate(selected).orElseThrow().spell().orElseThrow();
+        assertSame(bound.getHostCard(), heldCounter);
+        assertTrue(heldCounter.getFirstSpellAbility().getTargets().isEmpty());
 
         var counter = createCard("Counterspell", other);
         game.getStackZone().add(counter);
@@ -407,6 +419,7 @@ public class PremodernIntegrationTest extends AITest {
         permission.setActivatingPlayer(other);
         permission.getTargets().add(removal);
         game.getStack().add(permission);
+        assertTrue(reply.revalidate(selected).isEmpty());
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, own);
 
         var view = controller(game, white).snapshotPremodernView();

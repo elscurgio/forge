@@ -21,10 +21,10 @@ public final class PremodernOpeningPriority {
 
     private final PlayerControllerAi controller;
     private final Decision decision;
-    private final Map<Action.Key, LandAbility> lands;
+    private final Map<Action.Key, Card> lands;
 
     private PremodernOpeningPriority(PlayerControllerAi controller, Decision decision,
-                                     Map<Action.Key, LandAbility> lands) {
+                                     Map<Action.Key, Card> lands) {
         this.controller = controller;
         this.decision = decision;
         this.lands = Map.copyOf(lands);
@@ -59,7 +59,7 @@ public final class PremodernOpeningPriority {
         }
 
         var choices = new ArrayList<Action>();
-        Map<Action.Key, LandAbility> lands = new HashMap<>();
+        Map<Action.Key, Card> lands = new HashMap<>();
         choices.add(option("pass", 0, Action.Kind.PASS));
         var offeredNames = new HashSet<String>();
         for (var object : view.objects()) {
@@ -72,13 +72,11 @@ public final class PremodernOpeningPriority {
                 return Optional.empty();
             }
             Card land = copies.removeFirst();
-            var play = new LandAbility(land, land.getCurrentState());
-            play.setActivatingPlayer(player);
             // In this opening-only domain, identical basic lands have the same legal effect.
-            if (play.canPlay() && offeredNames.add(name)) {
+            if (player.canPlayLand(land, false, null) && offeredNames.add(name)) {
                 var choice = option(name, object.rank(), Action.Kind.PLAY);
                 choices.add(choice);
-                lands.put(choice.key(), play);
+                lands.put(choice.key(), land);
             }
         }
         if (byName.values().stream().anyMatch(copies -> !copies.isEmpty())) {
@@ -107,10 +105,12 @@ public final class PremodernOpeningPriority {
         if (option.kind() == Action.Kind.PASS) {
             return Optional.of(new BoundChoice(Action.Kind.PASS, Optional.empty()));
         }
-        var play = lands.get(option.key());
-        if (play.getHostCard().getZone() != player.getZone(ZoneType.Hand) || !play.canPlay()) {
+        Card land = lands.get(option.key());
+        if (land.getZone() != player.getZone(ZoneType.Hand) || !player.canPlayLand(land, false, null)) {
             return Optional.empty();
         }
+        var play = new LandAbility(land, land.getCurrentState());
+        play.setActivatingPlayer(player);
         return Optional.of(new BoundChoice(Action.Kind.PLAY, Optional.of(play)));
     }
 }
