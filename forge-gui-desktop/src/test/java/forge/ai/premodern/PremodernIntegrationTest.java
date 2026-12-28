@@ -164,6 +164,51 @@ public class PremodernIntegrationTest extends AITest {
     }
 
     @Test
+    public void p04LiveSnapshotsIgnoreUnobservedIdentitiesAndNormalizePublicObjects() {
+        var original = liveView(false);
+        var twin = liveView(true);
+        assertEquals(twin.turn(), original.turn());
+        assertEquals(twin.phase(), original.phase());
+        assertEquals(twin.active(), original.active());
+        assertEquals(twin.own(), original.own());
+        assertEquals(twin.opponent(), original.opponent());
+        assertEquals(twin.objects(), original.objects());
+        assertEquals(original.own().librarySize(), 1);
+        assertEquals(original.opponent().librarySize(), 1);
+        assertEquals(original.opponent().handSize(), 2);
+        assertEquals(original.objects().stream().filter(card -> card.zone() == AuthorizedView.Zone.EXILE)
+                .map(AuthorizedView.SeenObject::faceDown).toList(), List.of(true));
+        assertEquals(original.objects().stream().flatMap(card -> card.face().stream())
+                .map(AuthorizedView.Face::name).sorted().toList(),
+                List.of("Mountain", "Plains", "Plains", "Savannah Lions"));
+    }
+
+    private AuthorizedView liveView(boolean twin) {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var own = player(game, white);
+        var other = player(game, red);
+        addCardToZone("Plains", own, ZoneType.Hand);
+        addCardToZone(twin ? "Swords to Plowshares" : "Plains", own, ZoneType.Library);
+        addCardToZone(twin ? "Goblin Lackey" : "Mountain", other, ZoneType.Library);
+        addCardToZone(twin ? "Goblin Matron" : "Goblin Lackey", other, ZoneType.Hand);
+        var shown = addCardToZone("Mountain", other, ZoneType.Hand);
+        game.getAction().revealTo(shown, own);
+        var exiled = addCardToZone(twin ? "Goblin Lackey" : "Mountain", other, ZoneType.Exile);
+        assertTrue(exiled.turnFaceDown(true));
+        if (twin) {
+            addCardToZone("Savannah Lions", own, ZoneType.Battlefield);
+            addCardToZone("Plains", own, ZoneType.Battlefield);
+        } else {
+            addCardToZone("Plains", own, ZoneType.Battlefield);
+            addCardToZone("Savannah Lions", own, ZoneType.Battlefield);
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, own);
+        return controller(game, white).snapshotPremodernView();
+    }
+
+    @Test
     public void restoredSnapshotInvalidatesKnowledgeOfBothLibraries() {
         var white = ai(WHITE, "White");
         var red = ai(RED, "Red");

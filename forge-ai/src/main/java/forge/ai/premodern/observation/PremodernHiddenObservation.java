@@ -14,6 +14,8 @@ import forge.ai.premodern.AuthorizedView;
 import forge.ai.premodern.AuthorizedView.Access;
 import forge.ai.premodern.AuthorizedView.Face;
 import forge.ai.premodern.AuthorizedView.SeenObject;
+import forge.ai.premodern.AuthorizedView.Totals;
+import forge.ai.premodern.AuthorizedView.Zone;
 import forge.ai.premodern.SeatContext;
 import forge.ai.premodern.SeatContext.Seat;
 import forge.ai.premodern.observation.LibraryRevelations.Lifetime;
@@ -25,11 +27,20 @@ import forge.game.event.GameEventSnapshotRestored;
 import forge.game.event.GameEventSpellResolved;
 import forge.game.event.GameEventTurnPhase;
 import forge.game.event.GameEventZone;
+import forge.game.phase.PhaseType;
 import forge.game.player.PlayerView;
+import forge.game.spellability.StackItemView;
 import forge.game.zone.ZoneType;
 
 /** Owns the Forge notification boundary for hidden zones of one prepared Premodern AI seat. */
 public final class PremodernHiddenObservation {
+    private static final Comparator<SeenObject> OBSERVABLE_ORDER = Comparator.comparing(SeenObject::zone)
+            .thenComparing(SeenObject::controller)
+            .thenComparing(SeenObject::faceDown)
+            .thenComparing(SeenObject::tapped)
+            .thenComparing(object -> object.face().map(Face::name).orElse(""))
+            .thenComparing(object -> object.face().map(Face::access).orElse(Access.PUBLIC));
+
     private final SeatContext context;
     private final PlayerView self;
     private final PlayerView opponent;
@@ -81,6 +92,86 @@ public final class PremodernHiddenObservation {
             }
             index++;
         }
+    }
+
+    /** Read public objects and the seat's own hand. Knowledge of other hidden zones comes from notifications. */
+    public AuthorizedView snapshot(int turn, PhaseType phase, PlayerView active, Iterable<StackItemView> stack) {
+        if (closed || restoring || seatOf(active) == null) {
+            throw new IllegalStateException("No active Premodern observation window");
+        }
+        var objects = new ArrayList<SeenObject>();
+        for (CardView card : self.getCards(ZoneType.Hand)) {
+            if (card.getZone() == ZoneType.Hand && !card.isFaceDown() && card.canBeShownTo(self)) {
+                objects.add(new SeenObject(0, context.seat(), Zone.HAND,
+                        Optional.of(new Face(card.getCurrentState().getName(), Access.OWN)),
+                        false, false, OptionalInt.empty()));
+            }
+        }
+        for (PlayerView holder : List.of(self, opponent)) {
+            collectPublicZone(holder, ZoneType.Battlefield, Zone.BATTLEFIELD, objects);
+            collectPublicZone(holder, ZoneType.Exile, Zone.EXILE, objects);
+        }
+
+        objects.sort(OBSERVABLE_ORDER);
+        // Graveyard order can affect a spell. Keep the order supplied by Forge.
+        for (PlayerView holder : List.of(self, opponent)) {
+            collectPublicZone(holder, ZoneType.Graveyard, Zone.GRAVEYARD, objects);
+        }
+        for (int rank = 0; rank < objects.size(); rank++) {
+            var object = objects.get(rank);
+            objects.set(rank, new SeenObject(rank, object.controller(), object.zone(), object.face(),
+                    object.tapped(), object.faceDown(), OptionalInt.empty()));
+        }
+        for (StackItemView item : stack) {
+            Seat activator = seatOf(item.getActivatingPlayer());
+            if (activator == null) {
+                throw new IllegalStateException("Stack item from outside the Premodern duel");
+            }
+            CardView source = item.getSourceCard();
+            ZoneType zone = source == null ? null : source.getZone();
+            boolean publicSource = zone == ZoneType.Stack || zone == ZoneType.Battlefield
+                    || zone == ZoneType.Graveyard || zone == ZoneType.Exile;
+            // Never infer a hidden source's identity from the stack description or the rules object.
+            Optional<Face> face = publicSource ? visibleFace(source) : Optional.empty();
+            objects.add(new SeenObject(objects.size(), activator, Zone.STACK, face, false,
+                    publicSource && source.isFaceDown(), OptionalInt.empty()));
+        }
+        return appendTo(new AuthorizedView(context, window, turn, phase.name(), seatOf(active),
+                totals(self), totals(opponent), objects));
+    }
+
+    private void collectPublicZone(PlayerView holder, ZoneType source, Zone destination, List<SeenObject> objects) {
+        for (CardView card : holder.getCards(source)) {
+            if (card.getZone() != source) {
+                continue;
+            }
+            Seat controller = seatOf(source == ZoneType.Battlefield ? card.getController() : holder);
+            if (controller == null) {
+                throw new IllegalStateException("Public object from outside the Premodern duel");
+            }
+            objects.add(new SeenObject(0, controller, destination, visibleFace(card),
+                    source == ZoneType.Battlefield && card.isTapped(), card.isFaceDown(), OptionalInt.empty()));
+        }
+    }
+
+    private Optional<Face> visibleFace(CardView card) {
+        if (!card.canBeShownTo(self)) {
+            return Optional.empty();
+        }
+        if (!card.isFaceDown()) {
+            return Optional.of(new Face(card.getCurrentState().getName(), Access.PUBLIC));
+        }
+        if (!card.canFaceDownBeShownTo(self)) {
+            return Optional.empty();
+        }
+        Access access = card.getController() == self
+                && (card.getZone() == ZoneType.Battlefield || card.getZone() == ZoneType.Stack)
+                ? Access.OWN : Access.EFFECT;
+        return Optional.of(new Face(card.getAlternateState().getName(), access));
+    }
+
+    private static Totals totals(PlayerView player) {
+        return new Totals(player.getLife(), player.getZoneSize(ZoneType.Hand), player.getZoneSize(ZoneType.Library));
     }
 
     /** Append hidden-zone facts from notifications without inspecting a live zone. */

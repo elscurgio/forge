@@ -132,6 +132,15 @@ public class PlayerControllerAi extends PlayerController {
         return premodernObservation == null ? OptionalLong.empty() : OptionalLong.of(premodernObservation.window());
     }
 
+    public AuthorizedView snapshotPremodernView() {
+        if (premodernObservation == null) {
+            throw new IllegalStateException("No prepared Premodern observation seat");
+        }
+        var phase = game.getPhaseHandler();
+        return premodernObservation.snapshot(phase.getTurn(), phase.getPhase(),
+                PlayerView.get(phase.getPlayerTurn()), game.getView().getStack());
+    }
+
     public AuthorizedView addPremodernHiddenObservations(AuthorizedView view) {
         if (premodernObservation == null) {
             throw new IllegalStateException("No prepared Premodern observation seat");
