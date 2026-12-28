@@ -3,6 +3,7 @@ package forge.ai.premodern;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -60,6 +61,7 @@ public final class PremodernOpeningPriority {
         var choices = new ArrayList<Action>();
         Map<Action.Key, LandAbility> lands = new HashMap<>();
         choices.add(option("pass", 0, Action.Kind.PASS));
+        var offeredNames = new HashSet<String>();
         for (var object : view.objects()) {
             if (object.controller() != view.context().seat()) {
                 continue;
@@ -72,7 +74,8 @@ public final class PremodernOpeningPriority {
             Card land = copies.removeFirst();
             var play = new LandAbility(land, land.getCurrentState());
             play.setActivatingPlayer(player);
-            if (play.canPlay()) {
+            // In this opening-only domain, identical basic lands have the same legal effect.
+            if (play.canPlay() && offeredNames.add(name)) {
                 var choice = option(name, object.rank(), Action.Kind.PLAY);
                 choices.add(choice);
                 lands.put(choice.key(), play);

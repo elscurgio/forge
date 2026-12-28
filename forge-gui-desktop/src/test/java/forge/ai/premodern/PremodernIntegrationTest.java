@@ -27,6 +27,7 @@ import forge.game.GameEndReason;
 import forge.game.GameType;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.combat.Combat;
 import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventSnapshotRestored;
 import forge.game.event.GameEventSpellResolved;
@@ -184,10 +185,10 @@ public class PremodernIntegrationTest extends AITest {
         var openings = PremodernOpeningPriority.prepare(controller(game, white)).orElseThrow();
         var decision = openings.decision();
         assertEquals(decision.options().stream().map(option -> option.key().value()).toList(),
-                List.of("Plains", "Plains", "pass"));
+                List.of("Plains", "pass"));
         var play = decision.select(decision.options().get(0));
         assertSame(openings.revalidate(play).orElseThrow().land().orElseThrow().getHostCard(), land);
-        var pass = decision.select(decision.options().get(2));
+        var pass = decision.select(decision.options().get(1));
         assertEquals(openings.revalidate(pass).orElseThrow().kind(), Action.Kind.PASS);
         assertTrue(openings.revalidate(pass).orElseThrow().land().isEmpty());
 
@@ -196,6 +197,31 @@ public class PremodernIntegrationTest extends AITest {
         assertTrue(openings.revalidate(pass).isEmpty());
         addCardToZone("Swords to Plowshares", player, ZoneType.Hand);
         assertTrue(PremodernOpeningPriority.prepare(controller(game, white)).isEmpty());
+    }
+
+    @Test
+    public void combatDeclarationUsesForgeConstraintsAndRejectsAChangedWindow() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var player = player(game, white);
+        var opponent = player(game, red);
+        var creature = addCardToZone("Grizzly Bears", player, ZoneType.Battlefield);
+        creature.setSickness(false);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, player, 5);
+        var combat = new Combat(player);
+        game.getPhaseHandler().setCombat(combat);
+        var offered = PremodernCombatDecision.prepare(controller(game, white), combat).orElseThrow();
+        assertEquals(offered.decision().options().stream().map(action -> action.key().value()).toList(),
+                List.of("attack", "hold"));
+        var attack = offered.decision().select(offered.decision().options().get(0));
+        game.fireEvent(new GameEventPlayerPriority(player.getView(), PhaseType.COMBAT_DECLARE_ATTACKERS, player.getView()));
+        assertFalse(offered.apply(attack));
+
+        var next = PremodernCombatDecision.prepare(controller(game, white), combat).orElseThrow();
+        assertTrue(next.apply(next.decision().select(next.decision().options().get(0))));
+        assertTrue(combat.isAttacking(creature, opponent));
+        assertTrue(PremodernCombatDecision.prepare(controller(game, white), combat).isEmpty());
     }
 
     private record PreparedOpening(Game game, Player player, Player opponent, Card actualLand,
@@ -257,7 +283,7 @@ public class PremodernIntegrationTest extends AITest {
             assertEquals(twinResult.publicTrace(twin.opening().decision()), result.publicTrace(decision));
             assertEquals(twinResult.selection().key(), result.selection().key());
             assertEquals(twinResult.successors(), result.successors());
-            assertEquals(result.successors(), 3);
+            assertEquals(result.successors(), 2);
             assertTrue(real.player().getLandsInPlay().isEmpty());
             assertEquals(real.player().getCardsIn(ZoneType.Hand).size(), 2);
 
