@@ -7,6 +7,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.TreeMap;
 
+import forge.ai.premodern.AuthorizedView.Mana;
 import forge.ai.premodern.AuthorizedView.SeenObject;
 import forge.ai.premodern.AuthorizedView.Totals;
 import forge.ai.premodern.AuthorizedView.Zone;
@@ -53,6 +54,7 @@ final class PremodernCombatSearch {
         Seat self = view.context().seat();
         if (view.context().gameNumber() != 1 || view.active() != self
                 || !PhaseType.COMBAT_DECLARE_ATTACKERS.name().equals(view.phase())
+                || !view.own().mana().equals(Mana.EMPTY) || !view.opponent().mana().equals(Mana.EMPTY)
                 || !plainPool(view.context().own().main()) || !plainPool(view.context().opponent().main())) {
             return false;
         }

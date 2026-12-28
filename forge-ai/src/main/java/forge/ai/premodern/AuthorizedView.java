@@ -13,7 +13,25 @@ import forge.ai.premodern.SeatContext.Seat;
  * an object. Unknown hands and libraries contribute counts only, never placeholders.
  */
 public record AuthorizedView(SeatContext context, long window, int turn, String phase,
-                             Seat active, Totals own, Totals opponent, List<SeenObject> objects) {
+                             Seat active, Totals own, Totals opponent, List<SeenObject> objects,
+                             List<StackLine> stack) {
+    public AuthorizedView(SeatContext context, long window, int turn, String phase, Seat active,
+                          Totals own, Totals opponent, List<SeenObject> objects) {
+        this(context, window, turn, phase, active, own, opponent, objects, List.of());
+    }
+
+    /** Stack relationships use ranks from this snapshot and never expose engine identifiers. */
+    public record StackLine(int rank, boolean ability, boolean trigger, List<Integer> cardTargets,
+                            List<Integer> stackTargets, List<Seat> playerTargets, int opaqueTargets) {
+        public StackLine {
+            cardTargets = List.copyOf(cardTargets);
+            stackTargets = List.copyOf(stackTargets);
+            playerTargets = List.copyOf(playerTargets);
+            if (rank < 0 || opaqueTargets < 0) {
+                throw new IllegalArgumentException("Invalid stack observation");
+            }
+        }
+    }
     public enum Zone { HAND, LIBRARY, BATTLEFIELD, GRAVEYARD, EXILE, STACK }
     public enum Access { PUBLIC, OWN, REVEALED, EFFECT }
 
@@ -28,8 +46,23 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
         }
     }
 
-    public record Totals(int life, int handSize, int librarySize) {
+    public record Mana(int white, int blue, int black, int red, int green, int colorless) {
+        public static final Mana EMPTY = new Mana(0, 0, 0, 0, 0, 0);
+
+        public Mana {
+            if (white < 0 || blue < 0 || black < 0 || red < 0 || green < 0 || colorless < 0) {
+                throw new IllegalArgumentException("Negative mana quantity");
+            }
+        }
+    }
+
+    public record Totals(int life, int handSize, int librarySize, Mana mana) {
+        public Totals(int life, int handSize, int librarySize) {
+            this(life, handSize, librarySize, Mana.EMPTY);
+        }
+
         public Totals {
+            Objects.requireNonNull(mana);
             if (handSize < 0 || librarySize < 0) {
                 throw new IllegalArgumentException("Negative zone size");
             }
@@ -93,12 +126,17 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
             throw new IllegalArgumentException("Invalid decision window");
         }
         objects = List.copyOf(objects);
+        stack = List.copyOf(stack);
         var ranks = new HashSet<Integer>();
+        var stackRanks = new HashSet<Integer>();
         var ownPositions = new HashSet<Integer>();
         var otherPositions = new HashSet<Integer>();
         for (SeenObject object : objects) {
             if (!ranks.add(object.rank())) {
                 throw new IllegalArgumentException("Duplicate observable rank");
+            }
+            if (object.zone() == Zone.STACK) {
+                stackRanks.add(object.rank());
             }
             if (object.libraryIndex().isPresent()) {
                 int index = object.libraryIndex().getAsInt();
@@ -118,6 +156,13 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
                     throw new IllegalArgumentException("Hidden zones require an explicit permission");
                 }
             });
+        }
+        var stackEntries = new HashSet<Integer>();
+        for (StackLine line : stack) {
+            if (!stackRanks.contains(line.rank()) || !stackEntries.add(line.rank())
+                    || !ranks.containsAll(line.cardTargets()) || !stackRanks.containsAll(line.stackTargets())) {
+                throw new IllegalArgumentException("Stack entry references an unobserved object");
+            }
         }
     }
 

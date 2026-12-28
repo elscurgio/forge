@@ -22,6 +22,7 @@ import forge.ai.LobbyPlayerAi;
 import forge.ai.premodern.AuthorizedView.Access;
 import forge.ai.premodern.AuthorizedView.Battlefield;
 import forge.ai.premodern.AuthorizedView.Face;
+import forge.ai.premodern.AuthorizedView.Mana;
 import forge.ai.premodern.AuthorizedView.SeenObject;
 import forge.ai.premodern.AuthorizedView.Totals;
 import forge.ai.premodern.AuthorizedView.Zone;
@@ -84,6 +85,7 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
         Seat own = view.context().seat();
         if (view.context().gameNumber() != 1 || view.turn() != 1 || view.active() != own
                 || !PhaseType.MAIN1.name().equals(view.phase())
+                || !view.own().mana().equals(Mana.EMPTY) || !view.opponent().mana().equals(Mana.EMPTY)
                 || view.own().handSize() + view.own().librarySize() != 60
                 || view.opponent().handSize() + view.opponent().librarySize() != 60
                 || view.objects().stream().anyMatch(object -> object.zone() != Zone.HAND || object.face().isEmpty())

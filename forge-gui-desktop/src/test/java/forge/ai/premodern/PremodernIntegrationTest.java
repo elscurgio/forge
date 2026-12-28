@@ -6,12 +6,14 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.Random;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -382,6 +384,43 @@ public class PremodernIntegrationTest extends AITest {
         opening.game().getAction().revealTo(revealed, opening.player());
         var drawn = opening.opponent().drawCard().getFirst();
         return new Replay(revealed.getName(), drawn.getName(), MyRandom.callCount() - before);
+    }
+
+    @Test
+    public void publicStackReferencesUseObservableRanks() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var own = player(game, white);
+        var other = player(game, red);
+        var bear = addCardToZone("Grizzly Bears", other, ZoneType.Battlefield);
+        var swords = createCard("Swords to Plowshares", own);
+        game.getStackZone().add(swords);
+        var removal = swords.getFirstSpellAbility();
+        removal.setActivatingPlayer(own);
+        removal.getTargets().add(bear);
+        game.getStack().add(removal);
+
+        var counter = createCard("Counterspell", other);
+        game.getStackZone().add(counter);
+        var permission = counter.getFirstSpellAbility();
+        permission.setActivatingPlayer(other);
+        permission.getTargets().add(removal);
+        game.getStack().add(permission);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, own);
+
+        var view = controller(game, white).snapshotPremodernView();
+        assertEquals(view.stack().size(), 2);
+        var ranks = new HashMap<String, Integer>();
+        view.objects().forEach(object -> object.face().ifPresent(face -> ranks.put(face.name(), object.rank())));
+        var byRank = view.stack().stream().collect(Collectors.toMap(
+                AuthorizedView.StackLine::rank, line -> line));
+        var counterLine = byRank.get(ranks.get("Counterspell"));
+        var removalLine = byRank.get(ranks.get("Swords to Plowshares"));
+        assertEquals(counterLine.stackTargets(), List.of(removalLine.rank()));
+        assertEquals(removalLine.cardTargets(), List.of(ranks.get("Grizzly Bears")));
+        assertEquals(counterLine.opaqueTargets(), 0);
+        assertEquals(removalLine.opaqueTargets(), 0);
     }
 
     @Test

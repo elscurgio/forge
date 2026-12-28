@@ -15,12 +15,15 @@ import forge.ai.premodern.AuthorizedView;
 import forge.ai.premodern.AuthorizedView.Access;
 import forge.ai.premodern.AuthorizedView.Battlefield;
 import forge.ai.premodern.AuthorizedView.Face;
+import forge.ai.premodern.AuthorizedView.Mana;
 import forge.ai.premodern.AuthorizedView.SeenObject;
+import forge.ai.premodern.AuthorizedView.StackLine;
 import forge.ai.premodern.AuthorizedView.Totals;
 import forge.ai.premodern.AuthorizedView.Zone;
 import forge.ai.premodern.SeatContext;
 import forge.ai.premodern.SeatContext.Seat;
 import forge.ai.premodern.observation.LibraryRevelations.Lifetime;
+import forge.card.MagicColor;
 import forge.game.card.CardView;
 import forge.game.event.EventValueChangeType;
 import forge.game.event.GameEventPlayerPriority;
@@ -48,6 +51,8 @@ public final class PremodernHiddenObservation {
             .thenComparingInt(object -> object.battlefield().map(Battlefield::power).orElse(0))
             .thenComparingInt(object -> object.battlefield().map(Battlefield::toughness).orElse(0))
             .thenComparing(object -> object.battlefield().map(Battlefield::plainState).orElse(false));
+
+    private record Observed(CardView card, SeenObject object) {}
 
     private final SeatContext context;
     private final PlayerView self;
@@ -107,30 +112,38 @@ public final class PremodernHiddenObservation {
         if (closed || restoring || seatOf(active) == null) {
             throw new IllegalStateException("No active Premodern observation window");
         }
-        var objects = new ArrayList<SeenObject>();
+        var observed = new ArrayList<Observed>();
         for (CardView card : self.getCards(ZoneType.Hand)) {
             if (card.getZone() == ZoneType.Hand && !card.isFaceDown() && card.canBeShownTo(self)) {
-                objects.add(new SeenObject(0, context.seat(), Zone.HAND,
+                observed.add(new Observed(card, new SeenObject(0, context.seat(), Zone.HAND,
                         Optional.of(new Face(card.getCurrentState().getName(), Access.OWN)),
-                        false, false, OptionalInt.empty()));
+                        false, false, OptionalInt.empty())));
             }
         }
         for (PlayerView holder : List.of(self, opponent)) {
-            collectPublicZone(holder, ZoneType.Battlefield, Zone.BATTLEFIELD, objects);
-            collectPublicZone(holder, ZoneType.Exile, Zone.EXILE, objects);
+            collectPublicZone(holder, ZoneType.Battlefield, Zone.BATTLEFIELD, observed);
+            collectPublicZone(holder, ZoneType.Exile, Zone.EXILE, observed);
         }
 
-        objects.sort(OBSERVABLE_ORDER);
+        observed.sort(Comparator.comparing(Observed::object, OBSERVABLE_ORDER));
         // Graveyard order can affect a spell. Keep the order supplied by Forge.
         for (PlayerView holder : List.of(self, opponent)) {
-            collectPublicZone(holder, ZoneType.Graveyard, Zone.GRAVEYARD, objects);
+            collectPublicZone(holder, ZoneType.Graveyard, Zone.GRAVEYARD, observed);
         }
-        for (int rank = 0; rank < objects.size(); rank++) {
-            var object = objects.get(rank);
-            objects.set(rank, new SeenObject(rank, object.controller(), object.zone(), object.face(),
+        var objects = new ArrayList<SeenObject>();
+        var objectRanks = new HashMap<Integer, Integer>();
+        for (Observed entry : observed) {
+            var object = entry.object();
+            int rank = objects.size();
+            objectRanks.put(entry.card().getId(), rank);
+            objects.add(new SeenObject(rank, object.controller(), object.zone(), object.face(),
                     object.tapped(), object.faceDown(), OptionalInt.empty(), object.battlefield()));
         }
-        for (StackItemView item : stack) {
+
+        var stackItems = new ArrayList<StackItemView>();
+        stack.forEach(stackItems::add);
+        var stackRanks = new HashMap<Integer, Integer>();
+        for (StackItemView item : stackItems) {
             Seat activator = seatOf(item.getActivatingPlayer());
             if (activator == null) {
                 throw new IllegalStateException("Stack item from outside the Premodern duel");
@@ -141,14 +154,62 @@ public final class PremodernHiddenObservation {
                     || zone == ZoneType.Graveyard || zone == ZoneType.Exile;
             // Never infer a hidden source's identity from the stack description or the rules object.
             Optional<Face> face = publicSource ? visibleFace(source) : Optional.empty();
-            objects.add(new SeenObject(objects.size(), activator, Zone.STACK, face, false,
+            int rank = objects.size();
+            stackRanks.put(item.getId(), rank);
+            if (zone == ZoneType.Stack) {
+                objectRanks.putIfAbsent(source.getId(), rank);
+            }
+            objects.add(new SeenObject(rank, activator, Zone.STACK, face, false,
                     publicSource && source.isFaceDown(), OptionalInt.empty()));
         }
+        var stackLines = stackItems.stream().map(item -> stackLine(item, objectRanks, stackRanks)).toList();
         return appendTo(new AuthorizedView(context, window, turn, phase.name(), seatOf(active),
-                totals(self), totals(opponent), objects));
+                totals(self), totals(opponent), objects, stackLines));
     }
 
-    private void collectPublicZone(PlayerView holder, ZoneType source, Zone destination, List<SeenObject> objects) {
+    private StackLine stackLine(StackItemView item, Map<Integer, Integer> objectRanks, Map<Integer, Integer> stackRanks) {
+        var cards = new ArrayList<Integer>();
+        var players = new ArrayList<Seat>();
+        var items = new ArrayList<Integer>();
+        int opaque = 0;
+        var cardTargets = item.getTargetCards();
+        if (cardTargets != null) {
+            for (CardView card : cardTargets) {
+                Integer rank = objectRanks.get(card.getId());
+                if (rank == null) {
+                    opaque++;
+                } else {
+                    cards.add(rank);
+                }
+            }
+        }
+        var playerTargets = item.getTargetPlayers();
+        if (playerTargets != null) {
+            for (PlayerView target : playerTargets) {
+                Seat seat = seatOf(target);
+                if (seat == null) {
+                    opaque++;
+                } else {
+                    players.add(seat);
+                }
+            }
+        }
+        var stackTargets = item.getTargetStackItems();
+        if (stackTargets != null) {
+            for (StackItemView target : stackTargets) {
+                Integer rank = stackRanks.get(target.getId());
+                if (rank == null) {
+                    opaque++;
+                } else {
+                    items.add(rank);
+                }
+            }
+        }
+        return new StackLine(stackRanks.get(item.getId()), item.isAbility(), item.isTrigger(),
+                cards, items, players, opaque);
+    }
+
+    private void collectPublicZone(PlayerView holder, ZoneType source, Zone destination, List<Observed> objects) {
         for (CardView card : holder.getCards(source)) {
             if (card.getZone() != source) {
                 continue;
@@ -170,8 +231,8 @@ public final class PremodernHiddenObservation {
                             state.getPower(), state.getToughness(), plain));
                 }
             }
-            objects.add(new SeenObject(0, controller, destination, face,
-                    source == ZoneType.Battlefield && card.isTapped(), card.isFaceDown(), OptionalInt.empty(), facts));
+            objects.add(new Observed(card, new SeenObject(0, controller, destination, face,
+                    source == ZoneType.Battlefield && card.isTapped(), card.isFaceDown(), OptionalInt.empty(), facts)));
         }
     }
 
@@ -192,7 +253,10 @@ public final class PremodernHiddenObservation {
     }
 
     private static Totals totals(PlayerView player) {
-        return new Totals(player.getLife(), player.getZoneSize(ZoneType.Hand), player.getZoneSize(ZoneType.Library));
+        var mana = new Mana(player.getMana(MagicColor.WHITE), player.getMana(MagicColor.BLUE),
+                player.getMana(MagicColor.BLACK), player.getMana(MagicColor.RED), player.getMana(MagicColor.GREEN),
+                player.getMana(MagicColor.COLORLESS));
+        return new Totals(player.getLife(), player.getZoneSize(ZoneType.Hand), player.getZoneSize(ZoneType.Library), mana);
     }
 
     /** Append hidden-zone facts from notifications without inspecting a live zone. */
@@ -218,7 +282,7 @@ public final class PremodernHiddenObservation {
                     Optional.of(face), false, false, OptionalInt.empty()));
         }
         return new AuthorizedView(context, window, base.turn(), base.phase(), base.active(),
-                base.own(), base.opponent(), objects);
+                base.own(), base.opponent(), objects, base.stack());
     }
 
     @Subscribe
