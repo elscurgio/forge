@@ -8,7 +8,7 @@ import forge.ai.ability.PutStickerAi;
 import forge.ai.premodern.AuthorizedView;
 import forge.ai.premodern.SeatContext;
 import forge.ai.premodern.observation.LibraryRevelations.Lifetime;
-import forge.ai.premodern.observation.PremodernLibraryObservation;
+import forge.ai.premodern.observation.PremodernHiddenObservation;
 import forge.ai.premodern.sideboard.PremodernSideboard;
 import forge.card.CardStateName;
 import forge.card.ColorSet;
@@ -66,7 +66,7 @@ public class PlayerControllerAi extends PlayerController {
     private final AiController brains;
     private SeatContext premodernSeatContext;
     private PremodernSideboard premodernSideboard;
-    private PremodernLibraryObservation premodernLibrary;
+    private PremodernHiddenObservation premodernObservation;
 
     private boolean pilotsNonAggroDeck = false;
 
@@ -111,8 +111,8 @@ public class PlayerControllerAi extends PlayerController {
         premodernSeatContext = Objects.requireNonNull(context);
         final var opponent = game.getRegisteredPlayers().stream()
                 .filter(other -> other != player).findFirst().orElseThrow();
-        premodernLibrary = new PremodernLibraryObservation(context, player.getView(), opponent.getView());
-        game.subscribeToEvents(premodernLibrary);
+        premodernObservation = new PremodernHiddenObservation(context, player.getView(), opponent.getView());
+        game.subscribeToEvents(premodernObservation);
     }
 
     public Optional<SeatContext> getPremodernSeatContext() {
@@ -120,23 +120,23 @@ public class PlayerControllerAi extends PlayerController {
     }
 
     public void clearPremodernSeatContext() {
-        if (premodernLibrary != null) {
-            premodernLibrary.close();
-            premodernLibrary = null;
+        if (premodernObservation != null) {
+            premodernObservation.close();
+            premodernObservation = null;
         }
         premodernSeatContext = null;
         premodernSideboard = null;
     }
 
     public OptionalLong getPremodernObservationWindow() {
-        return premodernLibrary == null ? OptionalLong.empty() : OptionalLong.of(premodernLibrary.window());
+        return premodernObservation == null ? OptionalLong.empty() : OptionalLong.of(premodernObservation.window());
     }
 
-    public AuthorizedView addPremodernLibraryObservations(AuthorizedView view) {
-        if (premodernLibrary == null) {
+    public AuthorizedView addPremodernHiddenObservations(AuthorizedView view) {
+        if (premodernObservation == null) {
             throw new IllegalStateException("No prepared Premodern observation seat");
         }
-        return premodernLibrary.appendTo(view);
+        return premodernObservation.appendTo(view);
     }
 
     @Override
@@ -558,8 +558,8 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public void reveal(CardCollectionView cards, ZoneType zone, Player owner, String messagePrefix, boolean addSuffix) {
-        if (premodernLibrary != null) {
-            premodernLibrary.reveal(zone, PlayerView.get(owner), Iterables.transform(cards, Card::getView),
+        if (premodernObservation != null) {
+            premodernObservation.reveal(zone, PlayerView.get(owner), Iterables.transform(cards, Card::getView),
                     Lifetime.EFFECT, false);
             return;
         }
@@ -570,8 +570,8 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public void reveal(List<CardView> cards, ZoneType zone, PlayerView owner, String messagePrefix, boolean addSuffix) {
-        if (premodernLibrary != null) {
-            premodernLibrary.reveal(zone, owner, cards, Lifetime.EFFECT, false);
+        if (premodernObservation != null) {
+            premodernObservation.reveal(zone, owner, cards, Lifetime.EFFECT, false);
             return;
         }
         for (CardView cv : cards) {
@@ -581,11 +581,11 @@ public class PlayerControllerAi extends PlayerController {
 
     @Override
     public void revealLibraryTop(CardCollectionView cards, Player owner, String messagePrefix) {
-        if (premodernLibrary == null) {
+        if (premodernObservation == null) {
             super.revealLibraryTop(cards, owner, messagePrefix);
             return;
         }
-        premodernLibrary.reveal(ZoneType.Library, PlayerView.get(owner), Iterables.transform(cards, Card::getView),
+        premodernObservation.reveal(ZoneType.Library, PlayerView.get(owner), Iterables.transform(cards, Card::getView),
                 Lifetime.TRACKED, true);
     }
 

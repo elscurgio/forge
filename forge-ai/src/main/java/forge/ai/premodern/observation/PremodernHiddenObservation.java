@@ -1,16 +1,24 @@
 package forge.ai.premodern.observation;
 
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.OptionalInt;
 
 import com.google.common.eventbus.Subscribe;
 
 import forge.ai.premodern.AuthorizedView;
+import forge.ai.premodern.AuthorizedView.Access;
+import forge.ai.premodern.AuthorizedView.Face;
+import forge.ai.premodern.AuthorizedView.SeenObject;
 import forge.ai.premodern.SeatContext;
 import forge.ai.premodern.SeatContext.Seat;
 import forge.ai.premodern.observation.LibraryRevelations.Lifetime;
 import forge.game.card.CardView;
+import forge.game.event.EventValueChangeType;
 import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventShuffle;
 import forge.game.event.GameEventSnapshotRestored;
@@ -20,17 +28,18 @@ import forge.game.event.GameEventZone;
 import forge.game.player.PlayerView;
 import forge.game.zone.ZoneType;
 
-/** Owns the Forge notification boundary for one prepared Premodern AI seat. */
-public final class PremodernLibraryObservation {
+/** Owns the Forge notification boundary for hidden zones of one prepared Premodern AI seat. */
+public final class PremodernHiddenObservation {
     private final SeatContext context;
     private final PlayerView self;
     private final PlayerView opponent;
     private final LibraryRevelations memory;
+    private final Map<Integer, Face> revealedOpponentHand = new HashMap<>();
     private long window;
     private boolean closed;
     private boolean restoring;
 
-    public PremodernLibraryObservation(SeatContext context, PlayerView self, PlayerView opponent) {
+    public PremodernHiddenObservation(SeatContext context, PlayerView self, PlayerView opponent) {
         this.context = Objects.requireNonNull(context);
         this.self = Objects.requireNonNull(self);
         this.opponent = Objects.requireNonNull(opponent);
@@ -49,7 +58,18 @@ public final class PremodernLibraryObservation {
     public void reveal(ZoneType zone, PlayerView owner, Iterable<CardView> cards,
                        Lifetime lifetime, boolean orderedTop) {
         Seat library = seatOf(owner);
-        if (closed || restoring || zone != ZoneType.Library || library == null) {
+        if (closed || restoring || library == null) {
+            return;
+        }
+        if (zone == ZoneType.Hand && owner == opponent) {
+            for (CardView card : cards) {
+                if (card.getZone() == ZoneType.Hand && card.getOwner() == owner && !card.isFaceDown()) {
+                    revealedOpponentHand.put(card.getId(), new Face(card.getCurrentState().getName(), Access.REVEALED));
+                }
+            }
+            return;
+        }
+        if (zone != ZoneType.Library) {
             return;
         }
         int index = 0;
@@ -63,7 +83,7 @@ public final class PremodernLibraryObservation {
         }
     }
 
-    /** Augment an existing authorized snapshot without inspecting a live zone. */
+    /** Append hidden-zone facts from notifications without inspecting a live zone. */
     public AuthorizedView appendTo(AuthorizedView base) {
         if (closed || restoring || base.context() != context || base.window() != window) {
             throw new IllegalArgumentException("Foreign or stale observation window");
@@ -73,7 +93,18 @@ public final class PremodernLibraryObservation {
             throw new IllegalArgumentException("Library observations are already present");
         }
         int firstRank = Math.addExact(objects.stream().mapToInt(AuthorizedView.SeenObject::rank).max().orElse(-1), 1);
-        objects.addAll(memory.snapshot(firstRank));
+        if (objects.stream().anyMatch(o -> o.zone() == AuthorizedView.Zone.HAND
+                && o.controller() != context.seat())) {
+            throw new IllegalArgumentException("Opponent hand observations are already present");
+        }
+        var libraryObjects = memory.snapshot(firstRank);
+        objects.addAll(libraryObjects);
+        int rank = Math.addExact(firstRank, libraryObjects.size());
+        var faces = revealedOpponentHand.values().stream().sorted(Comparator.comparing(Face::name)).toList();
+        for (Face face : faces) {
+            objects.add(new SeenObject(rank++, seatOf(opponent), AuthorizedView.Zone.HAND,
+                    Optional.of(face), false, false, OptionalInt.empty()));
+        }
         return new AuthorizedView(context, window, base.turn(), base.phase(), base.active(),
                 base.own(), base.opponent(), objects);
     }
@@ -88,6 +119,13 @@ public final class PremodernLibraryObservation {
         if (event.zoneType() == ZoneType.Library) {
             // A change to an unknown library can shift positions. Never inspect event.card().
             invalidate(event.player());
+        } else if (!closed && !restoring && event.zoneType() == ZoneType.Hand && event.player() == opponent) {
+            if (event.mode() == EventValueChangeType.Removed && event.card() != null) {
+                // An opaque handle can expire an observation. Never read a face from a zone event.
+                revealedOpponentHand.remove(event.card().getId());
+            } else if (event.mode() != EventValueChangeType.Added) {
+                revealedOpponentHand.clear();
+            }
         }
     }
 
@@ -112,18 +150,19 @@ public final class PremodernLibraryObservation {
             return;
         }
         if (event.start()) {
-            clearLibraries();
+            clearObservations();
             advance();
         }
         restoring = event.start();
     }
 
     public void close() {
-        clearLibraries();
+        clearObservations();
         closed = true;
     }
 
-    private void clearLibraries() {
+    private void clearObservations() {
+        revealedOpponentHand.clear();
         memory.invalidateLibrary(Seat.FIRST);
         memory.invalidateLibrary(Seat.SECOND);
     }

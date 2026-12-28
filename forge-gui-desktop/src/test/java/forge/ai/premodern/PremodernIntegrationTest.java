@@ -97,16 +97,16 @@ public class PremodernIntegrationTest extends AITest {
         var other = controller(game, red);
 
         game.getAction().revealTo(new CardCollection(first), recipient);
-        var temporary = libraryView(observing);
+        var temporary = observationView(observing);
         assertEquals(temporary.objects().get(0).face().orElseThrow().access(), AuthorizedView.Access.EFFECT);
         assertEquals(temporary.objects().get(0).libraryIndex(), OptionalInt.empty());
-        assertTrue(libraryView(other).objects().isEmpty());
+        assertTrue(observationView(other).objects().isEmpty());
         game.fireEvent(new GameEventSpellResolved(null, false, ""));
-        assertTrue(libraryView(observing).objects().isEmpty());
-        assertThrows(IllegalArgumentException.class, () -> observing.addPremodernLibraryObservations(temporary));
+        assertTrue(observationView(observing).objects().isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> observing.addPremodernHiddenObservations(temporary));
 
         observing.revealLibraryTop(new CardCollection(List.of(first, second)), owner, "");
-        var known = libraryView(observing).objects();
+        var known = observationView(observing).objects();
         assertEquals(known.stream().map(AuthorizedView.SeenObject::libraryIndex).toList(),
                 List.of(OptionalInt.of(0), OptionalInt.of(1)));
         assertEquals(known.stream().map(card -> card.face().orElseThrow().name()).toList(),
@@ -114,16 +114,51 @@ public class PremodernIntegrationTest extends AITest {
 
         // A delayed search reveal must not acquire a position or erase prior tracked facts.
         observing.reveal(new DelayedReveal(List.of(first), ZoneType.Library, owner.getView()));
-        var lookup = libraryView(observing).objects();
+        var lookup = observationView(observing).objects();
         assertTrue(lookup.stream().anyMatch(card -> card.face().orElseThrow().access() == AuthorizedView.Access.EFFECT
                 && card.libraryIndex().isEmpty()));
         game.fireEvent(new GameEventSpellResolved(null, false, ""));
-        assertEquals(libraryView(observing).objects(), known);
+        assertEquals(observationView(observing).objects(), known);
         recipient.shuffle(null);
-        assertEquals(libraryView(observing).objects(), known);
+        assertEquals(observationView(observing).objects(), known);
         owner.shuffle(null);
-        assertTrue(libraryView(observing).objects().isEmpty());
-        assertTrue(libraryView(other).objects().isEmpty());
+        assertTrue(observationView(observing).objects().isEmpty());
+        assertTrue(observationView(other).objects().isEmpty());
+    }
+
+    @Test
+    public void revealedHandCopiesAreScopedAndExpireWhenTheyLeave() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var recipient = player(game, white);
+        var owner = player(game, red);
+        var first = addCardToZone("Mountain", owner, ZoneType.Hand);
+        var second = addCardToZone("Mountain", owner, ZoneType.Hand);
+        var hidden = addCardToZone("Goblin Lackey", owner, ZoneType.Hand);
+        var observing = controller(game, white);
+        var other = controller(game, red);
+
+        game.getAction().revealTo(first, recipient);
+        observing.reveal(new DelayedReveal(List.of(second), ZoneType.Hand, owner.getView()));
+        game.fireEvent(new GameEventSpellResolved(null, false, ""));
+        var known = observationView(observing).objects();
+        assertEquals(known.size(), 2);
+        assertEquals(known.get(0).zone(), AuthorizedView.Zone.HAND);
+        assertEquals(known.get(0).controller(), Seat.SECOND);
+        assertEquals(known.get(0).face().orElseThrow().access(), AuthorizedView.Access.REVEALED);
+        assertEquals(known.stream().map(card -> card.face().orElseThrow().name()).toList(),
+                List.of("Mountain", "Mountain"));
+        assertTrue(observationView(other).objects().isEmpty());
+
+        game.getAction().moveToGraveyard(hidden, null);
+        assertEquals(observationView(observing).objects(), known);
+        game.getAction().moveToGraveyard(first, null);
+        addCardToZone("Mountain", owner, ZoneType.Hand);
+        assertEquals(observationView(observing).objects(), List.of(known.get(0)));
+        game.fireEvent(new GameEventSnapshotRestored(true));
+        game.fireEvent(new GameEventSnapshotRestored(false));
+        assertTrue(observationView(observing).objects().isEmpty());
     }
 
     @Test
@@ -138,28 +173,28 @@ public class PremodernIntegrationTest extends AITest {
         var otherTop = new CardCollection(addCardToZone("Mountain", opponent, ZoneType.Library));
         observing.revealLibraryTop(ownTop, own, "");
         observing.revealLibraryTop(otherTop, opponent, "");
-        var before = libraryView(observing);
+        var before = observationView(observing);
         assertEquals(before.objects().size(), 2);
 
         game.fireEvent(new GameEventSnapshotRestored(true));
-        assertThrows(IllegalArgumentException.class, () -> libraryView(observing));
+        assertThrows(IllegalArgumentException.class, () -> observationView(observing));
         observing.revealLibraryTop(otherTop, opponent, "");
         game.fireEvent(new GameEventSnapshotRestored(false));
 
-        var after = libraryView(observing);
+        var after = observationView(observing);
         assertTrue(after.window() > before.window());
         assertTrue(after.objects().isEmpty());
         observing.revealLibraryTop(ownTop, own, "");
-        assertEquals(libraryView(observing).objects().size(), 1);
+        assertEquals(observationView(observing).objects().size(), 1);
     }
 
-    private static AuthorizedView libraryView(PlayerControllerAi controller) {
+    private static AuthorizedView observationView(PlayerControllerAi controller) {
         var context = controller.getPremodernSeatContext().orElseThrow();
         long window = controller.getPremodernObservationWindow().orElseThrow();
-        // These fixtures only insert the two revealed cards into the opponent's library.
-        return controller.addPremodernLibraryObservations(new AuthorizedView(context, window, 1,
+        // Generous counts let these fixtures project only the explicitly observed cards.
+        return controller.addPremodernHiddenObservations(new AuthorizedView(context, window, 1,
                 "MAIN1", Seat.FIRST, new AuthorizedView.Totals(20, 0, 2),
-                new AuthorizedView.Totals(20, 0, 2), List.of()));
+                new AuthorizedView.Totals(20, 3, 2), List.of()));
     }
 
     private static void finish(Game game, RegisteredPlayer winner) {
