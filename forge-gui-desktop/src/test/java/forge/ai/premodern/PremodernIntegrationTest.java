@@ -164,6 +164,33 @@ public class PremodernIntegrationTest extends AITest {
     }
 
     @Test
+    public void openingPriorityBindsLandAndPassAndRejectsTheNextWindow() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var player = player(game, white);
+        var land = addCardToZone("Plains", player, ZoneType.Hand);
+        addCardToZone("Plains", player, ZoneType.Hand);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, player);
+        game.getPhaseHandler().setPriority(player);
+        var openings = PremodernOpeningPriority.prepare(controller(game, white)).orElseThrow();
+        var decision = openings.decision();
+        assertEquals(decision.options().stream().map(option -> option.key().value()).toList(),
+                List.of("Plains", "Plains", "pass"));
+        var play = decision.select(decision.options().get(0));
+        assertSame(openings.revalidate(play).orElseThrow().land().orElseThrow().getHostCard(), land);
+        var pass = decision.select(decision.options().get(2));
+        assertEquals(openings.revalidate(pass).orElseThrow().kind(), Action.Kind.PASS);
+        assertTrue(openings.revalidate(pass).orElseThrow().land().isEmpty());
+
+        game.fireEvent(new GameEventPlayerPriority(player.getView(), PhaseType.MAIN1, player.getView()));
+        assertTrue(openings.revalidate(play).isEmpty());
+        assertTrue(openings.revalidate(pass).isEmpty());
+        addCardToZone("Swords to Plowshares", player, ZoneType.Hand);
+        assertTrue(PremodernOpeningPriority.prepare(controller(game, white)).isEmpty());
+    }
+
+    @Test
     public void p04LiveSnapshotsIgnoreUnobservedIdentitiesAndNormalizePublicObjects() {
         var original = liveView(false);
         var twin = liveView(true);
