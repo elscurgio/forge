@@ -1,8 +1,13 @@
 package forge.ai.premodern;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
 
@@ -188,6 +193,62 @@ public class PremodernIntegrationTest extends AITest {
         assertTrue(openings.revalidate(pass).isEmpty());
         addCardToZone("Swords to Plowshares", player, ZoneType.Hand);
         assertTrue(PremodernOpeningPriority.prepare(controller(game, white)).isEmpty());
+    }
+
+    @Test
+    public void openingDecisionRunsThroughForgeWorkerBeforeARealLandIsApplied() throws Exception {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var player = player(game, white);
+        var opponent = player(game, red);
+        var controller = controller(game, white);
+        var seats = context(game, white);
+        var actualLand = addCardToZone("Plains", player, ZoneType.Hand);
+        addCardToZone("Plains", player, ZoneType.Hand);
+        for (var entry : seats.own().main().entrySet()) {
+            int count = entry.getValue() - (entry.getKey().equals("Plains") ? 2 : 0);
+            for (int i = 0; i < count; i++) {
+                addCardToZone(entry.getKey(), player, ZoneType.Library);
+            }
+        }
+        int dealt = 0;
+        for (var entry : seats.opponent().main().entrySet()) {
+            for (int i = 0; i < entry.getValue(); i++) {
+                addCardToZone(entry.getKey(), opponent, dealt++ < 7 ? ZoneType.Hand : ZoneType.Library);
+            }
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, player);
+        game.getPhaseHandler().setPriority(player);
+
+        var opening = PremodernOpeningPriority.prepare(controller).orElseThrow();
+        var decision = opening.decision();
+        Path home = Files.createTempDirectory("premodern-priority-worker");
+        try (var worker = new PremodernOpeningSimulator(home, Duration.ofSeconds(100))) {
+            Decision.Policy pass = current -> current.options().stream()
+                    .filter(action -> action.kind() == Action.Kind.PASS).findFirst().map(current::select);
+            var search = new DecisionSearch(worker, Simulator.Mode.ALL_CHOICES, 32, 256,
+                    pass, current -> Optional.empty(), current -> Optional.empty());
+            var result = search.choose(decision, false, 911);
+            assertEquals(result.reason(), DecisionSearch.Reason.SEARCHED);
+            assertEquals(result.successors(), 3);
+            assertTrue(player.getLandsInPlay().isEmpty());
+            assertEquals(player.getCardsIn(ZoneType.Hand).size(), 2);
+
+            var play = opening.revalidate(result.selection()).orElseThrow().land().orElseThrow();
+            assertSame(play.getHostCard(), actualLand);
+            play.resolve();
+            assertEquals(player.getLandsPlayedThisTurn(), 1);
+            assertEquals(player.getLandsInPlay().size(), 1);
+            assertEquals(player.getCardsIn(ZoneType.Hand).size(), 1);
+            assertTrue(opening.revalidate(result.selection()).isEmpty());
+        } finally {
+            try (var paths = Files.walk(home)) {
+                for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+                    Files.deleteIfExists(path);
+                }
+            }
+        }
     }
 
     @Test
