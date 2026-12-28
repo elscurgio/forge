@@ -10,12 +10,15 @@ import forge.ai.AITest;
 import forge.ai.premodern.AuthorizedView.SeenObject;
 import forge.ai.premodern.SeatContext.Seat;
 import forge.ai.premodern.observation.OpeningObservation;
+import forge.ai.premodern.observation.PremodernHiddenObservation;
 import forge.game.Game;
 import forge.game.card.CardView;
 import forge.game.event.EventValueChangeType;
 import forge.game.event.GameEventZone;
+import forge.game.phase.PhaseType;
 import forge.game.player.PlayerView;
 import forge.game.zone.ZoneType;
+import forge.util.collect.FCollectionView;
 
 import static org.testng.Assert.*;
 
@@ -102,6 +105,43 @@ public class PremodernObservationTest extends AITest {
     @Test
     public void c06OnlyTheEntitledSeatCanIdentifyAMorph() {
         assertEquals(morph("Bane of the Living"), morph("Nantuko Vigilante"));
+    }
+
+    @Test
+    public void p04LiveProjectionNeverEnumeratesAnUnobservedHandOrLibrary() {
+        var game = initAndCreateGame();
+        var self = guardedPlayerView(game, 123, false);
+        var opponent = guardedPlayerView(game, 124, true);
+        var collector = new PremodernHiddenObservation(context(Seat.FIRST), self, opponent);
+        var view = collector.snapshot(1, PhaseType.MAIN1, self, List.of());
+        assertEquals(view.own().librarySize(), 53);
+        assertEquals(view.opponent().librarySize(), 53);
+        assertEquals(view.opponent().handSize(), 7);
+        assertTrue(view.objects().isEmpty());
+    }
+
+    private static PlayerView guardedPlayerView(Game game, int id, boolean opponent) {
+        return new PlayerView(id, game.getTracker()) {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public FCollectionView<CardView> getCards(ZoneType zone) {
+                if (zone == ZoneType.Library || (opponent && zone == ZoneType.Hand)) {
+                    throw new AssertionError("Attempt to enumerate hidden zone " + zone);
+                }
+                return super.getCards(zone);
+            }
+
+            @Override
+            public FCollectionView<CardView> getLibrary() {
+                throw new AssertionError("Attempt to read the live library");
+            }
+
+            @Override
+            public int getZoneSize(ZoneType zone) {
+                return zone == ZoneType.Library ? 53 : zone == ZoneType.Hand && opponent ? 7 : 0;
+            }
+        };
     }
 
     @Test

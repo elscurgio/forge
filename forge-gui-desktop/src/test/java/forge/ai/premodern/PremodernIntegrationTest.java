@@ -1,10 +1,19 @@
 package forge.ai.premodern;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Random;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -14,14 +23,23 @@ import forge.ai.LobbyPlayerAi;
 import forge.ai.PlayerControllerAi;
 import forge.ai.premodern.SeatContext.Seat;
 import forge.ai.premodern.observation.OpeningObservation;
+import forge.ai.premodern.sideboard.PremodernSideboard;
 import forge.deck.CardPool;
+import forge.deck.Deck;
 import forge.deck.DeckSection;
 import forge.game.Game;
 import forge.game.GameEndReason;
+import forge.game.GameRules;
+import forge.game.GameStage;
 import forge.game.GameType;
+import forge.game.Match;
+import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.combat.Combat;
+import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventSnapshotRestored;
 import forge.game.event.GameEventSpellResolved;
+import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
@@ -31,6 +49,7 @@ import forge.gamemodes.match.premodern.JsonPremodernCatalog;
 import forge.gamemodes.match.premodern.PremodernMatchPreparation;
 import forge.item.PaperCard;
 import forge.player.LobbyPlayerHuman;
+import forge.util.MyRandom;
 
 import static forge.ai.premodern.PremodernSideboardTest.fingerprint;
 import static org.testng.Assert.*;
@@ -97,16 +116,16 @@ public class PremodernIntegrationTest extends AITest {
         var other = controller(game, red);
 
         game.getAction().revealTo(new CardCollection(first), recipient);
-        var temporary = libraryView(observing);
+        var temporary = observationView(observing);
         assertEquals(temporary.objects().get(0).face().orElseThrow().access(), AuthorizedView.Access.EFFECT);
         assertEquals(temporary.objects().get(0).libraryIndex(), OptionalInt.empty());
-        assertTrue(libraryView(other).objects().isEmpty());
+        assertTrue(observationView(other).objects().isEmpty());
         game.fireEvent(new GameEventSpellResolved(null, false, ""));
-        assertTrue(libraryView(observing).objects().isEmpty());
-        assertThrows(IllegalArgumentException.class, () -> observing.addPremodernLibraryObservations(temporary));
+        assertTrue(observationView(observing).objects().isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> observing.addPremodernHiddenObservations(temporary));
 
         observing.revealLibraryTop(new CardCollection(List.of(first, second)), owner, "");
-        var known = libraryView(observing).objects();
+        var known = observationView(observing).objects();
         assertEquals(known.stream().map(AuthorizedView.SeenObject::libraryIndex).toList(),
                 List.of(OptionalInt.of(0), OptionalInt.of(1)));
         assertEquals(known.stream().map(card -> card.face().orElseThrow().name()).toList(),
@@ -114,16 +133,352 @@ public class PremodernIntegrationTest extends AITest {
 
         // A delayed search reveal must not acquire a position or erase prior tracked facts.
         observing.reveal(new DelayedReveal(List.of(first), ZoneType.Library, owner.getView()));
-        var lookup = libraryView(observing).objects();
+        var lookup = observationView(observing).objects();
         assertTrue(lookup.stream().anyMatch(card -> card.face().orElseThrow().access() == AuthorizedView.Access.EFFECT
                 && card.libraryIndex().isEmpty()));
         game.fireEvent(new GameEventSpellResolved(null, false, ""));
-        assertEquals(libraryView(observing).objects(), known);
+        assertEquals(observationView(observing).objects(), known);
         recipient.shuffle(null);
-        assertEquals(libraryView(observing).objects(), known);
+        assertEquals(observationView(observing).objects(), known);
         owner.shuffle(null);
-        assertTrue(libraryView(observing).objects().isEmpty());
-        assertTrue(libraryView(other).objects().isEmpty());
+        assertTrue(observationView(observing).objects().isEmpty());
+        assertTrue(observationView(other).objects().isEmpty());
+    }
+
+    @Test
+    public void revealedHandCopiesAreScopedAndExpireWhenTheyLeave() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var recipient = player(game, white);
+        var owner = player(game, red);
+        var first = addCardToZone("Mountain", owner, ZoneType.Hand);
+        var second = addCardToZone("Mountain", owner, ZoneType.Hand);
+        var hidden = addCardToZone("Goblin Lackey", owner, ZoneType.Hand);
+        var observing = controller(game, white);
+        var other = controller(game, red);
+
+        game.getAction().revealTo(first, recipient);
+        observing.reveal(new DelayedReveal(List.of(second), ZoneType.Hand, owner.getView()));
+        game.fireEvent(new GameEventPlayerPriority(owner.getView(), PhaseType.MAIN1, recipient.getView()));
+        var known = observationView(observing).objects();
+        assertEquals(known.size(), 2);
+        assertEquals(known.get(0).zone(), AuthorizedView.Zone.HAND);
+        assertEquals(known.get(0).controller(), Seat.SECOND);
+        assertEquals(known.get(0).face().orElseThrow().access(), AuthorizedView.Access.REVEALED);
+        assertEquals(known.stream().map(card -> card.face().orElseThrow().name()).toList(),
+                List.of("Mountain", "Mountain"));
+        assertTrue(observationView(other).objects().isEmpty());
+
+        game.getAction().moveToGraveyard(hidden, null);
+        assertEquals(observationView(observing).objects(), known);
+        game.getAction().moveToGraveyard(first, null);
+        addCardToZone("Mountain", owner, ZoneType.Hand);
+        assertEquals(observationView(observing).objects(), List.of(known.get(0)));
+        game.fireEvent(new GameEventSnapshotRestored(true));
+        game.fireEvent(new GameEventSnapshotRestored(false));
+        assertTrue(observationView(observing).objects().isEmpty());
+    }
+
+    @Test
+    public void openingPriorityBindsLandAndPassAndRejectsTheNextWindow() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var player = player(game, white);
+        var land = addCardToZone("Plains", player, ZoneType.Hand);
+        addCardToZone("Plains", player, ZoneType.Hand);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, player);
+        game.getPhaseHandler().setPriority(player);
+        var openings = PremodernOpeningPriority.prepare(controller(game, white)).orElseThrow();
+        var decision = openings.decision();
+        assertEquals(decision.options().stream().map(option -> option.key().value()).toList(),
+                List.of("Plains", "pass"));
+        var play = decision.select(decision.options().get(0));
+        assertSame(openings.revalidate(play).orElseThrow().land().orElseThrow().getHostCard(), land);
+        var pass = decision.select(decision.options().get(1));
+        assertEquals(openings.revalidate(pass).orElseThrow().kind(), Action.Kind.PASS);
+        assertTrue(openings.revalidate(pass).orElseThrow().land().isEmpty());
+
+        game.fireEvent(new GameEventPlayerPriority(player.getView(), PhaseType.MAIN1, player.getView()));
+        assertTrue(openings.revalidate(play).isEmpty());
+        assertTrue(openings.revalidate(pass).isEmpty());
+        addCardToZone("Swords to Plowshares", player, ZoneType.Hand);
+        assertTrue(PremodernOpeningPriority.prepare(controller(game, white)).isEmpty());
+    }
+
+    @Test
+    public void combatDeclarationUsesForgeConstraintsAndRejectsAChangedWindow() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var player = player(game, white);
+        var opponent = player(game, red);
+        var creature = addCardToZone("Grizzly Bears", player, ZoneType.Battlefield);
+        creature.setSickness(false);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, player, 5);
+        var combat = new Combat(player);
+        game.getPhaseHandler().setCombat(combat);
+        var offered = PremodernCombatDecision.prepare(controller(game, white), combat).orElseThrow();
+        assertEquals(offered.decision().options().stream().map(action -> action.key().value()).toList(),
+                List.of("attack", "hold"));
+        var attack = offered.decision().select(offered.decision().options().get(0));
+        game.fireEvent(new GameEventPlayerPriority(player.getView(), PhaseType.COMBAT_DECLARE_ATTACKERS, player.getView()));
+        assertFalse(offered.apply(attack));
+
+        var next = PremodernCombatDecision.prepare(controller(game, white), combat).orElseThrow();
+        assertTrue(next.apply(next.decision().select(next.decision().options().get(0))));
+        assertTrue(combat.isAttacking(creature, opponent));
+        assertTrue(PremodernCombatDecision.prepare(controller(game, white), combat).isEmpty());
+    }
+
+    private record PreparedOpening(Game game, Player player, Player opponent, Card actualLand,
+                                   PremodernOpeningPriority opening) {}
+
+    private PreparedOpening preparedOpening(boolean reverseHidden) {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var player = player(game, white);
+        var opponent = player(game, red);
+        var controller = controller(game, white);
+        var seats = context(game, white);
+        var actualLand = addCardToZone("Plains", player, ZoneType.Hand);
+        addCardToZone("Plains", player, ZoneType.Hand);
+        var ownEntries = new ArrayList<>(seats.own().main().entrySet());
+        var otherEntries = new ArrayList<>(seats.opponent().main().entrySet());
+        if (reverseHidden) {
+            Collections.reverse(ownEntries);
+            Collections.reverse(otherEntries);
+        }
+        for (var entry : ownEntries) {
+            int count = entry.getValue() - (entry.getKey().equals("Plains") ? 2 : 0);
+            for (int i = 0; i < count; i++) {
+                addCardToZone(entry.getKey(), player, ZoneType.Library);
+            }
+        }
+        int dealt = 0;
+        for (var entry : otherEntries) {
+            for (int i = 0; i < entry.getValue(); i++) {
+                addCardToZone(entry.getKey(), opponent, dealt++ < 7 ? ZoneType.Hand : ZoneType.Library);
+            }
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, player);
+        game.getPhaseHandler().setPriority(player);
+
+        var bound = PremodernOpeningPriority.prepare(controller).orElseThrow();
+        return new PreparedOpening(game, player, opponent, actualLand, bound);
+    }
+
+    private record Replay(String revealed, String drawn, long rngCalls) {}
+
+    @Test
+    public void openingDecisionRunsThroughForgeWorkerBeforeARealLandIsApplied() throws Exception {
+        var real = preparedOpening(false);
+        var twin = preparedOpening(true);
+        var decision = real.opening().decision();
+        assertEquals(twin.opening().decision(), decision);
+        Path home = Files.createTempDirectory("premodern-priority-worker");
+        Random previous = MyRandom.getRandom();
+        try (var worker = new PremodernOpeningSimulator(home, Duration.ofSeconds(100))) {
+            Decision.Policy pass = current -> current.options().stream()
+                    .filter(action -> action.kind() == Action.Kind.PASS).findFirst().map(current::select);
+            var search = new DecisionSearch(worker, Simulator.Mode.ALL_CHOICES, 32, 256,
+                    pass, current -> Optional.empty(), current -> Optional.empty());
+            var result = search.choose(decision, false, 911);
+            var twinResult = search.choose(twin.opening().decision(), false, 911);
+            assertEquals(result.reason(), DecisionSearch.Reason.SEARCHED);
+            assertEquals(twinResult.publicTrace(twin.opening().decision()), result.publicTrace(decision));
+            assertEquals(twinResult.selection().key(), result.selection().key());
+            assertEquals(twinResult.successors(), result.successors());
+            assertEquals(result.successors(), 2);
+            assertTrue(real.player().getLandsInPlay().isEmpty());
+            assertEquals(real.player().getCardsIn(ZoneType.Hand).size(), 2);
+
+            var play = real.opening().revalidate(result.selection()).orElseThrow().land().orElseThrow();
+            assertSame(play.getHostCard(), real.actualLand());
+            play.resolve();
+            assertEquals(real.player().getLandsPlayedThisTurn(), 1);
+            assertEquals(real.player().getLandsInPlay().size(), 1);
+            assertEquals(real.player().getCardsIn(ZoneType.Hand).size(), 1);
+            assertTrue(real.opening().revalidate(result.selection()).isEmpty());
+
+            Replay baseline = replay(preparedOpening(false), worker, 0);
+            assertEquals(replay(preparedOpening(false), worker, 1), baseline);
+            assertEquals(replay(preparedOpening(false), worker, 3), baseline);
+            validateLiveCombatWithWorker(worker);
+        } finally {
+            MyRandom.setRandom(previous);
+            try (var paths = Files.walk(home)) {
+                for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
+                    Files.deleteIfExists(path);
+                }
+            }
+        }
+    }
+
+    private void validateLiveCombatWithWorker(PremodernOpeningSimulator worker) {
+        var profile = new DeckProfile("combat-integration", 1, DeckProfile.Status.PILOT_CANDIDATE,
+                "a".repeat(64), "Combat integration", List.of(), Map.of(), Map.of(), Map.of(), Map.of());
+        var registration = new Registration(profile, Map.of("Grizzly Bears", 4, "Hill Giant", 4, "Forest", 52),
+                Map.of("Plains", 15), "b".repeat(64));
+        var deck = new Deck("Combat integration");
+        registration.main().forEach(deck.getMain()::add);
+        registration.sideboard().forEach(deck.getOrCreate(DeckSection.Sideboard)::add);
+        var white = new RegisteredPlayer(deck).setPlayer(new LobbyPlayerAi("Attacker", Set.of()));
+        var red = new RegisteredPlayer(deck).setPlayer(new LobbyPlayerAi("Defender", Set.of()));
+        var players = List.of(white, red);
+        var rules = new GameRules(GameType.Constructed);
+        var game = new Game(players, rules, Match.forPreparation(rules, players, "Premodern combat"));
+        game.setAge(GameStage.Play);
+        var own = player(game, white);
+        var other = player(game, red);
+        var seat = new SeatContext(Seat.FIRST, registration, registration, 1, List.of());
+        var controller = controller(game, white);
+        controller.attachPremodernSeatContext(seat,
+                new PremodernSideboard(Seat.FIRST, registration, white, validated -> {}));
+        var bear = addCardToZone("Grizzly Bears", own, ZoneType.Battlefield);
+        var giant = addCardToZone("Hill Giant", other, ZoneType.Battlefield);
+        bear.setSickness(false);
+        giant.setSickness(false);
+        own.setLife(3, null);
+        for (var entry : registration.main().entrySet()) {
+            for (int i = 0; i < entry.getValue(); i++) {
+                if (i != 0 || !entry.getKey().equals("Grizzly Bears")) {
+                    addCardToZone(entry.getKey(), own, ZoneType.Library);
+                }
+                if (i != 0 || !entry.getKey().equals("Hill Giant")) {
+                    addCardToZone(entry.getKey(), other, ZoneType.Library);
+                }
+            }
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, own, 5);
+        var combat = new Combat(own);
+        game.getPhaseHandler().setCombat(combat);
+        var pending = PremodernCombatDecision.prepare(controller, combat).orElseThrow();
+        Decision.Policy fallback = current -> current.options().stream()
+                .filter(action -> action.targets().isEmpty()).findFirst().map(current::select);
+        var search = new DecisionSearch(worker, Simulator.Mode.CRITICAL_ONLY, 32, 256,
+                fallback, current -> Optional.empty(), current -> Optional.empty());
+        var result = search.choose(pending.decision(), true, 911);
+        assertEquals(result.reason(), DecisionSearch.Reason.SEARCHED);
+        assertTrue(result.successors() > 2);
+        assertEquals(pending.decision().resolve(result.selection()).key().value(), "hold");
+        assertTrue(pending.apply(result.selection()));
+        assertTrue(combat.getAttackers().isEmpty());
+        assertEquals(own.getLife(), 3);
+        assertFalse(bear.isTapped());
+        assertFalse(giant.isTapped());
+    }
+
+    private static Replay replay(PreparedOpening opening, PremodernOpeningSimulator worker, int repetitions) {
+        MyRandom.setRandom(new Random(411));
+        long before = MyRandom.callCount();
+        var request = new Simulator.Request(opening.opening().decision(), Simulator.Mode.ALL_CHOICES, 911, 32);
+        for (int i = 0; i < repetitions; i++) {
+            assertTrue(worker.evaluate(request).complete());
+        }
+        assertEquals(MyRandom.callCount(), before);
+        var library = opening.opponent().getZone(ZoneType.Library);
+        var revealed = library.get(MyRandom.getRandom().nextInt(library.size()));
+        opening.game().getAction().revealTo(revealed, opening.player());
+        var drawn = opening.opponent().drawCard().getFirst();
+        return new Replay(revealed.getName(), drawn.getName(), MyRandom.callCount() - before);
+    }
+
+    @Test
+    public void publicStackReferencesUseObservableRanks() {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var own = player(game, white);
+        var other = player(game, red);
+        var bear = addCardToZone("Grizzly Bears", other, ZoneType.Battlefield);
+        var swords = createCard("Swords to Plowshares", own);
+        game.getStackZone().add(swords);
+        var removal = swords.getFirstSpellAbility();
+        removal.setActivatingPlayer(own);
+        removal.getTargets().add(bear);
+        game.getStack().add(removal);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, own);
+        game.getPhaseHandler().setPriority(other);
+        addCardToZone("Island", other, ZoneType.Battlefield);
+        addCardToZone("Island", other, ZoneType.Battlefield);
+        var heldCounter = addCardToZone("Counterspell", other, ZoneType.Hand);
+        var reply = PremodernStackPriority.prepare(controller(game, red)).orElseThrow();
+        var counterChoice = reply.decision().options().stream().filter(option -> option.kind() == Action.Kind.PLAY)
+                .findFirst().orElseThrow();
+        var selected = reply.decision().select(counterChoice);
+        var bound = reply.revalidate(selected).orElseThrow().spell().orElseThrow();
+        assertSame(bound.getHostCard(), heldCounter);
+        assertTrue(heldCounter.getFirstSpellAbility().getTargets().isEmpty());
+
+        var counter = createCard("Counterspell", other);
+        game.getStackZone().add(counter);
+        var permission = counter.getFirstSpellAbility();
+        permission.setActivatingPlayer(other);
+        permission.getTargets().add(removal);
+        game.getStack().add(permission);
+        assertTrue(reply.revalidate(selected).isEmpty());
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, own);
+
+        var view = controller(game, white).snapshotPremodernView();
+        assertEquals(view.stack().size(), 2);
+        var ranks = new HashMap<String, Integer>();
+        view.objects().forEach(object -> object.face().ifPresent(face -> ranks.put(face.name(), object.rank())));
+        var byRank = view.stack().stream().collect(Collectors.toMap(
+                AuthorizedView.StackLine::rank, line -> line));
+        var counterLine = byRank.get(ranks.get("Counterspell"));
+        var removalLine = byRank.get(ranks.get("Swords to Plowshares"));
+        assertEquals(counterLine.stackTargets(), List.of(removalLine.rank()));
+        assertEquals(removalLine.cardTargets(), List.of(ranks.get("Grizzly Bears")));
+        assertEquals(counterLine.opaqueTargets(), 0);
+        assertEquals(removalLine.opaqueTargets(), 0);
+    }
+
+    @Test
+    public void p04LiveSnapshotsIgnoreUnobservedIdentitiesAndNormalizePublicObjects() {
+        var original = liveView(false);
+        var twin = liveView(true);
+        assertEquals(twin.turn(), original.turn());
+        assertEquals(twin.phase(), original.phase());
+        assertEquals(twin.active(), original.active());
+        assertEquals(twin.own(), original.own());
+        assertEquals(twin.opponent(), original.opponent());
+        assertEquals(twin.objects(), original.objects());
+        assertEquals(original.own().librarySize(), 1);
+        assertEquals(original.opponent().librarySize(), 1);
+        assertEquals(original.opponent().handSize(), 2);
+        assertEquals(original.objects().stream().filter(card -> card.zone() == AuthorizedView.Zone.EXILE)
+                .map(AuthorizedView.SeenObject::faceDown).toList(), List.of(true));
+        assertEquals(original.objects().stream().flatMap(card -> card.face().stream())
+                .map(AuthorizedView.Face::name).sorted().toList(),
+                List.of("Mountain", "Plains", "Plains", "Savannah Lions"));
+    }
+
+    private AuthorizedView liveView(boolean twin) {
+        var white = ai(WHITE, "White");
+        var red = ai(RED, "Red");
+        var game = prepare(WHITE, white, RED, red).getGame();
+        var own = player(game, white);
+        var other = player(game, red);
+        addCardToZone("Plains", own, ZoneType.Hand);
+        addCardToZone(twin ? "Swords to Plowshares" : "Plains", own, ZoneType.Library);
+        addCardToZone(twin ? "Goblin Lackey" : "Mountain", other, ZoneType.Library);
+        addCardToZone(twin ? "Goblin Matron" : "Goblin Lackey", other, ZoneType.Hand);
+        var shown = addCardToZone("Mountain", other, ZoneType.Hand);
+        game.getAction().revealTo(shown, own);
+        var exiled = addCardToZone(twin ? "Goblin Lackey" : "Mountain", other, ZoneType.Exile);
+        assertTrue(exiled.turnFaceDown(true));
+        if (twin) {
+            addCardToZone("Savannah Lions", own, ZoneType.Battlefield);
+            addCardToZone("Plains", own, ZoneType.Battlefield);
+        } else {
+            addCardToZone("Plains", own, ZoneType.Battlefield);
+            addCardToZone("Savannah Lions", own, ZoneType.Battlefield);
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, own);
+        return controller(game, white).snapshotPremodernView();
     }
 
     @Test
@@ -138,28 +493,28 @@ public class PremodernIntegrationTest extends AITest {
         var otherTop = new CardCollection(addCardToZone("Mountain", opponent, ZoneType.Library));
         observing.revealLibraryTop(ownTop, own, "");
         observing.revealLibraryTop(otherTop, opponent, "");
-        var before = libraryView(observing);
+        var before = observationView(observing);
         assertEquals(before.objects().size(), 2);
 
         game.fireEvent(new GameEventSnapshotRestored(true));
-        assertThrows(IllegalArgumentException.class, () -> libraryView(observing));
+        assertThrows(IllegalArgumentException.class, () -> observationView(observing));
         observing.revealLibraryTop(otherTop, opponent, "");
         game.fireEvent(new GameEventSnapshotRestored(false));
 
-        var after = libraryView(observing);
+        var after = observationView(observing);
         assertTrue(after.window() > before.window());
         assertTrue(after.objects().isEmpty());
         observing.revealLibraryTop(ownTop, own, "");
-        assertEquals(libraryView(observing).objects().size(), 1);
+        assertEquals(observationView(observing).objects().size(), 1);
     }
 
-    private static AuthorizedView libraryView(PlayerControllerAi controller) {
+    private static AuthorizedView observationView(PlayerControllerAi controller) {
         var context = controller.getPremodernSeatContext().orElseThrow();
         long window = controller.getPremodernObservationWindow().orElseThrow();
-        // These fixtures only insert the two revealed cards into the opponent's library.
-        return controller.addPremodernLibraryObservations(new AuthorizedView(context, window, 1,
+        // Generous counts let these fixtures project only the explicitly observed cards.
+        return controller.addPremodernHiddenObservations(new AuthorizedView(context, window, 1,
                 "MAIN1", Seat.FIRST, new AuthorizedView.Totals(20, 0, 2),
-                new AuthorizedView.Totals(20, 0, 2), List.of()));
+                new AuthorizedView.Totals(20, 3, 2), List.of()));
     }
 
     private static void finish(Game game, RegisteredPlayer winner) {
