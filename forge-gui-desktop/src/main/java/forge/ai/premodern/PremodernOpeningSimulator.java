@@ -122,7 +122,7 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
                         object.tapped(), position, object.battlefield().orElse(null));
             }).toList();
             return JSON.toJson(new Input(view.context(), view.window(), view.turn(), view.phase(), view.active(),
-                    view.own(), view.opponent(), facts, request.decision().options(), request.seed(),
+                    view.own(), view.opponent(), facts, view.stack(), request.decision().options(), request.seed(),
                     request.successorBudget()));
         }
 
