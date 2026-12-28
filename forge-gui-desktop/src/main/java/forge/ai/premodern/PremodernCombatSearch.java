@@ -204,6 +204,7 @@ final class PremodernCombatSearch {
             throw new IllegalArgumentException("Illegal attack in reconstructed combat");
         }
         var combat = new Combat(attacking);
+        attacking.getGame().getPhaseHandler().setCombat(combat);
         combat.addAttacker(attacker, defending);
         if (!CombatUtil.validateAttackers(combat)) {
             throw new IllegalArgumentException("Illegal declaration in reconstructed combat");

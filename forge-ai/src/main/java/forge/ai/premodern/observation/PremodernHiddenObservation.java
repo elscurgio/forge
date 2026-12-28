@@ -163,7 +163,8 @@ public final class PremodernHiddenObservation {
                 Seat owner = seatOf(card.getOwner());
                 if (owner != null) {
                     var state = card.getCurrentState();
-                    boolean plain = !card.isToken() && !card.isPhasedOut() && card.getCounters().isEmpty()
+                    boolean plain = !card.isToken() && !card.isPhasedOut()
+                            && (card.getCounters() == null || card.getCounters().isEmpty())
                             && card.getEntityAttachedTo() == null;
                     facts = Optional.of(new Battlefield(owner, card.hasSickness(), card.getDamage(),
                             state.getPower(), state.getToughness(), plain));

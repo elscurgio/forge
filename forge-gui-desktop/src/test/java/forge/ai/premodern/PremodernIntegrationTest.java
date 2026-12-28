@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Random;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -24,6 +25,7 @@ import forge.deck.DeckSection;
 import forge.game.Game;
 import forge.game.GameEndReason;
 import forge.game.GameType;
+import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventSnapshotRestored;
@@ -38,6 +40,7 @@ import forge.gamemodes.match.premodern.JsonPremodernCatalog;
 import forge.gamemodes.match.premodern.PremodernMatchPreparation;
 import forge.item.PaperCard;
 import forge.player.LobbyPlayerHuman;
+import forge.util.MyRandom;
 
 import static forge.ai.premodern.PremodernSideboardTest.fingerprint;
 import static org.testng.Assert.*;
@@ -195,8 +198,10 @@ public class PremodernIntegrationTest extends AITest {
         assertTrue(PremodernOpeningPriority.prepare(controller(game, white)).isEmpty());
     }
 
-    @Test
-    public void openingDecisionRunsThroughForgeWorkerBeforeARealLandIsApplied() throws Exception {
+    private record PreparedOpening(Game game, Player player, Player opponent, Card actualLand,
+                                   PremodernOpeningPriority opening) {}
+
+    private PreparedOpening opening(boolean reverseHidden) {
         var white = ai(WHITE, "White");
         var red = ai(RED, "Red");
         var game = prepare(WHITE, white, RED, red).getGame();
@@ -206,14 +211,20 @@ public class PremodernIntegrationTest extends AITest {
         var seats = context(game, white);
         var actualLand = addCardToZone("Plains", player, ZoneType.Hand);
         addCardToZone("Plains", player, ZoneType.Hand);
-        for (var entry : seats.own().main().entrySet()) {
+        var ownEntries = new ArrayList<>(seats.own().main().entrySet());
+        var otherEntries = new ArrayList<>(seats.opponent().main().entrySet());
+        if (reverseHidden) {
+            Collections.reverse(ownEntries);
+            Collections.reverse(otherEntries);
+        }
+        for (var entry : ownEntries) {
             int count = entry.getValue() - (entry.getKey().equals("Plains") ? 2 : 0);
             for (int i = 0; i < count; i++) {
                 addCardToZone(entry.getKey(), player, ZoneType.Library);
             }
         }
         int dealt = 0;
-        for (var entry : seats.opponent().main().entrySet()) {
+        for (var entry : otherEntries) {
             for (int i = 0; i < entry.getValue(); i++) {
                 addCardToZone(entry.getKey(), opponent, dealt++ < 7 ? ZoneType.Hand : ZoneType.Library);
             }
@@ -221,34 +232,69 @@ public class PremodernIntegrationTest extends AITest {
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, player);
         game.getPhaseHandler().setPriority(player);
 
-        var opening = PremodernOpeningPriority.prepare(controller).orElseThrow();
-        var decision = opening.decision();
+        var bound = PremodernOpeningPriority.prepare(controller).orElseThrow();
+        return new PreparedOpening(game, player, opponent, actualLand, bound);
+    }
+
+    private record Replay(String revealed, String drawn, long rngCalls) {}
+
+    @Test
+    public void openingDecisionRunsThroughForgeWorkerBeforeARealLandIsApplied() throws Exception {
+        var real = opening(false);
+        var twin = opening(true);
+        var decision = real.opening().decision();
+        assertEquals(twin.opening().decision(), decision);
         Path home = Files.createTempDirectory("premodern-priority-worker");
+        Random previous = MyRandom.getRandom();
         try (var worker = new PremodernOpeningSimulator(home, Duration.ofSeconds(100))) {
             Decision.Policy pass = current -> current.options().stream()
                     .filter(action -> action.kind() == Action.Kind.PASS).findFirst().map(current::select);
             var search = new DecisionSearch(worker, Simulator.Mode.ALL_CHOICES, 32, 256,
                     pass, current -> Optional.empty(), current -> Optional.empty());
             var result = search.choose(decision, false, 911);
+            var twinResult = search.choose(twin.opening().decision(), false, 911);
             assertEquals(result.reason(), DecisionSearch.Reason.SEARCHED);
+            assertEquals(twinResult.reason(), result.reason());
+            assertEquals(twinResult.selection().key(), result.selection().key());
+            assertEquals(twinResult.successors(), result.successors());
             assertEquals(result.successors(), 3);
-            assertTrue(player.getLandsInPlay().isEmpty());
-            assertEquals(player.getCardsIn(ZoneType.Hand).size(), 2);
+            assertTrue(real.player().getLandsInPlay().isEmpty());
+            assertEquals(real.player().getCardsIn(ZoneType.Hand).size(), 2);
 
-            var play = opening.revalidate(result.selection()).orElseThrow().land().orElseThrow();
-            assertSame(play.getHostCard(), actualLand);
+            var play = real.opening().revalidate(result.selection()).orElseThrow().land().orElseThrow();
+            assertSame(play.getHostCard(), real.actualLand());
             play.resolve();
-            assertEquals(player.getLandsPlayedThisTurn(), 1);
-            assertEquals(player.getLandsInPlay().size(), 1);
-            assertEquals(player.getCardsIn(ZoneType.Hand).size(), 1);
-            assertTrue(opening.revalidate(result.selection()).isEmpty());
+            assertEquals(real.player().getLandsPlayedThisTurn(), 1);
+            assertEquals(real.player().getLandsInPlay().size(), 1);
+            assertEquals(real.player().getCardsIn(ZoneType.Hand).size(), 1);
+            assertTrue(real.opening().revalidate(result.selection()).isEmpty());
+
+            Replay baseline = replay(opening(false), worker, 0);
+            assertEquals(replay(opening(false), worker, 1), baseline);
+            assertEquals(replay(opening(false), worker, 3), baseline);
         } finally {
+            MyRandom.setRandom(previous);
             try (var paths = Files.walk(home)) {
                 for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) {
                     Files.deleteIfExists(path);
                 }
             }
         }
+    }
+
+    private static Replay replay(PreparedOpening opening, PremodernOpeningSimulator worker, int repetitions) {
+        MyRandom.setRandom(new Random(411));
+        long before = MyRandom.callCount();
+        var request = new Simulator.Request(opening.opening().decision(), Simulator.Mode.ALL_CHOICES, 911, 32);
+        for (int i = 0; i < repetitions; i++) {
+            assertTrue(worker.evaluate(request).complete());
+        }
+        assertEquals(MyRandom.callCount(), before);
+        var library = opening.opponent().getZone(ZoneType.Library);
+        var revealed = library.get(MyRandom.getRandom().nextInt(library.size()));
+        opening.game().getAction().revealTo(revealed, opening.player());
+        var drawn = opening.opponent().drawCard().getFirst();
+        return new Replay(revealed.getName(), drawn.getName(), MyRandom.callCount() - before);
     }
 
     @Test

@@ -8,6 +8,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.testng.annotations.Test;
@@ -83,6 +84,37 @@ public class PremodernDecisionSearchTest {
             assertEquals(position.resolve(incomplete.selection()), PASS);
             assertEquals(position.resolve(tie.choose(position, true, 1).selection()), ATTACK);
         }
+    }
+
+    @Test
+    public void roleChangesOnlyWithAProofOrAnImmediateWin() {
+        var position = decision(PASS, ATTACK);
+        var defense = Set.of(PASS.key());
+        var heuristic = search(request -> request.result(Map.of(PASS.key(), -99, ATTACK.key(), 10), 2, true),
+                Simulator.Mode.ALL_CHOICES);
+        var provenLoss = search(request -> request.result(Map.of(PASS.key(), -99, ATTACK.key(), 10),
+                Map.of(PASS.key(), Simulator.Proof.FORCED_LOSS), 2, true), Simulator.Mode.ALL_CHOICES);
+        var provenWin = search(request -> request.result(Map.of(PASS.key(), 10, ATTACK.key(), -99),
+                Map.of(ATTACK.key(), Simulator.Proof.FORCED_WIN), 2, true), Simulator.Mode.ALL_CHOICES);
+
+        assertEquals(position.resolve(heuristic.choose(position, true, 1, defense).selection()), PASS);
+        assertEquals(position.resolve(provenLoss.choose(position, true, 1, defense).selection()), ATTACK);
+        assertEquals(position.resolve(provenWin.choose(position, true, 1, defense).selection()), ATTACK);
+    }
+
+    @Test
+    public void secureWinOutranksSpeculationAndCertainLossDoesNotOutrankAChance() {
+        var position = decision(PASS, ATTACK);
+        var certain = search(request -> request.result(Map.of(PASS.key(), 1, ATTACK.key(), 99),
+                Map.of(PASS.key(), Simulator.Proof.FORCED_WIN), 2, true), Simulator.Mode.ALL_CHOICES);
+        var losing = search(request -> request.result(Map.of(PASS.key(), 99, ATTACK.key(), 1),
+                Map.of(PASS.key(), Simulator.Proof.FORCED_LOSS), 2, true), Simulator.Mode.ALL_CHOICES);
+        assertEquals(position.resolve(certain.choose(position, true, 1).selection()), PASS);
+        assertEquals(position.resolve(losing.choose(position, true, 1).selection()), ATTACK);
+
+        var request = new Simulator.Request(position, Simulator.Mode.ALL_CHOICES, 1, 2);
+        assertThrows(IllegalArgumentException.class, () -> request.result(Map.of(PASS.key(), 99),
+                Map.of(PASS.key(), Simulator.Proof.FORCED_WIN), 1, false));
     }
 
     @Test

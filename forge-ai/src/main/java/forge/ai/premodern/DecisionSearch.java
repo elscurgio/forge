@@ -1,8 +1,12 @@
 package forge.ai.premodern;
 
 import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+
+import forge.ai.premodern.Simulator.Proof;
 
 /** Arbitrates one decision using a simulator that receives only a detached request. */
 public final class DecisionSearch {
@@ -38,6 +42,15 @@ public final class DecisionSearch {
     }
 
     public Outcome choose(Decision decision, boolean critical, long seed) {
+        return choose(decision, critical, seed, Set.of());
+    }
+
+    /** The adapter identifies offered actions that follow the current primer role. */
+    public Outcome choose(Decision decision, boolean critical, long seed, Set<Action.Key> followsRole) {
+        Set<Action.Key> preferred = Set.copyOf(followsRole);
+        if (!decision.options().stream().map(Action::key).toList().containsAll(preferred)) {
+            throw new IllegalArgumentException("Role preferences must belong to the decision");
+        }
         if (decision.options().size() == 1) {
             return new Outcome(decision.select(decision.options().get(0)), Reason.FORCED, 0);
         }
@@ -58,10 +71,24 @@ public final class DecisionSearch {
         if (!evaluation.complete()) {
             return new Outcome(fallback, Reason.INCOMPLETE, evaluation.successors());
         }
-        var best = decision.options().stream().min(Comparator
+        var best = eligible(decision.options(), evaluation.proofsFor(request), preferred).stream().min(Comparator
                 .<Action>comparingInt(action -> scores.get(action.key())).reversed()
                 .thenComparing(action -> !action.key().equals(fallback.key()))
                 .thenComparing(Action::key)).orElseThrow();
         return new Outcome(decision.select(best), Reason.SEARCHED, evaluation.successors());
+    }
+
+    private static List<Action> eligible(List<Action> options, Map<Action.Key, Proof> proofs,
+                                         Set<Action.Key> preferred) {
+        var wins = options.stream().filter(action -> proofs.get(action.key()) == Proof.FORCED_WIN).toList();
+        if (!wins.isEmpty()) {
+            return wins;
+        }
+        var viable = options.stream().filter(action -> proofs.get(action.key()) != Proof.FORCED_LOSS).toList();
+        if (viable.isEmpty()) {
+            return options;
+        }
+        var inRole = viable.stream().filter(action -> preferred.contains(action.key())).toList();
+        return inRole.isEmpty() ? viable : inRole;
     }
 }

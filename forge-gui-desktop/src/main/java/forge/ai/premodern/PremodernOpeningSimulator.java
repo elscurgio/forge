@@ -123,6 +123,9 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
 
         @Override
         public IsolatedProcessSimulator.Reply decode(String payload) {
+            if (payload.startsWith("!")) {
+                throw new IllegalStateException("Premodern Forge worker failed: " + payload.substring(1));
+            }
             var result = JSON.fromJson(payload, Output.class);
             Map<Action.Key, Integer> scores = new LinkedHashMap<>();
             for (Score score : result.scores()) {
@@ -159,7 +162,14 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
             }
             long id = Long.parseLong(line.substring(0, separator));
             var request = JSON.fromJson(line.substring(separator + 1), Input.class);
-            protocol.println(id + "\t" + JSON.toJson(simulate(request)));
+            try {
+                protocol.println(id + "\t" + JSON.toJson(simulate(request)));
+            } catch (RuntimeException failure) {
+                // Return only the fault type and code location. An exception message can contain private faces.
+                var frame = failure.getStackTrace()[0];
+                protocol.println(id + "\t!" + failure.getClass().getSimpleName() + " at "
+                        + frame.getClassName() + ":" + frame.getLineNumber());
+            }
             protocol.flush();
         }
     }
