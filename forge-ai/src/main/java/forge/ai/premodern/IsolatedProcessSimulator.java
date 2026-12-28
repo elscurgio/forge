@@ -30,6 +30,7 @@ public final class IsolatedProcessSimulator implements Simulator, AutoCloseable 
 
     private final List<String> command;
     private final Codec codec;
+    private final Map<String, String> environment;
     private final long timeoutNanos;
     private final ExecutorService io = Executors.newSingleThreadExecutor(task -> {
         Thread thread = new Thread(task, "premodern-simulator-io");
@@ -44,7 +45,13 @@ public final class IsolatedProcessSimulator implements Simulator, AutoCloseable 
     private boolean closed;
 
     public IsolatedProcessSimulator(List<String> command, Codec codec, Duration timeout) {
+        this(command, codec, timeout, Map.of());
+    }
+
+    public IsolatedProcessSimulator(List<String> command, Codec codec, Duration timeout,
+                                    Map<String, String> environment) {
         this.command = List.copyOf(command);
+        this.environment = Map.copyOf(environment);
         this.codec = Objects.requireNonNull(codec);
         this.timeoutNanos = timeout.toNanos();
         if (this.command.isEmpty() || timeoutNanos <= 0) {
@@ -109,7 +116,9 @@ public final class IsolatedProcessSimulator implements Simulator, AutoCloseable 
         if (worker != null && worker.isAlive()) {
             return;
         }
-        worker = new ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start();
+        var builder = new ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD);
+        builder.environment().putAll(environment);
+        worker = builder.start();
         input = new BufferedWriter(new OutputStreamWriter(worker.getOutputStream(), StandardCharsets.UTF_8));
         output = new BufferedReader(new InputStreamReader(worker.getInputStream(), StandardCharsets.UTF_8));
     }
