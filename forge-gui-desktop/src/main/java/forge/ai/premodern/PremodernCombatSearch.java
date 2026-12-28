@@ -92,7 +92,7 @@ final class PremodernCombatSearch {
         return pool.keySet().stream().allMatch(PremodernCombatSearch::plainName);
     }
 
-    private static boolean plainName(String name) {
+    static boolean plainName(String name) {
         return VANILLA.contains(name) || PremodernOpeningSimulator.BASIC_LANDS.contains(name);
     }
 

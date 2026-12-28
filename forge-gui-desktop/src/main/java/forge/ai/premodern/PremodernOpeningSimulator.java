@@ -24,6 +24,7 @@ import forge.ai.premodern.AuthorizedView.Battlefield;
 import forge.ai.premodern.AuthorizedView.Face;
 import forge.ai.premodern.AuthorizedView.Mana;
 import forge.ai.premodern.AuthorizedView.SeenObject;
+import forge.ai.premodern.AuthorizedView.StackLine;
 import forge.ai.premodern.AuthorizedView.Totals;
 import forge.ai.premodern.AuthorizedView.Zone;
 import forge.ai.premodern.SeatContext.Seat;
@@ -54,7 +55,8 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
     private record Fact(int rank, Seat seat, Zone zone, String name, Access access, boolean tapped,
                         Integer position, Battlefield battlefield) {}
     private record Input(SeatContext context, long window, int turn, String phase, Seat active,
-                         Totals own, Totals opponent, List<Fact> facts, List<Action> actions, long seed, int budget) {}
+                         Totals own, Totals opponent, List<Fact> facts, List<StackLine> stack,
+                         List<Action> actions, long seed, int budget) {}
     record Score(Action.Key key, int value) {}
     record Output(List<Score> scores, int successors, boolean complete) {}
 
@@ -75,7 +77,8 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
     public Evaluation evaluate(Request request) {
         var decision = request.decision();
         var view = decision.view();
-        if (!supports(view, decision.options()) && !PremodernCombatSearch.supports(view, decision.options())) {
+        if (!supports(view, decision.options()) && !PremodernCombatSearch.supports(view, decision.options())
+                && !PremodernStackSearch.supports(view, decision.options())) {
             return request.result(Map.of(), 0, false);
         }
         return transport.evaluate(request);
@@ -184,7 +187,10 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
                 card.position() == null ? OptionalInt.empty() : OptionalInt.of(card.position()),
                 Optional.ofNullable(card.battlefield()))).toList();
         var view = new AuthorizedView(input.context(), input.window(), input.turn(), input.phase(),
-                input.active(), input.own(), input.opponent(), objects);
+                input.active(), input.own(), input.opponent(), objects, input.stack());
+        if (PremodernStackSearch.supports(view, input.actions())) {
+            return PremodernStackSearch.evaluate(view, input.actions(), input.seed(), input.budget());
+        }
         if (PremodernCombatSearch.supports(view, input.actions())) {
             return PremodernCombatSearch.evaluate(view, input.actions(), input.seed(), input.budget());
         }
