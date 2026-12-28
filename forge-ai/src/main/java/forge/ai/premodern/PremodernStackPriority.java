@@ -73,7 +73,11 @@ public final class PremodernStackPriority {
         var options = new ArrayList<Action>();
         Map<Action.Key, Card> bindings = new LinkedHashMap<>();
         options.add(new Action(new Action.Key("pass", 0), Action.Kind.PASS, List.of(), 0, List.of(), List.of()));
-        if (firstCounter != null && hasTwoBlue(view)) {
+        if (firstCounter != null) {
+            if (!hasTwoBlue(view)) {
+                // Another payment path could exist. This binder cannot certify a forced pass.
+                return Optional.empty();
+            }
             var source = view.objects().stream().filter(object -> object.zone() == Zone.HAND
                     && object.controller() == view.context().seat()
                     && object.face().map(face -> face.name().equals(COUNTER)).orElse(false)).findFirst();
