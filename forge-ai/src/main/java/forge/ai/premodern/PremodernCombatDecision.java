@@ -13,6 +13,7 @@ import forge.game.combat.Combat;
 import forge.game.combat.CombatUtil;
 import forge.game.phase.PhaseType;
 import forge.game.player.Player;
+import forge.game.zone.ZoneType;
 
 /** Live bindings for the one-attacker declaration supported by the first combat worker. */
 public final class PremodernCombatDecision {
@@ -41,6 +42,11 @@ public final class PremodernCombatDecision {
         }
 
         var view = controller.snapshotPremodernView();
+        if (view.objects().stream().anyMatch(object -> object.faceDown() || object.face().isEmpty()
+                || object.zone() != Zone.HAND && object.zone() != Zone.LIBRARY && object.zone() != Zone.BATTLEFIELD)
+                || game.getPlayers().stream().anyMatch(seat -> !seat.getCardsIn(ZoneType.Command).isEmpty())) {
+            return Optional.empty();
+        }
         var candidates = player.getCreaturesInPlay();
         if (candidates.size() != 1) {
             return Optional.empty();

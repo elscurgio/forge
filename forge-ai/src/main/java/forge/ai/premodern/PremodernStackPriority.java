@@ -43,6 +43,11 @@ public final class PremodernStackPriority {
             return Optional.empty();
         }
         var view = controller.snapshotPremodernView();
+        if (view.objects().stream().anyMatch(object -> object.faceDown() || object.face().isEmpty()
+                || object.zone() == Zone.EXILE || object.zone() == Zone.GRAVEYARD)
+                || game.getPlayers().stream().anyMatch(seat -> !seat.getCardsIn(ZoneType.Command).isEmpty())) {
+            return Optional.empty();
+        }
         var target = game.getStack().peekAbility();
         if (view.stack().size() != 1 || !view.own().mana().equals(Mana.EMPTY) || !target.isSpell()
                 || target.getActivatingPlayer() == player) {
