@@ -1,5 +1,10 @@
 package forge.ai.premodern;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -86,6 +91,54 @@ public class PremodernDecisionSearchTest {
                 request.seed(), request.successorBudget()).result(Map.of(ATTACK.key(), 3, PASS.key(), 1), 2, true),
                 Simulator.Mode.ALL_CHOICES);
         assertThrows(IllegalArgumentException.class, () -> search.choose(decision(ATTACK, PASS), true, 1));
+    }
+
+    @Test
+    public void watchdogKillsAStalledWorkerAndRestartsOnTheNextDecision() {
+        var codec = new IsolatedProcessSimulator.Codec() {
+            @Override
+            public String encode(Simulator.Request request) {
+                return Long.toString(request.seed());
+            }
+
+            @Override
+            public IsolatedProcessSimulator.Reply decode(String payload) {
+                int sequenceInWorker = Integer.parseInt(payload);
+                return new IsolatedProcessSimulator.Reply(
+                        Map.of(ATTACK.key(), sequenceInWorker, PASS.key(), 0), 1, true);
+            }
+        };
+        String java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+        String classpath = System.getProperty("surefire.test.class.path", System.getProperty("java.class.path"));
+        var command = List.of(java, "-cp", classpath, TestWorker.class.getName());
+        var position = decision(ATTACK, PASS);
+        try (var simulator = new IsolatedProcessSimulator(command, codec, Duration.ofSeconds(2))) {
+            var request = new Simulator.Request(position, Simulator.Mode.ALL_CHOICES, 1, 2);
+            assertEquals(simulator.evaluate(request).scoresFor(request).get(ATTACK.key()).intValue(), 1);
+            assertEquals(simulator.evaluate(request).scoresFor(request).get(ATTACK.key()).intValue(), 2);
+
+            var search = search(simulator, Simulator.Mode.ALL_CHOICES);
+            var timeout = search.choose(position, true, 0);
+            assertEquals(timeout.reason(), DecisionSearch.Reason.TIMEOUT);
+            assertEquals(position.resolve(timeout.selection()), PASS);
+            assertEquals(simulator.evaluate(request).scoresFor(request).get(ATTACK.key()).intValue(), 1);
+        }
+    }
+
+    public static final class TestWorker {
+        public static void main(String[] args) throws Exception {
+            var input = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+            int sequenceInWorker = 0;
+            String line;
+            while ((line = input.readLine()) != null) {
+                var fields = line.split("\\t", 2);
+                if ("0".equals(fields[1])) {
+                    Thread.sleep(60_000);
+                }
+                System.out.println(fields[0] + "\t" + ++sequenceInWorker);
+                System.out.flush();
+            }
+        }
     }
 
     private static DecisionSearch search(Simulator simulator, Simulator.Mode mode) {
