@@ -20,8 +20,10 @@ import forge.game.Game;
 import forge.game.GameEndReason;
 import forge.game.GameType;
 import forge.game.card.CardCollection;
+import forge.game.event.GameEventPlayerPriority;
 import forge.game.event.GameEventSnapshotRestored;
 import forge.game.event.GameEventSpellResolved;
+import forge.game.phase.PhaseType;
 import forge.game.player.DelayedReveal;
 import forge.game.player.Player;
 import forge.game.player.RegisteredPlayer;
@@ -141,7 +143,7 @@ public class PremodernIntegrationTest extends AITest {
 
         game.getAction().revealTo(first, recipient);
         observing.reveal(new DelayedReveal(List.of(second), ZoneType.Hand, owner.getView()));
-        game.fireEvent(new GameEventSpellResolved(null, false, ""));
+        game.fireEvent(new GameEventPlayerPriority(owner.getView(), PhaseType.MAIN1, recipient.getView()));
         var known = observationView(observing).objects();
         assertEquals(known.size(), 2);
         assertEquals(known.get(0).zone(), AuthorizedView.Zone.HAND);
