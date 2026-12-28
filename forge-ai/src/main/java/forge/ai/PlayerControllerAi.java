@@ -136,6 +136,7 @@ public class PlayerControllerAi extends PlayerController {
         if (premodernObservation == null) {
             throw new IllegalStateException("No prepared Premodern observation seat");
         }
+        Game game = getGame();
         var phase = game.getPhaseHandler();
         return premodernObservation.snapshot(phase.getTurn(), phase.getPhase(),
                 PlayerView.get(phase.getPlayerTurn()), game.getView().getStack());
