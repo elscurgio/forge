@@ -20,6 +20,7 @@ import forge.GuiDesktop;
 import forge.StaticData;
 import forge.ai.LobbyPlayerAi;
 import forge.ai.premodern.AuthorizedView.Access;
+import forge.ai.premodern.AuthorizedView.Battlefield;
 import forge.ai.premodern.AuthorizedView.Face;
 import forge.ai.premodern.AuthorizedView.SeenObject;
 import forge.ai.premodern.AuthorizedView.Totals;
@@ -45,15 +46,16 @@ import forge.util.MyRandom;
 /** First Forge worker path: one successor per basic-land play or pass on an empty G1 opening board. */
 public final class PremodernOpeningSimulator implements Simulator, AutoCloseable {
     private static final Gson JSON = new Gson();
-    private static final Set<String> BASIC_LANDS = Set.of("Plains", "Island", "Swamp", "Mountain", "Forest",
+    static final Set<String> BASIC_LANDS = Set.of("Plains", "Island", "Swamp", "Mountain", "Forest",
             "Snow-Covered Plains", "Snow-Covered Island", "Snow-Covered Swamp",
             "Snow-Covered Mountain", "Snow-Covered Forest");
 
-    private record HandFact(int rank, Seat seat, String name, Access access) {}
-    private record Input(SeatContext context, long window, Totals own, Totals opponent, List<HandFact> hand,
-                         List<Action> actions, long seed, int budget) {}
-    private record Score(Action.Key key, int value) {}
-    private record Output(List<Score> scores, boolean complete) {}
+    private record Fact(int rank, Seat seat, Zone zone, String name, Access access, boolean tapped,
+                        Integer position, Battlefield battlefield) {}
+    private record Input(SeatContext context, long window, int turn, String phase, Seat active,
+                         Totals own, Totals opponent, List<Fact> facts, List<Action> actions, long seed, int budget) {}
+    record Score(Action.Key key, int value) {}
+    record Output(List<Score> scores, int successors, boolean complete) {}
 
     private final IsolatedProcessSimulator transport;
 
@@ -72,7 +74,7 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
     public Evaluation evaluate(Request request) {
         var decision = request.decision();
         var view = decision.view();
-        if (!supports(view, decision.options())) {
+        if (!supports(view, decision.options()) && !PremodernCombatSearch.supports(view, decision.options())) {
             return request.result(Map.of(), 0, false);
         }
         return transport.evaluate(request);
@@ -108,12 +110,15 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
         @Override
         public String encode(Request request) {
             var view = request.decision().view();
-            var hand = view.objects().stream().map(object -> {
+            var facts = view.objects().stream().map(object -> {
                 var face = object.face().orElseThrow();
-                return new HandFact(object.rank(), object.controller(), face.name(), face.access());
+                Integer position = object.libraryIndex().isPresent() ? object.libraryIndex().getAsInt() : null;
+                return new Fact(object.rank(), object.controller(), object.zone(), face.name(), face.access(),
+                        object.tapped(), position, object.battlefield().orElse(null));
             }).toList();
-            return JSON.toJson(new Input(view.context(), view.window(), view.own(), view.opponent(),
-                    hand, request.decision().options(), request.seed(), request.successorBudget()));
+            return JSON.toJson(new Input(view.context(), view.window(), view.turn(), view.phase(), view.active(),
+                    view.own(), view.opponent(), facts, request.decision().options(), request.seed(),
+                    request.successorBudget()));
         }
 
         @Override
@@ -125,7 +130,7 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
                     throw new IllegalArgumentException("Duplicate worker score");
                 }
             }
-            return new IsolatedProcessSimulator.Reply(scores, scores.size(), result.complete());
+            return new IsolatedProcessSimulator.Reply(scores, result.successors(), result.complete());
         }
     }
 
@@ -162,13 +167,17 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
     private static Output simulate(Input input) {
         Seat self = input.context().seat();
         Seat other = self == Seat.FIRST ? Seat.SECOND : Seat.FIRST;
-        var objects = input.hand().stream().map(card -> new SeenObject(card.rank(), card.seat(),
-                Zone.HAND, Optional.of(new Face(card.name(), card.access())),
-                false, false, OptionalInt.empty())).toList();
-        var view = new AuthorizedView(input.context(), input.window(), 1, PhaseType.MAIN1.name(),
-                self, input.own(), input.opponent(), objects);
+        var objects = input.facts().stream().map(card -> new SeenObject(card.rank(), card.seat(),
+                card.zone(), Optional.of(new Face(card.name(), card.access())), card.tapped(), false,
+                card.position() == null ? OptionalInt.empty() : OptionalInt.of(card.position()),
+                Optional.ofNullable(card.battlefield()))).toList();
+        var view = new AuthorizedView(input.context(), input.window(), input.turn(), input.phase(),
+                input.active(), input.own(), input.opponent(), objects);
+        if (PremodernCombatSearch.supports(view, input.actions())) {
+            return PremodernCombatSearch.evaluate(view, input.actions(), input.seed(), input.budget());
+        }
         if (!supports(view, input.actions())) {
-            return new Output(List.of(), false);
+            return new Output(List.of(), 0, false);
         }
 
         // Sample once per seat and reuse that world and the engine seed for every alternative.
@@ -199,10 +208,11 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
             // A pass leaves the position unchanged at this one-successor horizon.
             scores.add(new Score(action.key(), own.getLandsInPlay().size()));
         }
-        return new Output(scores, scores.size() == input.actions().size());
+        return new Output(scores, Math.min(input.budget(), input.actions().size()),
+                scores.size() == input.actions().size());
     }
 
-    private static Game createGame() {
+    static Game createGame() {
         var seats = List.of(new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Opponent", Set.of())),
                 new RegisteredPlayer(new Deck()).setPlayer(new LobbyPlayerAi("Seat", Set.of())));
         var rules = new GameRules(GameType.Constructed);
@@ -213,13 +223,13 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
         return game;
     }
 
-    private static void fill(Player player, LibrarySample world, int life) {
+    static void fill(Player player, LibrarySample world, int life) {
         player.setLife(life, null);
         world.hand().forEach(name -> add(player, name, ZoneType.Hand));
         world.library().forEach(name -> add(player, name, ZoneType.Library));
     }
 
-    private static void add(Player player, String name, ZoneType zone) {
+    static Card add(Player player, String name, ZoneType zone) {
         var cards = FModel.getMagicDb().getCommonCards();
         var paper = cards.getCard(name);
         if (paper == null) {
@@ -232,5 +242,6 @@ public final class PremodernOpeningSimulator implements Simulator, AutoCloseable
         var card = Card.fromPaperCard(paper, player);
         card.setGameTimestamp(player.getGame().getNextTimestamp());
         player.getZone(zone).add(card);
+        return card;
     }
 }

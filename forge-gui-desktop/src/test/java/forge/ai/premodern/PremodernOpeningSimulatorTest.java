@@ -55,6 +55,22 @@ public class PremodernOpeningSimulatorTest {
                     option("attack", 0, Action.Kind.ATTACK))), Simulator.Mode.ALL_CHOICES, 417, 3);
             assertFalse(simulator.evaluate(unsupported).complete());
             assertTrue(simulator.evaluate(unsupported).scoresFor(unsupported).isEmpty());
+            var attack = new Action(new Action.Key("attack", 0), Action.Kind.ATTACK,
+                    List.of(), 0, List.of("0"), List.of());
+            var hold = option("hold", 0, Action.Kind.ATTACK);
+            var combat = new Decision(combat(), List.of(attack, hold));
+            var combatRequest = new Simulator.Request(combat, Simulator.Mode.CRITICAL_ONLY, 417, 256);
+            var evaluated = simulator.evaluate(combatRequest);
+            assertTrue(evaluated.complete());
+            assertTrue(evaluated.successors() > first.successors());
+            assertEquals(evaluated.scoresFor(combatRequest).get(attack.key()).intValue(), -10_000);
+            assertTrue(evaluated.scoresFor(combatRequest).get(hold.key()) > -10_000);
+
+            var interrupted = new Simulator.Request(combat, Simulator.Mode.ALL_CHOICES, 417, 1);
+            var partialCombat = simulator.evaluate(interrupted);
+            assertFalse(partialCombat.complete());
+            assertEquals(partialCombat.successors(), 1);
+
             assertSame(MyRandom.getRandom(), parent);
             assertEquals(MyRandom.callCount(), calls);
             assertEquals(parent.nextInt(), new Random(14).nextInt());
@@ -80,6 +96,22 @@ public class PremodernOpeningSimulatorTest {
         var context = new SeatContext(Seat.FIRST, deck, deck, 1, List.of());
         return new AuthorizedView(context, 1, 1, "MAIN1", Seat.FIRST, new Totals(20, 2, 58),
                 new Totals(20, 7, 53), List.of(ownCard(0, "Island"), ownCard(1, "Mountain")));
+    }
+
+    private static AuthorizedView combat() {
+        var profile = new DeckProfile("worker-combat", 1, DeckProfile.Status.PILOT_CANDIDATE,
+                "a".repeat(64), "Worker combat", List.of("TEST"), Map.of(), Map.of(), Map.of(), Map.of());
+        var deck = new Registration(profile, Map.of("Grizzly Bears", 4, "Hill Giant", 4, "Forest", 52),
+                Map.of("Plains", 15), "b".repeat(64));
+        var context = new SeatContext(Seat.FIRST, deck, deck, 1, List.of());
+        var bears = new SeenObject(0, Seat.FIRST, Zone.BATTLEFIELD,
+                Optional.of(new Face("Grizzly Bears", Access.PUBLIC)), false, false, OptionalInt.empty(),
+                Optional.of(new AuthorizedView.Battlefield(Seat.FIRST, false, 0, 2, 2, true)));
+        var giant = new SeenObject(1, Seat.SECOND, Zone.BATTLEFIELD,
+                Optional.of(new Face("Hill Giant", Access.PUBLIC)), false, false, OptionalInt.empty(),
+                Optional.of(new AuthorizedView.Battlefield(Seat.SECOND, false, 0, 3, 3, true)));
+        return new AuthorizedView(context, 1, 5, "COMBAT_DECLARE_ATTACKERS", Seat.FIRST,
+                new Totals(3, 0, 59), new Totals(20, 0, 59), List.of(bears, giant));
     }
 
     private static SeenObject ownCard(int rank, String name) {

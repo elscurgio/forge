@@ -13,6 +13,7 @@ import com.google.common.eventbus.Subscribe;
 
 import forge.ai.premodern.AuthorizedView;
 import forge.ai.premodern.AuthorizedView.Access;
+import forge.ai.premodern.AuthorizedView.Battlefield;
 import forge.ai.premodern.AuthorizedView.Face;
 import forge.ai.premodern.AuthorizedView.SeenObject;
 import forge.ai.premodern.AuthorizedView.Totals;
@@ -40,7 +41,13 @@ public final class PremodernHiddenObservation {
             .thenComparing(SeenObject::faceDown)
             .thenComparing(SeenObject::tapped)
             .thenComparing(object -> object.face().map(Face::name).orElse(""))
-            .thenComparing(object -> object.face().map(Face::access).orElse(Access.PUBLIC));
+            .thenComparing(object -> object.face().map(Face::access).orElse(Access.PUBLIC))
+            .thenComparing(object -> object.battlefield().map(Battlefield::owner).orElse(Seat.FIRST))
+            .thenComparing(object -> object.battlefield().map(Battlefield::sick).orElse(false))
+            .thenComparingInt(object -> object.battlefield().map(Battlefield::damage).orElse(0))
+            .thenComparingInt(object -> object.battlefield().map(Battlefield::power).orElse(0))
+            .thenComparingInt(object -> object.battlefield().map(Battlefield::toughness).orElse(0))
+            .thenComparing(object -> object.battlefield().map(Battlefield::plainState).orElse(false));
 
     private final SeatContext context;
     private final PlayerView self;
@@ -121,7 +128,7 @@ public final class PremodernHiddenObservation {
         for (int rank = 0; rank < objects.size(); rank++) {
             var object = objects.get(rank);
             objects.set(rank, new SeenObject(rank, object.controller(), object.zone(), object.face(),
-                    object.tapped(), object.faceDown(), OptionalInt.empty()));
+                    object.tapped(), object.faceDown(), OptionalInt.empty(), object.battlefield()));
         }
         for (StackItemView item : stack) {
             Seat activator = seatOf(item.getActivatingPlayer());
@@ -150,8 +157,20 @@ public final class PremodernHiddenObservation {
             if (controller == null) {
                 throw new IllegalStateException("Public object from outside the Premodern duel");
             }
-            objects.add(new SeenObject(0, controller, destination, visibleFace(card),
-                    source == ZoneType.Battlefield && card.isTapped(), card.isFaceDown(), OptionalInt.empty()));
+            var face = visibleFace(card);
+            Optional<Battlefield> facts = Optional.empty();
+            if (source == ZoneType.Battlefield && face.isPresent() && face.get().access() == Access.PUBLIC) {
+                Seat owner = seatOf(card.getOwner());
+                if (owner != null) {
+                    var state = card.getCurrentState();
+                    boolean plain = !card.isToken() && !card.isPhasedOut() && card.getCounters().isEmpty()
+                            && card.getEntityAttachedTo() == null;
+                    facts = Optional.of(new Battlefield(owner, card.hasSickness(), card.getDamage(),
+                            state.getPower(), state.getToughness(), plain));
+                }
+            }
+            objects.add(new SeenObject(0, controller, destination, face,
+                    source == ZoneType.Battlefield && card.isTapped(), card.isFaceDown(), OptionalInt.empty(), facts));
         }
     }
 

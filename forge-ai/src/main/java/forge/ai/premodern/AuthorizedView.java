@@ -17,6 +17,17 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
     public enum Zone { HAND, LIBRARY, BATTLEFIELD, GRAVEYARD, EXILE, STACK }
     public enum Access { PUBLIC, OWN, REVEALED, EFFECT }
 
+    /** Public state needed to reconstruct an ordinary permanent in a hypothetical game. */
+    public record Battlefield(Seat owner, boolean sick, int damage, int power, int toughness,
+                              boolean plainState) {
+        public Battlefield {
+            Objects.requireNonNull(owner);
+            if (damage < 0) {
+                throw new IllegalArgumentException("Negative marked damage");
+            }
+        }
+    }
+
     public record Totals(int life, int handSize, int librarySize) {
         public Totals {
             if (handSize < 0 || librarySize < 0) {
@@ -46,13 +57,22 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
      * A legally tracked position is zero-based from the top and expires on shuffle.
      */
     public record SeenObject(int rank, Seat controller, Zone zone, Optional<Face> face,
-                             boolean tapped, boolean faceDown, OptionalInt libraryIndex) {
+                             boolean tapped, boolean faceDown, OptionalInt libraryIndex,
+                             Optional<Battlefield> battlefield) {
+        public SeenObject(int rank, Seat controller, Zone zone, Optional<Face> face,
+                          boolean tapped, boolean faceDown, OptionalInt libraryIndex) {
+            this(rank, controller, zone, face, tapped, faceDown, libraryIndex, Optional.empty());
+        }
+
         public SeenObject {
             Objects.requireNonNull(controller);
             Objects.requireNonNull(zone);
             Objects.requireNonNull(face);
+            Objects.requireNonNull(battlefield);
             if (rank < 0 || (face.isEmpty() && zone != Zone.STACK && (!faceDown || zone == Zone.HAND || zone == Zone.LIBRARY))
                     || (tapped && zone != Zone.BATTLEFIELD)
+                    || (battlefield.isPresent() && (zone != Zone.BATTLEFIELD || faceDown
+                            || face.map(Face::access).orElse(null) != Access.PUBLIC))
                     || (libraryIndex.isPresent() && (zone != Zone.LIBRARY || libraryIndex.getAsInt() < 0))) {
                 throw new IllegalArgumentException("Invalid observable object");
             }
