@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Random;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
@@ -20,11 +21,16 @@ import forge.ai.LobbyPlayerAi;
 import forge.ai.PlayerControllerAi;
 import forge.ai.premodern.SeatContext.Seat;
 import forge.ai.premodern.observation.OpeningObservation;
+import forge.ai.premodern.sideboard.PremodernSideboard;
 import forge.deck.CardPool;
+import forge.deck.Deck;
 import forge.deck.DeckSection;
 import forge.game.Game;
 import forge.game.GameEndReason;
+import forge.game.GameRules;
+import forge.game.GameStage;
 import forge.game.GameType;
+import forge.game.Match;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
 import forge.game.combat.Combat;
@@ -298,6 +304,7 @@ public class PremodernIntegrationTest extends AITest {
             Replay baseline = replay(preparedOpening(false), worker, 0);
             assertEquals(replay(preparedOpening(false), worker, 1), baseline);
             assertEquals(replay(preparedOpening(false), worker, 3), baseline);
+            validateLiveCombatWithWorker(worker);
         } finally {
             MyRandom.setRandom(previous);
             try (var paths = Files.walk(home)) {
@@ -306,6 +313,60 @@ public class PremodernIntegrationTest extends AITest {
                 }
             }
         }
+    }
+
+    private void validateLiveCombatWithWorker(PremodernOpeningSimulator worker) {
+        var profile = new DeckProfile("combat-integration", 1, DeckProfile.Status.PILOT_CANDIDATE,
+                "a".repeat(64), "Combat integration", List.of(), Map.of(), Map.of(), Map.of(), Map.of());
+        var registration = new Registration(profile, Map.of("Grizzly Bears", 4, "Hill Giant", 4, "Forest", 52),
+                Map.of("Plains", 15), "b".repeat(64));
+        var deck = new Deck("Combat integration");
+        registration.main().forEach(deck.getMain()::add);
+        registration.sideboard().forEach(deck.getOrCreate(DeckSection.Sideboard)::add);
+        var white = new RegisteredPlayer(deck).setPlayer(new LobbyPlayerAi("Attacker", Set.of()));
+        var red = new RegisteredPlayer(deck).setPlayer(new LobbyPlayerAi("Defender", Set.of()));
+        var players = List.of(white, red);
+        var rules = new GameRules(GameType.Constructed);
+        var game = new Game(players, rules, Match.forPreparation(rules, players, "Premodern combat"));
+        game.setAge(GameStage.Play);
+        var own = player(game, white);
+        var other = player(game, red);
+        var seat = new SeatContext(Seat.FIRST, registration, registration, 1, List.of());
+        var controller = controller(game, white);
+        controller.attachPremodernSeatContext(seat,
+                new PremodernSideboard(Seat.FIRST, registration, white, validated -> {}));
+        var bear = addCardToZone("Grizzly Bears", own, ZoneType.Battlefield);
+        var giant = addCardToZone("Hill Giant", other, ZoneType.Battlefield);
+        bear.setSickness(false);
+        giant.setSickness(false);
+        own.setLife(3, null);
+        for (var entry : registration.main().entrySet()) {
+            for (int i = 0; i < entry.getValue(); i++) {
+                if (i != 0 || !entry.getKey().equals("Grizzly Bears")) {
+                    addCardToZone(entry.getKey(), own, ZoneType.Library);
+                }
+                if (i != 0 || !entry.getKey().equals("Hill Giant")) {
+                    addCardToZone(entry.getKey(), other, ZoneType.Library);
+                }
+            }
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, own, 5);
+        var combat = new Combat(own);
+        game.getPhaseHandler().setCombat(combat);
+        var pending = PremodernCombatDecision.prepare(controller, combat).orElseThrow();
+        Decision.Policy fallback = current -> current.options().stream()
+                .filter(action -> action.targets().isEmpty()).findFirst().map(current::select);
+        var search = new DecisionSearch(worker, Simulator.Mode.CRITICAL_ONLY, 32, 256,
+                fallback, current -> Optional.empty(), current -> Optional.empty());
+        var result = search.choose(pending.decision(), true, 911);
+        assertEquals(result.reason(), DecisionSearch.Reason.SEARCHED);
+        assertTrue(result.successors() > 2);
+        assertEquals(pending.decision().resolve(result.selection()).key().value(), "hold");
+        assertTrue(pending.apply(result.selection()));
+        assertTrue(combat.getAttackers().isEmpty());
+        assertEquals(own.getLife(), 3);
+        assertFalse(bear.isTapped());
+        assertFalse(giant.isTapped());
     }
 
     private static Replay replay(PreparedOpening opening, PremodernOpeningSimulator worker, int repetitions) {
