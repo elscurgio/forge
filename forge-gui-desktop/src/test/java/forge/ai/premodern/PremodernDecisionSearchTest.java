@@ -154,6 +154,17 @@ public class PremodernDecisionSearchTest {
             assertEquals(timeout.reason(), DecisionSearch.Reason.TIMEOUT);
             assertEquals(position.resolve(timeout.selection()), PASS);
             assertEquals(simulator.evaluate(request).scoresFor(request).get(ATTACK.key()).intValue(), 1);
+
+            var firstBlock = action("block-a", Action.Kind.BLOCK);
+            var secondBlock = action("block-b", Action.Kind.BLOCK);
+            var mandatoryBlock = decision(secondBlock, firstBlock);
+            Decision.Policy safety = current -> Optional.of(current.select(secondBlock));
+            var blockSearch = new DecisionSearch(simulator, Simulator.Mode.ALL_CHOICES, 32, 256,
+                    safety, ABSTAIN, ABSTAIN);
+            var blockTimeout = blockSearch.choose(mandatoryBlock, true, 0);
+            assertEquals(mandatoryBlock.resolve(blockTimeout.selection()), secondBlock);
+            assertEquals(blockTimeout.publicTrace(mandatoryBlock).reason(), DecisionSearch.Reason.TIMEOUT);
+            assertEquals(blockTimeout.publicTrace(mandatoryBlock).kind(), Action.Kind.BLOCK);
         }
     }
 

@@ -201,7 +201,7 @@ public class PremodernIntegrationTest extends AITest {
     private record PreparedOpening(Game game, Player player, Player opponent, Card actualLand,
                                    PremodernOpeningPriority opening) {}
 
-    private PreparedOpening opening(boolean reverseHidden) {
+    private PreparedOpening preparedOpening(boolean reverseHidden) {
         var white = ai(WHITE, "White");
         var red = ai(RED, "Red");
         var game = prepare(WHITE, white, RED, red).getGame();
@@ -240,8 +240,8 @@ public class PremodernIntegrationTest extends AITest {
 
     @Test
     public void openingDecisionRunsThroughForgeWorkerBeforeARealLandIsApplied() throws Exception {
-        var real = opening(false);
-        var twin = opening(true);
+        var real = preparedOpening(false);
+        var twin = preparedOpening(true);
         var decision = real.opening().decision();
         assertEquals(twin.opening().decision(), decision);
         Path home = Files.createTempDirectory("premodern-priority-worker");
@@ -254,7 +254,7 @@ public class PremodernIntegrationTest extends AITest {
             var result = search.choose(decision, false, 911);
             var twinResult = search.choose(twin.opening().decision(), false, 911);
             assertEquals(result.reason(), DecisionSearch.Reason.SEARCHED);
-            assertEquals(twinResult.reason(), result.reason());
+            assertEquals(twinResult.publicTrace(twin.opening().decision()), result.publicTrace(decision));
             assertEquals(twinResult.selection().key(), result.selection().key());
             assertEquals(twinResult.successors(), result.successors());
             assertEquals(result.successors(), 3);
@@ -269,9 +269,9 @@ public class PremodernIntegrationTest extends AITest {
             assertEquals(real.player().getCardsIn(ZoneType.Hand).size(), 1);
             assertTrue(real.opening().revalidate(result.selection()).isEmpty());
 
-            Replay baseline = replay(opening(false), worker, 0);
-            assertEquals(replay(opening(false), worker, 1), baseline);
-            assertEquals(replay(opening(false), worker, 3), baseline);
+            Replay baseline = replay(preparedOpening(false), worker, 0);
+            assertEquals(replay(preparedOpening(false), worker, 1), baseline);
+            assertEquals(replay(preparedOpening(false), worker, 3), baseline);
         } finally {
             MyRandom.setRandom(previous);
             try (var paths = Files.walk(home)) {

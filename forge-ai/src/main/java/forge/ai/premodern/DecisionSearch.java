@@ -12,7 +12,17 @@ import forge.ai.premodern.Simulator.Proof;
 public final class DecisionSearch {
     public enum Reason { FORCED, QUICK, SEARCHED, INCOMPLETE, TIMEOUT }
 
-    public record Outcome(Decision.Selection selection, Reason reason, int successors) {}
+    public record PublicTrace(SeatContext.Seat seat, int turn, long window, Action.Kind kind,
+                              Reason reason, int successors) {}
+
+    public record Outcome(Decision.Selection selection, Reason reason, int successors) {
+        public PublicTrace publicTrace(Decision decision) {
+            Action action = decision.resolve(selection);
+            var view = decision.view();
+            return new PublicTrace(view.context().seat(), view.turn(), view.window(),
+                    action.kind(), reason, successors);
+        }
+    }
 
     /** The transport signals this only after cancelling the timed-out evaluation. */
     public static final class TimedOut extends RuntimeException {
