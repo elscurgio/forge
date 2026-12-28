@@ -51,7 +51,7 @@ public record AuthorizedView(SeatContext context, long window, int turn, String 
             Objects.requireNonNull(controller);
             Objects.requireNonNull(zone);
             Objects.requireNonNull(face);
-            if (rank < 0 || (face.isEmpty() && (!faceDown || zone == Zone.HAND || zone == Zone.LIBRARY))
+            if (rank < 0 || (face.isEmpty() && zone != Zone.STACK && (!faceDown || zone == Zone.HAND || zone == Zone.LIBRARY))
                     || (tapped && zone != Zone.BATTLEFIELD)
                     || (libraryIndex.isPresent() && (zone != Zone.LIBRARY || libraryIndex.getAsInt() < 0))) {
                 throw new IllegalArgumentException("Invalid observable object");
